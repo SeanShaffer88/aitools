@@ -19,7 +19,14 @@ aitools/
 │   ├── WORKFLOWS.md                 ← end-to-end recipes (bootstrap, release, plugins)
 │   ├── RELEASING.md                 ← release checklist (version bump → export → tag)
 │   ├── TROUBLESHOOTING.md           ← common failures and exact fixes
-│   └── SECURITY.md                  ← secrets/keystore policy
+│   ├── SECURITY.md                  ← secrets/keystore policy
+│   ├── RESOURCES.md                 ← curated list of useful gamedev repos
+│   ├── ENGINES.md                   ← Unreal & Unity alongside Godot
+│   ├── LOCALIZATION.md              ← locale workflow (JSON/CSV)
+│   ├── SAVE-GAMES.md                ← save schema, validate, migrate, backup
+│   ├── PUBLISHING.md                ← Steam (steamcmd) & itch.io (butler)
+│   ├── PROFILING.md                 ← benchmarks, Tracy, on-device tools
+│   └── TESTING.md                   ← gdUnit4 + native tests
 ├── templates/
 │   ├── README.md                    ← template index
 │   ├── godot/                       ← Android (dev + CI), Windows, Linux, Web export presets
@@ -31,6 +38,13 @@ aitools/
     ├── asset-pipeline/              ← image / audio / video / spritesheet batch tools
     ├── android-ndk/                 ← NDK, SDK, adb, keystore, CMake, .so strip/inspect/symbolize
     ├── godot/                       ← headless import/validate/lint/export/version-bump
+    ├── unreal/                      ← UE5: generate project files, UAT build/cook/package, clean
+    ├── unity/                       ← Unity batch-mode builds + editor detection
+    ├── localization/                ← extract tr() strings, check locale key coverage
+    ├── save-game/                   ← validate/migrate JSON saves, backup save dirs
+    ├── publishing/                  ← Steam (steamcmd VDF) & itch.io (butler) uploads
+    ├── profiling/                   ← Godot benchmark runner
+    ├── testing/                     ← gdUnit4 headless test runner
     ├── ci/                          ← GitHub Actions workflows + local runners + script lint
     └── utils/                       ← env/PATH/admin/scaffold/backup helpers
 ```
@@ -114,6 +128,40 @@ See [docs/WORKFLOWS.md](docs/WORKFLOWS.md) for full end-to-end recipes.
 | `tools/ci/workflows/lint-scripts.yml` | bash -n + shellcheck + PS parse + YAML parse |
 | `tools/ci/check-scripts.sh` | The same checks locally |
 | `tools/ci/run-ci-locally.sh` | Run the CI steps on a local machine |
+
+### Unreal / Unity
+| Path | Purpose |
+| --- | --- |
+| `tools/unreal/unreal-generate-project.ps1` | Run UE `GenerateProjectFiles.bat` for a `.uproject` |
+| `tools/unreal/unreal-build.ps1` | `RunUAT.bat BuildCookRun` — cook/stage/package for any platform |
+| `tools/unreal/unreal-clean.ps1` | Delete Binaries/Intermediate/Saved/DerivedDataCache/Build |
+| `tools/unity/unity-find-install.ps1` | Detect installed Unity editors (Hub locations) |
+| `tools/unity/unity-build.(ps1\|sh)` | Batch-mode Unity build (`-executeMethod EditorBuild.Build`) |
+
+### Localization
+| Path | Purpose |
+| --- | --- |
+| `tools/localization/extract-strings-godot.sh` | Extract unique `tr("...")` strings from `.gd` files to CSV |
+| `tools/localization/check-locale-coverage.ps1` | Compare JSON locale key coverage vs reference locale (`-Strict` for CI) |
+
+### Save games
+| Path | Purpose |
+| --- | --- |
+| `tools/save-game/validate-save.ps1` | Validate a JSON save against the schema (`-Strict`) |
+| `tools/save-game/migrate-save.ps1` | Bump `save_version`, fill missing keys from schema defaults (keeps `.bak`) |
+| `tools/save-game/backup-saves.sh` | Timestamped backup of a game's save directory |
+
+### Publishing / profiling / testing
+| Path | Purpose |
+| --- | --- |
+| `tools/publishing/steam-upload.ps1` | Generate appbuild VDF + `steamcmd run_appbuild` upload |
+| `tools/publishing/itch-upload.sh` | `butler push` to itch.io channels |
+| `tools/profiling/profile-godot.sh` | Headless Godot `--benchmark` JSON report |
+| `tools/testing/run-gdunit.sh` | Headless gdUnit4 run (falls back to project validation) |
+
+See [docs/RESOURCES.md](docs/RESOURCES.md) for a curated list of gamedev repos
+(Godot addons, Kotlin frameworks, C/C++ libraries, Android samples) to pull into
+projects.
 
 ## Conventions
 

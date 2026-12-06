@@ -1,0 +1,9 @@
+{
+  "save_version": 3,
+  "required": {
+    "save_version": { "type": "int", "default": 3 },
+    "player": { "type": "object", "default": { "name": "Player", "hp": 100, "level": 1 } },
+    "progress": { "type": "object", "default": { "level": 1, "flags": [] } },
+    "settings": { "type": "object", "default": { "volume": 1.0, "fullscreen": false } }
+  }
+}

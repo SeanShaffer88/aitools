@@ -1,7 +1,7 @@
 [CmdletBinding(SupportsShouldProcess = $true)]
 param(
     [Parameter(Mandatory = $true, HelpMessage = 'Category directory under tools/, e.g. asset-pipeline, android-ndk, godot, ci, utils.')]
-    [ValidateSet('asset-pipeline', 'android-ndk', 'godot', 'ci', 'utils')]
+    [ValidateSet('asset-pipeline', 'android-ndk', 'godot', 'unreal', 'unity', 'localization', 'save-game', 'publishing', 'profiling', 'testing', 'ci', 'utils')]
     [string]$Category,
     [Parameter(Mandatory = $true, HelpMessage = 'Tool name in verb-noun form, e.g. convert-video.')]
     [ValidatePattern('^[a-z0-9]+(-[a-z0-9]+)*$')]

@@ -9,8 +9,10 @@ then run it for real. Follow the rules below so agents stay predictable.
 1. Start at the repo root `README.md` — the "Script index" table lists every
    tool and what it does.
 2. Browse the tree under `tools/<category>/`. Categories:
-   `asset-pipeline/`, `android-ndk/`, `godot/`, `ci/`, `utils/`, plus the
-   top-level `download-common-tools.*` installers.
+   `asset-pipeline/`, `android-ndk/`, `godot/`, `unreal/`, `unity/`,
+   `localization/`, `save-game/`, `publishing/`, `profiling/`, `testing/`,
+   `ci/`, `utils/`, plus the top-level `download-common-tools.*` installers.
+   Curated external repos live in `docs/RESOURCES.md`.
 3. Naming convention: `verb-noun.ps1` / `verb-noun.sh`. The `.ps1` is the
    Windows/primary version; the `.sh` is the macOS/Linux/CI twin with the same
    flags in kebab-case.

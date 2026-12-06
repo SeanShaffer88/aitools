@@ -1,0 +1,15 @@
+# Example arguments for RunUAT.bat BuildCookRun (Unreal Engine 5).
+# tools/unreal/unreal-build.ps1 builds these flags for you; this file documents
+# a full pipeline invocation.
+#
+# <ENGINE>\Engine\Build\BatchFiles\RunUAT.bat BuildCookRun ^
+#   -project="C:\src\MyGame\MyGame.uproject" ^
+#   -platform=Win64 ^
+#   -clientconfig=Development ^
+#   -serverconfig=Development ^
+#   -build -cook -stage -package ^
+#   -archivedirectory="C:\src\MyGame\build\package" ^
+#   -utf8output
+#
+# Android variant: -platform=Android -clientconfig=Shipping -cook -package
+# (uses the same NDK/SDK setup as tools/android-ndk/*).
