@@ -1,0 +1,262 @@
+# Cyclopsctl — example configuration
+#
+# Copy this file to cyclopsctl.toml in the same directory and edit the values
+# for your repository:
+#
+#   cp cyclopsctl.toml.example cyclopsctl.toml
+#
+# Run with:
+#
+#   cyclopsctl launch          # or: cyclopsctl run
+#
+# `run`, `launch`, `doctor` and `status` pick up <project-root>/cyclopsctl.toml
+# automatically; pass --config FILE only for a file elsewhere. The run start
+# logs which file was used.
+#
+# CLI flags always override values set in this file. For example,
+# `cyclopsctl run --cycles 3` uses 3 cycles even when cycles = 5 below.
+
+# Absolute path to the target repository (required).
+# Use a full path such as /home/user/my-project or C:/dev/my-project.
+project_root = "/path/to/your/project"
+
+# Number of implement → update cycles to run (required).
+cycles = 5
+
+# First-run implementation prompt file (required for greenfield bootstrap only).
+# Used when current-handover-prompt.md is missing or when you pass --fresh.
+# Normal cyclopsctl runs use current_handover for cycle 1; not setup-ai-workflow.
+# Relative paths resolve against project_root.
+first_prompt = "prompts/setup-ai-workflow.md"
+
+# Handover prompt for the implementation phase (required).
+current_handover = "current-handover-prompt.md"
+
+# Handover prompt for the post-implementation update phase (required).
+update_handover = "update-handover-prompt.md"
+
+# Native complexity report used for model routing (optional).
+# Default: .cyclopsctl/reports/complexity-report.json
+complexity_report = ".cyclopsctl/reports/complexity-report.json"
+
+# Task tag context (optional; leave empty to omit).
+tag = ""
+
+# Fallback model when routing or Opus is unavailable (optional).
+# Default: composer-2.5
+default_model = "composer-2.5"
+
+# Optional model routing table (backward compatible when omitted).
+# Default bands when [routing] rules are absent:
+#   1-5 → Composer, 6-8 → Grok, 9-10 → Fable high-thinking
+# [routing]
+# composer_tier = "standard"   # "standard" | "fast" | explicit model id
+# grok_tier = "standard"       # "standard" | "fast" (catalog default is often fast)
+# fable_enabled = true         # false disables Fable for complexity 9-10
+# opus_enabled = true          # false disables Opus when custom rules select it
+# rules_file = "routing.json"  # optional JSON file with rules/fallback keys
+#
+# [[routing.rules]]
+# min_score = 1
+# max_score = 5
+# model = "composer-standard"  # aliases: composer, composer-fast, grok, grok-fast,
+#                              # fable / fable-high-thinking, opus / opus-high-thinking
+#
+# [[routing.rules]]
+# min_score = 6
+# max_score = 8
+# model = "grok"
+#
+# [[routing.rules]]
+# min_score = 9
+# max_score = 10
+# model = "fable-high-thinking"
+#
+# [routing.fallback]
+# model = "composer-2.5"
+# missing_score = "composer-2.5"
+
+# Disable the Rich live dashboard and emit plain text logs (optional).
+# Useful for CI and log capture. Default: false
+# Override on the CLI with --plain.
+plain = false
+
+# Fail when current-handover Task ID differs from the selected task (optional).
+# Default: false (warn and continue). Override on the CLI with --strict-handover.
+strict_handover = false
+
+# How each cycle chooses its driving task (optional).
+# handover — use # Task ID: from current-handover-prompt.md (default)
+# sequential — lowest pending numeric task id (update-handover may need a companion
+#              instruction or cyclopsctl-owned next-task helper for this mode)
+# task_source = "handover"
+
+# Pin only the next cycle to a specific pending task (optional).
+# Validated via cyclopsctl tasks show. CLI: --task-id N
+# task_id = 16
+
+# Retry transient agent failures: SDK/network blips during send/wait and runs
+# that errored with no SDK detail (upstream infrastructure failures).
+# Default: transient. Set "off" to stop on the first failure. CLI: --retry-on off
+# retry_on = "transient"
+# retry_max_attempts = 3
+# retry_backoff_seconds = [5, 15]
+
+# Per-cycle time budgets (optional). Values are minutes; 0 disables a limit.
+# The orchestrator cancels the agent run when a limit is hit, leaves the task
+# pending, records a runtime fact, and never retries that attempt.
+#   implementation_timeout_minutes: wall clock for the implementation run
+#   update_timeout_minutes:         wall clock for the update run
+#   idle_timeout_minutes:           no agent activity (no stream events)
+#   test_timeout_minutes:           advisory per-test-command budget rendered
+#                                   into the handover for the agent
+# CLI: --implementation-timeout-minutes / --update-timeout-minutes /
+#      --idle-timeout-minutes / --test-timeout-minutes
+# [budget]
+# implementation_timeout_minutes = 120
+# update_timeout_minutes = 20
+# idle_timeout_minutes = 30
+# test_timeout_minutes = 15
+
+# Resource caps for the agent's build/test child processes (optional).
+# Applied as environment variables before the SDK bridge (and thus the agent
+# and every command it runs) is spawned. Existing env values are kept.
+# Defaults are derived from the host machine (RAM and CPUs) at startup.
+#   max_build_jobs:        CARGO_BUILD_JOBS, MAKEFLAGS=-jN, CMAKE_BUILD_PARALLEL_LEVEL,
+#                          GOFLAGS=-p=N   (default: min(half the CPUs, RAM / 3 GB);
+#                          never above the project's own .cargo/config.toml
+#                          [build] jobs)
+#   max_test_threads:      RUST_TEST_THREADS, PYTEST_XDIST_AUTO_NUM_WORKERS (default: 2)
+#   node_max_old_space_mb: NODE_OPTIONS=--max-old-space-size (default: 4096)
+#   max_memory_gb:         HARD ceiling for the whole agent process tree via a
+#                          Windows Job Object (bridge -> agent -> cargo/node/...).
+#                          Commands exceeding it are killed; a single process may
+#                          use at most half of it. Windows only; no-op elsewhere.
+#                          Default: 65% of physical RAM on Windows hosts with
+#                          >= 8 GB (e.g. 20.8 on 32 GB). 0 disables.
+#   extra_env:             any additional variables to export
+# Set a value to 0 to leave that knob untouched; enabled = false disables all.
+# CLI: --max-build-jobs / --max-test-threads / --max-memory-gb
+# [resources]
+# enabled = true
+# max_build_jobs = 4
+# max_test_threads = 2
+# node_max_old_space_mb = 4096
+# max_memory_gb = 20
+# [resources.extra_env]
+# CARGO_INCREMENTAL = "0"
+
+# Who runs the project's FULL verification command (optional).
+# Default: cyclopsctl runs it once per cycle, after the implementation phase
+# and before the update phase, as a low-priority process inside the memory cap,
+# with output in .cyclopsctl/logs/verify-cycle-N.log. Agents are told to run
+# only targeted tests. On failure the same agent gets max_fix_attempts fix
+# follow-ups; if still red, on_failure decides.
+#   run_by:            "orchestrator" (default) | "agent" (legacy: agent runs
+#                      the suite once itself) | "off"
+#   command:           the command; default = the handover's ## Verification block
+#   every_n_cycles:    run only every Nth cycle (default 1)
+#   timeout_minutes:   kill the run after this long (0 disables; default 30)
+#   max_fix_attempts:  same-agent fix rounds after a red run (default 1)
+#   on_failure:        "continue" (default: task still marked done, a runtime
+#                      fact records the red suite) | "stop"
+# CLI: --verification-run-by / --verification-command / --verification-timeout-minutes
+# [verification]
+# run_by = "orchestrator"
+# command = "cargo test"
+# every_n_cycles = 1
+# timeout_minutes = 30
+# max_fix_attempts = 1
+# on_failure = "continue"
+
+# Project memory automation (optional).
+#   nudge:                after the update phase, if no fact was appended and the
+#                         task complexity >= nudge_min_complexity, send one short
+#                         same-agent follow-up asking for 1-3 durable facts
+#   auto_runtime_facts:   record budget breaches, run drops, model fallbacks and
+#                         handover-restore violations as facts automatically
+# [memory]
+# nudge = true
+# nudge_min_complexity = 5
+# auto_runtime_facts = true
+
+# Durable logs (optional). Everything under .cyclopsctl/logs/ by default:
+#   cycles.jsonl     one JSON record per cycle start/completion/warning/error
+#   cyclopsctl.log   cyclopsctl's own INFO+ log (bridge recovery, retries, caps)
+#   bridge.log       cursor-sdk-bridge stderr and exit codes
+#   verify-cycle-N.log  output of the orchestrator-run verification command
+# cycle_log = "" disables the JSONL cycle log. CLI: --cycle-log PATH
+# [run]
+# cycle_log = ".cyclopsctl/logs/cycles.jsonl"
+
+# Crash recovery state file (optional).
+# Default: .cyclopsctl/state.json under project_root (gitignored).
+# Set to "" to disable persistence. CLI: --state-file PATH or --no-state
+# state_file = ".cyclopsctl/state.json"
+
+# Cross-invocation run history for resume-aware startup (optional).
+# Default: .cyclopsctl/run-history.json under project_root (gitignored).
+# History affects resume warnings only; cycle 1 uses current-handover when ready.
+# Set to "" to disable. CLI: --history-file PATH or --no-history
+# history_file = ".cyclopsctl/run-history.json"
+
+# Force first-prompt bootstrap for cycle 1, ignoring run history (optional).
+# Default: false. CLI: --fresh
+# fresh = false
+
+# Native task backend and bootstrap model defaults (optional).
+# backend: "native" (default)
+# parse_model / analyze_model: "auto" | "composer" | "sonnet" | "opus-high-thinking" |
+#   "sonnet-max" | "opus-max" | explicit Cursor model id
+#   auto tries Sonnet first, then falls back to Composer on local/credit failures.
+#   composer uses Cursor subscription (no extra API credits). Premium presets
+#   (opus-high-thinking, sonnet-max, opus-max) use API credits and fall back
+#   through weaker tiers to Composer. Set at init or via cyclopsctl init
+#   --bootstrap-model composer|auto|sonnet|opus-high-thinking|sonnet-max|opus-max.
+# max_tasks: optional cap on parent tasks when parsing a PRD (omit to let the model decide).
+# Phase-gate replanning (optional). Applies only to task tags with an entry in
+# .cyclopsctl/tasks/phases.json; unphased tags ignore this table.
+# Operator overview: docs/tasks/phase-gates.md — exit codes 3–5 on gate stops.
+# Product behavior: docs/archive/prd-math.md.
+#   replan_on_stuck:     run a stuck-replan agent instead of exit 5 when stuck
+#   max_stuck_replans:   cap stuck replans per phase (resets when a phase task is done)
+#   max_new_tasks:       most tasks one replan patch may add
+#   replan_model:        Cursor model for gate and stuck replan agents ("auto" |
+#                        explicit id; resolved like [tasks] parse_model)
+# [phases]
+# replan_on_stuck = true
+# max_stuck_replans = 3
+# max_new_tasks = 10
+# replan_model = "auto"
+
+# Pipeline desk integration (optional). When true, runs on Windows may ensure
+# the pipeline desk is running. Default: true. See docs/archive/prd-pipeline-desk.md.
+# [desk]
+# auto_start = true
+
+# Cursor cloud agent executor (optional). Tasks with executor: "cloud" run on
+# Cursor-hosted Ubuntu machines instead of the local agent. Cloud agents are
+# billed by Cursor as usage; see docs/archive/prd-cloud-executor.md.
+#   enabled:          run cloud tasks when true ("configured" means enabled = true).
+#                     Answering yes or passing --mark-cloud writes enabled = true.
+#                     enabled = false is a pause for cloud tasks already in the queue.
+#   mark_tasks:       when false, a later replan cannot add executor: "cloud" tasks.
+#                     Parse-time marking follows the PRD scan (see prd.example.md):
+#                     a plain PRD never marks cloud tasks. --mark-cloud or answering
+#                     yes records them and turns enabled on.
+#   max_tasks:        cap on non-done cloud tasks per tag (0 allows none)
+#   model:            Cursor cloud model id (blank = Grok 4.7 high)
+#   timeout_seconds:  wall clock for one cloud attempt before cancel
+#   poll_seconds:     how often cyclopsctl polls the remote run status
+[cloud]
+enabled = false
+# mark_tasks = true
+# max_tasks = 5
+# model = ""
+# timeout_seconds = 3600
+# poll_seconds = 15
+
+[tasks]
+backend = "native"
+parse_model = "auto"
+analyze_model = "auto"

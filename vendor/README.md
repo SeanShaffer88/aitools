@@ -15,6 +15,8 @@ builds can use it offline. Licenses ship next to the code.
 | `vendor/godot-addons/brackeys_particle_controls/` | Brackeys particle editor controls addon | MIT (LICENSE included) |
 | `vendor/godot-addons/editor_tweaks/` | CreateActor editor addon | MIT (LICENSE included) |
 | `vendor/userstyles/feedly-clean-sidebar.user.js` | Example userscript (feedly-clean-sidebar) | MIT (LICENSE included) |
+| `vendor/prompts/` | Agent prompt assets: 3dcodeverse 3D-gen system prompts + eval batteries; cyclopsctl handover prompt / skill / config | Apache-2.0 / MIT (licenses included, see `vendor/prompts/README.md`) |
+| `vendor/forgestat/` | forgeStat env example (its CI workflows are copied to `templates/ci/rust-*.yml`) | MIT (LICENSE included) |
 
 ## Using the vendored code
 

@@ -6,6 +6,10 @@ created, copied, or stored in git (i.e. large binaries and installer-managed
 tools). Those few exceptions are listed at the bottom of this file and are
 fetched only by the install scripts in `tools/`.
 
+**Scope split:** aitools is the exhaustive *toolbox* (actual files: tools,
+templates, vendored code, assets). The exhaustive *library of references and
+info* lives in the separate DevTools repo — keep the two from overlapping.
+
 ## Vendored in this repo (use these — offline, no links)
 
 | Path | What | Used by |
@@ -20,7 +24,8 @@ fetched only by the install scripts in `tools/`.
 | `tools/` | all scripts (installers, asset pipeline, NDK/CMake, Godot, Unreal, Unity, localization, save-game, publishing, profiling, testing, Windows, Python, web, userstyles, PortableApps, Kotlin, C++, CI) | agents run these directly; index in `tools/manifest.json` |
 | `vendor/godot-addons/` | Godot editor addons (asset_check, brackeys_particle_controls, editor_tweaks) + licenses | copy `addons/` into a game project |
 | `vendor/userstyles/` | example userscript (feedly-clean-sidebar) + license | reference for `tools/userstyles/` |
-| `adopted/` | content copied from the owner's DevTools and AppWrap repos (scripts, ai_tools Python suite, ai-resources catalog, PAF compliance guide) | see `adopted/NOTICE.md` |
+| `vendor/prompts/` | agent prompt assets copied from reference repos (3dcodeverse 3D-gen prompts + eval batteries, cyclopsctl handover/skill/config) + licenses | drop into agent workflows |
+| `vendor/forgestat/` + `templates/ci/rust-*.yml` | forgeStat env example + Rust CI/release workflow templates | `tools/ci/` and Rust projects |
 
 ## External-only — cannot be created/copied/stored in this repo
 

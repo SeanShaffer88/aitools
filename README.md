@@ -1,8 +1,10 @@
 # aitools
 
-Local toolbox of scripts, templates, vendored libraries, and adopted tool
-suites for AI agents and developers: Windows software, Android game dev,
+Exhaustive **toolbox** of actual files for AI agents and developers: scripts,
+templates, vendored libraries, assets — Windows software, Android game dev,
 Godot 4, Unreal, Unity, Kotlin/C++, Python, HTML/userstyles, PortableApps.
+(The reference/info library lives in the separate DevTools repo — the two do
+not overlap; don't copy reference content here.)
 
 **Self-hosted:** everything is stored in this repo. Only large binaries that
 cannot be stored are fetched externally by the install scripts — see
@@ -26,7 +28,6 @@ cannot be stored are fetched externally by the install scripts — see
 | `tools/ci/workflows/` | 6 GitHub Actions workflows |
 | `templates/` | copy-into-project snippets (see `templates/README.md`) |
 | `vendor/` | third-party code hosted in-repo + licenses (see `vendor/README.md`) |
-| `adopted/` | content copied from the owner's DevTools/AppWrap repos (see `adopted/NOTICE.md`) |
 | `docs/` | 18 guides: PREREQUISITES, AGENT_GUIDE, WORKFLOWS, RELEASING, TROUBLESHOOTING, SECURITY, RESOURCES, ENGINES, LOCALIZATION, SAVE-GAMES, PUBLISHING, PROFILING, TESTING, WINDOWS-DEV, PYTHON, WEB-USERSTYLES, PORTABLEAPPS, KOTLIN-CPP |
 
 ## Quick start (Windows, human or agent)
@@ -71,10 +72,9 @@ pwsh -NoProfile -File .\tools\android-ndk\install-android-ndk.ps1 -SetEnvVar
 | publishing | `steam-upload.ps1`, `itch-upload.sh` |
 | profiling / testing | `profile-godot.sh`, `run-gdunit.sh` |
 | ci | `check-scripts.sh`, `run-ci-locally.sh`, workflows: godot-android-ci, godot-desktop-ci, asset-pipeline-ci, lint-scripts, unity-ci, unreal-ci |
-| adopted (DevTools/AppWrap) | `adopted/devtools/` (39 PS1 diagnostics + `ai_tools/` Python suite + `ai-resources/` catalog), `adopted/appwrap/PAF-COMPLIANCE.md` |
 
 </details>
 
 ## License
 
-MIT — see [LICENSE](LICENSE). Vendored/adopted code keeps its own license next to it.
+MIT — see [LICENSE](LICENSE). Vendored code keeps its own license next to it.

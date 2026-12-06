@@ -13,10 +13,11 @@ then run it for real. Follow the rules below so agents stay predictable.
    `localization/`, `save-game/`, `publishing/`, `profiling/`, `testing/`,
    `windows/`, `python/`, `web/`, `userstyles/`, `portableapps/`, `kotlin/`,
    `cpp/`, `ci/`, `utils/`, plus the top-level `download-common-tools.*`
-   installers. Third-party code hosted in-repo lives in `vendor/`; content
-   adopted from the owner's other repos lives in `adopted/` (see
-   `adopted/NOTICE.md`); the machine-readable tool index is
-   `tools/manifest.json` (regenerate: `python3 tools/utils/generate-manifest.py`).
+   installers. Third-party code hosted in-repo lives in `vendor/`; the
+   machine-readable tool index is `tools/manifest.json` (regenerate:
+   `python3 tools/utils/generate-manifest.py`). Note: aitools is the toolbox
+   of actual files — reference/info content belongs to the DevTools repo, so
+   don't copy it here.
 3. Naming convention: `verb-noun.ps1` / `verb-noun.sh`. The `.ps1` is the
    Windows/primary version; the `.sh` is the macOS/Linux/CI twin with the same
    flags in kebab-case.

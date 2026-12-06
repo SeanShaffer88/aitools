@@ -45,7 +45,7 @@ def main() -> int:
     tools = scan()
     manifest = {
         "repo": "aitools",
-        "description": "Local toolbox of scripts, templates, vendored libraries and adopted tool suites for AI agents and developers.",
+        "description": "Exhaustive toolbox of actual files: scripts, templates, vendored libraries, assets. Reference/info library lives in the separate DevTools repo.",
         "conventions": {
             "exit_codes": {"0": "success", "1": "runtime failure", "2": "usage error"},
             "dry_run": "mutating tools support -WhatIf (ps1) or --dry-run (sh)",
@@ -60,7 +60,6 @@ def main() -> int:
             "resources_policy": "docs/RESOURCES.md",
             "templates": "templates/README.md",
             "vendor": "vendor/README.md",
-            "adopted": "adopted/NOTICE.md",
         },
         "tools": tools,
     }
