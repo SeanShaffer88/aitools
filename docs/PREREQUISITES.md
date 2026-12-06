@@ -1,6 +1,13 @@
 # Prerequisites
 
 What to install on a dev machine before using the tools in this repo.
+
+**Self-hosting note:** everything this repo needs that can be stored in git is
+already in the repo (`tools/`, `templates/`, `vendor/`). The only external items
+are the large binaries / installer-managed tools listed in
+[docs/RESOURCES.md](RESOURCES.md) → "External-only" — the scripts below fetch
+those at install time.
+
 The fastest path on Windows is `tools/download-common-tools.ps1` (run as
 Administrator); it winget-installs most of the rows below automatically.
 

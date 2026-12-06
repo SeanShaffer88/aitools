@@ -1,5 +1,8 @@
 name: Godot Desktop CI
 
+# Self-hosting note: the Godot binary + export templates below are external-only
+# binaries (cannot be stored in this repo) — the only permitted external fetches.
+
 on:
   push:
     branches: [main]

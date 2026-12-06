@@ -37,7 +37,7 @@ if [[ -d "$PROJECT/addons/gdunit4" ]]; then
   fi
 else
   echo "gdUnit4 addon not found at $PROJECT/addons/gdunit4 — falling back to import smoke check."
-  echo "Install: https://github.com/MikeSchulze/gdUnit4 (see docs/TESTING.md)"
+  echo "Install the gdUnit4 addon into the game project (external-only, see docs/RESOURCES.md and docs/TESTING.md)"
   if [[ $DRY_RUN -eq 1 ]]; then
     echo "[dry-run] bash $REPO_ROOT/tools/godot/validate-project.sh --project $PROJECT"
   else

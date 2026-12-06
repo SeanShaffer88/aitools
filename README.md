@@ -13,6 +13,7 @@ self-contained, idempotent, and safe to re-run.
 aitools/
 ├── README.md                        ← you are here: overview & conventions
 ├── CONTRIBUTING.md                  ← how to add new tools (branching, style, checks)
+├── vendor/                          ← third-party code hosted IN this repo (stb, CPM.cmake) + licenses
 ├── docs/
 │   ├── PREREQUISITES.md             ← everything to install before using the tools
 │   ├── AGENT_GUIDE.md               ← how AI agents discover & call the scripts
@@ -159,9 +160,10 @@ See [docs/WORKFLOWS.md](docs/WORKFLOWS.md) for full end-to-end recipes.
 | `tools/profiling/profile-godot.sh` | Headless Godot `--benchmark` JSON report |
 | `tools/testing/run-gdunit.sh` | Headless gdUnit4 run (falls back to project validation) |
 
-See [docs/RESOURCES.md](docs/RESOURCES.md) for a curated list of gamedev repos
-(Godot addons, Kotlin frameworks, C/C++ libraries, Android samples) to pull into
-projects.
+See [docs/RESOURCES.md](docs/RESOURCES.md) for the self-hosting policy:
+everything is stored in this repo (`tools/`, `templates/`, `vendor/`); only
+large binaries/installer tools that cannot be stored are fetched externally by
+the install scripts.
 
 ## Conventions
 
@@ -173,6 +175,9 @@ projects.
   mutates the system.
 - **Idempotent.** Re-running a script never corrupts prior state; installs skip
   what is already present unless `-Force` is passed.
+- **Self-hosted.** Everything the repo uses is stored inside the repo — no
+  external references except unavoidable binaries (see
+  [docs/RESOURCES.md](docs/RESOURCES.md)).
 - **No secrets.** Never pass or commit keys, passwords, or tokens — see
   [docs/SECURITY.md](docs/SECURITY.md).
 - **Exit codes.** `0` success, `1` runtime failure, `2` usage/argument error.

@@ -6,6 +6,11 @@
 cmake_minimum_required(VERSION 3.22)
 project(godot_native_plugin LANGUAGES C CXX)
 
+# Vendored CPM.cmake (hosted in this repo at vendor/cpm/CPM.cmake) — adjust the
+# relative path to wherever you cloned the aitools repo:
+include(${CMAKE_CURRENT_SOURCE_DIR}/../../../aitools/vendor/cpm/CPM.cmake)
+# Example: CPMAddPackage(NAME googletest VERSION 1.15.2 GITHUB_REPOSITORY google/googletest)
+
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
