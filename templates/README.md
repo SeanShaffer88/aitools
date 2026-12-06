@@ -28,6 +28,8 @@ the user home directory where relevant.
 | `kotlin/build.gradle.kts` / `settings.gradle.kts` | Gradle Kotlin DSL project files |
 | `cpp/CMakeLists.host.txt` | Host CMake project wired to the vendored libs in `vendor/` |
 | `ci/rust-ci.yml` / `ci/rust-release.yml` | Rust CI + release workflow templates (copied from forgeStat, MIT) |
+| `prompts/rust-file-split-policy.md` | Recreated policy for splitting large Rust files (original) |
+| `prompts/dotfiles-coach-prompt.md` | Recreated privacy-first shell-history coaching prompt (original) |
 
 After copying a preset into `export_presets.cfg`, renumber the `[preset.N]`
 sections so they stay sequential.
