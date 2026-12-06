@@ -1,0 +1,51 @@
+name: Unity CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Assets/**'
+      - 'Packages/**'
+      - 'ProjectSettings/**'
+      - 'tools/**'
+      - '.github/workflows/unity-ci.yml'
+  pull_request:
+    paths:
+      - 'Assets/**'
+      - 'Packages/**'
+      - 'ProjectSettings/**'
+      - 'tools/**'
+      - '.github/workflows/unity-ci.yml'
+  workflow_dispatch:
+
+env:
+  UNITY_VERSION: 6000.0.23f1
+  PROJECT_DIR: .
+  BUILD_TARGET: Android
+  BUILD_OUTPUT: build/unity/game
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unity build
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          targetPlatform: ${{ env.BUILD_TARGET }}
+          projectPath: ${{ env.PROJECT_DIR }}
+          unityVersion: ${{ env.UNITY_VERSION }}
+          buildName: game
+          buildsPath: build/unity
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: unity-${{ env.BUILD_TARGET }}
+          path: build/unity/${{ env.BUILD_TARGET }}/*
+          retention-days: 14

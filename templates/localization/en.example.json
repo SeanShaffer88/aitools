@@ -1,0 +1,16 @@
+{
+  "save_version": 3,
+  "meta": { "locale": "en", "language_name": "English" },
+  "menu": {
+    "play": "Play",
+    "settings": "Settings",
+    "quit": "Quit"
+  },
+  "hud": {
+    "hp": "HP",
+    "score": "Score"
+  },
+  "items": {
+    "apple": "{count, plural, one {# apple} other {# apples}}"
+  }
+}

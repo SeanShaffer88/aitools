@@ -1,0 +1,51 @@
+name: Unreal CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Source/**'
+      - '*.uproject'
+      - 'Config/**'
+      - 'Content/**'
+      - 'tools/**'
+      - '.github/workflows/unreal-ci.yml'
+  pull_request:
+    paths:
+      - 'Source/**'
+      - '*.uproject'
+      - 'Config/**'
+      - 'Content/**'
+      - 'tools/**'
+      - '.github/workflows/unreal-ci.yml'
+  workflow_dispatch:
+
+env:
+  PROJECT: MyGame.uproject
+  ENGINE_DIR: C:\Program Files\Epic Games\UE_5.5
+  PLATFORM: Win64
+  CONFIGURATION: Development
+  ARCHIVE_DIR: build\package
+
+jobs:
+  package:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate project files
+        run: pwsh -NoProfile -File tools/unreal/unreal-generate-project.ps1 -Project "$env:PROJECT" -EngineDir "$env:ENGINE_DIR"
+
+      - name: Cook and package
+        run: pwsh -NoProfile -File tools/unreal/unreal-build.ps1 -Project "$env:PROJECT" -EngineDir "$env:ENGINE_DIR" -Platform "$env:PLATFORM" -Configuration "$env:CONFIGURATION" -Cook -Package -ArchiveDir "$env:ARCHIVE_DIR"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: unreal-${{ env.PLATFORM }}-${{ env.CONFIGURATION }}
+          path: ${{ env.ARCHIVE_DIR }}
+          retention-days: 14
+
+      # NOTE: requires a self-hosted runner or an image with UE + Visual Studio
+      # preinstalled for real builds; windows-latest only works with a prebuilt
+      # engine image. Adjust `runs-on` accordingly.
