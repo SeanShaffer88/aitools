@@ -17,7 +17,10 @@ fetched only by the install scripts in `tools/`.
 | `vendor/json/json.hpp` | nlohmann/json single header + LICENSE | C++ JSON (saves, localization) |
 | `vendor/flatbuffers/` | FlatBuffers headers + LICENSE | fast C++ serialization |
 | `templates/` | Godot export presets (Android/Windows/Linux/Web/CI), Gradle/manifest/proguard, CMakeLists, Unity EditorBuild, PortableApps appinfo/installer.ini, HTML, userstyle, Python pyproject, Kotlin Gradle KTS, host CMake | copy into projects |
-| `tools/` | all scripts (installers, asset pipeline, NDK/CMake, Godot, Unreal, Unity, localization, save-game, publishing, profiling, testing, Windows, Python, web, userstyles, PortableApps, Kotlin, C++, CI) | agents run these directly |
+| `tools/` | all scripts (installers, asset pipeline, NDK/CMake, Godot, Unreal, Unity, localization, save-game, publishing, profiling, testing, Windows, Python, web, userstyles, PortableApps, Kotlin, C++, CI) | agents run these directly; index in `tools/manifest.json` |
+| `vendor/godot-addons/` | Godot editor addons (asset_check, brackeys_particle_controls, editor_tweaks) + licenses | copy `addons/` into a game project |
+| `vendor/userstyles/` | example userscript (feedly-clean-sidebar) + license | reference for `tools/userstyles/` |
+| `adopted/` | content copied from the owner's DevTools and AppWrap repos (scripts, ai_tools Python suite, ai-resources catalog, PAF compliance guide) | see `adopted/NOTICE.md` |
 
 ## External-only — cannot be created/copied/stored in this repo
 

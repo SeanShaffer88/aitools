@@ -1,0 +1,786 @@
+{
+  "repo": "aitools",
+  "description": "Local toolbox of scripts, templates, vendored libraries and adopted tool suites for AI agents and developers.",
+  "conventions": {
+    "exit_codes": {
+      "0": "success",
+      "1": "runtime failure",
+      "2": "usage error"
+    },
+    "dry_run": "mutating tools support -WhatIf (ps1) or --dry-run (sh)",
+    "help": "every tool supports --help or Get-Help",
+    "self_hosted": "all content is stored in this repo; external-only binaries are listed in docs/RESOURCES.md"
+  },
+  "entry_points": {
+    "readme": "README.md",
+    "agent_guide": "docs/AGENT_GUIDE.md",
+    "agents_md": "AGENTS.md",
+    "prerequisites": "docs/PREREQUISITES.md",
+    "resources_policy": "docs/RESOURCES.md",
+    "templates": "templates/README.md",
+    "vendor": "vendor/README.md",
+    "adopted": "adopted/NOTICE.md"
+  },
+  "tools": [
+    {
+      "path": "tools/android-ndk/adb-helpers.ps1",
+      "category": "android-ndk",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 2588
+    },
+    {
+      "path": "tools/android-ndk/adb-helpers.sh",
+      "category": "android-ndk",
+      "kind": "bash",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 2532
+    },
+    {
+      "path": "tools/android-ndk/build-cmake-android.ps1",
+      "category": "android-ndk",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1344
+    },
+    {
+      "path": "tools/android-ndk/build-cmake-android.sh",
+      "category": "android-ndk",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1326
+    },
+    {
+      "path": "tools/android-ndk/configure-cmake-android.ps1",
+      "category": "android-ndk",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 2464
+    },
+    {
+      "path": "tools/android-ndk/configure-cmake-android.sh",
+      "category": "android-ndk",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 2234
+    },
+    {
+      "path": "tools/android-ndk/create-debug-keystore.ps1",
+      "category": "android-ndk",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1233
+    },
+    {
+      "path": "tools/android-ndk/create-debug-keystore.sh",
+      "category": "android-ndk",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1550
+    },
+    {
+      "path": "tools/android-ndk/inspect-so.ps1",
+      "category": "android-ndk",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 1872
+    },
+    {
+      "path": "tools/android-ndk/inspect-so.sh",
+      "category": "android-ndk",
+      "kind": "bash",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 1892
+    },
+    {
+      "path": "tools/android-ndk/install-android-ndk.ps1",
+      "category": "android-ndk",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 2397
+    },
+    {
+      "path": "tools/android-ndk/install-android-ndk.sh",
+      "category": "android-ndk",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 2620
+    },
+    {
+      "path": "tools/android-ndk/list-android-abis.ps1",
+      "category": "android-ndk",
+      "kind": "powershell",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 1268
+    },
+    {
+      "path": "tools/android-ndk/list-ndk-versions.ps1",
+      "category": "android-ndk",
+      "kind": "powershell",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 1058
+    },
+    {
+      "path": "tools/android-ndk/sdkmanager-install.ps1",
+      "category": "android-ndk",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1255
+    },
+    {
+      "path": "tools/android-ndk/sdkmanager-install.sh",
+      "category": "android-ndk",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1389
+    },
+    {
+      "path": "tools/android-ndk/strip-so.ps1",
+      "category": "android-ndk",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1838
+    },
+    {
+      "path": "tools/android-ndk/strip-so.sh",
+      "category": "android-ndk",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1637
+    },
+    {
+      "path": "tools/android-ndk/symbolize-ndk-crash.ps1",
+      "category": "android-ndk",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1379
+    },
+    {
+      "path": "tools/android-ndk/symbolize-ndk-crash.sh",
+      "category": "android-ndk",
+      "kind": "bash",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 1204
+    },
+    {
+      "path": "tools/asset-pipeline/batch-rename.ps1",
+      "category": "asset-pipeline",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1214
+    },
+    {
+      "path": "tools/asset-pipeline/batch-resize-images.ps1",
+      "category": "asset-pipeline",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 2686
+    },
+    {
+      "path": "tools/asset-pipeline/batch-resize-images.sh",
+      "category": "asset-pipeline",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 2696
+    },
+    {
+      "path": "tools/asset-pipeline/check-assets.ps1",
+      "category": "asset-pipeline",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 1967
+    },
+    {
+      "path": "tools/asset-pipeline/convert-video.ps1",
+      "category": "asset-pipeline",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 2655
+    },
+    {
+      "path": "tools/asset-pipeline/convert-video.sh",
+      "category": "asset-pipeline",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 2251
+    },
+    {
+      "path": "tools/asset-pipeline/extract-frames.sh",
+      "category": "asset-pipeline",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1358
+    },
+    {
+      "path": "tools/asset-pipeline/make-spritesheet.ps1",
+      "category": "asset-pipeline",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1628
+    },
+    {
+      "path": "tools/asset-pipeline/normalize-audio.ps1",
+      "category": "asset-pipeline",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 2780
+    },
+    {
+      "path": "tools/asset-pipeline/normalize-audio.sh",
+      "category": "asset-pipeline",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 2736
+    },
+    {
+      "path": "tools/asset-pipeline/optimize-images.ps1",
+      "category": "asset-pipeline",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 2415
+    },
+    {
+      "path": "tools/asset-pipeline/strip-image-metadata.ps1",
+      "category": "asset-pipeline",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1299
+    },
+    {
+      "path": "tools/asset-pipeline/trim-borders.ps1",
+      "category": "asset-pipeline",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1659
+    },
+    {
+      "path": "tools/ci/check-scripts.sh",
+      "category": "ci",
+      "kind": "bash",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 1551
+    },
+    {
+      "path": "tools/ci/run-ci-locally.sh",
+      "category": "ci",
+      "kind": "bash",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 986
+    },
+    {
+      "path": "tools/cpp/clang-format-check.sh",
+      "category": "cpp",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1212
+    },
+    {
+      "path": "tools/cpp/cmake-build-host.sh",
+      "category": "cpp",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1002
+    },
+    {
+      "path": "tools/cpp/cmake-configure-host.sh",
+      "category": "cpp",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1271
+    },
+    {
+      "path": "tools/cpp/run-ctest.sh",
+      "category": "cpp",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 756
+    },
+    {
+      "path": "tools/download-common-tools.ps1",
+      "category": ".",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 2206
+    },
+    {
+      "path": "tools/download-common-tools.sh",
+      "category": ".",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 2076
+    },
+    {
+      "path": "tools/godot/asset-check.sh",
+      "category": "godot",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1688
+    },
+    {
+      "path": "tools/godot/bump-version.ps1",
+      "category": "godot",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1761
+    },
+    {
+      "path": "tools/godot/bump-version.sh",
+      "category": "godot",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1989
+    },
+    {
+      "path": "tools/godot/export-all-presets.sh",
+      "category": "godot",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 2172
+    },
+    {
+      "path": "tools/godot/export-android.ps1",
+      "category": "godot",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 2145
+    },
+    {
+      "path": "tools/godot/export-android.sh",
+      "category": "godot",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1911
+    },
+    {
+      "path": "tools/godot/export-desktop.sh",
+      "category": "godot",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 2254
+    },
+    {
+      "path": "tools/godot/lint-gdscript.sh",
+      "category": "godot",
+      "kind": "bash",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 1449
+    },
+    {
+      "path": "tools/godot/run-godot-ci-locally.sh",
+      "category": "godot",
+      "kind": "bash",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 673
+    },
+    {
+      "path": "tools/godot/validate-project.sh",
+      "category": "godot",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1432
+    },
+    {
+      "path": "tools/kotlin/gradle-build.sh",
+      "category": "kotlin",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1207
+    },
+    {
+      "path": "tools/kotlin/kotlinc-run.sh",
+      "category": "kotlin",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 950
+    },
+    {
+      "path": "tools/kotlin/new-kotlin-project.sh",
+      "category": "kotlin",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1677
+    },
+    {
+      "path": "tools/localization/check-locale-coverage.ps1",
+      "category": "localization",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 2146
+    },
+    {
+      "path": "tools/localization/extract-strings-godot.sh",
+      "category": "localization",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1180
+    },
+    {
+      "path": "tools/portableapps/paf-pack.sh",
+      "category": "portableapps",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1417
+    },
+    {
+      "path": "tools/portableapps/paf-scaffold.sh",
+      "category": "portableapps",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1600
+    },
+    {
+      "path": "tools/portableapps/paf-validate.ps1",
+      "category": "portableapps",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 1655
+    },
+    {
+      "path": "tools/profiling/profile-godot.sh",
+      "category": "profiling",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1195
+    },
+    {
+      "path": "tools/publishing/itch-upload.sh",
+      "category": "publishing",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1444
+    },
+    {
+      "path": "tools/publishing/steam-upload.ps1",
+      "category": "publishing",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1851
+    },
+    {
+      "path": "tools/python/freeze-requirements.sh",
+      "category": "python",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 864
+    },
+    {
+      "path": "tools/python/lint-python.sh",
+      "category": "python",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1423
+    },
+    {
+      "path": "tools/python/new-python-project.sh",
+      "category": "python",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1299
+    },
+    {
+      "path": "tools/python/run-with-venv.sh",
+      "category": "python",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 902
+    },
+    {
+      "path": "tools/python/setup-venv.ps1",
+      "category": "python",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1392
+    },
+    {
+      "path": "tools/python/setup-venv.sh",
+      "category": "python",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1325
+    },
+    {
+      "path": "tools/save-game/backup-saves.sh",
+      "category": "save-game",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1095
+    },
+    {
+      "path": "tools/save-game/migrate-save.ps1",
+      "category": "save-game",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1547
+    },
+    {
+      "path": "tools/save-game/validate-save.ps1",
+      "category": "save-game",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 1461
+    },
+    {
+      "path": "tools/testing/run-gdunit.sh",
+      "category": "testing",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1753
+    },
+    {
+      "path": "tools/unity/unity-build.ps1",
+      "category": "unity",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1917
+    },
+    {
+      "path": "tools/unity/unity-build.sh",
+      "category": "unity",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1974
+    },
+    {
+      "path": "tools/unity/unity-find-install.ps1",
+      "category": "unity",
+      "kind": "powershell",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 773
+    },
+    {
+      "path": "tools/unreal/unreal-build.ps1",
+      "category": "unreal",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1785
+    },
+    {
+      "path": "tools/unreal/unreal-clean.ps1",
+      "category": "unreal",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 698
+    },
+    {
+      "path": "tools/unreal/unreal-generate-project.ps1",
+      "category": "unreal",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 985
+    },
+    {
+      "path": "tools/userstyles/new-userstyle.sh",
+      "category": "userstyles",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1204
+    },
+    {
+      "path": "tools/userstyles/pack-userstyle.sh",
+      "category": "userstyles",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1272
+    },
+    {
+      "path": "tools/userstyles/validate-userstyle.sh",
+      "category": "userstyles",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 2232
+    },
+    {
+      "path": "tools/utils/backup-project.sh",
+      "category": "utils",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1111
+    },
+    {
+      "path": "tools/utils/ensure-on-path.ps1",
+      "category": "utils",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1276
+    },
+    {
+      "path": "tools/utils/generate-manifest.py",
+      "category": "utils",
+      "kind": "python",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 2746
+    },
+    {
+      "path": "tools/utils/new-tool.ps1",
+      "category": "utils",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 2110
+    },
+    {
+      "path": "tools/utils/run-as-admin.ps1",
+      "category": "utils",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 1068
+    },
+    {
+      "path": "tools/utils/set-user-env.ps1",
+      "category": "utils",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 912
+    },
+    {
+      "path": "tools/web/html-lint.sh",
+      "category": "web",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 2392
+    },
+    {
+      "path": "tools/web/minify-html.py",
+      "category": "web",
+      "kind": "python",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 849
+    },
+    {
+      "path": "tools/web/serve-dir.sh",
+      "category": "web",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 885
+    },
+    {
+      "path": "tools/windows/dotnet-scaffold.ps1",
+      "category": "windows",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1184
+    },
+    {
+      "path": "tools/windows/enable-dev-mode.ps1",
+      "category": "windows",
+      "kind": "powershell",
+      "help": false,
+      "dry_run": true,
+      "size_bytes": 748
+    },
+    {
+      "path": "tools/windows/list-installed-software.ps1",
+      "category": "windows",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 1425
+    },
+    {
+      "path": "tools/windows/open-in-vscode.ps1",
+      "category": "windows",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 594
+    },
+    {
+      "path": "tools/windows/set-console-utf8.ps1",
+      "category": "windows",
+      "kind": "powershell",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 417
+    }
+  ]
+}

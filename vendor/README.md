@@ -10,7 +10,11 @@ builds can use it offline. Licenses ship next to the code.
 | `vendor/imgui/` | Dear ImGui core (`imgui.h/.cpp`, draw/widgets/tables/demo) + GLFW & OpenGL3 backends | MIT (`vendor/imgui/LICENSE`) |
 | `vendor/spdlog/` | spdlog v1.x headers (header-only logging, bundles fmt) | MIT (`vendor/spdlog/LICENSE`) |
 | `vendor/flatbuffers/` | FlatBuffers `flatbuffers/*.h` headers | Apache-2.0 (`vendor/flatbuffers/LICENSE`) |
-| `vendor/json/json.hpp` | nlohmann/json single header | MIT (`vendor/json/LICENSE`)
+| `vendor/json/json.hpp` | nlohmann/json single header | MIT (`vendor/json/LICENSE`) |
+| `vendor/godot-addons/asset_check/` | Godot-AssetCheck addon (pre-export asset audit; run via `tools/godot/asset-check.sh`) | MIT (LICENSE included) |
+| `vendor/godot-addons/brackeys_particle_controls/` | Brackeys particle editor controls addon | MIT (LICENSE included) |
+| `vendor/godot-addons/editor_tweaks/` | CreateActor editor addon | MIT (LICENSE included) |
+| `vendor/userstyles/feedly-clean-sidebar.user.js` | Example userscript (feedly-clean-sidebar) | MIT (LICENSE included) |
 
 ## Using the vendored code
 
