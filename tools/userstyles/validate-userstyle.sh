@@ -7,8 +7,9 @@ usage() {
   cat <<'EOF'
 Usage: validate-userstyle.sh --target FILE.css|DIR [--strict] [--dry-run]
 
-Sanity-checks userstyle CSS with Python stdlib: required ==UserStyle== meta
-block (@name, @namespace, @version, @match/@include) and balanced braces.
+Sanity-checks userstyle/userscript CSS/JS with Python stdlib: required
+==UserStyle== (or ==UserScript==) meta block (@name, @namespace, @version,
+@match/@include) and balanced braces.
 EOF
 }
 
@@ -43,9 +44,9 @@ path = sys.argv[1]
 text = open(path, encoding="utf-8", errors="replace").read()
 errors = []
 
-meta = re.search(r"/\*\s*==UserStyle==(.*?)==/UserStyle==\s*\*/", text, re.S)
+meta = re.search(r"/\*\s*==(UserStyle|UserScript)==(.*?)==/\1==\s*\*/", text, re.S)
 if not meta:
-    errors.append("missing ==UserStyle== meta block")
+    errors.append("missing ==UserStyle==/==UserScript== meta block")
 else:
     block = meta.group(1)
     for key in ("@name", "@namespace", "@version"):
