@@ -1,73 +1,43 @@
-# Curated resources
+# Resources — self-hosted policy
 
-A starter directory of repositories useful alongside a game project, grouped by
-purpose. **Caution:** a repo appearing here doesn't guarantee it is actively
-maintained or compatible with your exact engine version — always check recent
-activity, license, platform support, and release notes before adopting.
+**Rule: everything this repo uses is hosted inside the repo.** No doc, script,
+or template may reference an external resource unless that resource cannot be
+created, copied, or stored in git (i.e. large binaries and installer-managed
+tools). Those few exceptions are listed at the bottom of this file and are
+fetched only by the install scripts in `tools/`.
 
-## Godot 4: templates, addons, developer tools
+## Vendored in this repo (use these — offline, no links)
 
-- [Calinou/awesome-godot](https://github.com/Calinou/awesome-godot) — curated index of Godot games, plugins, addons, scripts, resources
-- [Maaack/Godot-Game-Template](https://github.com/Maaack/Godot-Game-Template) — full project template: menus, settings, saving, scene loading
-- [Maaack/Godot-Minimal-Game-Template](https://github.com/Maaack/Godot-Minimal-Game-Template) — slimmer menus + core scaffolding
-- [ChristianWSmith/godot4-template](https://github.com/ChristianWSmith/godot4-template) — manager-based template: audio, input, scenes, saves, Steam
-- [GDQuest/godot-addons](https://github.com/GDQuest/godot-addons) — small addons incl. theme utilities and materials
-- [Niekvdm/godot-plugins-gtml](https://github.com/Niekvdm/godot-plugins-gtml) — build Godot UI with HTML/CSS-like markup
-- [godotengine/godot](https://github.com/godotengine/godot) — engine source
-- [Pineapple/GodotTracy](https://github.com/Pineapple/GodotTracy) — Tracy profiler integration (see `docs/PROFILING.md`)
-- [Herbherth/GDScript-Quality-of-Life](https://github.com/Herbherth/GDScript-Quality-of-Life) — GDScript editor workflow helpers
-- [TheDuriel/MagicMacros](https://github.com/TheDuriel/MagicMacros) — code macros for Godot
-- [Brackeys/brackeys-particle-controls](https://github.com/Brackeys/brackeys-particle-controls) — editor controls for particle systems
-- [SirLich/godot-create-actor](https://github.com/SirLich/godot-create-actor) — scaffold scenes + scripts for actors
-- [fenix-hub/godot-github-integration](https://github.com/fenix-hub/godot-github-integration) — GitHub integration for the editor
-- [godotengine/godot-demo-projects](https://github.com/godotengine/godot-demo-projects) — official demos
-- [godotengine/godot-docs](https://github.com/godotengine/godot-docs) — documentation source
+| Path | What | Used by |
+| --- | --- | --- |
+| `vendor/stb/` | stb single-header C libraries (image, image_write, truetype, rect_pack, vorbis) + LICENSE | native/C++ tools, asset tooling |
+| `vendor/cpm/CPM.cmake` | CPM.cmake v0.40.2 + LICENSE | CMake dependency management in `tools/android-ndk/` projects |
+| `templates/` | Godot export presets (Android/Windows/Linux/Web/CI), Gradle/manifest/proguard, CMakeLists, Unity EditorBuild, localization & save schemas | copy into game projects |
+| `tools/` | all scripts (installers, asset pipeline, NDK/CMake, Godot, Unreal, Unity, localization, save-game, publishing, profiling, testing, CI) | agents run these directly |
 
-## Godot with Kotlin / native extensions
+## External-only — cannot be created/copied/stored in this repo
 
-- [utopia-rise/godot-kotlin-jvm](https://github.com/utopia-rise/godot-kotlin-jvm) — Kotlin/JVM bindings; verify supported Godot versions & maintenance first
-- [godotengine/godot-cpp](https://github.com/godotengine/godot-cpp) — C++ bindings for GDExtensions (build with `tools/android-ndk/configure-cmake-android.*`)
-- [godotengine/gdextension](https://github.com/godotengine/gdextension) — GDExtension interface & compatibility details
-- [godotengine/godot-csharp-visualstudio](https://github.com/godotengine/godot-csharp-visualstudio) — Visual Studio integration for Godot .NET
+These are binaries or installer-managed tools. They are **not** referenced from
+docs prose; the only place their download locations appear is inside the
+install scripts/CI workflows that fetch them. Install via:
 
-## Kotlin frameworks & Android foundations
+| Item | Why external | Installed by |
+| --- | --- | --- |
+| Godot editor / headless binary + export templates (`.tpz`) | large binaries | `tools/download-common-tools.ps1` (winget), CI workflows |
+| Android NDK zip | large binary | `tools/android-ndk/install-android-ndk.(ps1\|sh)` |
+| Android SDK cmdline-tools & packages | installer-managed | `tools/android-ndk/sdkmanager-install.(ps1\|sh)` |
+| JDK 17, Git, Python, Node, FFmpeg, ImageMagick, etc. | installer-managed packages | `tools/download-common-tools.(ps1\|sh)` (winget/brew/apt) |
+| Unreal Engine / Unity editors | licensed large binaries | vendor installers; build via `tools/unreal/`, `tools/unity/` |
+| steamcmd | Valve-distributed binary | `tools/publishing/steam-upload.ps1` expects it on PATH |
+| butler (itch.io) | installer-managed binary | `tools/publishing/itch-upload.sh` expects it on PATH |
+| gdUnit4 addon | large addon dropped into a game project | `tools/testing/run-gdunit.sh` detects `addons/gdunit4` in the game |
+| Tracy profiler integration | requires custom engine build | `docs/PROFILING.md` |
 
-- [littlektframework/littlekt](https://github.com/littlektframework/littlekt) — Kotlin multiplatform 2D framework
-- [littlektframework/littlekt-game-template](https://github.com/littlektframework/littlekt-game-template) — desktop/web/Android starter
-- [libgdx/libgdx](https://github.com/libgdx/libgdx) — cross-platform Java framework, common from Kotlin
-- [korlibs/korge](https://github.com/korlibs/korge) — Kotlin multiplatform game engine
-- [nodes-android/androidstudio-livetemplates](https://github.com/nodes-android/androidstudio-livetemplates) — Android Studio code templates
-- [nodes-android/nodes-architecture-android](https://github.com/nodes-android/nodes-architecture-android) — Kotlin Android architecture patterns
+## Engine/library source code
 
-## C / C++ game development
-
-- [raizam/gamedev_libraries](https://github.com/raizam/gamedev_libraries) — categorized C/C++ game-dev library catalog
-- [Caerind/AwesomeCppGameDev](https://github.com/Caerind/AwesomeCppGameDev) — curated C++ game-dev projects
-- [raylib/raylib](https://github.com/raysan5/raylib) — approachable C games/graphics library
-- [libsdl-org/SDL](https://github.com/libsdl-org/SDL) — input/audio/windowing foundation
-- [SFML/SFML](https://github.com/SFML/SFML) — multimedia library for C++
-- [glfw/glfw](https://github.com/glfw/glfw) — window + input, pairs with graphics APIs
-- [bkaradzic/bgfx](https://github.com/bkaradzic/bgfx) — cross-platform renderer
-- [ocornut/imgui](https://github.com/ocornut/imgui) — immediate-mode GUI for tools/debug UI
-- [g-truc/glm](https://github.com/g-truc/glm) — graphics math
-- [nothings/stb](https://github.com/nothings/stb) — single-header image/font/etc. utilities
-- [google/flatbuffers](https://github.com/google/flatbuffers) — efficient serialization (save games!)
-- [google/googletest](https://github.com/google/googletest) — C++ testing
-- [google/benchmark](https://github.com/google/benchmark) — microbenchmarking
-- [gabime/spdlog](https://github.com/gabime/spdlog) — fast C++ logging
-- [fmtlib/fmt](https://github.com/fmtlib/fmt) — C++ formatting
-- [cpm-cmake/CPM.cmake](https://github.com/cpm-cmake/CPM.cmake) — CMake dependency helper (works with the NDK toolchain scripts)
-
-## Android native game samples & build tools
-
-- [android/games-samples](https://github.com/android/games-samples) — AGDK samples incl. a C++ tunnel game (AGDKTunnel)
-- [android/ndk-samples](https://github.com/android/ndk-samples) — NDK examples incl. native-code project setups
-- [google/oboe](https://github.com/google/oboe) — low-latency audio for Android native games
-- [google/benchmark](https://github.com/google/benchmark) — native benchmarking
-- Android game/performance examples live under the games-samples catalog above
-
-## Indexes for finding more
-
-- [BredaUniversityGames/programming-awesome-list](https://github.com/BredaUniversityGames/programming-awesome-list) — game-programming tools/engines/learning
-- [fffaraz/awesome-cpp](https://github.com/fffaraz/awesome-cpp) — broad C++ directory
-- [Calinou/awesome-godot](https://github.com/Calinou/awesome-godot) — Godot-specific index
+Full engines and frameworks (Godot, Unreal, Unity, libGDX, raylib, SDL, …) are
+far too large to store in this repo and fall under the external-only rule above.
+Use their official installers, then drive them with the scripts in `tools/`.
+The small, permissively-licensed pieces that *can* be stored (stb, CPM.cmake)
+are already vendored under `vendor/` — extend that directory instead of adding
+links.

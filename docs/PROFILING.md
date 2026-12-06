@@ -9,8 +9,9 @@ bash tools/profiling/profile-godot.sh --project . --out benchmark.json
 
 - Editor: use the built-in Profiler/Debugger monitors; enable "Monitor" in the
   debugger for frame times.
-- Tracy: build [Pineapple/GodotTracy](https://github.com/Pineapple/GodotTracy)
-  (see `docs/RESOURCES.md`) into a custom Godot build for deep CPU profiling.
+- Tracy: the GodotTracy integration requires a custom engine build and cannot
+  be stored in this repo (external-only, see `docs/RESOURCES.md`) — build it
+  into a custom Godot binary for deep CPU profiling.
 
 ## Android on-device
 

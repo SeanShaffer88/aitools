@@ -1,0 +1,34 @@
+# vendor/ — third-party code hosted inside this repo
+
+Everything here is **stored in this repository** (not linked), so agents and
+builds can use it offline. Licenses ship next to the code.
+
+| Path | What | License |
+| --- | --- | --- |
+| `vendor/stb/` | stb single-header libraries: `stb_image.h`, `stb_image_write.h`, `stb_truetype.h`, `stb_rect_pack.h`, `stb_vorbis.c` | Public domain / MIT (`vendor/stb/LICENSE`) |
+| `vendor/cpm/CPM.cmake` | CPM.cmake v0.40.2 — CMake package manager, single file | MIT (`vendor/cpm/LICENSE`) |
+
+## Using the vendored code
+
+CMake (works with the NDK toolchain scripts in `tools/android-ndk/`):
+
+```cmake
+# path from your game repo's CMakeLists to this repo's vendor dir, e.g.:
+include(${CMAKE_CURRENT_SOURCE_DIR}/../aitools/vendor/cpm/CPM.cmake)
+```
+
+C/C++ (stb):
+
+```c
+#define STB_IMAGE_IMPLEMENTATION
+#include "vendor/stb/stb_image.h"
+```
+
+## Self-hosting rule
+
+This repo hosts everything it can. The **only** external references allowed are
+items that cannot be created, copied, or stored in a git repo — i.e. large
+binaries and installer-managed tools. Those are listed in
+[docs/RESOURCES.md](../docs/RESOURCES.md) under "External-only" and are fetched
+by the scripts in `tools/` at install time. Do not add new external links to
+docs or scripts; vendor the content instead.

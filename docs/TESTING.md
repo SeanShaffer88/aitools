@@ -2,8 +2,9 @@
 
 ## GDScript unit tests (gdUnit4)
 
-1. Install the [gdUnit4](https://github.com/MikeSchulze/gdUnit4) addon into
-   `addons/gdunit4/` of your game project.
+1. Install the gdUnit4 addon into `addons/gdunit4/` of your game project
+   (external-only download — it cannot be stored in this repo; see
+   `docs/RESOURCES.md` → "External-only").
 2. Put tests in `test/` (e.g. `test/test_player.gd` extending `GdUnitTestSuite`).
 
 ```bash
@@ -18,8 +19,8 @@ if the addon is missing, and says so.
 - Build with CMake tests enabled:
   `tools/android-ndk/configure-cmake-android.sh --project native --build-type Debug`
   then run ctest in the build dir (host) or push the test binary to a device.
-- Frameworks: [googletest](https://github.com/google/googletest) (see
-  `docs/RESOURCES.md`); fetch via CPM.cmake.
+- Frameworks: googletest, fetched at configure time through the vendored
+  `vendor/cpm/CPM.cmake` (an external-only dependency — see `docs/RESOURCES.md`).
 
 ## CI
 

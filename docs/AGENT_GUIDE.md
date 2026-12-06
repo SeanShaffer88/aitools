@@ -12,12 +12,17 @@ then run it for real. Follow the rules below so agents stay predictable.
    `asset-pipeline/`, `android-ndk/`, `godot/`, `unreal/`, `unity/`,
    `localization/`, `save-game/`, `publishing/`, `profiling/`, `testing/`,
    `ci/`, `utils/`, plus the top-level `download-common-tools.*` installers.
-   Curated external repos live in `docs/RESOURCES.md`.
+   Third-party code hosted in-repo lives in `vendor/` (see `vendor/README.md`).
 3. Naming convention: `verb-noun.ps1` / `verb-noun.sh`. The `.ps1` is the
    Windows/primary version; the `.sh` is the macOS/Linux/CI twin with the same
    flags in kebab-case.
 4. Templates live in `templates/` — copy them into a project, don't edit them
    in place.
+5. **Self-hosted rule:** everything this repo uses is stored in the repo
+   (`tools/`, `templates/`, `vendor/`). Never add external links to docs or
+   scripts — vendor storable content under `vendor/` instead. The only permitted
+   external items are large binaries/installer tools listed in
+   `docs/RESOURCES.md` → "External-only", fetched by the install scripts.
 
 ## 2. Reading a script's interface before calling it
 

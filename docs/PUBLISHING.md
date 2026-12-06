@@ -12,8 +12,8 @@ Generates an appbuild VDF, then runs:
 steamcmd +login <user> +run_appbuild <vdf> +quit
 ```
 
-- Get `steamcmd` from [Valve's SteamCMD](https://developer.valvesoftware.com/wiki/SteamCMD)
-  (winget: `Valve.SteamCMD`).
+- Get `steamcmd` via winget (`Valve.SteamCMD`) — an installer-managed binary,
+  so it is an external-only item (see `docs/RESOURCES.md`).
 - Depot/content layout is configured in Steamworks partner backend; the VDF
   generated here uses `tools/publishing/` defaults — pass `-DepotId`/`-AppId`
   to match.

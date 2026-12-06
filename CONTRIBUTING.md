@@ -29,6 +29,16 @@
   keystore).
 - Docs live in `docs/`; link them from `README.md`.
 
+## Self-hosting rule (required)
+
+- Everything this repo uses must be **hosted in the repo**: scripts in `tools/`,
+  snippets in `templates/`, third-party code in `vendor/` (with its license).
+- Do **not** add external URLs/references to docs or scripts. The only allowed
+  exceptions are items that cannot be created, copied, or stored in git (large
+  binaries, installer-managed tools), listed in `docs/RESOURCES.md` →
+  "External-only"; their download locations may appear only inside the install
+  scripts that fetch them.
+
 ## What belongs here
 
 Scripts an AI agent would plausibly run on a dev machine: installs, asset
