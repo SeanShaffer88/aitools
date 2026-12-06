@@ -1,0 +1,87 @@
+name: Godot Android CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'project.godot'
+      - 'export_presets.cfg'
+      - '**/*.gd'
+      - 'assets/**'
+      - 'tools/**'
+      - '.github/workflows/godot-android-ci.yml'
+  pull_request:
+    paths:
+      - 'project.godot'
+      - 'export_presets.cfg'
+      - '**/*.gd'
+      - 'assets/**'
+      - 'tools/**'
+      - '.github/workflows/godot-android-ci.yml'
+  workflow_dispatch:
+
+env:
+  GODOT_VERSION: 4.4.1-stable
+  PROJECT_DIR: .
+  EXPORT_PRESET: Android
+  APK_PATH: build/android/game.apk
+
+jobs:
+  validate-and-export:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages
+        run: |
+          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0" "cmake;3.22.1" "ndk;27.2.12479018"
+
+      - name: Install Godot headless
+        run: |
+          curl -fL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -q godot.zip
+          chmod +x "Godot_v${GODOT_VERSION}_linux.x86_64"
+          echo "$PWD" >> "$GITHUB_PATH"
+          mv "Godot_v${GODOT_VERSION}_linux.x86_64" /usr/local/bin/godot
+          godot --version
+
+      - name: Cache Godot export templates
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/share/godot/export_templates/${{ env.GODOT_VERSION }}
+          key: godot-templates-${{ env.GODOT_VERSION }}
+
+      - name: Install Godot export templates
+        run: |
+          mkdir -p "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}"
+          curl -fL -o templates.tpz "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/godot_export_templates.tpz"
+          unzip -q -o templates.tpz -d "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}"
+
+      - name: Create debug keystore
+        run: |
+          mkdir -p "$HOME/.android"
+          keytool -genkeypair -keystore "$HOME/.android/debug.keystore" -storepass android -keypass android \
+            -alias androiddebugkey -dname "CN=Android Debug,O=Android,C=US" -keyalg RSA -keysize 2048 -validity 10000
+
+      - name: Validate project (import + smoke run)
+        run: bash tools/godot/validate-project.sh --project "$PROJECT_DIR"
+
+      - name: Export Android APK
+        run: bash tools/godot/export-android.sh --project "$PROJECT_DIR" --preset "$EXPORT_PRESET" --output "$APK_PATH" --mode Release
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-apk
+          path: ${{ env.APK_PATH }}
+          retention-days: 14
