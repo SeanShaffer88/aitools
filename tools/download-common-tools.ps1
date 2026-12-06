@@ -6,7 +6,9 @@ param(
         'Microsoft.PowerShell',
         'Microsoft.VisualStudioCode',
         'Microsoft.WindowsTerminal',
+        'Microsoft.PowerToys',
         '7zip.7zip',
+        'Notepad++.Notepad++',
         'Python.Python.3.12',
         'OpenJS.NodeJS.LTS',
         'Rustlang.Rustup',
@@ -17,8 +19,13 @@ param(
         'ImageMagick.ImageMagick',
         'GodotEngine.GodotEngine',
         'Google.AndroidStudio',
+        'Docker.DockerDesktop',
         'BlenderFoundation.Blender',
-        'Audacity.Audacity'
+        'GIMP.GIMP',
+        'Audacity.Audacity',
+        'VideoLAN.VLC',
+        'OBSProject.OBSStudio',
+        'EpicGames.EpicGamesLauncher'
     ),
     [Parameter(HelpMessage = 'winget ids to skip even if missing.')]
     [string[]]$Skip = @(),

@@ -28,6 +28,7 @@ done
 BREW_PACKAGES=(
   git python@3.12 node rust cmake llvm ffmpeg imagemagick
   openjdk@17 android-studio godot blender audacity 7zip
+  docker gimp vlc obs epic-games-launcher
 )
 APT_PACKAGES=(
   git python3 python3-pip python3-venv nodejs npm rustc cargo
