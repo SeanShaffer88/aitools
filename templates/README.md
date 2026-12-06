@@ -20,6 +20,13 @@ the user home directory where relevant.
 | `localization/en.example.json` | Reference-locale JSON (ICU plural example included) |
 | `localization/locales.example.csv` | Godot StringTable-style CSV locale sheet |
 | `save/save-schema.example.json` | Save schema used by `tools/save-game/validate-save.ps1` and `migrate-save.ps1` |
+| `portableapps/appinfo.ini` | PortableApps.com Format manifest skeleton |
+| `portableapps/installer.ini` | PortableApps.com Installer config skeleton |
+| `web/index.html` | Minimal static HTML page |
+| `userstyle/style.user.css` | Stylus userstyle scaffold (==UserStyle== meta block) |
+| `python/pyproject.toml` | src-layout Python project (setuptools + ruff config) |
+| `kotlin/build.gradle.kts` / `settings.gradle.kts` | Gradle Kotlin DSL project files |
+| `cpp/CMakeLists.host.txt` | Host CMake project wired to the vendored libs in `vendor/` |
 
 After copying a preset into `export_presets.cfg`, renumber the `[preset.N]`
 sections so they stay sequential.

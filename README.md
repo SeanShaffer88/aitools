@@ -41,6 +41,13 @@ aitools/
     ├── godot/                       ← headless import/validate/lint/export/version-bump
     ├── unreal/                      ← UE5: generate project files, UAT build/cook/package, clean
     ├── unity/                       ← Unity batch-mode builds + editor detection
+    ├── windows/                     ← installed-software list, dev mode, UTF-8 console, dotnet scaffold
+    ├── python/                      ← venv setup, project scaffold, lint, freeze, run-with-venv
+    ├── web/                         ← HTML lint/minify, local static server
+    ├── userstyles/                  ← Stylus userstyle scaffold/validate/pack
+    ├── portableapps/                ← PortableApps.com Format scaffold/validate/pack
+    ├── kotlin/                      ← Kotlin project scaffold, gradle wrapper, kotlinc-run
+    ├── cpp/                         ← host CMake configure/build, ctest, clang-format check
     ├── localization/                ← extract tr() strings, check locale key coverage
     ├── save-game/                   ← validate/migrate JSON saves, backup save dirs
     ├── publishing/                  ← Steam (steamcmd VDF) & itch.io (butler) uploads
@@ -159,6 +166,35 @@ See [docs/WORKFLOWS.md](docs/WORKFLOWS.md) for full end-to-end recipes.
 | `tools/publishing/itch-upload.sh` | `butler push` to itch.io channels |
 | `tools/profiling/profile-godot.sh` | Headless Godot `--benchmark` JSON report |
 | `tools/testing/run-gdunit.sh` | Headless gdUnit4 run (falls back to project validation) |
+
+### Windows / Python / Web / userstyles / PortableApps / Kotlin / C++
+| Path | Purpose |
+| --- | --- |
+| `tools/windows/list-installed-software.ps1` | winget + MSI registry software inventory |
+| `tools/windows/enable-dev-mode.ps1` | Enable Windows Developer Mode (registry) |
+| `tools/windows/set-console-utf8.ps1` | UTF-8 console for the session |
+| `tools/windows/dotnet-scaffold.ps1` | `dotnet new` scaffold (console/wpf/winforms/classlib/web) |
+| `tools/windows/open-in-vscode.ps1` | Open a directory in VS Code |
+| `tools/python/setup-venv.(ps1\|sh)` | Create venv + install requirements.txt |
+| `tools/python/new-python-project.sh` | src-layout project scaffold from `templates/python/` |
+| `tools/python/lint-python.sh` | ruff (venv) or py_compile fallback, `--strict` for CI |
+| `tools/python/freeze-requirements.sh` | `pip freeze` to requirements.txt |
+| `tools/python/run-with-venv.sh` | Run a command inside the project venv |
+| `tools/web/html-lint.sh` | stdlib HTML parse check |
+| `tools/web/serve-dir.sh` | Localhost static server (python http.server) |
+| `tools/web/minify-html.py` | Strip comments/blank lines from HTML |
+| `tools/userstyles/new-userstyle.sh` | Scaffold a Stylus `.user.css` |
+| `tools/userstyles/validate-userstyle.sh` | Meta block + brace-balance check (`--strict`) |
+| `tools/userstyles/pack-userstyle.sh` | Zip a userstyle folder for sharing |
+| `tools/portableapps/paf-scaffold.sh` | PAF folder skeleton from `templates/portableapps/` |
+| `tools/portableapps/paf-validate.ps1` | appinfo.ini required-key validation (`-Strict`) |
+| `tools/portableapps/paf-pack.sh` | 7z the PAF (final .paf.exe via PortableApps.com Installer) |
+| `tools/kotlin/new-kotlin-project.sh` | Gradle Kotlin DSL scaffold |
+| `tools/kotlin/gradle-build.sh` | gradlew task runner (build/test/assembleRelease) |
+| `tools/kotlin/kotlinc-run.sh` | Compile+run a single .kt file |
+| `tools/cpp/cmake-configure-host.sh` / `cmake-build-host.sh` | Host CMake configure/build (vendored CPM) |
+| `tools/cpp/run-ctest.sh` | CTest runner |
+| `tools/cpp/clang-format-check.sh` | clang-format `--dry-run --Werror` |
 
 See [docs/RESOURCES.md](docs/RESOURCES.md) for the self-hosting policy:
 everything is stored in this repo (`tools/`, `templates/`, `vendor/`); only

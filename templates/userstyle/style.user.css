@@ -1,0 +1,14 @@
+/* ==UserStyle==
+@name         My Site Tweaks
+@namespace    example.local
+@version      1.0.0
+@description  Scaffolded by tools/userstyles/new-userstyle.sh
+@author       you
+@match        https://example.com/*
+==/UserStyle== */
+
+/* Self-hosting rule: no remote @import — vendor CSS locally instead. */
+
+body {
+  /* your overrides */
+}
