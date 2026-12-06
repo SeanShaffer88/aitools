@@ -1,0 +1,38 @@
+# Build outputs
+build/
+dist/
+out/
+*.apk
+*.aab
+*.so
+*.a
+*.dll
+*.exe
+
+# Godot
+.godot/
+addons/.godot/
+export_templates/
+*.import
+
+# Android
+.android/
+local.properties
+*.keystore
+*.jks
+*.pem
+
+# Logs
+logs/
+*.log
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Secrets / local env
+.env
+.env.*
+!.env.example
