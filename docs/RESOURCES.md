@@ -24,6 +24,8 @@ info* lives in the separate DevTools repo — keep the two from overlapping.
 | `tools/` | all scripts (installers, asset pipeline, NDK/CMake, Godot, Unreal, Unity, localization, save-game, publishing, profiling, testing, Windows, Python, web, userstyles, PortableApps, Kotlin, C++, CI) | agents run these directly; index in `tools/manifest.json` |
 | `vendor/godot-addons/` | Godot editor addons (asset_check, brackeys_particle_controls, editor_tweaks) + licenses | copy `addons/` into a game project |
 | `vendor/userstyles/` | example userscript (feedly-clean-sidebar) + license | reference for `tools/userstyles/` |
+| `vendor/prompts/` | agent prompt assets copied from reference repos (3dcodeverse 3D-gen prompts + eval batteries, cyclopsctl handover/skill/config) + licenses | drop into agent workflows |
+| `vendor/forgestat/` + `templates/ci/rust-*.yml` | forgeStat env example + Rust CI/release workflow templates | `tools/ci/` and Rust projects |
 
 ## External-only — cannot be created/copied/stored in this repo
 

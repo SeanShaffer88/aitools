@@ -27,6 +27,7 @@ the user home directory where relevant.
 | `python/pyproject.toml` | src-layout Python project (setuptools + ruff config) |
 | `kotlin/build.gradle.kts` / `settings.gradle.kts` | Gradle Kotlin DSL project files |
 | `cpp/CMakeLists.host.txt` | Host CMake project wired to the vendored libs in `vendor/` |
+| `ci/rust-ci.yml` / `ci/rust-release.yml` | Rust CI + release workflow templates (copied from forgeStat, MIT) |
 
 After copying a preset into `export_presets.cfg`, renumber the `[preset.N]`
 sections so they stay sequential.
