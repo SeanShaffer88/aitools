@@ -1,6 +1,6 @@
 {
   "repo": "aitools",
-  "description": "Local toolbox of scripts, templates, vendored libraries and adopted tool suites for AI agents and developers.",
+  "description": "Exhaustive toolbox of actual files: scripts, templates, vendored libraries, assets. Reference/info library lives in the separate DevTools repo.",
   "conventions": {
     "exit_codes": {
       "0": "success",
@@ -18,8 +18,7 @@
     "prerequisites": "docs/PREREQUISITES.md",
     "resources_policy": "docs/RESOURCES.md",
     "templates": "templates/README.md",
-    "vendor": "vendor/README.md",
-    "adopted": "adopted/NOTICE.md"
+    "vendor": "vendor/README.md"
   },
   "tools": [
     {
@@ -692,7 +691,7 @@
       "kind": "python",
       "help": true,
       "dry_run": true,
-      "size_bytes": 2746
+      "size_bytes": 2736
     },
     {
       "path": "tools/utils/new-tool.ps1",
