@@ -5,8 +5,12 @@ builds can use it offline. Licenses ship next to the code.
 
 | Path | What | License |
 | --- | --- | --- |
-| `vendor/stb/` | stb single-header libraries: `stb_image.h`, `stb_image_write.h`, `stb_truetype.h`, `stb_rect_pack.h`, `stb_vorbis.c` | Public domain / MIT (`vendor/stb/LICENSE`) |
+| `vendor/stb/` | stb single-header libraries: `stb_image.h`, `stb_image_write.h`, `stb_truetype.h`, `stb_rect_pack.h`, `stb_vorbis.c`, `stb_ds.h` | Public domain / MIT (`vendor/stb/LICENSE`) |
 | `vendor/cpm/CPM.cmake` | CPM.cmake v0.40.2 — CMake package manager, single file | MIT (`vendor/cpm/LICENSE`) |
+| `vendor/imgui/` | Dear ImGui core (`imgui.h/.cpp`, draw/widgets/tables/demo) + GLFW & OpenGL3 backends | MIT (`vendor/imgui/LICENSE`) |
+| `vendor/spdlog/` | spdlog v1.x headers (header-only logging, bundles fmt) | MIT (`vendor/spdlog/LICENSE`) |
+| `vendor/flatbuffers/` | FlatBuffers `flatbuffers/*.h` headers | Apache-2.0 (`vendor/flatbuffers/LICENSE`) |
+| `vendor/json/json.hpp` | nlohmann/json single header | MIT (`vendor/json/LICENSE`)
 
 ## Using the vendored code
 

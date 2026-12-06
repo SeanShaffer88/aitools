@@ -1,0 +1,34 @@
+# Host (Windows/Linux/macOS) CMake project using vendored libraries from aitools.
+# Copy to your project's CMakeLists.txt and adjust AITOOLS_DIR.
+
+cmake_minimum_required(VERSION 3.22)
+project(mytool CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# Path to the cloned aitools repo (contains vendor/)
+set(AITOOLS_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../aitools" CACHE PATH "Path to aitools repo")
+
+# Vendored CPM for any extra deps
+include(${AITOOLS_DIR}/vendor/cpm/CPM.cmake)
+
+add_executable(mytool src/main.cpp)
+
+# Vendored single-header libs — define implementation in exactly one TU:
+target_compile_definitions(mytool PRIVATE STB_IMAGE_IMPLEMENTATION)
+target_include_directories(mytool PRIVATE ${AITOOLS_DIR}/vendor/stb)
+
+# Vendored header-only libs:
+target_include_directories(mytool PRIVATE
+    ${AITOOLS_DIR}/vendor/spdlog     # spdlog (bundles fmt) — header-only by default
+    ${AITOOLS_DIR}/vendor/json       # nlohmann/json.hpp -> #include <json.hpp>... adjust: vendor/json/json.hpp
+    ${AITOOLS_DIR}/vendor/flatbuffers
+)
+
+# Vendored imgui for a debug UI (add imgui.cpp, imgui_draw.cpp, imgui_widgets.cpp,
+# imgui_tables.cpp + a backend to the sources):
+# target_include_directories(mytool PRIVATE ${AITOOLS_DIR}/vendor/imgui)
+
+enable_testing()
+add_subdirectory(tests)  # optional; use with vendored googletest via CPM

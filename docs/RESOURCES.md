@@ -10,10 +10,14 @@ fetched only by the install scripts in `tools/`.
 
 | Path | What | Used by |
 | --- | --- | --- |
-| `vendor/stb/` | stb single-header C libraries (image, image_write, truetype, rect_pack, vorbis) + LICENSE | native/C++ tools, asset tooling |
-| `vendor/cpm/CPM.cmake` | CPM.cmake v0.40.2 + LICENSE | CMake dependency management in `tools/android-ndk/` projects |
-| `templates/` | Godot export presets (Android/Windows/Linux/Web/CI), Gradle/manifest/proguard, CMakeLists, Unity EditorBuild, localization & save schemas | copy into game projects |
-| `tools/` | all scripts (installers, asset pipeline, NDK/CMake, Godot, Unreal, Unity, localization, save-game, publishing, profiling, testing, CI) | agents run these directly |
+| `vendor/stb/` | stb single-header C libs (image, image_write, truetype, rect_pack, vorbis, ds) + LICENSE | native/C++ tools, asset tooling |
+| `vendor/cpm/CPM.cmake` | CPM.cmake v0.40.2 + LICENSE | CMake dependency management in `tools/android-ndk/` and `tools/cpp/` projects |
+| `vendor/imgui/` | Dear ImGui core + GLFW/OpenGL3 backends + LICENSE | C++ debug UIs and tools |
+| `vendor/spdlog/` | spdlog v1.x headers (bundles fmt) + LICENSE | C++ logging |
+| `vendor/json/json.hpp` | nlohmann/json single header + LICENSE | C++ JSON (saves, localization) |
+| `vendor/flatbuffers/` | FlatBuffers headers + LICENSE | fast C++ serialization |
+| `templates/` | Godot export presets (Android/Windows/Linux/Web/CI), Gradle/manifest/proguard, CMakeLists, Unity EditorBuild, PortableApps appinfo/installer.ini, HTML, userstyle, Python pyproject, Kotlin Gradle KTS, host CMake | copy into projects |
+| `tools/` | all scripts (installers, asset pipeline, NDK/CMake, Godot, Unreal, Unity, localization, save-game, publishing, profiling, testing, Windows, Python, web, userstyles, PortableApps, Kotlin, C++, CI) | agents run these directly |
 
 ## External-only — cannot be created/copied/stored in this repo
 
