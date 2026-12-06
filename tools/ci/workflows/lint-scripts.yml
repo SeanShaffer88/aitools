@@ -1,0 +1,25 @@
+name: Lint scripts
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/**'
+      - '.github/workflows/lint-scripts.yml'
+  pull_request:
+    paths:
+      - 'tools/**'
+      - '.github/workflows/lint-scripts.yml'
+  workflow_dispatch:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install shellcheck
+        run: sudo apt-get update && sudo apt-get install -y shellcheck
+
+      - name: Check all scripts
+        run: bash tools/ci/check-scripts.sh

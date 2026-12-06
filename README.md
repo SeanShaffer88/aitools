@@ -12,22 +12,27 @@ self-contained, idempotent, and safe to re-run.
 ```
 aitools/
 ├── README.md                        ← you are here: overview & conventions
+├── CONTRIBUTING.md                  ← how to add new tools (branching, style, checks)
 ├── docs/
 │   ├── PREREQUISITES.md             ← everything to install before using the tools
-│   └── AGENT_GUIDE.md               ← how AI agents discover & call the scripts
+│   ├── AGENT_GUIDE.md               ← how AI agents discover & call the scripts
+│   ├── WORKFLOWS.md                 ← end-to-end recipes (bootstrap, release, plugins)
+│   ├── RELEASING.md                 ← release checklist (version bump → export → tag)
+│   ├── TROUBLESHOOTING.md           ← common failures and exact fixes
+│   └── SECURITY.md                  ← secrets/keystore policy
 ├── templates/
-│   ├── godot/
-│   │   └── export-preset-android.cfg   ← Godot 4 Android export preset snippet
-│   └── android/
-│       └── native-plugin-notes.md      ← Android native plugin / JNI notes
+│   ├── README.md                    ← template index
+│   ├── godot/                       ← Android (dev + CI), Windows, Linux, Web export presets
+│   ├── android/                     ← Gradle/manifest/proguard snippets + native plugin notes
+│   └── cmake/                       ← CMakeLists for a Godot Android native library
 └── tools/
     ├── download-common-tools.ps1    ← winget installs for the usual dependencies (Windows)
     ├── download-common-tools.sh     ← brew/apt equivalent (macOS / Linux)
-    ├── asset-pipeline/              ← image / audio / spritesheet batch tools
-    ├── android-ndk/                 ← NDK install, CMake configure/build, crash symbolizing
-    ├── godot/                       ← headless import/validate/export scripts
-    ├── ci/                          ← GitHub Actions workflow + local CI runner
-    └── utils/                       ← env var / PATH helpers
+    ├── asset-pipeline/              ← image / audio / video / spritesheet batch tools
+    ├── android-ndk/                 ← NDK, SDK, adb, keystore, CMake, .so strip/inspect/symbolize
+    ├── godot/                       ← headless import/validate/lint/export/version-bump
+    ├── ci/                          ← GitHub Actions workflows + local runners + script lint
+    └── utils/                       ← env/PATH/admin/scaffold/backup helpers
 ```
 
 ## Quick start (Windows)
@@ -36,39 +41,79 @@ aitools/
 # 1. Clone this repo, then install the common dependencies (run as Administrator)
 pwsh -NoProfile -ExecutionPolicy Bypass -File .\tools\download-common-tools.ps1
 
-# 2. Install the Android NDK used by Godot 4 export templates
-pwsh -NoProfile -File .\tools\android-ndk\install-android-ndk.ps1
+# 2. Install the Android NDK + SDK packages + debug keystore
+pwsh -NoProfile -File .\tools\android-ndk\install-android-ndk.ps1 -SetEnvVar
+pwsh -NoProfile -File .\tools\android-ndk\sdkmanager-install.ps1
+pwsh -NoProfile -File .\tools\android-ndk\create-debug-keystore.ps1
 
 # 3. In your Godot project: import, validate, then export an Android APK headlessly
 .\tools\godot\export-android.ps1 -ProjectDir "C:\src\mygame" -Preset "Android" -Output "build\android\mygame.apk"
 ```
 
 On macOS / Linux, use the `.sh` twins of each script (same flags, kebab-case).
+See [docs/WORKFLOWS.md](docs/WORKFLOWS.md) for full end-to-end recipes.
 
 ## Script index
 
+### Installers & utils
 | Path | Purpose |
 | --- | --- |
-| `tools/download-common-tools.ps1` | winget install of Git, Python, Node, Rust, CMake, LLVM, JDK 17, FFmpeg, ImageMagick, Godot, Android Studio, Blender, Audacity |
-| `tools/download-common-tools.sh` | Same idea via Homebrew (macOS) or apt (Debian/Ubuntu) |
-| `tools/asset-pipeline/batch-resize-images.(ps1\|sh)` | Batch-resize/convert images with ImageMagick |
-| `tools/asset-pipeline/normalize-audio.(ps1\|sh)` | Two-pass EBU R128 loudness normalization with FFmpeg |
-| `tools/asset-pipeline/strip-image-metadata.ps1` | Remove EXIF/GPS metadata from images |
-| `tools/asset-pipeline/make-spritesheet.ps1` | Tile frames into a labeled spritesheet |
-| `tools/asset-pipeline/optimize-images.ps1` | Re-compress PNG/JPEG/WebP for shipping |
-| `tools/android-ndk/install-android-ndk.(ps1\|sh)` | Download & unpack a specific NDK into the Android SDK |
-| `tools/android-ndk/configure-cmake-android.(ps1\|sh)` | Configure a CMake project for Android via `android.toolchain.cmake` |
-| `tools/android-ndk/build-cmake-android.(ps1\|sh)` | Build a configured Android CMake project |
-| `tools/android-ndk/symbolize-ndk-crash.(ps1\|sh)` | Symbolize a native crash backtrace with `ndk-stack` |
-| `tools/android-ndk/list-android-abis.ps1` | ABI cheat sheet + Gradle `abiFilters` snippet |
-| `tools/godot/export-android.(ps1\|sh)` | Headless Godot 4 import + Android APK export |
-| `tools/godot/export-all-presets.sh` | Export every preset in `export_presets.cfg` |
-| `tools/godot/validate-project.sh` | Headless project import/smoke-run to catch script errors |
-| `tools/godot/run-godot-ci-locally.sh` | Reproduce the CI export locally |
-| `tools/ci/workflows/godot-android-ci.yml` | GitHub Actions: build & export the Android APK on every push |
-| `tools/ci/run-ci-locally.sh` | Run the same CI steps on a local machine |
+| `tools/download-common-tools.ps1` / `.sh` | winget / brew / apt install of the standard game-dev toolchain |
 | `tools/utils/set-user-env.ps1` | Persistently set a user environment variable |
 | `tools/utils/ensure-on-path.ps1` | Add a directory to the user PATH if missing |
+| `tools/utils/run-as-admin.ps1` | Re-run a script elevated (UAC) |
+| `tools/utils/new-tool.ps1` | Scaffold a new `verb-noun.ps1` (+ `.sh` twin) in a category |
+| `tools/utils/backup-project.sh` | tar.gz a Godot project excluding build artifacts & secrets |
+
+### Asset pipeline
+| Path | Purpose |
+| --- | --- |
+| `tools/asset-pipeline/batch-resize-images.(ps1\|sh)` | Batch-resize/convert images with ImageMagick |
+| `tools/asset-pipeline/trim-borders.ps1` | Auto-trim uniform borders from sprites |
+| `tools/asset-pipeline/batch-rename.ps1` | Sequential zero-padded renaming (frames → `walk_0001.png`) |
+| `tools/asset-pipeline/make-spritesheet.ps1` | Tile frames into a labeled spritesheet |
+| `tools/asset-pipeline/optimize-images.ps1` | Re-compress PNG/JPEG/WebP for shipping |
+| `tools/asset-pipeline/strip-image-metadata.ps1` | Remove EXIF/GPS metadata |
+| `tools/asset-pipeline/check-assets.ps1` | Audit assets (oversized images, audio formats) for CI |
+| `tools/asset-pipeline/normalize-audio.(ps1\|sh)` | Two-pass EBU R128 loudness normalization with FFmpeg |
+| `tools/asset-pipeline/convert-video.(ps1\|sh)` | Transcode video to MP4 (H.264) or WebM (VP9) |
+| `tools/asset-pipeline/extract-frames.sh` | Video → PNG frames for animation sheets |
+
+### Android NDK / SDK / device
+| Path | Purpose |
+| --- | --- |
+| `tools/android-ndk/install-android-ndk.(ps1\|sh)` | Download & unpack a specific NDK into the Android SDK |
+| `tools/android-ndk/list-ndk-versions.ps1` | Known NDK revisions ↔ version dirs ↔ Godot compatibility |
+| `tools/android-ndk/sdkmanager-install.(ps1\|sh)` | Install platform-tools / platforms / build-tools / cmake / NDK |
+| `tools/android-ndk/create-debug-keystore.(ps1\|sh)` | Create `~/.android/debug.keystore` for export signing |
+| `tools/android-ndk/configure-cmake-android.(ps1\|sh)` | Configure CMake for Android via `android.toolchain.cmake` |
+| `tools/android-ndk/build-cmake-android.(ps1\|sh)` | Build a configured Android CMake project |
+| `tools/android-ndk/strip-so.(ps1\|sh)` | Strip release `.so` files with NDK `llvm-strip` |
+| `tools/android-ndk/inspect-so.(ps1\|sh)` | List exported symbols / verify JNI `Java_*` exports |
+| `tools/android-ndk/symbolize-ndk-crash.(ps1\|sh)` | Symbolize a native crash backtrace with `ndk-stack` |
+| `tools/android-ndk/adb-helpers.(ps1\|sh)` | devices / install / logcat / push / pull / screenrecord |
+| `tools/android-ndk/list-android-abis.ps1` | ABI cheat sheet + Gradle `abiFilters` snippet |
+
+### Godot
+| Path | Purpose |
+| --- | --- |
+| `tools/godot/export-android.(ps1\|sh)` | Headless Godot 4 import + Android APK export |
+| `tools/godot/export-desktop.sh` | Export all non-Android presets (Windows/Linux/Web) |
+| `tools/godot/export-all-presets.sh` | Export every preset in `export_presets.cfg` |
+| `tools/godot/validate-project.sh` | Headless import + smoke-run to catch script errors |
+| `tools/godot/lint-gdscript.sh` | gdlint/gdformat when available, Godot import fallback |
+| `tools/godot/bump-version.(ps1\|sh)` | Update `version/name` + `version/code` for a preset |
+| `tools/godot/run-godot-ci-locally.sh` | Reproduce the CI export locally |
+
+### CI
+| Path | Purpose |
+| --- | --- |
+| `tools/ci/workflows/godot-android-ci.yml` | Android APK: JDK 17, SDK, Godot headless, validate + export + artifact |
+| `tools/ci/workflows/godot-desktop-ci.yml` | Windows + Linux desktop exports on push/PR |
+| `tools/ci/workflows/asset-pipeline-ci.yml` | Audit assets on change (`check-assets.ps1 -Strict`) |
+| `tools/ci/workflows/lint-scripts.yml` | bash -n + shellcheck + PS parse + YAML parse |
+| `tools/ci/check-scripts.sh` | The same checks locally |
+| `tools/ci/run-ci-locally.sh` | Run the CI steps on a local machine |
 
 ## Conventions
 
@@ -80,10 +125,11 @@ On macOS / Linux, use the `.sh` twins of each script (same flags, kebab-case).
   mutates the system.
 - **Idempotent.** Re-running a script never corrupts prior state; installs skip
   what is already present unless `-Force` is passed.
-- **No secrets.** Never pass or commit keys, passwords, or tokens. Keystore
-  passwords belong in environment variables or a local untracked file.
+- **No secrets.** Never pass or commit keys, passwords, or tokens — see
+  [docs/SECURITY.md](docs/SECURITY.md).
 - **Exit codes.** `0` success, `1` runtime failure, `2` usage/argument error.
 - **Encoding.** All text files are UTF-8 with LF line endings.
+- **Checks.** Run `bash tools/ci/check-scripts.sh` before pushing new scripts.
 
 See [docs/AGENT_GUIDE.md](docs/AGENT_GUIDE.md) for how AI agents should discover
 and invoke these scripts, and [docs/PREREQUISITES.md](docs/PREREQUISITES.md) for

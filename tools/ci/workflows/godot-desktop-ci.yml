@@ -1,0 +1,86 @@
+name: Godot Desktop CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'project.godot'
+      - 'export_presets.cfg'
+      - '**/*.gd'
+      - 'assets/**'
+      - 'tools/**'
+      - '.github/workflows/godot-desktop-ci.yml'
+  pull_request:
+    paths:
+      - 'project.godot'
+      - 'export_presets.cfg'
+      - '**/*.gd'
+      - 'assets/**'
+      - 'tools/**'
+      - '.github/workflows/godot-desktop-ci.yml'
+  workflow_dispatch:
+
+env:
+  GODOT_VERSION: 4.4.1-stable
+  PROJECT_DIR: .
+
+jobs:
+  export-desktop:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Godot headless
+        shell: bash
+        run: |
+          case "${{ runner.os }}" in
+            Linux)
+              curl -fL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+              unzip -q godot.zip && chmod +x "Godot_v${GODOT_VERSION}_linux.x86_64"
+              sudo mv "Godot_v${GODOT_VERSION}_linux.x86_64" /usr/local/bin/godot
+              ;;
+            Windows)
+              Invoke-WebRequest -Uri "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_win64.exe.zip" -OutFile godot.zip
+              Expand-Archive godot.zip -Force
+              $p = "$PWD\\Godot_v${GODOT_VERSION}_win64.exe"
+              Add-Content $env:GITHUB_PATH "$PWD"
+              godot --version
+              ;;
+          esac
+
+      - name: Cache export templates
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.os == 'Linux' && format('{0}/.local/share/godot/export_templates/{1}', github.workspace, env.GODOT_VERSION) || format('{0}\Godot\export_templates\{1}', env.APPDATA, env.GODOT_VERSION) }}
+          key: godot-templates-${{ env.GODOT_VERSION }}-${{ runner.os }}
+
+      - name: Install export templates
+        shell: bash
+        run: |
+          if [[ "${{ runner.os }}" == "Linux" ]]; then
+            DEST="$HOME/.local/share/godot/export_templates/${GODOT_VERSION}"
+          else
+            DEST="$(cygpath "$APPDATA")/Godot/export_templates/${GODOT_VERSION}"
+          fi
+          mkdir -p "$DEST"
+          curl -fL -o templates.tpz "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/godot_export_templates.tpz"
+          unzip -q -o templates.tpz -d "$DEST"
+
+      - name: Validate project
+        shell: bash
+        run: bash tools/godot/validate-project.sh --project "$PROJECT_DIR"
+
+      - name: Export desktop builds
+        shell: bash
+        run: bash tools/godot/export-desktop.sh --project "$PROJECT_DIR" --out build/exports --mode Release
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: desktop-${{ runner.os }}
+          path: build/exports/*
+          retention-days: 14

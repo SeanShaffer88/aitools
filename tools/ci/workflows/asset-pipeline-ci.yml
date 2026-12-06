@@ -1,0 +1,32 @@
+name: Asset pipeline CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'assets/**'
+      - 'tools/asset-pipeline/**'
+      - '.github/workflows/asset-pipeline-ci.yml'
+  pull_request:
+    paths:
+      - 'assets/**'
+      - 'tools/asset-pipeline/**'
+      - '.github/workflows/asset-pipeline-ci.yml'
+  workflow_dispatch:
+
+jobs:
+  audit-assets:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ImageMagick
+        run: winget install --id ImageMagick.ImageMagick --exact --accept-source-agreements --accept-package-agreements --disable-interactivity
+
+      - name: Refresh shell PATH
+        shell: pwsh
+        run: $env:Path = [Environment]::GetEnvironmentVariable('Path','Machine'); [Environment]::SetEnvironmentVariable('Path', $env:Path, 'Process')
+
+      - name: Audit assets
+        shell: pwsh
+        run: pwsh -NoProfile -File tools/asset-pipeline/check-assets.ps1 -Path assets -MaxDimension 4096 -CheckAudioFormats -Strict

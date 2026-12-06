@@ -1,0 +1,17 @@
+<!-- Custom manifest entries for a Godot 4 Android build.
+     Copy to: <game>/android/build/src/main/AndroidManifest.xml
+     Entries here are merged into the generated manifest. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Example: allow cleartext HTTP only if you really need it (avoid for release).
+    <uses-permission android:name="android.permission.INTERNET" />
+    <application android:usesCleartextTraffic="false"> -->
+
+    <!-- Example: hardware acceleration is on by default in Godot 4. -->
+
+    <application>
+        <!-- Example activity meta-data for a plugin:
+        <meta-data android:name="com.example.plugin.KEY" android:value="value" />
+        -->
+    </application>
+</manifest>

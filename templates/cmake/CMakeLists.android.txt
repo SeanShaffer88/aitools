@@ -1,0 +1,29 @@
+# CMake project for a native library consumed by a Godot Android plugin.
+# Copy to: <game>/android/native/CMakeLists.txt
+# Configure/build with tools/android-ndk/configure-cmake-android.(ps1|sh) and
+# build-cmake-android.(ps1|sh).
+
+cmake_minimum_required(VERSION 3.22)
+project(godot_native_plugin LANGUAGES C CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+add_library(${PROJECT_NAME} SHARED
+    src/plugin_main.cpp
+)
+
+target_include_directories(${PROJECT_NAME} PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+)
+
+# Godot headers if you use GDExtension-style natives; drop if pure JNI.
+# find_path(GODOT_CPP godot_cpp/godot.hpp PATHS ${GODOT_CPP_ROOT})
+# target_include_directories(${PROJECT_NAME} PRIVATE ${GODOT_CPP})
+
+target_compile_options(${PROJECT_NAME} PRIVATE -fvisibility=hidden -fexceptions)
+target_link_options(${PROJECT_NAME} PRIVATE -Wl,--exclude-libs,ALL)
+
+# Android log library for diagnostics
+find_library(log-lib log)
+target_link_libraries(${PROJECT_NAME} ${log-lib})
