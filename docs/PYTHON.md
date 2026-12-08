@@ -1,25 +1,14 @@
 # Python tooling
 
-Standard-library-first helpers; heavy linters (ruff) are external-only packages
-installed into the venv.
+Python tools prefer the standard library; optional project dependencies belong
+in the project's own virtual environment.
 
-| Task | Tool |
-| --- | --- |
-| Create a venv + install requirements | `tools/python/setup-venv.(ps1\|sh)` |
-| Scaffold a new Python project (pyproject + src layout + venv) | `tools/python/new-python-project.sh` |
-| Lint/format Python (ruff if present, else py_compile fallback) | `tools/python/lint-python.sh` |
-| Freeze requirements.txt from the active venv | `tools/python/freeze-requirements.(ps1\|sh)` |
-| Run a module/script with the project venv | `tools/python/run-with-venv.sh` |
+- `tools/python/`: venv setup, project scaffolding, lint, requirements freeze,
+  runner, and AST audit (`py-audit`).
+- `templates/python/`: project metadata starter.
+- `vendor/python/`: permissively licensed Bottle and Tomli modules; license files are adjacent.
+- `vendor/aitools-orig/python/`: original MIT `tiny_ecs`, `tiny_fsm`, and `tiny_retry` modules.
+- `harnesses/`: Python validators and tests across repository domains.
 
-Layout convention for projects scaffolded here:
-
-```
-mytool/
-├── pyproject.toml
-├── README.md
-├── src/mytool/__init__.py
-├── tests/
-└── .venv/            (git-ignored)
-```
-
-`templates/python/pyproject.toml` is the starting point.
+Run `bash tools/python/py-audit.sh <directory>` for syntax-only AST checks.
+Run `bash tools/ci/run-all-checks.sh` for repository-wide verification.

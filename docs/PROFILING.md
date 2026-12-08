@@ -1,36 +1,20 @@
-# Profiling & performance
+# Profiling and performance
 
-## Godot
+## General command benchmarks
 
-```bash
-# Built-in benchmark (Godot 4.2+): runs the project headless and writes a JSON report
-bash tools/profiling/profile-godot.sh --project . --out benchmark.json
-```
-
-- Editor: use the built-in Profiler/Debugger monitors; enable "Monitor" in the
-  debugger for frame times.
-- Tracy: the GodotTracy integration requires a custom engine build and cannot
-  be stored in this repo (external-only, see `docs/RESOURCES.md`) — build it
-  into a custom Godot binary for deep CPU profiling.
-
-## Android on-device
+`tools/profiling/bench-cmd.(ps1|sh)` runs warmups and repeated commands, then
+reports min/median/p95/max latency. `--fail-over-ms` enforces a p95 budget and
+`--json` emits machine-readable output.
 
 ```bash
-# Frame stats via dumpsys; GPU/CPU via simpleperf
-adb shell dumpsys gfxinfo com.example.game framestats
-adb shell simpleperf record -a -g --duration 30 -o /sdcard/perf.data
-adb pull /sdcard/perf.data
+bash tools/profiling/bench-cmd.sh --runs 10 --warmup 2 --json -- python3 -c "print('ok')"
 ```
 
-Use `tools/android-ndk/adb-helpers.sh --action logcat` for runtime logs.
+`tools/profiling/mem-profile.(ps1|sh)` records elapsed time and peak memory for
+a child process. `tools/profiling/profile-godot.sh` handles Godot project runs.
+Use the engine's built-in profiler for frame, rendering, and script-specific
+analysis; deep integrations that require custom binaries are listed in
+`docs/RESOURCES.md`.
 
-## Unreal
-
-- In-editor: `stat unit`, `stat fps`, Session Frontend for automation.
-- Packaged: `t.stat fps`, console vars in `DefaultEngine.ini`.
-
-## Unity
-
-- Profiler window + Frame Debugger; Deep Profile off in production builds.
-- `tools/profiling/` is engine-agnostic for artifact collection: keep benchmark
-  JSON outputs under `build/profiling/` (git-ignored via `build/`).
+Keep repeatable reports and thresholds in the target project's CI. Do not treat
+a single noisy run as a reliable performance regression signal.

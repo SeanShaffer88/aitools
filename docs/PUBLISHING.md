@@ -1,35 +1,23 @@
-# Publishing: Steam & itch.io
+# Publishing and release artifacts
 
-## Steam (steamcmd)
+## Release preparation
 
-```powershell
-.\tools\publishing\steam-upload.ps1 -AppId 480 -DepotId 481 -ContentDir "C:\src\mygame\build\steam" -User my_steam_user
-```
-
-Generates an appbuild VDF, then runs:
-
-```
-steamcmd +login <user> +run_appbuild <vdf> +quit
-```
-
-- Get `steamcmd` via winget (`Valve.SteamCMD`) — an installer-managed binary,
-  so it is an external-only item (see `docs/RESOURCES.md`).
-- Depot/content layout is configured in Steamworks partner backend; the VDF
-  generated here uses `tools/publishing/` defaults — pass `-DepotId`/`-AppId`
-  to match.
-- CI uploads need a Steam Guard token or anonymous build account — keep
-  credentials in CI secrets, never in the repo (see `docs/SECURITY.md`).
-
-## itch.io (butler)
+Use `docs/RELEASING.md` for Godot/Android build steps and the project-specific
+release workflow. `tools/publishing/gen-changelog.(ps1|sh)` creates a changelog
+from Git history. `tools/publishing/verify-release-bundle.(ps1|sh)` verifies ZIP
+SHA-256 sidecars and rejects likely secret files inside archives.
 
 ```bash
-bash tools/publishing/itch-upload.sh --dir build/itchio/windows --channel windows --user you --game yourgame
-# requires: butler on PATH (winget: itch.butler / brew install butler)
+bash tools/publishing/gen-changelog.sh --since v1.0.0
+bash tools/publishing/verify-release-bundle.sh --dir ./dist
 ```
 
-## Pre-publish checklist
+## Upload integrations
 
-1. `docs/RELEASING.md` steps 1–5 done (version bump, assets, validate, export).
-2. Build artifacts staged per platform/channel.
-3. Upload with `-WhatIf` / `--dry-run` first to verify paths.
-4. Tag the release in git and push the tag.
+- `tools/publishing/steam-upload.ps1` wraps steamcmd; keep credentials outside the repo.
+- `tools/publishing/itch-upload.sh` wraps butler; keep credentials outside the repo.
+- Required external binaries and setup are documented in `docs/RESOURCES.md`.
+
+Always inspect the target path and run dry-run/WhatIf when the tool supports it.
+Never place account credentials or signing material in source, logs, or release
+archives. Use `docs/SECURITY.md` for the secrets policy.

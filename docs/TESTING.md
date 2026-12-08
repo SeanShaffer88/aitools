@@ -1,29 +1,24 @@
 # Testing
 
-## GDScript unit tests (gdUnit4)
+## Test a project
 
-1. Install the gdUnit4 addon into `addons/gdunit4/` of your game project
-   (external-only download — it cannot be stored in this repo; see
-   `docs/RESOURCES.md` → "External-only").
-2. Put tests in `test/` (e.g. `test/test_player.gd` extending `GdUnitTestSuite`).
+- `tools/testing/run-gdunit.sh` runs gdUnit4 tests when the project has the addon,
+  otherwise it reports its headless validation fallback.
+- `tools/testing/golden-diff.(ps1|sh)` compares command output with a checked-in snapshot.
+- `tools/testing/fuzz-json.(ps1|sh)` feeds deterministic JSON boundary cases to a CLI via stdin.
+- Domain-specific harnesses live in `harnesses/`; runnable examples are in `tutorials/`.
+
+## Test this repository
+
+Run the unified local suite:
 
 ```bash
-bash tools/testing/run-gdunit.sh --project .
+bash tools/ci/run-all-checks.sh
 ```
 
-Falls back to a headless import smoke check (`tools/godot/validate-project.sh`)
-if the addon is missing, and says so.
+On Windows, run `pwsh -NoProfile -File tools/ci/run-all-checks.ps1`. GitHub Actions
+runs Linux and Windows x64 checks for changes through `.github/workflows/ci.yml`.
 
-## Native (C/C++) tests
-
-- Build with CMake tests enabled:
-  `tools/android-ndk/configure-cmake-android.sh --project native --build-type Debug`
-  then run ctest in the build dir (host) or push the test binary to a device.
-- Frameworks: googletest, fetched at configure time through the vendored
-  `vendor/cpm/CPM.cmake` (an external-only dependency — see `docs/RESOURCES.md`).
-
-## CI
-
-Add `tools/testing/run-gdunit.sh` to your game's CI workflow before the export
-step so broken tests block releases. The repo's own script linting runs in
-`tools/ci/workflows/lint-scripts.yml`.
+The suite covers Bash syntax, manifests, WoW, Windows x64, Godot/Android,
+PortableApps, Web, SQLite/services, CLI/TUI, and core utilities. It does not
+replace project-specific end-to-end testing in the actual target environment.

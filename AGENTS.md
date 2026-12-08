@@ -1,22 +1,43 @@
-# AGENTS.md — machine entry point for AI agents
+# AGENTS.md — required entry point for AI agents
 
-Repo: **aitools** — the exhaustive **toolbox**: actual files only (scripts,
-templates, vendored libraries, assets) for software and game development
-(Windows, Android, Godot 4, Unreal, Unity, Kotlin/C++, Python,
-HTML/userstyles, PortableApps). The **reference/info library** is the separate
-DevTools repo — the two must not overlap; never copy reference content here.
+**aitools** is a toolbox of runnable scripts, starter templates, harnesses,
+fixtures, tutorials, and vendored code. It is not a reference library. Reference
+articles belong in the separate DevTools library; do not duplicate them here.
 
-## Read first, in this order
+## Read in this order
 
-1. `README.md` — layout, conventions, quick start
-2. `docs/AGENT_GUIDE.md` — how to discover and call tools (naming, dry-run, exit codes)
-3. `tools/manifest.json` — machine-readable index of every tool (path, kind, dry-run support)
-4. `docs/PREREQUISITES.md` — what to install (only external binaries are fetched; everything else is in-repo)
+1. `README.md` — scope, quick start, top-level map.
+2. `docs/AI-INDEX.md` — task routing for agents.
+3. `docs/AI-CATALOG.json` — generated domain map and exact resource paths.
+4. `docs/AGENT_GUIDE.md` — tool safety and invocation.
+5. `tools/manifest.json` — authoritative list of runnable tools.
+6. `docs/PREREQUISITES.md` and `docs/RESOURCES.md` when installation or external binaries matter.
 
-## Rules
+## Hard constraints
 
-- Self-hosted: use what's in `tools/`, `templates/`, `vendor/` — never invent external references. External-only binaries are listed in `docs/RESOURCES.md`.
-- Every tool: read its `--help` / `Get-Help` first, dry-run (`--dry-run` / `-WhatIf`) before mutating, check exit codes (0/1/2).
-- Windows-first `.ps1` with `.sh` twins; invoke with `pwsh -NoProfile -File <path>` or `bash <path>`.
-- No secrets in scripts, logs, or commits (`docs/SECURITY.md`).
-- Add new tools via `tools/utils/new-tool.ps1`, then regenerate the index: `python3 tools/utils/generate-manifest.py` and update `README.md`.
+- Windows support targets Windows 11 x64 only; do not add Windows ARM64 targets.
+- Game development support is Godot 4 and Kotlin/C++ only. Do not add Unreal or Unity.
+- Prefer local files. Third-party vendored code must retain its license.
+- Do not put secrets in source, docs, logs, fixtures, or browser-delivered content.
+- Do not add reference-library content that overlaps DevTools.
+
+## Safe tool use
+
+- Find tools in `tools/manifest.json`; do not guess names or flags.
+- Read `--help` or `Get-Help` before running a tool.
+- Dry-run mutations first (`--dry-run` / `-WhatIf`) when supported.
+- Check exit codes: `0` success, `1` runtime failure, `2` usage error.
+- Prefer PowerShell on Windows and Bash for cross-platform/CI workflows.
+
+## Keep the indexes current
+
+After changing tools or resources, regenerate both indexes:
+
+```bash
+python3 tools/utils/generate-manifest.py
+python3 tools/utils/generate-ai-catalog.py
+```
+
+Update the relevant domain guide, `templates/README.md` or `vendor/README.md`
+when their coverage changes. Run `bash tools/ci/run-all-checks.sh` before
+publishing.

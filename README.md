@@ -1,57 +1,69 @@
 # aitools
 
-Exhaustive **toolbox** of actual files for AI agents and developers: scripts,
-templates, harnesses, fixtures, runnable walkthroughs, vendored libraries, and
-assets — Windows 11 x64 multi-language software (12 languages, zero ARM64),
-Android Kotlin/C++, Godot 4, World of Warcraft addons, PortableApps.com,
-Python, HTML/userstyles.
-(The reference/info library lives in the separate DevTools repo — the two do
-not overlap; don't copy reference content here.)
+AI-ingestible toolbox of runnable developer resources: scripts, templates,
+harnesses, fixtures, tutorials, and vendored code. Covers Windows 11 x64,
+Godot 4 and Android Kotlin/C++, WoW addons, Web APIs, SQLite, CLI/TUI,
+PortableApps, asset processing, localization, testing, and release tooling.
 
-**Self-hosted:** everything is stored in this repo. Only large binaries that
-cannot be stored are fetched externally by the install scripts — see
-[docs/RESOURCES.md](docs/RESOURCES.md).
+This is a toolbox, not a reference article library. The separate DevTools
+library holds reference material. See [the resource policy](docs/RESOURCES.md).
 
-## For AI agents (read first)
+## Start here
 
-1. [AGENTS.md](AGENTS.md) — entry point and rules
-2. [docs/AGENT_GUIDE.md](docs/AGENT_GUIDE.md) — discovery & invocation rules
-3. [tools/manifest.json](tools/manifest.json) — machine-readable index of all 194 tools (path, kind, dry-run support)
-4. Run tools: `pwsh -NoProfile -File tools/<path>.ps1` or `bash tools/<path>.sh` — always `--help` / `-WhatIf` / `--dry-run` first, check exit codes (0/1/2)
+AI agents: read [AGENTS.md](AGENTS.md), then [the AI index](docs/AI-INDEX.md).
+Search [the generated AI catalog](docs/AI-CATALOG.json) for resource paths and
+[the tool manifest](tools/manifest.json) for runnable commands. Before running a
+tool, read its help. Dry-run mutations when supported. Exit codes: `0` success,
+`1` runtime failure, `2` usage error.
 
-## Map
+## Repository map
 
 | Path | Contents |
 | --- | --- |
-| `AGENTS.md` | AI entry point |
-| `tools/manifest.json` | generated index of all 194 tools (`python194 tools/utils/generate-manifest.py`) |
-| `tools/<category>/` | 20 categories, 194 scripts: `wow`, `windows`, `godot`, `android-ndk`, `portableapps`, `asset-pipeline`, `python`, `web`, `userstyles`, `kotlin`, `cpp`, `localization`, `save-game`, `publishing`, `profiling`, `testing`, `ci`, `utils` |
-| `templates/` | copy-into-project starters across WoW addons, 12 Windows 11 x64 languages, Godot 4, Android Kotlin/C++, PortableApps.com, CI, prompts (see `templates/README.md`) |
-| `harnesses/` | offline validators & test harnesses for `wow/`, `windows/`, `godot/`, `android/`, `portableapps/` |
-| `fixtures/` | machine-readable test fixtures (SavedVariables, CLEU, TOCs, Win11 manifests/MSI/WinGet, Godot input/saves, Android JNI/logcat, PAF 3.8) |
-| `tutorials/` | runnable walkthrough kits with `verify.sh` across `wow/`, `windows/`, `godot-android/`, `portableapps/` |
-| `vendor/` | third-party permissive open-source code hosted in-repo + licenses (`vendor/wow/`, `vendor/windows/`, `vendor/godot-addons/`, `vendor/stb/`, `vendor/imgui/`, `vendor/spdlog/`, `vendor/flatbuffers/`, `vendor/json/`, `vendor/cpm/`, `vendor/prompts/`) — see `vendor/README.md` |
-| `docs/` | 19 guides including `WOW-ADDONS.md`, `WINDOWS-DEV.md`, `PORTABLEAPPS.md`, `KOTLIN-CPP.md`, `ENGINES.md`, `AGENT_GUIDE.md` |
+| `AGENTS.md`, `llms.txt` | Agent rules and compact LLM entry point |
+| `docs/AI-INDEX.md`, `docs/AI-CATALOG.json` | Curated domain routing and generated resource inventory |
+| `tools/` | PowerShell, Bash, and Python tools; `tools/manifest.json` is authoritative |
+| `templates/` | Copyable project starters, workflows, configs, and app/game kits |
+| `harnesses/` | Offline validators and executable tests |
+| `fixtures/` | Positive/negative inputs and test data |
+| `tutorials/` | Runnable walkthroughs and verification scripts |
+| `vendor/` | Third-party code with adjacent licenses and original aitools libraries |
+| `docs/` | Domain guides, setup, safety, and troubleshooting |
 
-## Quick start (Windows 11 x64, human or agent)
+## Main domains
+
+- **Windows 11 x64:** 12 language kits; WinUI 3, Avalonia, Tauri v2, WPF;
+  MSIX, WiX v4, NSIS, Inno Setup; service, tray, and scheduled-task starters.
+- **Game development:** Godot 4 and Kotlin/C++ only. Includes Godot starters,
+  shaders, GDExtension, Android JNI, audio/physics, and WoW addon resources.
+- **Web:** static HTML, Vite/TypeScript/Tailwind, Express, FastAPI, and
+  linux/amd64 Docker/Compose starters.
+- **Core tooling:** SQLite, CLI/TUI, localization, save migration, profiling,
+  tests, userstyles, asset processing, and publishing.
+
+## Quick starts
 
 ```powershell
 pwsh -NoProfile -File .\tools\wow\new-wow-addon.ps1 -Name CombatPulse -Dir .\CombatPulse -Template modular
 pwsh -NoProfile -File .\tools\windows\new-win-project.ps1 -Lang rust -Dir .\MyWinApp
 pwsh -NoProfile -File .\tools\godot\new-godot-project.ps1 -Template starter-2d-game -Dir .\MyGame
-pwsh -NoProfile -File .\tools\portableapps\paf-scaffold.ps1 -Name MyAppPortable -Dir .\MyAppPortable
+pwsh -NoProfile -File .\tools\web\new-web-starter.ps1 -Template fastapi-python -Dir .\MyApi
 ```
 
-## Conventions
+## Validate and refresh indexes
 
-- Windows 11 x64 primary (`.ps1`), `.sh` twin with kebab-case flags; no ARM64 targets
-- `verb-noun` file names; one tool per file; idempotent; `-Force`/`--force` to redo
-- every tool: `--help` / `Get-Help`, dry-run (`-WhatIf` / `--dry-run`) before mutating
-- exit codes: `0` ok, `1` runtime failure, `2` usage error
-- no secrets in scripts/commits (`docs/SECURITY.md`); UTF-8 + LF
-- validate before pushing: `bash tools/ci/check-scripts.sh` + domain harnesses in `harnesses/`
-- regenerate `tools/manifest.json` via `python194 tools/utils/generate-manifest.py`
+Run the full local suite with `bash tools/ci/run-all-checks.sh`; Windows users can
+run `pwsh -NoProfile -File tools/ci/run-all-checks.ps1`. The repository CI is
+`.github/workflows/ci.yml`.
 
-## License
+After changing tools or resources, regenerate both indexes:
 
-MIT — see [LICENSE](LICENSE). Vendored code keeps its own permissive license next to it.
+```bash
+python3 tools/utils/generate-manifest.py
+python3 tools/utils/generate-ai-catalog.py
+```
+
+## Licensing
+
+Repository-authored code is MIT-licensed; see [LICENSE](LICENSE). Vendored
+packages retain their own license files next to the code.

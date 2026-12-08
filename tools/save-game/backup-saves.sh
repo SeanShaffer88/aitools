@@ -7,8 +7,7 @@ usage() {
   cat <<'EOF'
 Usage: backup-saves.sh --game-dir DIR [--out DIR] [--dry-run]
 
-Copies save files from a game's user-data dir (Godot: ~/.local/share/godot/app_user_data/<Game>;
-Unity/Standalone: %APPDATA%/../LocalLow/<Company>/<Game>) into a timestamped backup dir.
+Copies save files from a project's user-data directory into a timestamped backup directory.
 EOF
 }
 

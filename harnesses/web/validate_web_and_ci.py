@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate Web starter kits, GitHub Actions release workflows, zero ARM64, and zero Unreal/Unity directories."""
+"""Validate Web starters, release workflows, architecture policy, and excluded engines."""
 import ast
 import json
 import os
@@ -14,12 +14,20 @@ ARM64_RE = re.compile(r"\b(arm64|aarch64|win-arm64)\b", re.IGNORECASE)
 def main() -> int:
     failed = 0
 
-    # 1. Confirm Unreal & Unity dropped
+    # 1. Confirm unsupported engine resources and CI workflows are absent
     for forbidden in ("tools/unreal", "tools/unity", "templates/unreal", "templates/unity"):
         if os.path.exists(os.path.join(REPO_ROOT, forbidden)):
             print(f"FAIL: dropped directory still exists: {forbidden}", file=sys.stderr)
             failed += 1
-    print("OK   Unreal and Unity directories removed")
+    for forbidden in ("tools/ci/workflows/unreal-ci.yml", "tools/ci/workflows/unity-ci.yml"):
+        if os.path.exists(os.path.join(REPO_ROOT, forbidden)):
+            print(f"FAIL: unsupported engine workflow still exists: {forbidden}", file=sys.stderr)
+            failed += 1
+    scaffold = open(os.path.join(REPO_ROOT, "tools", "utils", "new-tool.ps1"), encoding="utf-8").read().lower()
+    if "'unreal'" in scaffold or "'unity'" in scaffold:
+        print("FAIL: tool scaffolder still offers unsupported engine categories", file=sys.stderr)
+        failed += 1
+    print("OK   unsupported Unreal/Unity resources and tool categories are absent")
 
     # 2. Validate Web starter kits
     web_dir = os.path.join(REPO_ROOT, "templates", "web")

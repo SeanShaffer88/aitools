@@ -1,0 +1,36 @@
+# aitools
+
+> AI-ingestible developer toolbox: runnable tools, starter templates, harnesses, fixtures, tutorials, and vendored code.
+
+## Agent entry points
+- [Agent rules](AGENTS.md)
+- [Repository overview](README.md)
+- [Curated AI index](docs/AI-INDEX.md)
+- [Machine-readable resource catalog](docs/AI-CATALOG.json)
+- [Tool manifest](tools/manifest.json)
+- [Tool usage and safety guide](docs/AGENT_GUIDE.md)
+- [Template index](templates/README.md)
+- [Vendored libraries and licenses](vendor/README.md)
+
+## Important constraints
+- Windows target: Windows 11 x64 only; no Windows ARM64.
+- Game development: Godot 4 and Kotlin/C++ only; no Unreal or Unity support.
+- Prefer files already in this repository. Vendored third-party code must retain its license.
+- Before running tools, read help, dry-run mutations, and check exit codes.
+- Do not put secrets in code, docs, logs, fixtures, or browser-delivered content.
+- The separate DevTools repository holds reference material; this repository holds runnable resources.
+
+## Find resources by task
+- Windows 11 desktop, GUI, installers, services: `docs/WINDOWS-DEV.md`, `templates/windows-*`, `tools/windows/`.
+- Godot 4 and Android Kotlin/C++ game development: `docs/ENGINES.md`, `docs/KOTLIN-CPP.md`, `templates/godot/`, `templates/android-kotlin-cpp/`.
+- WoW addons: `docs/WOW-ADDONS.md`, `templates/wow/`, `tools/wow/`.
+- Web APIs and containers: `docs/WEB-USERSTYLES.md`, `templates/web/`.
+- SQLite and game saves: `templates/database/`, `docs/SAVE-GAMES.md`.
+- CLI/TUI and PowerShell modules: `templates/cli-tui/`.
+- Testing, profiling, localization, publishing: `docs/TESTING.md`, `docs/PROFILING.md`, `docs/LOCALIZATION.md`, `docs/PUBLISHING.md`.
+- Everything runnable: `tools/manifest.json`.
+
+## Validation
+- Full local suite: `bash tools/ci/run-all-checks.sh`.
+- Windows PowerShell suite: `pwsh -NoProfile -File tools/ci/run-all-checks.ps1`.
+- CI workflow: `.github/workflows/ci.yml`.

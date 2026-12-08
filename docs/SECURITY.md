@@ -3,6 +3,9 @@
 This repo is meant to be cloned onto many machines and read by AI agents. Keep it
 safe to share publicly.
 
+Use `tools/utils/find-secrets.(ps1|sh)` as a local heuristic scan before sharing
+new fixtures or archives. It does not replace secret scanning or review.
+
 ## Never commit
 
 - Keystores (`.keystore`, `.jks`), release signing passwords, or `.pem` files
@@ -28,6 +31,9 @@ does not un-leak it.
 
 - Agents must read credentials from environment variables, never write them to
   files or echo them into logs.
+- Never add real credentials to `.env.example`; use conspicuous placeholders.
+- Preserve the Windows 11 x64-only target policy and do not commit proprietary,
+  copyrighted, or unlicensed assets.
 - Prefer `-WhatIf` / `--dry-run` before any command that touches credentials.
 - `tools/android-ndk/symbolize-ndk-crash.*` output goes to a local
   `crash.symbolized.txt` (git-ignored via `*.log`-style rules) — do not commit it

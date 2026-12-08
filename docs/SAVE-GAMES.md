@@ -1,52 +1,27 @@
-# Save-game tooling
+# Save files and persistence
 
-JSON save format with a version field is what `tools/save-game/` validates and
-migrates. (Godot can also use binary `.res` saves — keep those out of this
-JSON tooling.)
+This repository has two related but distinct tracks:
 
-Convention:
+- `tools/save-game/` supports project save backups and schema validation plus
+  a separate JSON v1-to-v2 migration/checksum example.
+- `templates/database/` contains SQLite WAL/migration starters for Python,
+  C++20, Rust, and Android Kotlin.
+- `fixtures/save/` contains test saves; `harnesses/save-game/` validates and
+  migrates the versioned JSON example.
 
-```json
-{
-  "save_version": 3,
-  "player": { "name": "...", "hp": 100 },
-  "progress": { "level": 1, "flags": [] }
-}
-```
-
-The schema file (`templates/save/save-schema.example.json`) lists required
-top-level keys, their default values, and the current `save_version`.
-
-## Validate a save (CI / pre-launch check)
-
-```powershell
-.\tools\save-game\validate-save.ps1 -SaveFile "C:\saves\slot1.json" -Schema "C:\src\mygame\save-schema.json" -Strict
-```
-
-Reports missing keys, wrong `save_version`, and unknown keys. `-Strict` exits 1
-on any issue.
-
-## Migrate an old save
-
-```powershell
-.\tools\save-game\migrate-save.ps1 -SaveFile "C:\saves\slot1.json" -Schema "C:\src\mygame\save-schema.json" -NewVersion 3
-```
-
-Bumps `save_version`, fills missing keys with schema defaults, writes
-`slot1.json.bak` first.
-
-## Back up saves
-
-```powershell
-.\tools\save-game\backup-saves.ps1 -GameDir "$env:APPDATA\..\LocalLow\MyStudio\MyGame" -OutDir "C:\backups\saves"
-```
+## Versioned JSON example
 
 ```bash
-bash tools/save-game/backup-saves.sh --game-dir ~/.local/share/godot/app_user_data/MyGame --out backups/saves
+bash tools/save-game/save-migrate.sh fixtures/save/save_v1.json --out /tmp/save-v2.json
+bash tools/save-game/save-validate.sh /tmp/save-v2.json
 ```
 
-## Rules
+The validator checks schema version, required payload fields, and SHA-256
+integrity. Keep compatibility tests for every save version the game still
+supports. Write saves atomically and back up before destructive migration.
 
-- Always write atomically: write temp file, then rename over the old save.
-- Never silently drop unknown keys on load — log them (forward compatibility).
-- Test loading a save from **every released save_version** you still support.
+## SQLite
+
+Use `tools/database/new-sqlite-kit.(ps1|sh)` to copy a language-specific
+starter, then inspect or back up an existing database with `sqlite-inspect` and
+`sqlite-backup`. Read each script's help before use.

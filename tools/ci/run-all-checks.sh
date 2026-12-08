@@ -22,6 +22,7 @@ echo "OK   all .sh files valid"
 
 echo "=== [2/10] Manifest validity ==="
 python3 -c "import json; m=json.load(open('tools/manifest.json')); assert len(m['tools'])>=100; print('OK   manifest.json:', len(m['tools']), 'tools')"
+python3 harnesses/catalog/validate_ai_catalog.py
 
 echo "=== [3/10] WoW addon harnesses & walkthroughs ==="
 python3 harnesses/wow/smoke_test.py

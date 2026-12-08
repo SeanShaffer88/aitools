@@ -1,62 +1,34 @@
-# Releasing checklist (Android / desktop)
+# Releasing a Godot or Android build
 
-Run through this before shipping a build. The repo tools cover most steps.
+This checklist covers a project's build release. The repo's own tags and GitHub
+releases are separate; see `docs/PUBLISHING.md` and `templates/ci/` for those.
 
-## 1. Version bump
+## 1. Version and assets
 
-```powershell
-.\tools\godot\bump-version.ps1 -ProjectDir "C:\src\mygame" -Preset "Android" -VersionName "1.2.0" -VersionCode 12
-```
+Update the project's version and changelog. Run relevant checks from
+`tools/asset-pipeline/` before export; use `-WhatIf` for in-place changes when
+available.
 
-```bash
-bash tools/godot/bump-version.sh --project . --preset Android --version-name 1.2.0 --version-code 12
-```
+## 2. Validate and export Godot
 
-Also update `package/unique_name` stability (never change it after first Play
-Store upload) and the changelog.
-
-## 2. Assets
-
-```powershell
-.\tools\asset-pipeline\check-assets.ps1 -Path "C:\src\mygame\assets" -MaxDimension 4096 -Strict
-.\tools\asset-pipeline\optimize-images.ps1 -Path "C:\src\mygame\assets" -InPlace
-.\tools\asset-pipeline\strip-image-metadata.ps1 -Path "C:\src\mygame\assets" -InPlace
-.\tools\asset-pipeline\normalize-audio.ps1 -Path "C:\src\mygame\assets\audio" -Format ogg
-```
-
-## 3. Validate + export
+Use the exact project-specific preset names and output paths:
 
 ```bash
-bash tools/godot/lint-gdscript.sh --project .
 bash tools/godot/validate-project.sh --project .
 bash tools/godot/export-all-presets.sh --project . --out build/exports
 ```
 
-## 4. Android-specific release steps
+## 3. Android signing and device checks
 
-- Fill `keystore/release*` in a **local, untracked** copy of the preset (or via
-  CI secrets) — see `docs/SECURITY.md`.
-- Build an AAB for Play Store (`gradle_build/export_format=1` in the preset) or
-  APK for sideloading.
-- Test on a real arm64 device:
-  ```powershell
-  .\tools\android-ndk\adb-helpers.ps1 -Action Install -Apk build\android\game.apk
-  .\tools\android-ndk\adb-helpers.ps1 -Action Logcat -Tag godot
-  ```
-- If it crashes natively: capture logcat, then
-  `tools/android-ndk/symbolize-ndk-crash.sh --log crash.log --so-dir <unstripped .so dir>`.
-- Strip release `.so`s before packaging if you built them yourself:
-  `tools/android-ndk/strip-so.sh --dir android/native/build-android`.
+Keep release keystores and passwords local/untracked or in CI secrets. Build an
+APK/AAB using the project's Android preset, then test on a real Android device.
+Android ABI names such as `arm64-v8a` do not imply Windows ARM64 support.
 
-## 5. CI parity
+## 4. CI and release bundle
 
-Run `tools/ci/run-ci-locally.sh` so the exact CI steps (validate → export →
-artifact) pass before pushing. The GitHub workflows in
-`tools/ci/workflows/` then produce the same artifacts on every push/PR.
+Run `bash tools/ci/run-all-checks.sh` for this repo. Use the target project's
+workflow to build its artifacts; release workflow templates are in `templates/ci/`.
+Verify ZIP checksum sidecars and scan archives with
+`tools/publishing/verify-release-bundle.sh --dir <dist-dir>`.
 
-## 6. Tag
-
-```bash
-git tag -a v1.2.0 -m "v1.2.0"
-git push origin v1.2.0
-```
+See `docs/SECURITY.md` before handling signing credentials.
