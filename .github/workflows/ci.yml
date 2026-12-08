@@ -1,0 +1,28 @@
+name: aitools CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run full cross-repo suite
+        run: bash tools/ci/run-all-checks.sh
+
+  validate-windows-x64:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run Windows 11 x64 PowerShell + harness checks
+        shell: pwsh
+        run: pwsh -NoProfile -File tools/ci/run-all-checks.ps1

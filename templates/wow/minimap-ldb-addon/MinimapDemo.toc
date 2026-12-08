@@ -1,0 +1,9 @@
+## Interface: 110100, 11505, 40401
+## Title: MinimapDemo
+## Notes: LibDataBroker / LibDBIcon-compatible minimap button with standalone fallback
+## Author: aitools
+## Version: 1.0.0
+## SavedVariables: MinimapDemoDB
+
+Core.lua
+MinimapButton.lua

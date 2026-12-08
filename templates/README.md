@@ -48,3 +48,4 @@ sections so they stay sequential.
 | `web/docker/` + `Dockerfile`s | Multi-stage `linux/amd64` Dockerfiles & Compose stack (Express, FastAPI, Postgres, Redis) |
 | `godot/shaders/` (9 shaders) | 2D & 3D Godot 4 shaders (outline, flash, dissolve, water, CRT, shockwave, cel-toon, hologram, foliage wind) |
 | `android-kotlin-cpp/game-audio-physics/` | C++20 2D rigid-body physics + stereo PCM audio mixer with Kotlin JNI bridge |
+| `wow/minimap-ldb-addon/`, `wow/ace3-style-modular-addon/` | WoW LibDBIcon minimap button (with standalone fallback) and Ace3-style modular addon with Settings panel |

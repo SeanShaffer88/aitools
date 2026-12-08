@@ -28,3 +28,8 @@ bash tools/wow/new-wow-addon.sh --name CombatPulse --dir ./CombatPulse --templat
 bash tools/wow/validate-toc.sh --path ./CombatPulse
 bash tools/wow/package-wow-addon.sh --dir ./CombatPulse --out ./dist --version 1.0.0
 ```
+
+## UI, Minimap (LibDBIcon) & Ace3-Style Modular Patterns
+
+- `templates/wow/minimap-ldb-addon/` — LibDataBroker + LibDBIcon minimap launcher with automatic standalone draggable fallback
+- `templates/wow/ace3-style-modular-addon/` — Ace3-style module lifecycle (`NewModule`, `OnInitialize`, `OnEnable`), profile DB defaults/reset, slash command, and Retail `Settings.RegisterCanvasLayoutCategory` options panel

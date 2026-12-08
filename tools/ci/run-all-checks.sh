@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+usage() { echo "Usage: run-all-checks.sh [--skip-cpp]"; }
+SKIP_CPP=0
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --skip-cpp) SKIP_CPP=1; shift ;;
+    --help|-h) usage; exit 0 ;;
+    *) echo "Unknown: $1" >&2; usage; exit 2 ;;
+  esac
+done
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+cd "$ROOT"
+
+echo "=== [1/7] Bash syntax check ==="
+while IFS= read -r f; do
+  bash -n "$f"
+done < <(find tools tutorials -name '*.sh' | sort)
+echo "OK   all .sh files valid"
+
+echo "=== [2/7] Manifest validity ==="
+python3 -c "import json; m=json.load(open('tools/manifest.json')); assert len(m['tools'])>=100; print('OK   manifest.json:', len(m['tools']), 'tools')"
+
+echo "=== [3/7] WoW addon harnesses & walkthroughs ==="
+python3 harnesses/wow/smoke_test.py
+for v in tutorials/wow/*/verify.sh; do bash "$v"; done
+
+echo "=== [4/7] Windows 11 x64 kits, GUI, installers & zero-ARM64 ==="
+python3 harnesses/windows/validate_win_kits.py
+python3 harnesses/windows/validate_win_gui.py
+python3 harnesses/windows/validate_win_installers.py
+for v in tutorials/windows/*/verify.sh; do bash "$v"; done
+
+echo "=== [5/7] Godot 4 & Android Kotlin/C++ ==="
+bash tutorials/godot-android/01-godot4-gdscript-and-shaders/verify.sh
+bash tutorials/godot-android/02-android-kotlin-jni-bridge/verify.sh
+if [[ $SKIP_CPP -eq 0 ]] && command -v g++ >/dev/null 2>&1; then
+  bash tutorials/godot-android/03-shaders-and-audio-physics/verify.sh
+else
+  python3 harnesses/godot/validate_godot_project.py templates/godot/shaders
+  python3 harnesses/android/validate_android_jni.py templates/android-kotlin-cpp/game-audio-physics
+fi
+
+echo "=== [6/7] PortableApps.com PAF 3.8 ==="
+python3 harnesses/portableapps/smoke_test.py
+for v in tutorials/portableapps/*/verify.sh; do bash "$v"; done
+
+echo "=== [7/7] Web starters, Docker/Compose & CI workflows ==="
+python3 harnesses/web/validate_web_and_ci.py
+for v in tutorials/web/*/verify.sh; do bash "$v"; done
+
+echo "=== ALL 7 CROSS-REPO SUITES PASSED ==="
