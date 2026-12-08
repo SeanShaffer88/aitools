@@ -1,0 +1,11 @@
+## Interface: 110100, 11505, 40401
+## Title: AceStyleDemo
+## Notes: Ace3-style modular WoW addon (lifecycle, profile DB, slash commands, Settings canvas)
+## Author: aitools
+## Version: 1.0.0
+## SavedVariables: AceStyleDemoDB
+
+Bootstrap.lua
+Database.lua
+Options.lua
+Modules\Tracker.lua

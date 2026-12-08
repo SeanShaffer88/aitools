@@ -358,6 +358,22 @@
       "size_bytes": 984
     },
     {
+      "path": "tools/ci/run-all-checks.ps1",
+      "category": "ci",
+      "kind": "powershell",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 2059
+    },
+    {
+      "path": "tools/ci/run-all-checks.sh",
+      "category": "ci",
+      "kind": "bash",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 2005
+    },
+    {
       "path": "tools/ci/run-ci-locally.sh",
       "category": "ci",
       "kind": "bash",
