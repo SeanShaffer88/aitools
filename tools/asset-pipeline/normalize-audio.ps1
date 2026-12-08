@@ -36,14 +36,14 @@ foreach ($f in $files) {
     $lra = 11
     if ($PSCmdlet.ShouldProcess($f.FullName, "normalize to $Loudness LUFS -> $outPath")) {
         if ($SinglePass) {
-            & ffmpeg -y -i $f.FullName -af "loudnorm=I=$Loudness:TP=$TruePeak:LRA=$lra" -ar 48000 $outPath
+            & ffmpeg -y -i $f.FullName -af "loudnorm=I=${Loudness}:TP=${TruePeak}:LRA=$lra" -ar 48000 $outPath
         } else {
-            $pass1 = & ffmpeg -i $f.FullName -af "loudnorm=I=$Loudness:TP=$TruePeak:LRA=$lra:print_format=json" -f null - 2>&1 | Out-String
+            $pass1 = & ffmpeg -i $f.FullName -af "loudnorm=I=${Loudness}:TP=${TruePeak}:LRA=${lra}:print_format=json" -f null - 2>&1 | Out-String
             $get = { param($key) if ($pass1 -match "`"$key`":\s*`(-?[\d.]+)") { [double]$Matches[1] } else { $null } }
             $mi = & $get 'input_i'; $mtp = & $get 'input_tp'; $mlra = & $get 'input_lra'
             $mth = & $get 'input_thresh'; $off = & $get 'target_offset'
             if ($null -eq $mi) { throw "Could not parse loudnorm measurement for $($f.FullName)" }
-            $af = "loudnorm=I=$Loudness:TP=$TruePeak:LRA=$lra:measured_I=$mi:measured_TP=$mtp:measured_LRA=$mlra:measured_thresh=$mth:offset=$off:linear=true:print_format=summary"
+            $af = "loudnorm=I=${Loudness}:TP=${TruePeak}:LRA=${lra}:measured_I=${mi}:measured_TP=${mtp}:measured_LRA=${mlra}:measured_thresh=${mth}:offset=${off}:linear=true:print_format=summary"
             & ffmpeg -y -i $f.FullName -af $af -ar 48000 $outPath
         }
         if ($LASTEXITCODE -ne 0) { throw "ffmpeg failed for $($f.FullName) (exit $LASTEXITCODE)" }
