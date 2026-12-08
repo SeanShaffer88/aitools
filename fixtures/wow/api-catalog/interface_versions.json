@@ -1,0 +1,38 @@
+{
+  "flavors": {
+    "retail": {
+      "suffix": "_Mainline.toc",
+      "interfaces": [
+        110007,
+        110100,
+        110200,
+        120000
+      ],
+      "folder": "_retail_"
+    },
+    "classic_era": {
+      "suffix": "_Vanilla.toc",
+      "interfaces": [
+        11505,
+        11506,
+        11507
+      ],
+      "folder": "_classic_era_"
+    },
+    "cataclysm_classic": {
+      "suffix": "_Cata.toc",
+      "interfaces": [
+        40401,
+        40402
+      ],
+      "folder": "_classic_"
+    },
+    "mop_classic": {
+      "suffix": "_Mists.toc",
+      "interfaces": [
+        50500
+      ],
+      "folder": "_classic_"
+    }
+  }
+}

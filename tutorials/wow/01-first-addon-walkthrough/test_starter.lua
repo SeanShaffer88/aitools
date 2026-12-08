@@ -1,0 +1,8 @@
+describe("StarterAddon", function()
+  it("handles PLAYER_LOGIN and slash command", function()
+    WoWMock.FireEvent("PLAYER_LOGIN")
+    assert_eq(StarterAddonNS.greetings, 1)
+    assert_truthy(WoWMock.SimulateSlash("/starter", "world"))
+    assert_eq(StarterAddonNS.greetings, 2)
+  end)
+end)

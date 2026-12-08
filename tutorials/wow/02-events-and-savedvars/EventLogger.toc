@@ -1,0 +1,8 @@
+## Interface: 110100
+## Title: EventLogger
+## Notes: Walkthrough 02 events and SavedVariables
+## Author: aitools
+## Version: 1.0.0
+## SavedVariables: EventLoggerDB
+
+EventLogger.lua

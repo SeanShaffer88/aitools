@@ -1,0 +1,10 @@
+describe("EventLogger", function()
+  it("migrates v1 SavedVariables and increments combat count", function()
+    EventLoggerDB = { schemaVersion = 1, count = 4 }
+    WoWMock.FireEvent("ADDON_LOADED", "EventLogger")
+    assert_eq(EventLoggerDB.schemaVersion, 2)
+    assert_eq(EventLoggerDB.combatCount, 4)
+    WoWMock.FireEvent("PLAYER_REGEN_DISABLED")
+    assert_eq(EventLoggerDB.combatCount, 5)
+  end)
+end)

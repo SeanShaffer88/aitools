@@ -1,0 +1,27 @@
+name: WoW Addon CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate TOC files
+        run: python3 harnesses/wow/toc_validator.py .
+      - name: Luacheck
+        uses: lunarmodules/luacheck@v1
+        continue-on-error: true
+
+  package:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package addon zip
+        run: bash tools/wow/package-wow-addon.sh --dir . --out dist --version "${GITHUB_REF_NAME#v}"

@@ -1,0 +1,6 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+  <!-- Copy vendored libs from vendor/wow/ into Libs/ and uncomment: -->
+  <!-- <Script file="Libs/LibStub/LibStub.lua"/> -->
+  <!-- <Script file="Libs/LibSerialize/LibSerialize.lua"/> -->
+  <!-- <Script file="Libs/LibDeflate/LibDeflate.lua"/> -->
+</Ui>

@@ -1,0 +1,7 @@
+## Interface: 110100, 40402, 11506
+## Title: Valid Multi-Flavor Fixture
+## Notes: Multi-interface TOC fixture
+## Author: aitools
+## Version: 1.0.0
+
+sample_core.lua

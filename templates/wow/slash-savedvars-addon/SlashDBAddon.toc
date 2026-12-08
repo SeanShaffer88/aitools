@@ -1,0 +1,10 @@
+## Interface: 110100
+## Title: SlashDBAddon
+## Notes: Versioned SavedVariables migration and slash command router template
+## Author: YourName
+## Version: 1.0.0
+## SavedVariables: SlashDBAddonDB
+
+Migrations.lua
+Slash.lua
+Core.lua

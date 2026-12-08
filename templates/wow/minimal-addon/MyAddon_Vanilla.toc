@@ -1,0 +1,8 @@
+## Interface: 11506
+## Title: MyAddon
+## Notes: Classic Era World of Warcraft addon template
+## Author: YourName
+## Version: @project-version@
+## SavedVariables: MyAddonDB
+
+Core.lua
