@@ -134,6 +134,22 @@
       "size_bytes": 1058
     },
     {
+      "path": "tools/android-ndk/new-android-jni-app.ps1",
+      "category": "android-ndk",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 799
+    },
+    {
+      "path": "tools/android-ndk/new-android-jni-app.sh",
+      "category": "android-ndk",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 813
+    },
+    {
       "path": "tools/android-ndk/sdkmanager-install.ps1",
       "category": "android-ndk",
       "kind": "powershell",
@@ -180,6 +196,22 @@
       "help": true,
       "dry_run": false,
       "size_bytes": 1204
+    },
+    {
+      "path": "tools/android-ndk/validate-jni-bridge.ps1",
+      "category": "android-ndk",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 421
+    },
+    {
+      "path": "tools/android-ndk/validate-jni-bridge.sh",
+      "category": "android-ndk",
+      "kind": "bash",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 471
     },
     {
       "path": "tools/asset-pipeline/batch-rename.ps1",
@@ -414,12 +446,44 @@
       "size_bytes": 1449
     },
     {
+      "path": "tools/godot/new-godot-project.ps1",
+      "category": "godot",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1002
+    },
+    {
+      "path": "tools/godot/new-godot-project.sh",
+      "category": "godot",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1036
+    },
+    {
       "path": "tools/godot/run-godot-ci-locally.sh",
       "category": "godot",
       "kind": "bash",
       "help": false,
       "dry_run": false,
       "size_bytes": 673
+    },
+    {
+      "path": "tools/godot/validate-gdextension.ps1",
+      "category": "godot",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 425
+    },
+    {
+      "path": "tools/godot/validate-gdextension.sh",
+      "category": "godot",
+      "kind": "bash",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 466
     },
     {
       "path": "tools/godot/validate-project.sh",

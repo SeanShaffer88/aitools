@@ -1,0 +1,22 @@
+{
+  "actions": {
+    "move_left": [
+      "KEY_A",
+      "KEY_LEFT",
+      "JOY_AXIS_LEFT_X:-1"
+    ],
+    "move_right": [
+      "KEY_D",
+      "KEY_RIGHT",
+      "JOY_AXIS_LEFT_X:1"
+    ],
+    "jump": [
+      "KEY_SPACE",
+      "JOY_BUTTON_A"
+    ],
+    "pause": [
+      "KEY_ESCAPE",
+      "JOY_BUTTON_START"
+    ]
+  }
+}

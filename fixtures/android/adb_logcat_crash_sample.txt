@@ -1,0 +1,5 @@
+12-07 10:12:34.102 18421 18455 F libc    : Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0 in tid 18455 (GLThread 42), pid 18421 (com.aitools.app)
+12-07 10:12:34.210 18499 18499 F DEBUG   : Build fingerprint: 'google/sdk_gphone64_x86_64/emu64x:15/AP3A/123456:userdebug/dev-keys'
+12-07 10:12:34.210 18499 18499 F DEBUG   : ABI: 'x86_64'
+12-07 10:12:34.211 18499 18499 F DEBUG   : backtrace:
+12-07 10:12:34.211 18499 18499 F DEBUG   :   #00 pc 000000000001a240  /data/app/com.aitools.app/lib/x86_64/libaitools_native.so (Java_com_aitools_app_NativeLib_addIntegers+16)

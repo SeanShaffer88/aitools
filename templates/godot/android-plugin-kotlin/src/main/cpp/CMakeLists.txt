@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.22.1)
+project(aitools_godot_native LANGUAGES CXX)
+add_library(aitools_godot_native SHARED native_bridge.cpp)
+find_library(log-lib log)
+target_link_libraries(aitools_godot_native ${log-lib})
