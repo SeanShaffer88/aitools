@@ -1,0 +1,6 @@
+## Interface: 110100
+## Title: Invalid Missing File Fixture
+## Author: aitools
+## Version: 1.0.0
+
+does_not_exist.lua

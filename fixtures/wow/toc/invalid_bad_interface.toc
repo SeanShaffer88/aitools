@@ -1,0 +1,6 @@
+## Interface: not-a-number
+## Title: Invalid Interface Fixture
+## Author: aitools
+## Version: 1.0.0
+
+sample_core.lua

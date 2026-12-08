@@ -1,0 +1,8 @@
+## Interface: 110100
+## Title: MyAddon
+## Notes: Retail World of Warcraft addon template
+## Author: YourName
+## Version: @project-version@
+## SavedVariables: MyAddonDB
+
+Core.lua

@@ -1,0 +1,8 @@
+## Interface: 110100
+## Title: Valid Retail Fixture
+## Notes: Positive TOC validation fixture
+## Author: aitools
+## Version: 1.0.0
+## SavedVariables: ValidFixtureDB
+
+sample_core.lua

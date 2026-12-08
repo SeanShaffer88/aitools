@@ -1,0 +1,5 @@
+package-as: ModularAddon
+ignore:
+  - .git
+  - tests
+  - "*.md"

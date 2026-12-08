@@ -1,0 +1,8 @@
+## Interface: 110100, 40402, 11506
+## Title: MyAddon
+## Notes: Minimal cross-flavor World of Warcraft addon template
+## Author: YourName
+## Version: @project-version@
+## SavedVariables: MyAddonDB
+
+Core.lua

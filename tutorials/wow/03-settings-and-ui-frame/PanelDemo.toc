@@ -1,0 +1,8 @@
+## Interface: 110100
+## Title: PanelDemo
+## Notes: Walkthrough 03 Settings API and UI frame
+## Author: aitools
+## Version: 1.0.0
+
+PanelDemo.xml
+PanelDemo.lua

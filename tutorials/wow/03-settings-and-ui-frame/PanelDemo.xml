@@ -1,0 +1,6 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+  <Frame name="PanelDemoFrame" parent="UIParent" hidden="true">
+    <Size x="240" y="120"/>
+    <Anchors><Anchor point="CENTER"/></Anchors>
+  </Frame>
+</Ui>

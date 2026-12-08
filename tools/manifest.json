@@ -780,6 +780,102 @@
       "help": false,
       "dry_run": false,
       "size_bytes": 417
+    },
+    {
+      "path": "tools/wow/deploy-wow-addon.ps1",
+      "category": "wow",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1318
+    },
+    {
+      "path": "tools/wow/deploy-wow-addon.sh",
+      "category": "wow",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1270
+    },
+    {
+      "path": "tools/wow/lint-wow-lua.ps1",
+      "category": "wow",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 619
+    },
+    {
+      "path": "tools/wow/lint-wow-lua.sh",
+      "category": "wow",
+      "kind": "bash",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 776
+    },
+    {
+      "path": "tools/wow/new-wow-addon.ps1",
+      "category": "wow",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1826
+    },
+    {
+      "path": "tools/wow/new-wow-addon.sh",
+      "category": "wow",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1874
+    },
+    {
+      "path": "tools/wow/package-wow-addon.ps1",
+      "category": "wow",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1879
+    },
+    {
+      "path": "tools/wow/package-wow-addon.sh",
+      "category": "wow",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 2070
+    },
+    {
+      "path": "tools/wow/run-wow-tests.ps1",
+      "category": "wow",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 967
+    },
+    {
+      "path": "tools/wow/run-wow-tests.sh",
+      "category": "wow",
+      "kind": "bash",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 1163
+    },
+    {
+      "path": "tools/wow/validate-toc.ps1",
+      "category": "wow",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 740
+    },
+    {
+      "path": "tools/wow/validate-toc.sh",
+      "category": "wow",
+      "kind": "bash",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 849
     }
   ]
 }

@@ -1,0 +1,12 @@
+## Interface: 110100
+## Title: ModularAddon
+## Notes: Modular WoW addon template with locales, options, and module registry
+## Author: YourName
+## Version: 1.0.0
+## SavedVariables: ModularAddonDB
+
+embeds.xml
+Locales/enUS.lua
+Core.lua
+Modules/Tracker.lua
+Options.lua

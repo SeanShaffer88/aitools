@@ -1,0 +1,9 @@
+package-as: MyAddon
+
+ignore:
+  - .git
+  - .github
+  - .luacheckrc
+  - .luarc.json
+  - tests
+  - "*.md"
