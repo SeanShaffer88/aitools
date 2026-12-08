@@ -1,30 +1,24 @@
-# Kotlin / C++ development
+# Kotlin and C++ development
 
-## Kotlin (JVM + Android)
+## Kotlin and Android
 
-| Task | Tool |
-| --- | --- |
-| Scaffold a Gradle Kotlin project (kts DSL) | `tools/kotlin/new-kotlin-project.sh` |
-| Compile a single file / run a script with kotlinc | `tools/kotlin/kotlinc-run.sh` |
-| Gradle build (assembleRelease / test) for Android or JVM | `tools/kotlin/gradle-build.sh` |
+- `tools/kotlin/`: Gradle/kotlinc helpers, Kotlin lint, and JSON-to-data-class generation.
+- `templates/kotlin/`: Gradle starter plus original game utilities in `game-utils/`.
+- `templates/android-kotlin-cpp/`: standalone Android Kotlin + C++ JNI app and game audio/physics kit.
+- `tools/android-ndk/`: SDK/NDK installation, CMake Android builds, JNI inspection, and device helpers.
+- `harnesses/android/validate_android_jni.py`: checks Kotlin external declarations against native JNI exports.
 
-Android Kotlin builds reuse the same SDK/NDK setup as Godot:
-`tools/android-ndk/sdkmanager-install.*`, `install-android-ndk.*`.
-Templates: `templates/kotlin/build.gradle.kts`, `settings.gradle.kts`.
+## C++
 
-## C++ (host + Android via NDK)
+- `tools/cpp/`: host CMake configure/build, CTest, formatting, header checks, and CMake generation.
+- `templates/cpp/`: host CMake starter wired to local vendored dependencies.
+- `vendor/aitools-orig/cpp/`: original MIT C++20 SPSC ring, WAV writer/sine generator, Vec2/Vec3 math, and INI parser.
+- `vendor/windows/`: permissively licensed C/C++ utility libraries; see `vendor/README.md`.
 
-| Task | Tool |
-| --- | --- |
-| Configure a host CMake build using vendored CPM | `tools/cpp/cmake-configure-host.(ps1\|sh)` |
-| Build a host CMake project | `tools/cpp/cmake-build-host.(ps1\|sh)` |
-| Run CTest tests | `tools/cpp/run-ctest.sh` |
-| Format check with clang-format (if installed) | `tools/cpp/clang-format-check.sh` |
-| Android cross-build | `tools/android-ndk/configure-cmake-android.*` |
+## Game audio and physics
 
-Vendored libraries (see `vendor/README.md`) ready to drop into any CMake/C++
-project: **stb** (images/fonts/audio), **imgui** (debug UIs/tools), **spdlog**
-(header-only logging, bundles fmt), **nlohmann/json** (JSON), **flatbuffers**
-(fast serialization — pair with `vendor/cpm/CPM.cmake` for anything else).
+`templates/android-kotlin-cpp/game-audio-physics/` has a C++20 2D AABB physics
+world, stereo PCM tone mixer, CMake build, and Kotlin JNI bridge. Its runnable
+C++ test is `tutorials/godot-android/03-shaders-and-audio-physics/verify.sh`.
 
-Example host CMake using vendored code: `templates/cpp/CMakeLists.host.txt`.
+Run `bash tools/ci/run-all-checks.sh` for current cross-repo checks.

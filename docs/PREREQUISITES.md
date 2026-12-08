@@ -1,6 +1,7 @@
 # Prerequisites
 
-What to install on a dev machine before using the tools in this repo.
+What to install on a Windows 11 x64 dev machine before using the tools in this
+repo. Some Bash workflows also run on Linux/WSL; check the individual tool.
 
 **Self-hosting note:** everything this repo needs that can be stored in git is
 already in the repo (`tools/`, `templates/`, `vendor/`). The only external items
@@ -15,7 +16,7 @@ Administrator); it winget-installs most of the rows below automatically.
 
 | Tool | Why | Windows (winget id) | macOS / Linux |
 | --- | --- | --- | --- |
-| Windows 10/11 + App Installer | `winget` package manager | built in | n/a |
+| Windows 11 x64 + App Installer | `winget` package manager | built in | n/a |
 | PowerShell 7 (`pwsh`) | runs every `.ps1` tool | `Microsoft.PowerShell` | `brew install powershell` / distro package |
 | Git | version control, CI | `Git.Git` | `brew install git` / `apt install git` |
 | Python 3.12 | helper scripts, tooling | `Python.Python.3.12` | `brew install python@3.12` / `apt install python3` |
@@ -58,6 +59,9 @@ Administrator); it winget-installs most of the rows below automatically.
   Godot headless binary — `tools/ci/run-ci-locally.sh` ties it together.
 
 ## Verify your setup
+
+The root `docs/AI-CATALOG.json` lists which starter kits, harnesses, fixtures,
+and walkthroughs use each prerequisite. Windows ARM64 is not supported.
 
 ```powershell
 winget --version

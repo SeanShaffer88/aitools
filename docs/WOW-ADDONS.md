@@ -1,35 +1,24 @@
-# World of Warcraft Addon Development
+# World of Warcraft addon development
 
-Self-hosted scripts, templates, offline test harnesses, fixtures, runnable
-walkthroughs, and permissive vendored libraries for World of Warcraft addon
-development (Retail, Classic Era, Cataclysm Classic, MoP Classic) on Windows 11 x64.
+Self-hosted addon scripts, templates, harnesses, fixtures, tutorials, and
+licensed libraries. The templates target current Retail and listed Classic
+interface versions; inspect each TOC before adapting.
 
-## Tools (`tools/wow/`)
-
-- `new-wow-addon.(ps1|sh)` — scaffold an addon (`minimal`, `modular`, `frame-ui`, `slash-savedvars`)
-- `validate-toc.(ps1|sh)` — validate `.toc` metadata, file references, and deprecated APIs
-- `lint-wow-lua.(ps1|sh)` — lint with `luacheck` or Python fallback
-- `run-wow-tests.(ps1|sh)` — execute offline unit tests via `harnesses/wow/test_runner.lua`
-- `deploy-wow-addon.(ps1|sh)` — copy or junction/symlink into `_retail_`/`_classic_`/`_classic_era_`/`_ptr_`
-- `package-wow-addon.(ps1|sh)` — build release `.zip` + `.sha256` with `@project-version@` substitution
-
-## Templates, Harnesses, Fixtures, Walkthroughs, Vendor
-
-- `templates/wow/` — `minimal-addon`, `modular-addon`, `frame-ui-addon`, `slash-savedvars-addon`, `ci/wow-addon-ci.yml`
-- `harnesses/wow/` — `wow_api_mock.lua`, `test_runner.lua`, `toc_validator.py`, `smoke_test.py`
-- `fixtures/wow/` — SavedVariables v1/v2, CLEU JSON events, positive/negative `.toc` fixtures, interface version catalog, Luacheck globals
-- `tutorials/wow/` — runnable walkthroughs (`01-first-addon-walkthrough`, `02-events-and-savedvars`, `03-settings-and-ui-frame`)
-- `vendor/wow/` — permissive open-source libraries with licenses (`LibStub`, `LibSerialize`, `LibDeflate`, `UTF8`, `LibSHA1`, `LibPubSub-1.0`)
-
-## Quick workflow
+- **Tools:** `tools/wow/` — scaffold, validate TOC, lint Lua, run tests, deploy,
+  and package ZIP releases.
+- **Templates:** `templates/wow/` — minimal, modular, frame UI, SavedVariables,
+  LibDataBroker/LibDBIcon minimap button (standalone fallback), and Ace3-style
+  modular/options patterns.
+- **Harnesses:** `harnesses/wow/` — API mock, test runner, TOC validator, smoke tests.
+- **Fixtures:** `fixtures/wow/` — TOCs, interface catalog, combat-log events,
+  and SavedVariables examples.
+- **Walkthroughs:** `tutorials/wow/` — first addon, events/SavedVariables,
+  settings/frame UI, minimap/modular options.
+- **Libraries:** `vendor/wow/` — package licenses are beside code.
 
 ```bash
-bash tools/wow/new-wow-addon.sh --name CombatPulse --dir ./CombatPulse --template modular
-bash tools/wow/validate-toc.sh --path ./CombatPulse
-bash tools/wow/package-wow-addon.sh --dir ./CombatPulse --out ./dist --version 1.0.0
+bash tools/wow/new-wow-addon.sh --help
+python3 harnesses/wow/smoke_test.py
 ```
 
-## UI, Minimap (LibDBIcon) & Ace3-Style Modular Patterns
-
-- `templates/wow/minimap-ldb-addon/` — LibDataBroker + LibDBIcon minimap launcher with automatic standalone draggable fallback
-- `templates/wow/ace3-style-modular-addon/` — Ace3-style module lifecycle (`NewModule`, `OnInitialize`, `OnEnable`), profile DB defaults/reset, slash command, and Retail `Settings.RegisterCanvasLayoutCategory` options panel
+For exact flags, inspect `tools/manifest.json` and run the tool's help.

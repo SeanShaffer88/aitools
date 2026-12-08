@@ -2,9 +2,9 @@
 
 ## Workflow
 
-1. Branch from `main`: `vibe/<short-slug>-8fae46`.
+1. Branch from `main` using a short task-focused name.
 2. Make focused changes; one logical unit per commit.
-3. Push and open a **draft PR**; fill in Summary + Verification sections.
+3. Push and open a PR; fill in Summary + Verification sections.
 4. Keep the PR updated as review feedback arrives; merge when green.
 
 ## Script conventions (required)
@@ -18,12 +18,14 @@
 - Exit codes: `0` ok, `1` runtime failure, `2` usage error.
 - Idempotent; no secrets; UTF-8 + LF; no inline code comments (use parameter
   help / usage text instead).
-- Validate before pushing: `bash tools/ci/check-scripts.sh` (runs `bash -n`,
-  `shellcheck` when available, and a PowerShell parse check when `pwsh` exists).
+- Validate before pushing: `bash tools/ci/run-all-checks.sh`; use the PowerShell
+  equivalent on Windows. `tools/ci/check-scripts.sh` is available for script-only checks.
 
 ## Docs & templates
 
-- Update the `README.md` script index whenever a tool is added or renamed.
+- Update the relevant domain guide and template/vendor index when coverage changes.
+- Regenerate `tools/manifest.json` and `docs/AI-CATALOG.json` whenever tools or resources change.
+- Use `docs/AI-INDEX.md` as the repository-wide agent routing map.
 - Templates are snippets to copy into a game project — keep them generic, never
   reference a specific machine path (except the well-known `~/.android` debug
   keystore).
@@ -44,3 +46,6 @@
 Scripts an AI agent would plausibly run on a dev machine: installs, asset
 processing, NDK/CMake builds, Godot export/validation, CI helpers. Do not commit
 game content, binaries, keystores, or logs.
+
+Windows support targets Windows 11 x64 only. Game-development resources are
+Godot 4 and Kotlin/C++ only; do not add Unreal or Unity content.

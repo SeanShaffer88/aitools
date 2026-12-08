@@ -1,7 +1,8 @@
-# vendor/ — third-party code hosted inside this repo
+# vendor/ — locally hosted libraries and code
 
-Everything here is **stored in this repository** (not linked), so agents and
-builds can use it offline. Licenses ship next to the code.
+Everything here is **stored in this repository** so agents and builds can use
+it offline. Third-party licenses ship next to each package; original aitools
+code is under `vendor/aitools-orig/` and uses the repository MIT license.
 
 | Path | What | License |
 | --- | --- | --- |

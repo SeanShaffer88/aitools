@@ -1,33 +1,19 @@
-# Web & userstyles (HTML/CSS)
+# Web and userstyles
 
-Tools for plain HTML/CSS work and for **browser userstyles** (Stylus /
-userstyles.world style CSS injected into sites).
+## Web starters and APIs
 
-## HTML tools
+`templates/web/` includes static HTML/CSS/JS, Vite + TypeScript + Tailwind,
+Express + TypeScript API, and FastAPI starters. Scaffold with
+`tools/web/new-web-starter.(ps1|sh)`. Express and FastAPI have Dockerfiles;
+`templates/web/docker/docker-compose.yml` includes both APIs, Postgres, and
+Redis on `linux/amd64`. Copy the stack with `tools/web/new-docker-compose.*`.
 
-| Task | Tool |
-| --- | --- |
-| Parse-check HTML (stdlib parser, no deps) | `tools/web/html-lint.sh` |
-| Serve a directory locally for preview | `tools/web/serve-dir.sh` |
-| Minify a single HTML file (strip comments/blank lines) | `tools/web/minify-html.py` |
+Run `tools/web/html-lint.sh`, `serve-dir.sh`, or `minify-html.py` for the small
+static-web utilities. API images run as non-root and expose health checks.
 
-## Userstyles
+## Stylus UserCSS
 
-A userstyle is a CSS file with a metadata block, installed via the Stylus
-browser extension (external-only browser extension — see `docs/RESOURCES.md`).
-
-| Task | Tool |
-| --- | --- |
-| Scaffold a userstyle (meta block + CSS) | `tools/userstyles/new-userstyle.sh` |
-| Sanity-check CSS (balanced braces, meta block present) | `tools/userstyles/validate-userstyle.sh` |
-| Pack a userstyle folder for sharing/import | `tools/userstyles/pack-userstyle.sh` |
-
-Convention: one userstyle per directory under your styles folder:
-
-```
-styles/mysite.user.css        ← single-file style (meta block required)
-styles/mysite/                ← or a folder packed by pack-userstyle.sh
-```
-
-`templates/userstyle/style.user.css` is the scaffold. Keep userstyles free of
-remote `@import` URLs (self-hosting rule) — vendor any needed CSS locally.
+`templates/userstyle/` contains dark-minimal and compact-dashboard examples.
+`tools/userstyles/userstyle-validate.(ps1|sh)` checks metadata and brace
+balance; older `validate-userstyle.sh` remains available. See the manifest for
+current flags and `docs/SECURITY.md` before adding external resources.

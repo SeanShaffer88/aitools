@@ -1,61 +1,36 @@
-# End-to-end workflows
+# Workflow recipes
 
-Copy-paste recipes that chain the tools in this repo. Paths assume a game at
-`C:\src\mygame` (Windows) or `./` (Linux/macOS).
+Use `docs/AI-INDEX.md` to route other tasks. Read each tool's help before use;
+dry-run writes and check exit codes.
 
-## A. Bootstrap a fresh machine
+## Bootstrap
 
-```powershell
-Set-ExecutionPolicy -Scope Process Bypass
-.\tools\download-common-tools.ps1                       # Administrator
-.\tools\android-ndk\install-android-ndk.ps1 -SetEnvVar  # NDK r27c + ANDROID_NDK_ROOT
-.\tools\android-ndk\sdkmanager-install.ps1              # platform-tools, platforms;android-35, build-tools, cmake
-.\tools\android-ndk\create-debug-keystore.ps1           # ~/.android/debug.keystore
-# new terminal, then verify with the commands in docs/PREREQUISITES.md
-```
+Windows setup scripts: `tools/download-common-tools.ps1` and `tools/android-ndk/`;
+read `docs/PREREQUISITES.md` before installing SDKs.
 
-```bash
-bash tools/download-common-tools.sh
-bash tools/android-ndk/install-android-ndk.sh --revision r27c --set-env
-bash tools/android-ndk/sdkmanager-install.sh
-bash tools/android-ndk/create-debug-keystore.sh
-```
+## Godot + Android
 
-## B. Start a new Godot game with Android support
+Start from `templates/godot/starter-2d-game/` or `starter-3d-mobile/`.
+Use a project-local Android export preset, then validate/export with tools in
+`tools/godot/`. Native plugin examples are in
+`templates/godot/android-plugin-kotlin/` and `templates/android-kotlin-cpp/`.
+Android ABI targets such as `arm64-v8a` are not Windows targets.
 
-1. Create the project with the Godot 4 editor.
-2. Copy the preset: `templates/godot/export-preset-android.cfg` → append to
-   `export_presets.cfg`, renumber presets.
-3. Set `package/unique_name` (e.g. `com.yourstudio.yourgame`) — it is permanent.
-4. Validate + first export:
-   ```bash
-   bash tools/godot/validate-project.sh --project .
-   bash tools/godot/export-android.sh --project . --preset Android --output build/android/game.apk
-   ```
+## Asset preparation
 
-## C. Prepare art/audio for shipping
+`tools/asset-pipeline/` contains batch image processing, spritesheets, audio
+normalization, video conversion, metadata stripping, and asset checks. Read the
+selected tool's help before any in-place operation.
 
-```powershell
-.\tools\asset-pipeline\batch-resize-images.ps1 -Path assets\raw -Width 2048 -KeepAspect -OutDir assets\textures
-.\tools\asset-pipeline\make-spritesheet.ps1 -Path assets\anim\walk -Columns 8 -TileSize 64 -Output assets\sheets\walk.png -Label
-.\tools\asset-pipeline\trim-borders.ps1 -Path assets\sheets -InPlace
-.\tools\asset-pipeline\optimize-images.ps1 -Path assets -InPlace
-.\tools\asset-pipeline\strip-image-metadata.ps1 -Path assets -InPlace
-.\tools\asset-pipeline\normalize-audio.ps1 -Path assets\audio -Format ogg
-.\tools\asset-pipeline\convert-video.ps1 -Path assets\video -Format mp4
-.\tools\asset-pipeline\check-assets.ps1 -Path assets -MaxDimension 4096 -Strict
-```
+## Web API stack
 
-## D. Add a native Android plugin (C/C++)
+Copy `templates/web/express-ts-api/` or `fastapi-python/`; use its Dockerfile,
+or copy `templates/web/docker/` for the Compose stack. The stack targets
+`linux/amd64`; use a local `.env` based on `.env.example` and never commit real
+credentials.
 
-1. `tools/android-ndk/configure-cmake-android.ps1 -ProjectDir android\native -Abi arm64-v8a`
-2. `tools/android-ndk/build-cmake-android.ps1 -BuildDir android\native\build-android`
-3. `tools/android-ndk/strip-so.ps1 -Dir android\native\build-android` (release only)
-4. `tools/android-ndk/inspect-so.ps1 -Dir android\native\build-android` — confirm `Java_*` exports
-5. Drop the `.so` under `android/plugins/<Name>/` per `templates/android/native-plugin-notes.md`
-6. Export and test on device via `adb-helpers.ps1 -Action Install/Logcat`
+## Repository validation
 
-## E. Cut a release
-
-Follow `docs/RELEASING.md` end to end; CI runs the same steps via
-`tools/ci/workflows/godot-android-ci.yml`.
+Run `bash tools/ci/run-all-checks.sh`; Windows PowerShell equivalent is
+`pwsh -NoProfile -File tools/ci/run-all-checks.ps1`. GitHub Actions CI is in
+`.github/workflows/ci.yml`. Release workflow templates are in `templates/ci/`.

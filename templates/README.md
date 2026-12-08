@@ -1,7 +1,8 @@
 # Templates
 
-Copy these into a game project; do not edit them in place. Paths use `~` for
-the user home directory where relevant.
+Copy these into the target project; do not edit them in place. Paths use `~`
+for the user home directory where relevant. The generated `docs/AI-CATALOG.json`
+lists every resource path under `templates/`.
 
 | Template | Use it for |
 | --- | --- |

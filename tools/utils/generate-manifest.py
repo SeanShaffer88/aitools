@@ -54,6 +54,9 @@ def main() -> int:
         },
         "entry_points": {
             "readme": "README.md",
+            "llms_txt": "llms.txt",
+            "ai_index": "docs/AI-INDEX.md",
+            "ai_catalog": "docs/AI-CATALOG.json",
             "agent_guide": "docs/AGENT_GUIDE.md",
             "agents_md": "AGENTS.md",
             "prerequisites": "docs/PREREQUISITES.md",
