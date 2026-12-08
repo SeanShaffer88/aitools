@@ -14,26 +14,26 @@ done
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$ROOT"
 
-echo "=== [1/9] Bash syntax check ==="
+echo "=== [1/10] Bash syntax check ==="
 while IFS= read -r f; do
   bash -n "$f"
 done < <(find tools tutorials -name '*.sh' | sort)
 echo "OK   all .sh files valid"
 
-echo "=== [2/9] Manifest validity ==="
+echo "=== [2/10] Manifest validity ==="
 python3 -c "import json; m=json.load(open('tools/manifest.json')); assert len(m['tools'])>=100; print('OK   manifest.json:', len(m['tools']), 'tools')"
 
-echo "=== [3/9] WoW addon harnesses & walkthroughs ==="
+echo "=== [3/10] WoW addon harnesses & walkthroughs ==="
 python3 harnesses/wow/smoke_test.py
 for v in tutorials/wow/*/verify.sh; do bash "$v"; done
 
-echo "=== [4/9] Windows 11 x64 kits, GUI, installers & zero-ARM64 ==="
+echo "=== [4/10] Windows 11 x64 kits, GUI, installers & zero-ARM64 ==="
 python3 harnesses/windows/validate_win_kits.py
 python3 harnesses/windows/validate_win_gui.py
 python3 harnesses/windows/validate_win_installers.py
 for v in tutorials/windows/*/verify.sh; do bash "$v"; done
 
-echo "=== [5/9] Godot 4 & Android Kotlin/C++ ==="
+echo "=== [5/10] Godot 4 & Android Kotlin/C++ ==="
 bash tutorials/godot-android/01-godot4-gdscript-and-shaders/verify.sh
 bash tutorials/godot-android/02-android-kotlin-jni-bridge/verify.sh
 if [[ $SKIP_CPP -eq 0 ]] && command -v g++ >/dev/null 2>&1; then
@@ -43,20 +43,23 @@ else
   python3 harnesses/android/validate_android_jni.py templates/android-kotlin-cpp/game-audio-physics
 fi
 
-echo "=== [6/9] PortableApps.com PAF 3.8 ==="
+echo "=== [6/10] PortableApps.com PAF 3.8 ==="
 python3 harnesses/portableapps/smoke_test.py
 for v in tutorials/portableapps/*/verify.sh; do bash "$v"; done
 
-echo "=== [7/9] Web starters, Docker/Compose & CI workflows ==="
+echo "=== [7/10] Web starters, Docker/Compose & CI workflows ==="
 python3 harnesses/web/validate_web_and_ci.py
 for v in tutorials/web/*/verify.sh; do bash "$v"; done
 
-echo "=== [8/9] Embedded SQLite & Windows 11 x64 services ==="
+echo "=== [8/10] Embedded SQLite & Windows 11 x64 services ==="
 python3 harnesses/database/validate_db_and_services.py
 for v in tutorials/database/*/verify.sh; do bash "$v"; done
 
-echo "=== [9/9] CLI, TUI & PowerShell module kits ==="
+echo "=== [9/10] CLI, TUI & PowerShell module kits ==="
 python3 harnesses/cli-tui/validate_cli_tui.py
 for v in tutorials/cli-tui/*/verify.sh; do bash "$v"; done
 
-echo "=== ALL 9 CROSS-REPO SUITES PASSED ==="
+echo "=== [10/10] Profiling, testing, localization, save-game, userstyles & publishing ==="
+for v in tutorials/core-utilities/*/verify.sh; do bash "$v"; done
+
+echo "=== ALL 10 CROSS-REPO SUITES PASSED ==="

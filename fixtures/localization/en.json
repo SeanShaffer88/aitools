@@ -1,0 +1,6 @@
+{
+  "app.title": "Aitools Studio",
+  "menu.play": "Play",
+  "hud.score": "Score: {points}",
+  "msg.saved": "Saved slot {slot} for %s"
+}

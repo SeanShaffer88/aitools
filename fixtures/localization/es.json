@@ -1,0 +1,6 @@
+{
+  "app.title": "Aitools Studio",
+  "menu.play": "Jugar",
+  "hud.score": "Puntos: {points}",
+  "msg.saved": "Ranura {slot} guardada para %s"
+}

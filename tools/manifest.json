@@ -27,7 +27,7 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 2588
+      "size_bytes": 2590
     },
     {
       "path": "tools/android-ndk/adb-helpers.sh",
@@ -267,7 +267,7 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 2655
+      "size_bytes": 2657
     },
     {
       "path": "tools/asset-pipeline/convert-video.sh",
@@ -299,7 +299,7 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 2780
+      "size_bytes": 2806
     },
     {
       "path": "tools/asset-pipeline/normalize-audio.sh",
@@ -363,7 +363,7 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 2296
+      "size_bytes": 2765
     },
     {
       "path": "tools/ci/run-all-checks.sh",
@@ -371,7 +371,7 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 2345
+      "size_bytes": 2514
     },
     {
       "path": "tools/ci/run-ci-locally.sh",
@@ -630,6 +630,38 @@
       "size_bytes": 1180
     },
     {
+      "path": "tools/localization/l10n-extract.ps1",
+      "category": "localization",
+      "kind": "powershell",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 717
+    },
+    {
+      "path": "tools/localization/l10n-extract.sh",
+      "category": "localization",
+      "kind": "bash",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 1107
+    },
+    {
+      "path": "tools/localization/l10n-validate.ps1",
+      "category": "localization",
+      "kind": "powershell",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 430
+    },
+    {
+      "path": "tools/localization/l10n-validate.sh",
+      "category": "localization",
+      "kind": "bash",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 313
+    },
+    {
       "path": "tools/portableapps/paf-launcher-init.ps1",
       "category": "portableapps",
       "kind": "powershell",
@@ -694,12 +726,60 @@
       "size_bytes": 557
     },
     {
+      "path": "tools/profiling/bench-cmd.ps1",
+      "category": "profiling",
+      "kind": "powershell",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 659
+    },
+    {
+      "path": "tools/profiling/bench-cmd.sh",
+      "category": "profiling",
+      "kind": "bash",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 342
+    },
+    {
+      "path": "tools/profiling/mem-profile.ps1",
+      "category": "profiling",
+      "kind": "powershell",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 711
+    },
+    {
+      "path": "tools/profiling/mem-profile.sh",
+      "category": "profiling",
+      "kind": "bash",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 550
+    },
+    {
       "path": "tools/profiling/profile-godot.sh",
       "category": "profiling",
       "kind": "bash",
       "help": true,
       "dry_run": true,
       "size_bytes": 1195
+    },
+    {
+      "path": "tools/publishing/gen-changelog.ps1",
+      "category": "publishing",
+      "kind": "powershell",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 290
+    },
+    {
+      "path": "tools/publishing/gen-changelog.sh",
+      "category": "publishing",
+      "kind": "bash",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 504
     },
     {
       "path": "tools/publishing/itch-upload.sh",
@@ -716,6 +796,22 @@
       "help": true,
       "dry_run": true,
       "size_bytes": 1851
+    },
+    {
+      "path": "tools/publishing/verify-release-bundle.ps1",
+      "category": "publishing",
+      "kind": "powershell",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 629
+    },
+    {
+      "path": "tools/publishing/verify-release-bundle.sh",
+      "category": "publishing",
+      "kind": "bash",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 1368
     },
     {
       "path": "tools/python/freeze-requirements.sh",
@@ -782,12 +878,76 @@
       "size_bytes": 1547
     },
     {
+      "path": "tools/save-game/save-migrate.ps1",
+      "category": "save-game",
+      "kind": "powershell",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 424
+    },
+    {
+      "path": "tools/save-game/save-migrate.sh",
+      "category": "save-game",
+      "kind": "bash",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 320
+    },
+    {
+      "path": "tools/save-game/save-validate.ps1",
+      "category": "save-game",
+      "kind": "powershell",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 362
+    },
+    {
+      "path": "tools/save-game/save-validate.sh",
+      "category": "save-game",
+      "kind": "bash",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 303
+    },
+    {
       "path": "tools/save-game/validate-save.ps1",
       "category": "save-game",
       "kind": "powershell",
       "help": true,
       "dry_run": false,
       "size_bytes": 1461
+    },
+    {
+      "path": "tools/testing/fuzz-json.ps1",
+      "category": "testing",
+      "kind": "powershell",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 357
+    },
+    {
+      "path": "tools/testing/fuzz-json.sh",
+      "category": "testing",
+      "kind": "bash",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 284
+    },
+    {
+      "path": "tools/testing/golden-diff.ps1",
+      "category": "testing",
+      "kind": "powershell",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 517
+    },
+    {
+      "path": "tools/testing/golden-diff.sh",
+      "category": "testing",
+      "kind": "bash",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 315
     },
     {
       "path": "tools/testing/run-gdunit.sh",
@@ -812,6 +972,22 @@
       "help": true,
       "dry_run": true,
       "size_bytes": 1272
+    },
+    {
+      "path": "tools/userstyles/userstyle-validate.ps1",
+      "category": "userstyles",
+      "kind": "powershell",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 362
+    },
+    {
+      "path": "tools/userstyles/userstyle-validate.sh",
+      "category": "userstyles",
+      "kind": "bash",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 308
     },
     {
       "path": "tools/userstyles/validate-userstyle.sh",

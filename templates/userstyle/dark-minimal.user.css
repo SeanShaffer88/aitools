@@ -1,0 +1,21 @@
+/* ==UserStyle==
+@name         Dark Minimal Base
+@namespace    github.com/SeanShaffer88/aitools
+@version      1.0.0
+@description  Clean dark mode baseline for Stylus
+@author       aitools
+@license      MIT
+@preprocessor default
+==/UserStyle== */
+
+@-moz-document domain("example.com") {
+  :root {
+    color-scheme: dark;
+    --bg: #121417;
+    --fg: #e6eaf0;
+  }
+  body {
+    background: var(--bg) !important;
+    color: var(--fg) !important;
+  }
+}

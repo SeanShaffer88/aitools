@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "player_name": "Thrall",
+  "level": 60,
+  "gold": 4200,
+  "inventory": [
+    "hearthstone",
+    "health_potion"
+  ]
+}
