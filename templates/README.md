@@ -33,3 +33,13 @@ the user home directory where relevant.
 
 After copying a preset into `export_presets.cfg`, renumber the `[preset.N]`
 sections so they stay sequential.
+
+## Expanded Domain Templates
+
+| Template | Use it for |
+| --- | --- |
+| `wow/minimal-addon/`, `wow/modular-addon/`, `wow/frame-ui-addon/`, `wow/slash-savedvars-addon/`, `wow/ci/wow-addon-ci.yml` | World of Warcraft Retail & Classic addon starters + CI |
+| `windows-langs/<lang>-win11-x64/` | 12 Windows 11 x64-only language starters (`csharp`, `fsharp`, `rust`, `go`, `cpp`, `c`, `python`, `typescript`, `java`, `kotlin`, `zig`, `powershell`) |
+| `godot/starter-2d-game/`, `godot/starter-3d-mobile/`, `godot/gdextension-cpp/`, `godot/android-plugin-kotlin/`, `godot/shaders/` | Godot 4 projects, GDExtension C++, Android Kotlin+C++ plugin, and 2D shaders |
+| `android-kotlin-cpp/` | Standalone Android Kotlin + C++20 JNI starter app |
+| `portableapps/full-paf-skeleton/`, `portableapps/launcher-ini/`, `portableapps/nsis-launcher/` | PortableApps.com Format 3.8 full package skeleton, PAL Launcher INI, and x64 NSIS wrapper |

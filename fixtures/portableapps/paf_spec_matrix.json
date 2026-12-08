@@ -1,0 +1,31 @@
+{
+  "format_version": "3.8",
+  "target_os": "Windows 11 x64",
+  "required_dirs": [
+    "App",
+    "App/AppInfo",
+    "Data",
+    "Other"
+  ],
+  "categories": [
+    "Accessibility",
+    "Development",
+    "Education",
+    "Games",
+    "Graphics & Pictures",
+    "Internet",
+    "Music & Video",
+    "Office",
+    "Security",
+    "Utilities"
+  ],
+  "pal_variables": [
+    "%PAL:AppDir%",
+    "%PAL:DataDir%",
+    "%PAL:Drive%",
+    "%PAL:DriveLetter%",
+    "%PAL:PackagePartialDir%",
+    "%PAL:LastDrive%",
+    "%PAL:LastPackagePartialDir%"
+  ]
+}
