@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.22)
+project(sqlite_cpp_kit LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+find_package(SQLite3 REQUIRED)
+add_library(sqlite_kit INTERFACE)
+target_include_directories(sqlite_kit INTERFACE include)
+target_link_libraries(sqlite_kit INTERFACE SQLite::SQLite3)

@@ -1,0 +1,8 @@
+[package]
+name = "rust_win_tray_x64"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+tray-icon = "0.19"
+winit = "0.30"

@@ -363,7 +363,7 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 2059
+      "size_bytes": 2182
     },
     {
       "path": "tools/ci/run-all-checks.sh",
@@ -371,7 +371,7 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 2005
+      "size_bytes": 2184
     },
     {
       "path": "tools/ci/run-ci-locally.sh",
@@ -412,6 +412,22 @@
       "help": true,
       "dry_run": true,
       "size_bytes": 756
+    },
+    {
+      "path": "tools/database/new-sqlite-kit.ps1",
+      "category": "database",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 888
+    },
+    {
+      "path": "tools/database/new-sqlite-kit.sh",
+      "category": "database",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 975
     },
     {
       "path": "tools/download-common-tools.ps1",
@@ -996,6 +1012,22 @@
       "help": true,
       "dry_run": true,
       "size_bytes": 1249
+    },
+    {
+      "path": "tools/windows/new-win-service.ps1",
+      "category": "windows",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 948
+    },
+    {
+      "path": "tools/windows/new-win-service.sh",
+      "category": "windows",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1018
     },
     {
       "path": "tools/windows/open-in-vscode.ps1",
