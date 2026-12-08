@@ -150,6 +150,22 @@
       "size_bytes": 813
     },
     {
+      "path": "tools/android-ndk/new-game-audio-physics.ps1",
+      "category": "android-ndk",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 797
+    },
+    {
+      "path": "tools/android-ndk/new-game-audio-physics.sh",
+      "category": "android-ndk",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 831
+    },
+    {
       "path": "tools/android-ndk/sdkmanager-install.ps1",
       "category": "android-ndk",
       "kind": "powershell",
@@ -804,6 +820,22 @@
       "help": false,
       "dry_run": false,
       "size_bytes": 849
+    },
+    {
+      "path": "tools/web/new-docker-compose.ps1",
+      "category": "web",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 568
+    },
+    {
+      "path": "tools/web/new-docker-compose.sh",
+      "category": "web",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 649
     },
     {
       "path": "tools/web/new-web-starter.ps1",

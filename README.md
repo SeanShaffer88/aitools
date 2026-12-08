@@ -16,7 +16,7 @@ cannot be stored are fetched externally by the install scripts — see
 
 1. [AGENTS.md](AGENTS.md) — entry point and rules
 2. [docs/AGENT_GUIDE.md](docs/AGENT_GUIDE.md) — discovery & invocation rules
-3. [tools/manifest.json](tools/manifest.json) — machine-readable index of all 138 tools (path, kind, dry-run support)
+3. [tools/manifest.json](tools/manifest.json) — machine-readable index of all 142 tools (path, kind, dry-run support)
 4. Run tools: `pwsh -NoProfile -File tools/<path>.ps1` or `bash tools/<path>.sh` — always `--help` / `-WhatIf` / `--dry-run` first, check exit codes (0/1/2)
 
 ## Map
@@ -24,8 +24,8 @@ cannot be stored are fetched externally by the install scripts — see
 | Path | Contents |
 | --- | --- |
 | `AGENTS.md` | AI entry point |
-| `tools/manifest.json` | generated index of all 138 tools (`python138 tools/utils/generate-manifest.py`) |
-| `tools/<category>/` | 18 categories, 138 scripts: `wow`, `windows`, `godot`, `android-ndk`, `portableapps`, `asset-pipeline`, `python`, `web`, `userstyles`, `kotlin`, `cpp`, `localization`, `save-game`, `publishing`, `profiling`, `testing`, `ci`, `utils` |
+| `tools/manifest.json` | generated index of all 142 tools (`python142 tools/utils/generate-manifest.py`) |
+| `tools/<category>/` | 18 categories, 142 scripts: `wow`, `windows`, `godot`, `android-ndk`, `portableapps`, `asset-pipeline`, `python`, `web`, `userstyles`, `kotlin`, `cpp`, `localization`, `save-game`, `publishing`, `profiling`, `testing`, `ci`, `utils` |
 | `templates/` | copy-into-project starters across WoW addons, 12 Windows 11 x64 languages, Godot 4, Android Kotlin/C++, PortableApps.com, CI, prompts (see `templates/README.md`) |
 | `harnesses/` | offline validators & test harnesses for `wow/`, `windows/`, `godot/`, `android/`, `portableapps/` |
 | `fixtures/` | machine-readable test fixtures (SavedVariables, CLEU, TOCs, Win11 manifests/MSI/WinGet, Godot input/saves, Android JNI/logcat, PAF 3.8) |
@@ -50,7 +50,7 @@ pwsh -NoProfile -File .\tools\portableapps\paf-scaffold.ps1 -Name MyAppPortable 
 - exit codes: `0` ok, `1` runtime failure, `2` usage error
 - no secrets in scripts/commits (`docs/SECURITY.md`); UTF-8 + LF
 - validate before pushing: `bash tools/ci/check-scripts.sh` + domain harnesses in `harnesses/`
-- regenerate `tools/manifest.json` via `python138 tools/utils/generate-manifest.py`
+- regenerate `tools/manifest.json` via `python142 tools/utils/generate-manifest.py`
 
 ## License
 
