@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "player": {
+    "hp": 85,
+    "max_hp": 100,
+    "pos": [
+      128.0,
+      256.0
+    ]
+  },
+  "inventory": [
+    {
+      "id": "potion_hp",
+      "qty": 3
+    },
+    {
+      "id": "iron_sword",
+      "qty": 1
+    }
+  ],
+  "unlocked_levels": [
+    1,
+    2
+  ]
+}

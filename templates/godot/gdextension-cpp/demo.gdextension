@@ -1,0 +1,11 @@
+[configuration]
+entry_symbol = "aitools_gdext_init"
+compatibility_minimum = "4.3"
+
+[libraries]
+windows.debug.x86_64 = "res://bin/libaitools_gdext.windows.debug.x86_64.dll"
+windows.release.x86_64 = "res://bin/libaitools_gdext.windows.release.x86_64.dll"
+linux.debug.x86_64 = "res://bin/libaitools_gdext.linux.debug.x86_64.so"
+linux.release.x86_64 = "res://bin/libaitools_gdext.linux.release.x86_64.so"
+android.debug.x86_64 = "res://bin/libaitools_gdext.android.debug.x86_64.so"
+android.release.x86_64 = "res://bin/libaitools_gdext.android.release.x86_64.so"

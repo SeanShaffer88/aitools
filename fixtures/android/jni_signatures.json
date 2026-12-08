@@ -1,0 +1,39 @@
+{
+  "mappings": [
+    {
+      "kotlin": "Int",
+      "jni": "jint",
+      "sig": "I"
+    },
+    {
+      "kotlin": "Long",
+      "jni": "jlong",
+      "sig": "J"
+    },
+    {
+      "kotlin": "Float",
+      "jni": "jfloat",
+      "sig": "F"
+    },
+    {
+      "kotlin": "Double",
+      "jni": "jdouble",
+      "sig": "D"
+    },
+    {
+      "kotlin": "Boolean",
+      "jni": "jboolean",
+      "sig": "Z"
+    },
+    {
+      "kotlin": "String",
+      "jni": "jstring",
+      "sig": "Ljava/lang/String;"
+    },
+    {
+      "kotlin": "ByteArray",
+      "jni": "jbyteArray",
+      "sig": "[B"
+    }
+  ]
+}

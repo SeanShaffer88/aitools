@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.22.1)
+project(aitools_native LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 20)
+add_library(aitools_native SHARED native_lib.cpp)
+find_library(log-lib log)
+target_link_libraries(aitools_native ${log-lib})
