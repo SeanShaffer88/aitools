@@ -1150,7 +1150,7 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 11452
+      "size_bytes": 11405
     },
     {
       "path": "tools/utils/generate-manifest.py",

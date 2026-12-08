@@ -5,6 +5,7 @@ Run: python3 tools/utils/generate-ai-catalog.py
 """
 import json
 import os
+import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -150,7 +151,7 @@ ENTRY_POINTS = [
     {"path": "llms.txt", "use": "Short AI-oriented repository map and constraints."},
     {"path": "README.md", "use": "Human/AI overview, quick starts and top-level map."},
     {"path": "docs/AI-INDEX.md", "use": "Curated domain map and discovery instructions."},
-    {"path": "docs/AI-CATALOG.json", "use": "Generated machine-readable inventory of resource paths and domains."},
+    {"path": "docs/AI-CATALOG.json", "use": "Generated machine-readable inventory of repository-visible resource paths and domains."},
     {"path": "docs/AGENT_GUIDE.md", "use": "Tool discovery, invocation safety and conventions."},
     {"path": "tools/manifest.json", "use": "Authoritative generated index of every runnable tool."},
     {"path": "templates/README.md", "use": "Template directory index."},
@@ -162,18 +163,18 @@ ENTRY_POINTS = [
 
 
 def list_files(base: str) -> list[dict]:
-    full_base = os.path.join(ROOT, base)
     records = []
-    if not os.path.isdir(full_base):
+    if not os.path.isdir(os.path.join(ROOT, base)):
         return records
-    for dirpath, dirnames, filenames in os.walk(full_base):
-        dirnames[:] = sorted(d for d in dirnames if d not in {".git", "__pycache__", ".venv", "node_modules"})
-        for filename in sorted(filenames):
-            if base == "docs" and filename == "AI-CATALOG.json":
-                continue
-            full = os.path.join(dirpath, filename)
-            rel = os.path.relpath(full, ROOT).replace(os.sep, "/")
-            records.append({"path": rel, "bytes": os.path.getsize(full)})
+    output = subprocess.check_output(
+        ["git", "-C", ROOT, "ls-files", "-co", "--exclude-standard", "--", base],
+        text=True,
+    )
+    for rel in sorted(line.strip().replace(os.sep, "/") for line in output.splitlines() if line.strip()):
+        if base == "docs" and rel == "docs/AI-CATALOG.json":
+            continue
+        if os.path.isfile(os.path.join(ROOT, rel)):
+            records.append({"path": rel})
     return records
 
 
@@ -230,7 +231,7 @@ def main() -> int:
         json.dump(catalog, f, indent=2, ensure_ascii=False)
         f.write("\n")
     file_count = sum(len(v) for v in catalog["file_inventory"].values())
-    print(f"Wrote {OUT}: {len(catalog['domain_map'])} domains, {file_count} indexed files")
+    print(f"Wrote {OUT}: {len(catalog['domain_map'])} domains, {file_count} repository-visible files")
     return 0
 
 

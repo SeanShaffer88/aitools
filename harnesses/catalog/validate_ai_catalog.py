@@ -3,6 +3,7 @@
 import json
 import os
 import re
+import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -21,15 +22,17 @@ def collect_tools() -> set[str]:
 
 
 def collect_inventory_files(base: str) -> set[str]:
-    paths = set()
-    full_base = os.path.join(ROOT, base)
-    for dirpath, dirnames, filenames in os.walk(full_base):
-        dirnames[:] = sorted(d for d in dirnames if d not in {".git", "__pycache__", ".venv", "node_modules"})
-        for name in filenames:
-            rel = os.path.relpath(os.path.join(dirpath, name), ROOT).replace(os.sep, "/")
-            if base == "docs" and rel == "docs/AI-CATALOG.json":
-                continue
-            paths.add(rel)
+    output = subprocess.check_output(
+        ["git", "-C", ROOT, "ls-files", "-co", "--exclude-standard", "--", base],
+        text=True,
+    )
+    paths = {
+        line.strip().replace(os.sep, "/")
+        for line in output.splitlines()
+        if line.strip() and os.path.isfile(os.path.join(ROOT, line.strip()))
+    }
+    if base == "docs":
+        paths.discard("docs/AI-CATALOG.json")
     return paths
 
 
@@ -98,11 +101,6 @@ def main() -> int:
                 errors.append(f"catalog missing {base} paths: {absent[:5]}")
             if stale:
                 errors.append(f"catalog has stale {base} paths: {stale[:5]}")
-        for item in listed:
-            full = os.path.join(ROOT, item["path"])
-            if os.path.exists(full) and os.path.getsize(full) != item["bytes"]:
-                errors.append(f"catalog size is stale for {item['path']}")
-
     domain_ids = [domain["id"] for domain in catalog.get("domain_map", [])]
     if len(domain_ids) != len(set(domain_ids)):
         errors.append("AI catalog contains duplicate domain ids")
