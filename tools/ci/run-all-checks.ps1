@@ -35,4 +35,7 @@ Write-Host '=== [5/5] Web starters & CI workflows ==='
 
 & $py (Join-Path $root 'harnesses\cli-tui\validate_cli_tui.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
+& $py (Join-Path $root 'harnesses\localization\l10n_checker.py') --base (Join-Path $root 'fixtures\localization\en.json') (Join-Path $root 'fixtures\localization\es.json'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+& $py (Join-Path $root 'harnesses\userstyles\validate_userstyle.py') (Join-Path $root 'templates\userstyle\dark-minimal.user.css') (Join-Path $root 'templates\userstyle\compact-dashboard.user.css'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
 Write-Host '=== ALL WINDOWS CROSS-REPO CHECKS PASSED ==='
