@@ -40,7 +40,7 @@ foreach ($v in $videos) {
     New-Item -ItemType Directory -Path (Split-Path -Parent $outPath) -Force | Out-Null
 
     $vf = @()
-    if ($Width -gt 0) { $vf += "scale=$Width:-2" }
+    if ($Width -gt 0) { $vf += "scale=${Width}:-2" }
 
     if ($Format -eq 'mp4') {
         $args = @('-y', '-i', $v.FullName)

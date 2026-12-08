@@ -42,7 +42,7 @@ switch ($Action) {
     }
     'Uninstall'    { Invoke-Adb @('uninstall', $Package) }
     'Logcat'       {
-        $filter = if ($Tag) { "$Tag:V *:S" } else { '*:V' }
+        $filter = if ($Tag) { "${Tag}:V *:S" } else { '*:V' }
         Invoke-Adb @('logcat', '-d', $filter)
     }
     'Clear'        { Invoke-Adb @('shell', 'pm', 'clear', $Package) }
