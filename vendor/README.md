@@ -72,3 +72,5 @@ docs or scripts; vendor the content instead.
 | `vendor/go/color/` | Go ANSI terminal color package (`color.go`) | MIT (`LICENSE.md`) |
 | `vendor/python/bottle/` | Single-file Python WSGI micro web framework (`bottle.py`) | MIT (`LICENSE`) |
 | `vendor/python/tomli/` | Pure-Python TOML 1.0 parser (`tomli`) | MIT (`LICENSE`) |
+| `vendor/aitools-orig/cpp/` | Original C++20 single-header libs (`aitools_spsc_ring.h`, `aitools_wav.h`, `aitools_math.h`, `aitools_ini.h`) | MIT (`LICENSE`) |
+| `vendor/aitools-orig/python/` | Original zero-dep Python modules (`tiny_ecs.py`, `tiny_fsm.py`, `tiny_retry.py`) | MIT (`LICENSE`) |

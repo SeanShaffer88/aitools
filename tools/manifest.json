@@ -363,7 +363,7 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 2765
+      "size_bytes": 2879
     },
     {
       "path": "tools/ci/run-all-checks.sh",
@@ -438,6 +438,38 @@
       "size_bytes": 1271
     },
     {
+      "path": "tools/cpp/cpp-check-headers.ps1",
+      "category": "cpp",
+      "kind": "powershell",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 399
+    },
+    {
+      "path": "tools/cpp/cpp-check-headers.sh",
+      "category": "cpp",
+      "kind": "bash",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 740
+    },
+    {
+      "path": "tools/cpp/cpp-gen-cmake.ps1",
+      "category": "cpp",
+      "kind": "powershell",
+      "help": false,
+      "dry_run": true,
+      "size_bytes": 649
+    },
+    {
+      "path": "tools/cpp/cpp-gen-cmake.sh",
+      "category": "cpp",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 886
+    },
+    {
       "path": "tools/cpp/run-ctest.sh",
       "category": "cpp",
       "kind": "bash",
@@ -460,6 +492,38 @@
       "help": true,
       "dry_run": true,
       "size_bytes": 975
+    },
+    {
+      "path": "tools/database/sqlite-backup.ps1",
+      "category": "database",
+      "kind": "powershell",
+      "help": false,
+      "dry_run": true,
+      "size_bytes": 589
+    },
+    {
+      "path": "tools/database/sqlite-backup.sh",
+      "category": "database",
+      "kind": "bash",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 398
+    },
+    {
+      "path": "tools/database/sqlite-inspect.ps1",
+      "category": "database",
+      "kind": "powershell",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 505
+    },
+    {
+      "path": "tools/database/sqlite-inspect.sh",
+      "category": "database",
+      "kind": "bash",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 583
     },
     {
       "path": "tools/download-common-tools.ps1",
@@ -604,6 +668,38 @@
       "help": true,
       "dry_run": true,
       "size_bytes": 950
+    },
+    {
+      "path": "tools/kotlin/kt-gen-data-class.ps1",
+      "category": "kotlin",
+      "kind": "powershell",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 606
+    },
+    {
+      "path": "tools/kotlin/kt-gen-data-class.sh",
+      "category": "kotlin",
+      "kind": "bash",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 732
+    },
+    {
+      "path": "tools/kotlin/kt-lint-check.ps1",
+      "category": "kotlin",
+      "kind": "powershell",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 349
+    },
+    {
+      "path": "tools/kotlin/kt-lint-check.sh",
+      "category": "kotlin",
+      "kind": "bash",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 772
     },
     {
       "path": "tools/kotlin/new-kotlin-project.sh",
@@ -838,6 +934,22 @@
       "size_bytes": 1299
     },
     {
+      "path": "tools/python/py-audit.ps1",
+      "category": "python",
+      "kind": "powershell",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 293
+    },
+    {
+      "path": "tools/python/py-audit.sh",
+      "category": "python",
+      "kind": "bash",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 768
+    },
+    {
       "path": "tools/python/run-with-venv.sh",
       "category": "python",
       "kind": "bash",
@@ -1014,12 +1126,44 @@
       "size_bytes": 1276
     },
     {
+      "path": "tools/utils/find-secrets.ps1",
+      "category": "utils",
+      "kind": "powershell",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 499
+    },
+    {
+      "path": "tools/utils/find-secrets.sh",
+      "category": "utils",
+      "kind": "bash",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 1060
+    },
+    {
       "path": "tools/utils/generate-manifest.py",
       "category": "utils",
       "kind": "python",
       "help": true,
       "dry_run": true,
       "size_bytes": 2736
+    },
+    {
+      "path": "tools/utils/license-audit.ps1",
+      "category": "utils",
+      "kind": "powershell",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 707
+    },
+    {
+      "path": "tools/utils/license-audit.sh",
+      "category": "utils",
+      "kind": "bash",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 1139
     },
     {
       "path": "tools/utils/new-tool.ps1",
@@ -1044,6 +1188,22 @@
       "help": true,
       "dry_run": true,
       "size_bytes": 912
+    },
+    {
+      "path": "tools/utils/tree-stats.ps1",
+      "category": "utils",
+      "kind": "powershell",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 382
+    },
+    {
+      "path": "tools/utils/tree-stats.sh",
+      "category": "utils",
+      "kind": "bash",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 587
     },
     {
       "path": "tools/web/html-lint.sh",
