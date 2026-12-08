@@ -1,0 +1,19 @@
+{
+  "name": "win11-ts-app",
+  "version": "0.1.0",
+  "type": "module",
+  "os": [
+    "win32"
+  ],
+  "cpu": [
+    "x64"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "test": "node --test dist/index.test.js"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  }
+}

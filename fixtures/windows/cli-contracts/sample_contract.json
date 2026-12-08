@@ -1,0 +1,19 @@
+{
+  "schema": "cli-contract-v1",
+  "cases": [
+    {
+      "name": "version_flag",
+      "args": [
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout_regex": "win-x64|x64|amd64"
+    },
+    {
+      "name": "default_greeting",
+      "args": [],
+      "exit_code": 0,
+      "stdout_regex": "Hello Windows 11 x64"
+    }
+  ]
+}
