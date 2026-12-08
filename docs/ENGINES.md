@@ -1,51 +1,15 @@
-# Other engines: Unreal & Unity
+# Game Development Engines (Godot 4 & Android Kotlin/C++)
 
-This repo is Godot-first, but the same agent workflow applies to Unreal Engine 5
-and Unity. The `tools/unreal/` and `tools/unity/` scripts wrap their standard
-CLI entry points.
+This repository focuses on **Godot 4** and **Kotlin/C++** for game development (Windows 11 x64 and Android). Unreal and Unity support were dropped in v2.0.0.
 
-## Unreal Engine 5 (Windows-centric)
+## Godot 4 (`templates/godot/`, `tools/godot/`, `vendor/godot-addons/`)
+- `templates/godot/starter-2d-game/` — 2D game starter (GDScript 4, typed Player + GameState)
+- `templates/godot/starter-3d-mobile/` — 3D mobile starter
+- `templates/godot/gdextension-cpp/` — C++20 GDExtension (Windows 11 x64 / Linux / Android, zero ARM64 Windows)
+- `templates/godot/android-plugin-kotlin/` — Godot 4 Android Kotlin + C++ JNI plugin
+- `templates/godot/shaders/` — 2D canvas_item shaders (`pixel_outline`, `hit_flash`, `dissolve_2d`)
+- `vendor/godot-addons/` — MIT addons (`debug_menu`, `godot_state_charts`, `gd_yafsm`)
+- `templates/ci/release-godot4-win-android.yml` — GitHub Actions export & release workflow
 
-Prereqs: UE 5.x installed (default root `C:\Program Files\Epic Games\UE_5.5`),
-Visual Studio with C++ workload, project `.uproject`.
-
-```powershell
-# Generate VS project files after cloning/branch changes
-.\tools\unreal\unreal-generate-project.ps1 -Project "C:\src\MyGame\MyGame.uproject"
-
-# Cook + package a Win64 Development build
-.\tools\unreal\unreal-build.ps1 -Project "C:\src\MyGame\MyGame.uproject" -Platform Win64 -Configuration Development -Cook -Stage -Package -ArchiveDir "C:\src\MyGame\build\package"
-
-# Clean generated dirs
-.\tools\unreal\unreal-clean.ps1 -ProjectDir "C:\src\MyGame"
-```
-
-CI: see `tools/ci/workflows/unreal-ci.yml`. Android from Unreal uses the same
-NDK/SDK setup as Godot — `tools/android-ndk/*` applies unchanged.
-
-## Unity (2022.3 LTS / 6 recommended)
-
-Prereqs: Unity Hub + an editor install. `tools/unity/unity-find-install.ps1`
-lists detected editors.
-
-```powershell
-# Add templates/unity/EditorBuild.example.cs to Assets/Editor/, then:
-.\tools\unity\unity-build.ps1 -ProjectPath "C:\src\MyUnityGame" -BuildTarget Android -LogFile build.log
-```
-
-```bash
-bash tools/unity/unity-build.sh --project /src/MyUnityGame --build-target Android
-```
-
-CI: see `tools/ci/workflows/unity-ci.yml` (uses `game-ci/unity-builder`).
-
-## Cross-engine notes
-
-- **Android NDK/CMake, adb, keystore, symbolizing** — engine-agnostic; reuse
-  `tools/android-ndk/*` for both.
-- **Asset pipeline** — engine-agnostic; reuse `tools/asset-pipeline/*`.
-- **Localization / save games** — engine-agnostic JSON tooling in
-  `tools/localization/` and `tools/save-game/`.
-- **Export presets** — Godot presets live in `templates/godot/`; Unreal uses
-  `templates/unreal/build-cook-run.example.txt`; Unity uses
-  `templates/unity/EditorBuild.example.cs`.
+## Standalone Android Kotlin + C++ (`templates/android-kotlin-cpp/`, `tools/android-ndk/`)
+- Gradle Kotlin DSL + CMake C++20 JNI bridge validated by `harnesses/android/validate_android_jni.py`

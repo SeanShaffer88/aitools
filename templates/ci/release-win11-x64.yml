@@ -1,0 +1,33 @@
+name: Release Windows 11 x64
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-release-x64:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enforce zero ARM64 targets
+        shell: pwsh
+        run: |
+          $hits = Select-String -Path (Get-ChildItem -Recurse -File -Include *.csproj,*.toml,*.json,*.yml,*.wxs,*.nsi,*.iss) -Pattern '\b(arm64|aarch64|win-arm64)\b' -ErrorAction SilentlyContinue
+          if ($hits) { $hits; throw "Forbidden ARM64 target found" }
+      - name: Package Windows 11 x64 artifact
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          $zip = "dist/app-${{ github.ref_name }}-win11-x64.zip"
+          Compress-Archive -Path .\build\x64\* -DestinationPath $zip -Force
+          $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  $(Split-Path -Leaf $zip)" | Set-Content "$zip.sha256"
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          generate_release_notes: true

@@ -326,6 +326,22 @@
       "size_bytes": 1551
     },
     {
+      "path": "tools/ci/new-release-workflow.ps1",
+      "category": "ci",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 903
+    },
+    {
+      "path": "tools/ci/new-release-workflow.sh",
+      "category": "ci",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 984
+    },
+    {
       "path": "tools/ci/run-ci-locally.sh",
       "category": "ci",
       "kind": "bash",
@@ -702,54 +718,6 @@
       "size_bytes": 1753
     },
     {
-      "path": "tools/unity/unity-build.ps1",
-      "category": "unity",
-      "kind": "powershell",
-      "help": true,
-      "dry_run": true,
-      "size_bytes": 1917
-    },
-    {
-      "path": "tools/unity/unity-build.sh",
-      "category": "unity",
-      "kind": "bash",
-      "help": true,
-      "dry_run": true,
-      "size_bytes": 1974
-    },
-    {
-      "path": "tools/unity/unity-find-install.ps1",
-      "category": "unity",
-      "kind": "powershell",
-      "help": false,
-      "dry_run": false,
-      "size_bytes": 773
-    },
-    {
-      "path": "tools/unreal/unreal-build.ps1",
-      "category": "unreal",
-      "kind": "powershell",
-      "help": true,
-      "dry_run": true,
-      "size_bytes": 1785
-    },
-    {
-      "path": "tools/unreal/unreal-clean.ps1",
-      "category": "unreal",
-      "kind": "powershell",
-      "help": true,
-      "dry_run": true,
-      "size_bytes": 698
-    },
-    {
-      "path": "tools/unreal/unreal-generate-project.ps1",
-      "category": "unreal",
-      "kind": "powershell",
-      "help": true,
-      "dry_run": true,
-      "size_bytes": 985
-    },
-    {
       "path": "tools/userstyles/new-userstyle.sh",
       "category": "userstyles",
       "kind": "bash",
@@ -836,6 +804,22 @@
       "help": false,
       "dry_run": false,
       "size_bytes": 849
+    },
+    {
+      "path": "tools/web/new-web-starter.ps1",
+      "category": "web",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 988
+    },
+    {
+      "path": "tools/web/new-web-starter.sh",
+      "category": "web",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1024
     },
     {
       "path": "tools/web/serve-dir.sh",

@@ -1,0 +1,53 @@
+name: Release Godot 4 (Windows x64 + Android)
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  export-win64:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Export Windows x64
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist/win64 | Out-Null
+          godot4 --headless --export-release "Windows Desktop" "dist/win64/game-win11-x64.exe"
+          Compress-Archive -Path dist/win64/* -DestinationPath "dist/game-${{ github.ref_name }}-win11-x64.zip" -Force
+      - uses: actions/upload-artifact@v4
+        with:
+          name: godot-win64
+          path: dist/*.zip
+
+  export-android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Export Android APK
+        run: |
+          mkdir -p dist
+          godot4 --headless --export-release "Android" "dist/game-${{ github.ref_name }}-android.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: godot-android
+          path: dist/*.apk
+
+  publish:
+    needs: [export-win64, export-android]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+      - name: Checksums
+        run: (cd artifacts && sha256sum * > SHA256SUMS.txt)
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: artifacts/*
+          generate_release_notes: true
