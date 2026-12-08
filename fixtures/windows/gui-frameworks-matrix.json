@@ -1,0 +1,31 @@
+{
+  "os": "Windows 11",
+  "arch": "x64",
+  "arm64_supported": false,
+  "frameworks": [
+    {
+      "id": "winui3",
+      "template": "winui3-win11-x64",
+      "stack": "C# / .NET 9 / Windows App SDK 1.6",
+      "build": "dotnet build -c Release -p:Platform=x64"
+    },
+    {
+      "id": "avalonia",
+      "template": "avalonia-win11-x64",
+      "stack": "C# / .NET 9 / Avalonia UI 11",
+      "build": "dotnet build -c Release -r win-x64"
+    },
+    {
+      "id": "tauri",
+      "template": "tauri-win11-x64",
+      "stack": "Rust + TypeScript / Tauri v2",
+      "build": "npm run build"
+    },
+    {
+      "id": "wpf",
+      "template": "wpf-win11-x64",
+      "stack": "C# / .NET 9 / WPF Fluent",
+      "build": "dotnet build -c Release -r win-x64"
+    }
+  ]
+}

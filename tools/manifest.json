@@ -918,6 +918,22 @@
       "size_bytes": 1425
     },
     {
+      "path": "tools/windows/new-win-gui.ps1",
+      "category": "windows",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 958
+    },
+    {
+      "path": "tools/windows/new-win-gui.sh",
+      "category": "windows",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1020
+    },
+    {
       "path": "tools/windows/new-win-project.ps1",
       "category": "windows",
       "kind": "powershell",
@@ -980,6 +996,22 @@
       "help": true,
       "dry_run": true,
       "size_bytes": 1120
+    },
+    {
+      "path": "tools/windows/validate-win-gui.ps1",
+      "category": "windows",
+      "kind": "powershell",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 304
+    },
+    {
+      "path": "tools/windows/validate-win-gui.sh",
+      "category": "windows",
+      "kind": "bash",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 282
     },
     {
       "path": "tools/wow/deploy-wow-addon.ps1",

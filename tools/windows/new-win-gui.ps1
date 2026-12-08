@@ -1,0 +1,19 @@
+[CmdletBinding(SupportsShouldProcess = $true)]
+param(
+    [Parameter(Mandatory = $true, HelpMessage = 'GUI framework: winui3, avalonia, tauri, wpf.')]
+    [ValidateSet('winui3','avalonia','tauri','wpf')]
+    [string]$Framework,
+    [Parameter(Mandatory = $true, HelpMessage = 'Destination directory.')]
+    [string]$Dir,
+    [Parameter(HelpMessage = 'Overwrite existing destination.')]
+    [switch]$Force
+)
+$ErrorActionPreference = 'Stop'
+$repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
+$src = Join-Path $repoRoot "templates\windows-gui\$Framework-win11-x64"
+if ((Test-Path $Dir) -and -not $Force) { throw "Destination exists: $Dir (use -Force)" }
+if ($PSCmdlet.ShouldProcess($Dir, "Scaffold Windows 11 x64 $Framework GUI app")) {
+    New-Item -ItemType Directory -Path $Dir -Force | Out-Null
+    Copy-Item -Path (Join-Path $src '*') -Destination $Dir -Recurse -Force
+    Write-Host "Scaffolded Windows 11 x64 $Framework GUI app at $Dir"
+}

@@ -43,3 +43,4 @@ sections so they stay sequential.
 | `godot/starter-2d-game/`, `godot/starter-3d-mobile/`, `godot/gdextension-cpp/`, `godot/android-plugin-kotlin/`, `godot/shaders/` | Godot 4 projects, GDExtension C++, Android Kotlin+C++ plugin, and 2D shaders |
 | `android-kotlin-cpp/` | Standalone Android Kotlin + C++20 JNI starter app |
 | `portableapps/full-paf-skeleton/`, `portableapps/launcher-ini/`, `portableapps/nsis-launcher/` | PortableApps.com Format 3.8 full package skeleton, PAL Launcher INI, and x64 NSIS wrapper |
+| `windows-gui/winui3-win11-x64/`, `avalonia-win11-x64/`, `tauri-win11-x64/`, `wpf-win11-x64/` | Windows 11 x64 desktop GUI starters (WinUI 3, Avalonia 11, Tauri v2, WPF Fluent; zero ARM64) |
