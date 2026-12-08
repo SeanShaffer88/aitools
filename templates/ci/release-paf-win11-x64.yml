@@ -1,0 +1,31 @@
+name: Release PortableApps.com (Windows 11 x64)
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  pack-paf:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate PAF structure
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "App\AppInfo\appinfo.ini")) { throw "Missing App\AppInfo\appinfo.ini" }
+      - name: Archive PortableApps package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          $zip = "dist/Portable-${{ github.ref_name }}-win11-x64.zip"
+          Compress-Archive -Path App,Data,Other,help.html -DestinationPath $zip -Force
+          $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  $(Split-Path -Leaf $zip)" | Set-Content "$zip.sha256"
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          generate_release_notes: true

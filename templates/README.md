@@ -15,8 +15,6 @@ the user home directory where relevant.
 | `android/AndroidManifest.snippet.xml` | Manifest entries merged via `android/build/src/main/AndroidManifest.xml` |
 | `android/proguard-rules.pro` | R8/ProGuard keep rules for release builds |
 | `cmake/CMakeLists.android.txt` | CMake project for a native library consumed by a Godot Android plugin |
-| `unreal/build-cook-run.example.txt` | Documented `RunUAT.bat BuildCookRun` invocation for UE5 packaging |
-| `unity/EditorBuild.example.cs` | Batch-mode build entry point (`Assets/Editor/EditorBuild.cs`) |
 | `localization/en.example.json` | Reference-locale JSON (ICU plural example included) |
 | `localization/locales.example.csv` | Godot StringTable-style CSV locale sheet |
 | `save/save-schema.example.json` | Save schema used by `tools/save-game/validate-save.ps1` and `migrate-save.ps1` |
@@ -45,3 +43,5 @@ sections so they stay sequential.
 | `portableapps/full-paf-skeleton/`, `portableapps/launcher-ini/`, `portableapps/nsis-launcher/` | PortableApps.com Format 3.8 full package skeleton, PAL Launcher INI, and x64 NSIS wrapper |
 | `windows-gui/winui3-win11-x64/`, `avalonia-win11-x64/`, `tauri-win11-x64/`, `wpf-win11-x64/` | Windows 11 x64 desktop GUI starters (WinUI 3, Avalonia 11, Tauri v2, WPF Fluent; zero ARM64) |
 | `windows-installers/msix-win11-x64/`, `wix4-win11-x64/`, `nsis-win11-x64/`, `inno-win11-x64/` | Windows 11 x64 installer pipelines (MSIX, WiX v4 MSI, NSIS 3, Inno Setup 6; zero ARM64) |
+| `ci/release-win11-x64.yml`, `release-godot4-win-android.yml`, `release-wow-addon.yml`, `release-paf-win11-x64.yml` | GitHub Actions release workflows for Windows 11 x64, Godot 4, WoW addons, and PortableApps |
+| `web/static-html-css-js/`, `vite-ts-tailwind/`, `express-ts-api/`, `fastapi-python/` | Web frontend & backend API starter kits |

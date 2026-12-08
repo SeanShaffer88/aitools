@@ -1,0 +1,34 @@
+name: Release World of Warcraft Addon
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package-addon:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate TOC files
+        run: |
+          python3 -c '
+          import glob, sys
+          tocs = glob.glob("*.toc")
+          assert tocs, "No .toc file found"
+          print("Found TOCs:", tocs)
+          '
+      - name: Package addon zip
+        run: |
+          mkdir -p dist
+          ADDON_NAME="$(basename "$GITHUB_REPOSITORY")"
+          ZIP="dist/${ADDON_NAME}-${GITHUB_REF_NAME}.zip"
+          git archive --format=zip --prefix="${ADDON_NAME}/" HEAD > "$ZIP"
+          sha256sum "$ZIP" > "${ZIP}.sha256"
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          generate_release_notes: true
