@@ -42,3 +42,21 @@ binaries and installer-managed tools. Those are listed in
 [docs/RESOURCES.md](../docs/RESOURCES.md) under "External-only" and are fetched
 by the scripts in `tools/` at install time. Do not add new external links to
 docs or scripts; vendor the content instead.
+
+## Expanded Vendored Libraries & Addons
+
+| Path | What | License |
+| --- | --- | --- |
+| `vendor/wow/LibStub/` | WoW addon library versioning stub | MIT (`LICENSE`) |
+| `vendor/wow/LibSerialize/` | WoW Lua serialization library | MIT (`LICENSE`) |
+| `vendor/wow/LibDeflate/` | Pure-Lua deflate/inflate compression for WoW | Zlib (`LICENSE.txt`) |
+| `vendor/wow/UTF8/` | UTF-8 string utilities for WoW addons | MIT (`LICENSE`) |
+| `vendor/wow/LibSHA1/` | Pure-Lua SHA-1 library for WoW addons | MIT (`LICENSE`) |
+| `vendor/wow/LibPubSub-1.0/` | Embeddable pub/sub library for WoW addons | MIT (`license.txt`) |
+| `vendor/windows/doctest/` | Single-header C++ unit testing (`doctest.h`) | MIT (`LICENSE`) |
+| `vendor/windows/cxxopts/` | Single-header C++ CLI option parser (`cxxopts.hpp`) | MIT (`LICENSE`) |
+| `vendor/windows/utest/` | Single-header C/C++ unit testing (`utest.h`) | Unlicense (`LICENSE`) |
+| `vendor/windows/ordered-map/` | Header-only C++ ordered hash map/set (`tsl/`) | MIT (`LICENSE`) |
+| `vendor/godot-addons/debug_menu/` | Godot 4 FPS/frametime/hardware debug overlay | MIT (`LICENSE`) |
+| `vendor/godot-addons/godot_state_charts/` | Godot 4 hierarchical state charts addon | MIT (`LICENSE`) |
+| `vendor/godot-addons/gd_yafsm/` | Godot 4 visual finite state machine addon | MIT (`LICENSE`) |

@@ -534,12 +534,44 @@
       "size_bytes": 1180
     },
     {
+      "path": "tools/portableapps/paf-launcher-init.ps1",
+      "category": "portableapps",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 841
+    },
+    {
+      "path": "tools/portableapps/paf-launcher-init.sh",
+      "category": "portableapps",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 884
+    },
+    {
+      "path": "tools/portableapps/paf-pack.ps1",
+      "category": "portableapps",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 780
+    },
+    {
       "path": "tools/portableapps/paf-pack.sh",
       "category": "portableapps",
       "kind": "bash",
       "help": true,
       "dry_run": true,
       "size_bytes": 1417
+    },
+    {
+      "path": "tools/portableapps/paf-scaffold.ps1",
+      "category": "portableapps",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1009
     },
     {
       "path": "tools/portableapps/paf-scaffold.sh",
@@ -556,6 +588,14 @@
       "help": true,
       "dry_run": false,
       "size_bytes": 1655
+    },
+    {
+      "path": "tools/portableapps/paf-validate.sh",
+      "category": "portableapps",
+      "kind": "bash",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 557
     },
     {
       "path": "tools/profiling/profile-godot.sh",

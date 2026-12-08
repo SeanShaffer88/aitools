@@ -1,8 +1,10 @@
 # aitools
 
 Exhaustive **toolbox** of actual files for AI agents and developers: scripts,
-templates, vendored libraries, assets — Windows software, Android game dev,
-Godot 4, Unreal, Unity, Kotlin/C++, Python, HTML/userstyles, PortableApps.
+templates, harnesses, fixtures, runnable walkthroughs, vendored libraries, and
+assets — Windows 11 x64 multi-language software (12 languages, zero ARM64),
+Android Kotlin/C++, Godot 4, World of Warcraft addons, PortableApps.com,
+Unreal, Unity, Python, HTML/userstyles.
 (The reference/info library lives in the separate DevTools repo — the two do
 not overlap; don't copy reference content here.)
 
@@ -14,67 +16,42 @@ cannot be stored are fetched externally by the install scripts — see
 
 1. [AGENTS.md](AGENTS.md) — entry point and rules
 2. [docs/AGENT_GUIDE.md](docs/AGENT_GUIDE.md) — discovery & invocation rules
-3. [tools/manifest.json](tools/manifest.json) — machine-readable index of all 95 tools (path, kind, dry-run support)
-4. Then run tools: `pwsh -NoProfile -File tools/<path>.ps1` or `bash tools/<path>.sh` — always `--help` / `-WhatIf` / `--dry-run` first, check exit codes (0/1/2)
+3. [tools/manifest.json](tools/manifest.json) — machine-readable index of all 132 tools (path, kind, dry-run support)
+4. Run tools: `pwsh -NoProfile -File tools/<path>.ps1` or `bash tools/<path>.sh` — always `--help` / `-WhatIf` / `--dry-run` first, check exit codes (0/1/2)
 
 ## Map
 
 | Path | Contents |
 | --- | --- |
 | `AGENTS.md` | AI entry point |
-| `tools/manifest.json` | generated index of every tool (`python3 tools/utils/generate-manifest.py`) |
-| `tools/<category>/` | 19 categories, 95 scripts: `asset-pipeline`, `android-ndk`, `godot`, `unreal`, `unity`, `windows`, `python`, `web`, `userstyles`, `portableapps`, `kotlin`, `cpp`, `localization`, `save-game`, `publishing`, `profiling`, `testing`, `ci`, `utils` |
-| `tools/download-common-tools.(ps1\|sh)` | installers (winget / brew / apt) |
-| `tools/ci/workflows/` | 6 GitHub Actions workflows |
-| `templates/` | copy-into-project snippets (see `templates/README.md`) |
-| `vendor/` | third-party code hosted in-repo + licenses (see `vendor/README.md`) |
-| `docs/` | 18 guides: PREREQUISITES, AGENT_GUIDE, WORKFLOWS, RELEASING, TROUBLESHOOTING, SECURITY, RESOURCES, ENGINES, LOCALIZATION, SAVE-GAMES, PUBLISHING, PROFILING, TESTING, WINDOWS-DEV, PYTHON, WEB-USERSTYLES, PORTABLEAPPS, KOTLIN-CPP |
+| `tools/manifest.json` | generated index of all 132 tools (`python3 tools/utils/generate-manifest.py`) |
+| `tools/<category>/` | 20 categories, 132 scripts: `wow`, `windows`, `godot`, `android-ndk`, `portableapps`, `asset-pipeline`, `unreal`, `unity`, `python`, `web`, `userstyles`, `kotlin`, `cpp`, `localization`, `save-game`, `publishing`, `profiling`, `testing`, `ci`, `utils` |
+| `templates/` | copy-into-project starters across WoW addons, 12 Windows 11 x64 languages, Godot 4, Android Kotlin/C++, PortableApps.com, CI, prompts (see `templates/README.md`) |
+| `harnesses/` | offline validators & test harnesses for `wow/`, `windows/`, `godot/`, `android/`, `portableapps/` |
+| `fixtures/` | machine-readable test fixtures (SavedVariables, CLEU, TOCs, Win11 manifests/MSI/WinGet, Godot input/saves, Android JNI/logcat, PAF 3.8) |
+| `tutorials/` | runnable walkthrough kits with `verify.sh` across `wow/`, `windows/`, `godot-android/`, `portableapps/` |
+| `vendor/` | third-party permissive open-source code hosted in-repo + licenses (`vendor/wow/`, `vendor/windows/`, `vendor/godot-addons/`, `vendor/stb/`, `vendor/imgui/`, `vendor/spdlog/`, `vendor/flatbuffers/`, `vendor/json/`, `vendor/cpm/`, `vendor/prompts/`) — see `vendor/README.md` |
+| `docs/` | 19 guides including `WOW-ADDONS.md`, `WINDOWS-DEV.md`, `PORTABLEAPPS.md`, `KOTLIN-CPP.md`, `ENGINES.md`, `AGENT_GUIDE.md` |
 
-## Quick start (Windows, human or agent)
+## Quick start (Windows 11 x64, human or agent)
 
 ```powershell
-pwsh -NoProfile -ExecutionPolicy Bypass -File .\tools\download-common-tools.ps1   # admin, once
-pwsh -NoProfile -File .\tools\android-ndk\install-android-ndk.ps1 -SetEnvVar
-.\tools\godot\export-android.ps1 -ProjectDir "C:\src\mygame" -Preset "Android" -Output "build\android\game.apk"
+pwsh -NoProfile -File .\tools\wow\new-wow-addon.ps1 -Name CombatPulse -Dir .\CombatPulse -Template modular
+pwsh -NoProfile -File .\tools\windows\new-win-project.ps1 -Lang rust -Dir .\MyWinApp
+pwsh -NoProfile -File .\tools\godot\new-godot-project.ps1 -Template starter-2d-game -Dir .\MyGame
+pwsh -NoProfile -File .\tools\portableapps\paf-scaffold.ps1 -Name MyAppPortable -Dir .\MyAppPortable
 ```
 
 ## Conventions
 
-- `.ps1` primary (Windows), `.sh` twin with kebab-case flags for Linux/macOS/CI
+- Windows 11 x64 primary (`.ps1`), `.sh` twin with kebab-case flags; no ARM64 targets
 - `verb-noun` file names; one tool per file; idempotent; `-Force`/`--force` to redo
 - every tool: `--help` / `Get-Help`, dry-run (`-WhatIf` / `--dry-run`) before mutating
 - exit codes: `0` ok, `1` runtime failure, `2` usage error
-- no secrets in scripts/commits (`docs/SECURITY.md`); UTF-8 + LF; no inline code comments
-- validate before pushing: `bash tools/ci/check-scripts.sh`
-- add tools with `tools/utils/new-tool.ps1`, then update this README + regenerate `tools/manifest.json`
-
-## Tool index by category
-
-<details><summary>Full index (95 tools — prefer tools/manifest.json for machine use)</summary>
-
-| Category | Tools |
-| --- | --- |
-| installers/utils | `download-common-tools.(ps1\|sh)`, `utils/set-user-env.ps1`, `utils/ensure-on-path.ps1`, `utils/run-as-admin.ps1`, `utils/new-tool.ps1`, `utils/generate-manifest.py`, `utils/backup-project.sh` |
-| asset-pipeline | `batch-resize-images.(ps1\|sh)`, `trim-borders.ps1`, `batch-rename.ps1`, `make-spritesheet.ps1`, `optimize-images.ps1`, `strip-image-metadata.ps1`, `check-assets.ps1`, `normalize-audio.(ps1\|sh)`, `convert-video.(ps1\|sh)`, `extract-frames.sh` |
-| android-ndk | `install-android-ndk.(ps1\|sh)`, `list-ndk-versions.ps1`, `sdkmanager-install.(ps1\|sh)`, `create-debug-keystore.(ps1\|sh)`, `configure-cmake-android.(ps1\|sh)`, `build-cmake-android.(ps1\|sh)`, `strip-so.(ps1\|sh)`, `inspect-so.(ps1\|sh)`, `symbolize-ndk-crash.(ps1\|sh)`, `adb-helpers.(ps1\|sh)`, `list-android-abis.ps1` |
-| godot | `export-android.(ps1\|sh)`, `export-desktop.sh`, `export-all-presets.sh`, `validate-project.sh`, `lint-gdscript.sh`, `asset-check.sh` (vendored Godot-AssetCheck), `bump-version.(ps1\|sh)`, `run-godot-ci-locally.sh` |
-| unreal | `unreal-generate-project.ps1`, `unreal-build.ps1`, `unreal-clean.ps1` |
-| unity | `unity-find-install.ps1`, `unity-build.(ps1\|sh)` |
-| windows | `list-installed-software.ps1`, `enable-dev-mode.ps1`, `set-console-utf8.ps1`, `dotnet-scaffold.ps1`, `open-in-vscode.ps1` |
-| python | `setup-venv.(ps1\|sh)`, `new-python-project.sh`, `lint-python.sh`, `freeze-requirements.sh`, `run-with-venv.sh` |
-| web | `html-lint.sh`, `serve-dir.sh`, `minify-html.py` |
-| userstyles | `new-userstyle.sh`, `validate-userstyle.sh`, `pack-userstyle.sh` |
-| portableapps | `paf-scaffold.sh`, `paf-validate.ps1`, `paf-pack.sh` |
-| kotlin | `new-kotlin-project.sh`, `gradle-build.sh`, `kotlinc-run.sh` |
-| cpp | `cmake-configure-host.sh`, `cmake-build-host.sh`, `run-ctest.sh`, `clang-format-check.sh` |
-| localization | `extract-strings-godot.sh`, `check-locale-coverage.ps1` |
-| save-game | `validate-save.ps1`, `migrate-save.ps1`, `backup-saves.sh` |
-| publishing | `steam-upload.ps1`, `itch-upload.sh` |
-| profiling / testing | `profile-godot.sh`, `run-gdunit.sh` |
-| ci | `check-scripts.sh`, `run-ci-locally.sh`, workflows: godot-android-ci, godot-desktop-ci, asset-pipeline-ci, lint-scripts, unity-ci, unreal-ci |
-
-</details>
+- no secrets in scripts/commits (`docs/SECURITY.md`); UTF-8 + LF
+- validate before pushing: `bash tools/ci/check-scripts.sh` + domain harnesses in `harnesses/`
+- regenerate `tools/manifest.json` via `python3 tools/utils/generate-manifest.py`
 
 ## License
 
-MIT — see [LICENSE](LICENSE). Vendored code keeps its own license next to it.
+MIT — see [LICENSE](LICENSE). Vendored code keeps its own permissive license next to it.

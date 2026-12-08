@@ -44,3 +44,11 @@ bash tools/portableapps/paf-pack.sh --dir ./MyApp --out ./dist/MyApp.paf.exe
 
 Keep everything the app needs inside the PAF (self-hosting rule); runtime
 downloads belong in the app itself, not in the package docs.
+
+## Expanded PAF 3.8 Templates, Harness & Fixtures (Windows 11 x64)
+
+- **Templates (`templates/portableapps/`):** `full-paf-skeleton/`, `launcher-ini/MyAppPortable.ini`, `nsis-launcher/launcher.nsi` (x64-only)
+- **Tools (`tools/portableapps/`):** `paf-scaffold.(ps1|sh)`, `paf-validate.(ps1|sh)`, `paf-launcher-init.(ps1|sh)`, `paf-pack.(ps1|sh)`
+- **Harness (`harnesses/portableapps/`):** `paf_validator.py`, `smoke_test.py`
+- **Fixtures (`fixtures/portableapps/`):** `valid-paf/`, `invalid-paf/`, `paf_spec_matrix.json`
+- **Walkthrough (`tutorials/portableapps/`):** `01-paf-scaffold-validate-pack/`
