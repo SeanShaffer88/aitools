@@ -1,0 +1,79 @@
+{
+  "os": "Windows 11",
+  "arch": "x64",
+  "arm64_supported": false,
+  "languages": [
+    {
+      "id": "csharp",
+      "template": "csharp-win11-x64",
+      "target": "win-x64",
+      "build": "dotnet build -c Release -r win-x64"
+    },
+    {
+      "id": "fsharp",
+      "template": "fsharp-win11-x64",
+      "target": "win-x64",
+      "build": "dotnet build -c Release -r win-x64"
+    },
+    {
+      "id": "rust",
+      "template": "rust-win11-x64",
+      "target": "x86_64-pc-windows-msvc",
+      "build": "cargo build --release --target x86_64-pc-windows-msvc"
+    },
+    {
+      "id": "go",
+      "template": "go-win11-x64",
+      "target": "windows/amd64",
+      "build": "GOOS=windows GOARCH=amd64 go build ./cmd/app"
+    },
+    {
+      "id": "cpp",
+      "template": "cpp-win11-x64",
+      "target": "x64",
+      "build": "cmake --preset win11-x64-release && cmake --build build/x64-release"
+    },
+    {
+      "id": "c",
+      "template": "c-win11-x64",
+      "target": "x64",
+      "build": "cmake -A x64 -B build && cmake --build build --config Release"
+    },
+    {
+      "id": "python",
+      "template": "python-win11-x64",
+      "target": "win-x64",
+      "build": "python -m build"
+    },
+    {
+      "id": "typescript",
+      "template": "typescript-win11-x64",
+      "target": "win32-x64",
+      "build": "npm run build"
+    },
+    {
+      "id": "java",
+      "template": "java-win11-x64",
+      "target": "windows-x64",
+      "build": "gradle build"
+    },
+    {
+      "id": "kotlin",
+      "template": "kotlin-win11-x64",
+      "target": "windows-x64",
+      "build": "gradle build"
+    },
+    {
+      "id": "zig",
+      "template": "zig-win11-x64",
+      "target": "x86_64-windows-msvc",
+      "build": "zig build -Dtarget=x86_64-windows-msvc"
+    },
+    {
+      "id": "powershell",
+      "template": "powershell-win11-x64",
+      "target": "Amd64",
+      "build": "Invoke-Pester"
+    }
+  ]
+}

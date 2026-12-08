@@ -1,0 +1,17 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="Win11X64App" Manufacturer="aitools" Version="1.0.0.0" UpgradeCode="6a9b2f10-3c4d-4e5f-8a9b-112233445566">
+    <MajorUpgrade DowngradeErrorMessage="A newer version is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="Win11X64App" />
+    </StandardDirectory>
+    <ComponentGroup Id="ProductComponents" Directory="INSTALLFOLDER">
+      <Component Id="MainExe" Bitness="always64">
+        <File Source="dist\win11-x64-app.exe" />
+      </Component>
+    </ComponentGroup>
+    <Feature Id="Main" Title="Win11X64App" Level="1">
+      <ComponentGroupRef Id="ProductComponents" />
+    </Feature>
+  </Package>
+</Wix>

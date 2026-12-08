@@ -742,6 +742,54 @@
       "size_bytes": 885
     },
     {
+      "path": "tools/windows/audit-no-arm64.ps1",
+      "category": "windows",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 498
+    },
+    {
+      "path": "tools/windows/audit-no-arm64.sh",
+      "category": "windows",
+      "kind": "bash",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 674
+    },
+    {
+      "path": "tools/windows/build-win-x64.ps1",
+      "category": "windows",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 2162
+    },
+    {
+      "path": "tools/windows/build-win-x64.sh",
+      "category": "windows",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1477
+    },
+    {
+      "path": "tools/windows/check-win-toolchain.ps1",
+      "category": "windows",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 540
+    },
+    {
+      "path": "tools/windows/check-win-toolchain.sh",
+      "category": "windows",
+      "kind": "bash",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 795
+    },
+    {
       "path": "tools/windows/dotnet-scaffold.ps1",
       "category": "windows",
       "kind": "powershell",
@@ -766,6 +814,22 @@
       "size_bytes": 1425
     },
     {
+      "path": "tools/windows/new-win-project.ps1",
+      "category": "windows",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1119
+    },
+    {
+      "path": "tools/windows/new-win-project.sh",
+      "category": "windows",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1249
+    },
+    {
       "path": "tools/windows/open-in-vscode.ps1",
       "category": "windows",
       "kind": "powershell",
@@ -774,12 +838,44 @@
       "size_bytes": 594
     },
     {
+      "path": "tools/windows/package-win-x64.ps1",
+      "category": "windows",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 984
+    },
+    {
+      "path": "tools/windows/package-win-x64.sh",
+      "category": "windows",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1542
+    },
+    {
       "path": "tools/windows/set-console-utf8.ps1",
       "category": "windows",
       "kind": "powershell",
       "help": false,
       "dry_run": false,
       "size_bytes": 417
+    },
+    {
+      "path": "tools/windows/test-win-x64.ps1",
+      "category": "windows",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 910
+    },
+    {
+      "path": "tools/windows/test-win-x64.sh",
+      "category": "windows",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1120
     },
     {
       "path": "tools/wow/deploy-wow-addon.ps1",

@@ -1,0 +1,14 @@
+PackageIdentifier: Aitools.Win11X64App
+PackageVersion: 1.0.0
+PackageLocale: en-US
+Publisher: aitools
+PackageName: Win11X64App
+License: MIT
+ShortDescription: Windows 11 x64 sample application manifest
+Installers:
+  - Architecture: x64
+    InstallerType: zip
+    InstallerUrl: https://example.invalid/win11-x64-app-1.0.0-win-x64.zip
+    InstallerSha256: 0000000000000000000000000000000000000000000000000000000000000000
+ManifestType: singleton
+ManifestVersion: 1.6.0

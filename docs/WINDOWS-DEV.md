@@ -17,3 +17,14 @@ Notes:
 - .NET SDK is installed by `tools/download-common-tools.ps1`? No — install
   `Microsoft.DotNet.SDK.8` via winget if you need `dotnet` (external-only
   installer package, see `docs/RESOURCES.md`).
+
+## Windows 11 x64 Multi-Language Packs (12 Languages, Zero ARM64)
+
+All templates in `templates/windows-langs/` target **Windows 11 x64** exclusively (no ARM64 targets):
+`csharp`, `fsharp`, `rust`, `go`, `cpp`, `c`, `python`, `typescript`, `java`, `kotlin`, `zig`, `powershell`.
+
+- **Tools (`tools/windows/`):** `new-win-project.(ps1|sh)`, `build-win-x64.(ps1|sh)`, `test-win-x64.(ps1|sh)`, `package-win-x64.(ps1|sh)`, `check-win-toolchain.(ps1|sh)`, `audit-no-arm64.(ps1|sh)`
+- **Harnesses (`harnesses/windows/`):** `validate_win_kits.py`, `cli_contract_harness.py`
+- **Fixtures (`fixtures/windows/`):** Win11 PerMonitorV2 DPI/UTF-8 manifest, WiX v4 x64 MSI `.wxs`, WinGet x64 manifest, CLI contract JSON, 12-language toolchain matrix
+- **Walkthroughs (`tutorials/windows/`):** `01-win11-x64-cli-contract`, `02-cross-language-x64-packaging`
+- **Vendored libs (`vendor/windows/`):** `doctest` (MIT), `cxxopts` (MIT), `utest` (Unlicense), `ordered-map` (MIT)
