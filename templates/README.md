@@ -53,3 +53,4 @@ sections so they stay sequential.
 | `database/sqlite-python/`, `sqlite-cpp/`, `sqlite-rust/`, `sqlite-kotlin-android/` | Embedded SQLite WAL-mode + migration kits across Python, C++20, Rust, and Android Kotlin |
 | `cli-tui/powershell-module-x64/`, `rust-ratatui-x64/`, `go-bubbletea-x64/`, `python-cli-tui/`, `csharp-spectre-cli-x64/` | Windows 11 x64 PowerShell 7 module + Pester 5 and Rust/Go/Python/C# CLI & TUI starters (zero ARM64) |
 | `userstyle/dark-minimal.user.css`, `compact-dashboard.user.css` | Stylus UserCSS starter templates validated by `validate_userstyle.py` |
+| `kotlin/game-utils/` | Original zero-dep Kotlin game utilities (`FixedTimestepLoop`, `ObjectPool`, `EventBus`) |
