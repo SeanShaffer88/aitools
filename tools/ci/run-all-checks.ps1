@@ -33,4 +33,6 @@ Write-Host '=== [5/5] Web starters & CI workflows ==='
 
 & $py (Join-Path $root 'harnesses\database\validate_db_and_services.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
+& $py (Join-Path $root 'harnesses\cli-tui\validate_cli_tui.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
 Write-Host '=== ALL WINDOWS CROSS-REPO CHECKS PASSED ==='

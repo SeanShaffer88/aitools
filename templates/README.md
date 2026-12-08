@@ -51,3 +51,4 @@ sections so they stay sequential.
 | `wow/minimap-ldb-addon/`, `wow/ace3-style-modular-addon/` | WoW LibDBIcon minimap button (with standalone fallback) and Ace3-style modular addon with Settings panel |
 | `windows-services/dotnet-windows-service-x64/`, `rust-win-tray-x64/`, `win-scheduled-task-x64/` | Windows 11 x64 background services, Rust system tray daemon, and Task Scheduler XML (zero ARM64) |
 | `database/sqlite-python/`, `sqlite-cpp/`, `sqlite-rust/`, `sqlite-kotlin-android/` | Embedded SQLite WAL-mode + migration kits across Python, C++20, Rust, and Android Kotlin |
+| `cli-tui/powershell-module-x64/`, `rust-ratatui-x64/`, `go-bubbletea-x64/`, `python-cli-tui/`, `csharp-spectre-cli-x64/` | Windows 11 x64 PowerShell 7 module + Pester 5 and Rust/Go/Python/C# CLI & TUI starters (zero ARM64) |

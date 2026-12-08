@@ -363,7 +363,7 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 2182
+      "size_bytes": 2296
     },
     {
       "path": "tools/ci/run-all-checks.sh",
@@ -371,7 +371,7 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 2184
+      "size_bytes": 2345
     },
     {
       "path": "tools/ci/run-ci-locally.sh",
@@ -380,6 +380,38 @@
       "help": false,
       "dry_run": false,
       "size_bytes": 986
+    },
+    {
+      "path": "tools/cli-tui/new-cli-tui.ps1",
+      "category": "cli-tui",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 962
+    },
+    {
+      "path": "tools/cli-tui/new-cli-tui.sh",
+      "category": "cli-tui",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 1007
+    },
+    {
+      "path": "tools/cli-tui/validate-cli-tui.ps1",
+      "category": "cli-tui",
+      "kind": "powershell",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 304
+    },
+    {
+      "path": "tools/cli-tui/validate-cli-tui.sh",
+      "category": "cli-tui",
+      "kind": "bash",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 282
     },
     {
       "path": "tools/cpp/clang-format-check.sh",
