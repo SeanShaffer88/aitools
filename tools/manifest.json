@@ -934,6 +934,22 @@
       "size_bytes": 1020
     },
     {
+      "path": "tools/windows/new-win-installer.ps1",
+      "category": "windows",
+      "kind": "powershell",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 956
+    },
+    {
+      "path": "tools/windows/new-win-installer.sh",
+      "category": "windows",
+      "kind": "bash",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 993
+    },
+    {
       "path": "tools/windows/new-win-project.ps1",
       "category": "windows",
       "kind": "powershell",
@@ -1012,6 +1028,22 @@
       "help": true,
       "dry_run": false,
       "size_bytes": 282
+    },
+    {
+      "path": "tools/windows/validate-win-installers.ps1",
+      "category": "windows",
+      "kind": "powershell",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 311
+    },
+    {
+      "path": "tools/windows/validate-win-installers.sh",
+      "category": "windows",
+      "kind": "bash",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 296
     },
     {
       "path": "tools/wow/deploy-wow-addon.ps1",

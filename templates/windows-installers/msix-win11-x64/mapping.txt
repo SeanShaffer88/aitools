@@ -1,0 +1,3 @@
+[Files]
+"AppxManifest.xml" "AppxManifest.xml"
+"bin\x64\SampleApp.exe" "SampleApp.exe"

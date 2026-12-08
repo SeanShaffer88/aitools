@@ -44,3 +44,4 @@ sections so they stay sequential.
 | `android-kotlin-cpp/` | Standalone Android Kotlin + C++20 JNI starter app |
 | `portableapps/full-paf-skeleton/`, `portableapps/launcher-ini/`, `portableapps/nsis-launcher/` | PortableApps.com Format 3.8 full package skeleton, PAL Launcher INI, and x64 NSIS wrapper |
 | `windows-gui/winui3-win11-x64/`, `avalonia-win11-x64/`, `tauri-win11-x64/`, `wpf-win11-x64/` | Windows 11 x64 desktop GUI starters (WinUI 3, Avalonia 11, Tauri v2, WPF Fluent; zero ARM64) |
+| `windows-installers/msix-win11-x64/`, `wix4-win11-x64/`, `nsis-win11-x64/`, `inno-win11-x64/` | Windows 11 x64 installer pipelines (MSIX, WiX v4 MSI, NSIS 3, Inno Setup 6; zero ARM64) |
