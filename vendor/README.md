@@ -66,3 +66,9 @@ docs or scripts; vendor the content instead.
 | `vendor/windows/argparse/` | Single-header C++17 CLI parser (`argparse.hpp`) | MIT (`LICENSE`) |
 | `vendor/windows/cjson/` | Ultralightweight C JSON parser (`cJSON.c/.h`) | MIT (`LICENSE`) |
 | `vendor/windows/logc/` | Tiny C logging library (`log.c/.h`) | MIT (`LICENSE`) |
+| `vendor/rust/pico-args/` | Zero-dependency Rust CLI argument parser | MIT (`LICENSE`) |
+| `vendor/rust/fastrand/` | Fast zero-dependency Rust random number generator | Apache-2.0 / MIT (`LICENSE-APACHE`, `LICENSE-MIT`) |
+| `vendor/go/gjson/` | Single-file Go JSON path parser (`gjson.go`) | MIT (`LICENSE`) |
+| `vendor/go/color/` | Go ANSI terminal color package (`color.go`) | MIT (`LICENSE.md`) |
+| `vendor/python/bottle/` | Single-file Python WSGI micro web framework (`bottle.py`) | MIT (`LICENSE`) |
+| `vendor/python/tomli/` | Pure-Python TOML 1.0 parser (`tomli`) | MIT (`LICENSE`) |

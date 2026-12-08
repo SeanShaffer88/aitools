@@ -1,0 +1,35 @@
+{
+  "os": "Windows 11",
+  "arch": "x64",
+  "arm64_supported": false,
+  "installers": [
+    {
+      "id": "msix",
+      "template": "msix-win11-x64",
+      "format": ".msix",
+      "tool": "makeappx.exe + signtool.exe",
+      "silent_install": "Add-AppxPackage"
+    },
+    {
+      "id": "wix4",
+      "template": "wix4-win11-x64",
+      "format": ".msi",
+      "tool": "wix build -arch x64",
+      "silent_install": "msiexec /i app.msi /qn"
+    },
+    {
+      "id": "nsis",
+      "template": "nsis-win11-x64",
+      "format": ".exe",
+      "tool": "makensis.exe",
+      "silent_install": "setup.exe /S"
+    },
+    {
+      "id": "inno",
+      "template": "inno-win11-x64",
+      "format": ".exe",
+      "tool": "ISCC.exe",
+      "silent_install": "setup.exe /VERYSILENT /NORESTART"
+    }
+  ]
+}

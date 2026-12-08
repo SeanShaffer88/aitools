@@ -35,3 +35,9 @@ All templates in `templates/windows-langs/` target **Windows 11 x64** exclusivel
 - **Tools (`tools/windows/`):** `new-win-gui.(ps1|sh)`, `validate-win-gui.(ps1|sh)`
 - **Harness & Fixture:** `harnesses/windows/validate_win_gui.py`, `fixtures/windows/gui-frameworks-matrix.json`
 - **Additional MIT Vendored Libraries (`vendor/windows/`):** `tomlplusplus`, `magic_enum`, `cpp-httplib`, `argparse`, `cjson`, `logc`
+
+## Windows 11 x64 Installer Pipelines (MSIX, WiX v4, NSIS, Inno Setup)
+
+- **Templates (`templates/windows-installers/`):** `msix-win11-x64/`, `wix4-win11-x64/`, `nsis-win11-x64/`, `inno-win11-x64/` (all strictly x64, zero ARM64)
+- **Tools (`tools/windows/`):** `new-win-installer.(ps1|sh)`, `validate-win-installers.(ps1|sh)`
+- **Harness & Fixture:** `harnesses/windows/validate_win_installers.py`, `fixtures/windows/installer-pipelines-matrix.json`
