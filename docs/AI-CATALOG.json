@@ -29,7 +29,7 @@
     },
     {
       "path": "docs/AI-CATALOG.json",
-      "use": "Generated machine-readable inventory of resource paths and domains."
+      "use": "Generated machine-readable inventory of repository-visible resource paths and domains."
     },
     {
       "path": "docs/AGENT_GUIDE.md",
@@ -508,3618 +508,2642 @@
   "file_inventory": {
     "docs": [
       {
-        "path": "docs/AGENT_GUIDE.md",
-        "bytes": 2590
+        "path": "docs/AGENT_GUIDE.md"
       },
       {
-        "path": "docs/AI-INDEX.md",
-        "bytes": 3714
+        "path": "docs/AI-INDEX.md"
       },
       {
-        "path": "docs/ENGINES.md",
-        "bytes": 1285
+        "path": "docs/ENGINES.md"
       },
       {
-        "path": "docs/KOTLIN-CPP.md",
-        "bytes": 1278
+        "path": "docs/KOTLIN-CPP.md"
       },
       {
-        "path": "docs/LOCALIZATION.md",
-        "bytes": 904
+        "path": "docs/LOCALIZATION.md"
       },
       {
-        "path": "docs/PORTABLEAPPS.md",
-        "bytes": 642
+        "path": "docs/PORTABLEAPPS.md"
       },
       {
-        "path": "docs/PREREQUISITES.md",
-        "bytes": 4648
+        "path": "docs/PREREQUISITES.md"
       },
       {
-        "path": "docs/PROFILING.md",
-        "bytes": 835
+        "path": "docs/PROFILING.md"
       },
       {
-        "path": "docs/PUBLISHING.md",
-        "bytes": 989
+        "path": "docs/PUBLISHING.md"
       },
       {
-        "path": "docs/PYTHON.md",
-        "bytes": 718
+        "path": "docs/PYTHON.md"
       },
       {
-        "path": "docs/RELEASING.md",
-        "bytes": 1255
+        "path": "docs/RELEASING.md"
       },
       {
-        "path": "docs/RESOURCES.md",
-        "bytes": 1623
+        "path": "docs/RESOURCES.md"
       },
       {
-        "path": "docs/SAVE-GAMES.md",
-        "bytes": 1069
+        "path": "docs/SAVE-GAMES.md"
       },
       {
-        "path": "docs/SECURITY.md",
-        "bytes": 1824
+        "path": "docs/SECURITY.md"
       },
       {
-        "path": "docs/TESTING.md",
-        "bytes": 944
+        "path": "docs/TESTING.md"
       },
       {
-        "path": "docs/TROUBLESHOOTING.md",
-        "bytes": 1737
+        "path": "docs/TROUBLESHOOTING.md"
       },
       {
-        "path": "docs/WEB-USERSTYLES.md",
-        "bytes": 892
+        "path": "docs/WEB-USERSTYLES.md"
       },
       {
-        "path": "docs/WINDOWS-DEV.md",
-        "bytes": 1295
+        "path": "docs/WINDOWS-DEV.md"
       },
       {
-        "path": "docs/WORKFLOWS.md",
-        "bytes": 1397
+        "path": "docs/WORKFLOWS.md"
       },
       {
-        "path": "docs/WOW-ADDONS.md",
-        "bytes": 1096
+        "path": "docs/WOW-ADDONS.md"
       }
     ],
     "templates": [
       {
-        "path": "templates/README.md",
-        "bytes": 5425
+        "path": "templates/README.md"
       },
       {
-        "path": "templates/android/AndroidManifest.snippet.xml",
-        "bytes": 740
+        "path": "templates/android-kotlin-cpp/app/build.gradle.kts"
       },
       {
-        "path": "templates/android/build.gradle.snippet",
-        "bytes": 764
+        "path": "templates/android-kotlin-cpp/app/src/main/AndroidManifest.xml"
       },
       {
-        "path": "templates/android/native-plugin-notes.md",
-        "bytes": 3845
+        "path": "templates/android-kotlin-cpp/app/src/main/cpp/CMakeLists.txt"
       },
       {
-        "path": "templates/android/proguard-rules.pro",
-        "bytes": 583
+        "path": "templates/android-kotlin-cpp/app/src/main/cpp/native_lib.cpp"
       },
       {
-        "path": "templates/android/settings.gradle.snippet",
-        "bytes": 360
+        "path": "templates/android-kotlin-cpp/app/src/main/java/com/aitools/app/MainActivity.kt"
       },
       {
-        "path": "templates/android-kotlin-cpp/build.gradle.kts",
-        "bytes": 141
+        "path": "templates/android-kotlin-cpp/app/src/main/java/com/aitools/app/NativeLib.kt"
       },
       {
-        "path": "templates/android-kotlin-cpp/settings.gradle.kts",
-        "bytes": 296
+        "path": "templates/android-kotlin-cpp/build.gradle.kts"
       },
       {
-        "path": "templates/android-kotlin-cpp/app/build.gradle.kts",
-        "bytes": 669
+        "path": "templates/android-kotlin-cpp/game-audio-physics/CMakeLists.txt"
       },
       {
-        "path": "templates/android-kotlin-cpp/app/src/main/AndroidManifest.xml",
-        "bytes": 453
+        "path": "templates/android-kotlin-cpp/game-audio-physics/src/main/cpp/audio_mixer.cpp"
       },
       {
-        "path": "templates/android-kotlin-cpp/app/src/main/cpp/CMakeLists.txt",
-        "bytes": 229
+        "path": "templates/android-kotlin-cpp/game-audio-physics/src/main/cpp/audio_mixer.h"
       },
       {
-        "path": "templates/android-kotlin-cpp/app/src/main/cpp/native_lib.cpp",
-        "bytes": 414
+        "path": "templates/android-kotlin-cpp/game-audio-physics/src/main/cpp/game_jni.cpp"
       },
       {
-        "path": "templates/android-kotlin-cpp/app/src/main/java/com/aitools/app/MainActivity.kt",
-        "bytes": 397
+        "path": "templates/android-kotlin-cpp/game-audio-physics/src/main/cpp/physics_2d.cpp"
       },
       {
-        "path": "templates/android-kotlin-cpp/app/src/main/java/com/aitools/app/NativeLib.kt",
-        "bytes": 188
+        "path": "templates/android-kotlin-cpp/game-audio-physics/src/main/cpp/physics_2d.h"
       },
       {
-        "path": "templates/android-kotlin-cpp/game-audio-physics/CMakeLists.txt",
-        "bytes": 347
+        "path": "templates/android-kotlin-cpp/game-audio-physics/src/main/java/com/aitools/game/GameEngineBridge.kt"
       },
       {
-        "path": "templates/android-kotlin-cpp/game-audio-physics/src/main/cpp/audio_mixer.cpp",
-        "bytes": 1390
+        "path": "templates/android-kotlin-cpp/settings.gradle.kts"
       },
       {
-        "path": "templates/android-kotlin-cpp/game-audio-physics/src/main/cpp/audio_mixer.h",
-        "bytes": 566
+        "path": "templates/android/AndroidManifest.snippet.xml"
       },
       {
-        "path": "templates/android-kotlin-cpp/game-audio-physics/src/main/cpp/game_jni.cpp",
-        "bytes": 774
+        "path": "templates/android/build.gradle.snippet"
       },
       {
-        "path": "templates/android-kotlin-cpp/game-audio-physics/src/main/cpp/physics_2d.cpp",
-        "bytes": 2477
+        "path": "templates/android/native-plugin-notes.md"
       },
       {
-        "path": "templates/android-kotlin-cpp/game-audio-physics/src/main/cpp/physics_2d.h",
-        "bytes": 707
+        "path": "templates/android/proguard-rules.pro"
       },
       {
-        "path": "templates/android-kotlin-cpp/game-audio-physics/src/main/java/com/aitools/game/GameEngineBridge.kt",
-        "bytes": 338
+        "path": "templates/android/settings.gradle.snippet"
       },
       {
-        "path": "templates/ci/release-godot4-win-android.yml",
-        "bytes": 1479
+        "path": "templates/ci/release-godot4-win-android.yml"
       },
       {
-        "path": "templates/ci/release-paf-win11-x64.yml",
-        "bytes": 968
+        "path": "templates/ci/release-paf-win11-x64.yml"
       },
       {
-        "path": "templates/ci/release-win11-x64.yml",
-        "bytes": 1149
+        "path": "templates/ci/release-win11-x64.yml"
       },
       {
-        "path": "templates/ci/release-wow-addon.yml",
-        "bytes": 871
+        "path": "templates/ci/release-wow-addon.yml"
       },
       {
-        "path": "templates/ci/rust-ci.yml",
-        "bytes": 1737
+        "path": "templates/ci/rust-ci.yml"
       },
       {
-        "path": "templates/ci/rust-release.yml",
-        "bytes": 4728
+        "path": "templates/ci/rust-release.yml"
       },
       {
-        "path": "templates/cli-tui/csharp-spectre-cli-x64/Program.cs",
-        "bytes": 148
+        "path": "templates/cli-tui/csharp-spectre-cli-x64/Program.cs"
       },
       {
-        "path": "templates/cli-tui/csharp-spectre-cli-x64/SpectreCli.csproj",
-        "bytes": 457
+        "path": "templates/cli-tui/csharp-spectre-cli-x64/SpectreCli.csproj"
       },
       {
-        "path": "templates/cli-tui/go-bubbletea-x64/build-x64.ps1",
-        "bytes": 139
+        "path": "templates/cli-tui/go-bubbletea-x64/build-x64.ps1"
       },
       {
-        "path": "templates/cli-tui/go-bubbletea-x64/go.mod",
-        "bytes": 96
+        "path": "templates/cli-tui/go-bubbletea-x64/go.mod"
       },
       {
-        "path": "templates/cli-tui/go-bubbletea-x64/main.go",
-        "bytes": 639
+        "path": "templates/cli-tui/go-bubbletea-x64/main.go"
       },
       {
-        "path": "templates/cli-tui/powershell-module-x64/AitoolsMod.psd1",
-        "bytes": 441
+        "path": "templates/cli-tui/powershell-module-x64/AitoolsMod.psd1"
       },
       {
-        "path": "templates/cli-tui/powershell-module-x64/AitoolsMod.psm1",
-        "bytes": 177
+        "path": "templates/cli-tui/powershell-module-x64/AitoolsMod.psm1"
       },
       {
-        "path": "templates/cli-tui/powershell-module-x64/Public/Get-WinX64Info.ps1",
-        "bytes": 322
+        "path": "templates/cli-tui/powershell-module-x64/Public/Get-WinX64Info.ps1"
       },
       {
-        "path": "templates/cli-tui/powershell-module-x64/Public/Invoke-SafeCopy.ps1",
-        "bytes": 361
+        "path": "templates/cli-tui/powershell-module-x64/Public/Invoke-SafeCopy.ps1"
       },
       {
-        "path": "templates/cli-tui/powershell-module-x64/Tests/AitoolsMod.Tests.ps1",
-        "bytes": 250
+        "path": "templates/cli-tui/powershell-module-x64/Tests/AitoolsMod.Tests.ps1"
       },
       {
-        "path": "templates/cli-tui/python-cli-tui/cli.py",
-        "bytes": 1033
+        "path": "templates/cli-tui/python-cli-tui/cli.py"
       },
       {
-        "path": "templates/cli-tui/rust-ratatui-x64/Cargo.toml",
-        "bytes": 123
+        "path": "templates/cli-tui/rust-ratatui-x64/.cargo/config.toml"
       },
       {
-        "path": "templates/cli-tui/rust-ratatui-x64/.cargo/config.toml",
-        "bytes": 42
+        "path": "templates/cli-tui/rust-ratatui-x64/Cargo.toml"
       },
       {
-        "path": "templates/cli-tui/rust-ratatui-x64/src/main.rs",
-        "bytes": 762
+        "path": "templates/cli-tui/rust-ratatui-x64/src/main.rs"
       },
       {
-        "path": "templates/cmake/CMakeLists.android.txt",
-        "bytes": 1314
+        "path": "templates/cmake/CMakeLists.android.txt"
       },
       {
-        "path": "templates/cpp/CMakeLists.host.txt",
-        "bytes": 1352
+        "path": "templates/cpp/CMakeLists.host.txt"
       },
       {
-        "path": "templates/database/sqlite-cpp/CMakeLists.txt",
-        "bytes": 320
+        "path": "templates/database/sqlite-cpp/CMakeLists.txt"
       },
       {
-        "path": "templates/database/sqlite-cpp/include/sqlite_store.h",
-        "bytes": 1007
+        "path": "templates/database/sqlite-cpp/include/sqlite_store.h"
       },
       {
-        "path": "templates/database/sqlite-cpp/migrations/001_init.sql",
-        "bytes": 286
+        "path": "templates/database/sqlite-cpp/migrations/001_init.sql"
       },
       {
-        "path": "templates/database/sqlite-kotlin-android/001_init.sql",
-        "bytes": 286
+        "path": "templates/database/sqlite-kotlin-android/001_init.sql"
       },
       {
-        "path": "templates/database/sqlite-kotlin-android/AppDatabaseHelper.kt",
-        "bytes": 867
+        "path": "templates/database/sqlite-kotlin-android/AppDatabaseHelper.kt"
       },
       {
-        "path": "templates/database/sqlite-python/db.py",
-        "bytes": 1486
+        "path": "templates/database/sqlite-python/db.py"
       },
       {
-        "path": "templates/database/sqlite-python/migrations/001_init.sql",
-        "bytes": 286
+        "path": "templates/database/sqlite-python/migrations/001_init.sql"
       },
       {
-        "path": "templates/database/sqlite-rust/Cargo.toml",
-        "bytes": 142
+        "path": "templates/database/sqlite-rust/Cargo.toml"
       },
       {
-        "path": "templates/database/sqlite-rust/migrations/001_init.sql",
-        "bytes": 286
+        "path": "templates/database/sqlite-rust/migrations/001_init.sql"
       },
       {
-        "path": "templates/database/sqlite-rust/src/lib.rs",
-        "bytes": 328
+        "path": "templates/database/sqlite-rust/src/lib.rs"
       },
       {
-        "path": "templates/godot/export-preset-android-ci.cfg",
-        "bytes": 1258
+        "path": "templates/godot/android-plugin-kotlin/build.gradle.kts"
       },
       {
-        "path": "templates/godot/export-preset-android.cfg",
-        "bytes": 2180
+        "path": "templates/godot/android-plugin-kotlin/src/main/AndroidManifest.xml"
       },
       {
-        "path": "templates/godot/export-preset-linux.cfg",
-        "bytes": 1135
+        "path": "templates/godot/android-plugin-kotlin/src/main/cpp/CMakeLists.txt"
       },
       {
-        "path": "templates/godot/export-preset-web.cfg",
-        "bytes": 1396
+        "path": "templates/godot/android-plugin-kotlin/src/main/cpp/native_bridge.cpp"
       },
       {
-        "path": "templates/godot/export-preset-windows.cfg",
-        "bytes": 1267
+        "path": "templates/godot/android-plugin-kotlin/src/main/java/com/aitools/godot/AitoolsPlugin.kt"
       },
       {
-        "path": "templates/godot/android-plugin-kotlin/build.gradle.kts",
-        "bytes": 580
+        "path": "templates/godot/export-preset-android-ci.cfg"
       },
       {
-        "path": "templates/godot/android-plugin-kotlin/src/main/AndroidManifest.xml",
-        "bytes": 248
+        "path": "templates/godot/export-preset-android.cfg"
       },
       {
-        "path": "templates/godot/android-plugin-kotlin/src/main/cpp/CMakeLists.txt",
-        "bytes": 223
+        "path": "templates/godot/export-preset-linux.cfg"
       },
       {
-        "path": "templates/godot/android-plugin-kotlin/src/main/cpp/native_bridge.cpp",
-        "bytes": 425
+        "path": "templates/godot/export-preset-web.cfg"
       },
       {
-        "path": "templates/godot/android-plugin-kotlin/src/main/java/com/aitools/godot/AitoolsPlugin.kt",
-        "bytes": 309
+        "path": "templates/godot/export-preset-windows.cfg"
       },
       {
-        "path": "templates/godot/gdextension-cpp/CMakeLists.txt",
-        "bytes": 286
+        "path": "templates/godot/gdextension-cpp/CMakeLists.txt"
       },
       {
-        "path": "templates/godot/gdextension-cpp/demo.gdextension",
-        "bytes": 557
+        "path": "templates/godot/gdextension-cpp/demo.gdextension"
       },
       {
-        "path": "templates/godot/gdextension-cpp/src/fast_math.cpp",
-        "bytes": 357
+        "path": "templates/godot/gdextension-cpp/src/fast_math.cpp"
       },
       {
-        "path": "templates/godot/gdextension-cpp/src/fast_math.h",
-        "bytes": 159
+        "path": "templates/godot/gdextension-cpp/src/fast_math.h"
       },
       {
-        "path": "templates/godot/gdextension-cpp/src/register_types.cpp",
-        "bytes": 112
+        "path": "templates/godot/gdextension-cpp/src/register_types.cpp"
       },
       {
-        "path": "templates/godot/shaders/cel_toon_3d.gdshader",
-        "bytes": 622
+        "path": "templates/godot/shaders/cel_toon_3d.gdshader"
       },
       {
-        "path": "templates/godot/shaders/crt_retro.gdshader",
-        "bytes": 704
+        "path": "templates/godot/shaders/crt_retro.gdshader"
       },
       {
-        "path": "templates/godot/shaders/dissolve_2d.gdshader",
-        "bytes": 414
+        "path": "templates/godot/shaders/dissolve_2d.gdshader"
       },
       {
-        "path": "templates/godot/shaders/hit_flash.gdshader",
-        "bytes": 273
+        "path": "templates/godot/shaders/hit_flash.gdshader"
       },
       {
-        "path": "templates/godot/shaders/hologram_3d.gdshader",
-        "bytes": 503
+        "path": "templates/godot/shaders/hologram_3d.gdshader"
       },
       {
-        "path": "templates/godot/shaders/pixel_outline.gdshader",
-        "bytes": 585
+        "path": "templates/godot/shaders/pixel_outline.gdshader"
       },
       {
-        "path": "templates/godot/shaders/shockwave_2d.gdshader",
-        "bytes": 525
+        "path": "templates/godot/shaders/shockwave_2d.gdshader"
       },
       {
-        "path": "templates/godot/shaders/water_2d.gdshader",
-        "bytes": 533
+        "path": "templates/godot/shaders/water_2d.gdshader"
       },
       {
-        "path": "templates/godot/shaders/wind_foliage_3d.gdshader",
-        "bytes": 448
+        "path": "templates/godot/shaders/wind_foliage_3d.gdshader"
       },
       {
-        "path": "templates/godot/starter-2d-game/project.godot",
-        "bytes": 410
+        "path": "templates/godot/starter-2d-game/project.godot"
       },
       {
-        "path": "templates/godot/starter-2d-game/scenes/Main.tscn",
-        "bytes": 169
+        "path": "templates/godot/starter-2d-game/scenes/Main.tscn"
       },
       {
-        "path": "templates/godot/starter-2d-game/scripts/GameState.gd",
-        "bytes": 583
+        "path": "templates/godot/starter-2d-game/scripts/GameState.gd"
       },
       {
-        "path": "templates/godot/starter-2d-game/scripts/Main.gd",
-        "bytes": 181
+        "path": "templates/godot/starter-2d-game/scripts/Main.gd"
       },
       {
-        "path": "templates/godot/starter-2d-game/scripts/Player.gd",
-        "bytes": 417
+        "path": "templates/godot/starter-2d-game/scripts/Player.gd"
       },
       {
-        "path": "templates/godot/starter-3d-mobile/project.godot",
-        "bytes": 363
+        "path": "templates/godot/starter-3d-mobile/project.godot"
       },
       {
-        "path": "templates/godot/starter-3d-mobile/scenes/World.tscn",
-        "bytes": 182
+        "path": "templates/godot/starter-3d-mobile/scenes/World.tscn"
       },
       {
-        "path": "templates/godot/starter-3d-mobile/scripts/MobileController.gd",
-        "bytes": 325
+        "path": "templates/godot/starter-3d-mobile/scripts/MobileController.gd"
       },
       {
-        "path": "templates/kotlin/build.gradle.kts",
-        "bytes": 377
+        "path": "templates/kotlin/build.gradle.kts"
       },
       {
-        "path": "templates/kotlin/settings.gradle.kts",
-        "bytes": 99
+        "path": "templates/kotlin/game-utils/EventBus.kt"
       },
       {
-        "path": "templates/kotlin/game-utils/EventBus.kt",
-        "bytes": 506
+        "path": "templates/kotlin/game-utils/FixedTimestepLoop.kt"
       },
       {
-        "path": "templates/kotlin/game-utils/FixedTimestepLoop.kt",
-        "bytes": 613
+        "path": "templates/kotlin/game-utils/ObjectPool.kt"
       },
       {
-        "path": "templates/kotlin/game-utils/ObjectPool.kt",
-        "bytes": 393
+        "path": "templates/kotlin/settings.gradle.kts"
       },
       {
-        "path": "templates/localization/en.example.json",
-        "bytes": 300
+        "path": "templates/localization/en.example.json"
       },
       {
-        "path": "templates/localization/locales.example.csv",
-        "bytes": 170
+        "path": "templates/localization/locales.example.csv"
       },
       {
-        "path": "templates/portableapps/appinfo.ini",
-        "bytes": 432
+        "path": "templates/portableapps/appinfo.ini"
       },
       {
-        "path": "templates/portableapps/installer.ini",
-        "bytes": 369
+        "path": "templates/portableapps/full-paf-skeleton/App/AppInfo/Launcher/MyAppPortable.ini"
       },
       {
-        "path": "templates/portableapps/full-paf-skeleton/help.html",
-        "bytes": 200
+        "path": "templates/portableapps/full-paf-skeleton/App/AppInfo/appinfo.ini"
       },
       {
-        "path": "templates/portableapps/full-paf-skeleton/App/AppInfo/appinfo.ini",
-        "bytes": 419
+        "path": "templates/portableapps/full-paf-skeleton/App/AppInfo/installer.ini"
       },
       {
-        "path": "templates/portableapps/full-paf-skeleton/App/AppInfo/installer.ini",
-        "bytes": 242
+        "path": "templates/portableapps/full-paf-skeleton/App/DefaultData/settings/config.ini"
       },
       {
-        "path": "templates/portableapps/full-paf-skeleton/App/AppInfo/Launcher/MyAppPortable.ini",
-        "bytes": 150
+        "path": "templates/portableapps/full-paf-skeleton/Data/.keep"
       },
       {
-        "path": "templates/portableapps/full-paf-skeleton/App/DefaultData/settings/config.ini",
-        "bytes": 37
+        "path": "templates/portableapps/full-paf-skeleton/Other/Source/README.txt"
       },
       {
-        "path": "templates/portableapps/full-paf-skeleton/Data/.keep",
-        "bytes": 0
+        "path": "templates/portableapps/full-paf-skeleton/help.html"
       },
       {
-        "path": "templates/portableapps/full-paf-skeleton/Other/Source/README.txt",
-        "bytes": 55
+        "path": "templates/portableapps/installer.ini"
       },
       {
-        "path": "templates/portableapps/launcher-ini/MyAppPortable.ini",
-        "bytes": 386
+        "path": "templates/portableapps/launcher-ini/MyAppPortable.ini"
       },
       {
-        "path": "templates/portableapps/nsis-launcher/launcher.nsi",
-        "bytes": 301
+        "path": "templates/portableapps/nsis-launcher/launcher.nsi"
       },
       {
-        "path": "templates/prompts/dotfiles-coach-prompt.md",
-        "bytes": 1280
+        "path": "templates/prompts/dotfiles-coach-prompt.md"
       },
       {
-        "path": "templates/prompts/rust-file-split-policy.md",
-        "bytes": 1615
+        "path": "templates/prompts/rust-file-split-policy.md"
       },
       {
-        "path": "templates/python/pyproject.toml",
-        "bytes": 359
+        "path": "templates/python/pyproject.toml"
       },
       {
-        "path": "templates/save/save-schema.example.json",
-        "bytes": 356
+        "path": "templates/save/save-schema.example.json"
       },
       {
-        "path": "templates/userstyle/compact-dashboard.user.css",
-        "bytes": 440
+        "path": "templates/userstyle/compact-dashboard.user.css"
       },
       {
-        "path": "templates/userstyle/dark-minimal.user.css",
-        "bytes": 448
+        "path": "templates/userstyle/dark-minimal.user.css"
       },
       {
-        "path": "templates/userstyle/style.user.css",
-        "bytes": 337
+        "path": "templates/userstyle/style.user.css"
       },
       {
-        "path": "templates/web/index.html",
-        "bytes": 419
+        "path": "templates/web/docker/.dockerignore"
       },
       {
-        "path": "templates/web/docker/.dockerignore",
-        "bytes": 52
+        "path": "templates/web/docker/.env.example"
       },
       {
-        "path": "templates/web/docker/.env.example",
-        "bytes": 114
+        "path": "templates/web/docker/docker-compose.yml"
       },
       {
-        "path": "templates/web/docker/docker-compose.yml",
-        "bytes": 1615
+        "path": "templates/web/express-ts-api/Dockerfile"
       },
       {
-        "path": "templates/web/express-ts-api/Dockerfile",
-        "bytes": 598
+        "path": "templates/web/express-ts-api/package.json"
       },
       {
-        "path": "templates/web/express-ts-api/package.json",
-        "bytes": 393
+        "path": "templates/web/express-ts-api/src/server.ts"
       },
       {
-        "path": "templates/web/express-ts-api/tsconfig.json",
-        "bytes": 188
+        "path": "templates/web/express-ts-api/tsconfig.json"
       },
       {
-        "path": "templates/web/express-ts-api/src/server.ts",
-        "bytes": 578
+        "path": "templates/web/fastapi-python/Dockerfile"
       },
       {
-        "path": "templates/web/fastapi-python/Dockerfile",
-        "bytes": 469
+        "path": "templates/web/fastapi-python/app/main.py"
       },
       {
-        "path": "templates/web/fastapi-python/pyproject.toml",
-        "bytes": 142
+        "path": "templates/web/fastapi-python/pyproject.toml"
       },
       {
-        "path": "templates/web/fastapi-python/app/main.py",
-        "bytes": 304
+        "path": "templates/web/fastapi-python/tests/test_health.py"
       },
       {
-        "path": "templates/web/fastapi-python/tests/test_health.py",
-        "bytes": 48
+        "path": "templates/web/index.html"
       },
       {
-        "path": "templates/web/static-html-css-js/app.js",
-        "bytes": 291
+        "path": "templates/web/static-html-css-js/app.js"
       },
       {
-        "path": "templates/web/static-html-css-js/index.html",
-        "bytes": 461
+        "path": "templates/web/static-html-css-js/index.html"
       },
       {
-        "path": "templates/web/static-html-css-js/styles.css",
-        "bytes": 285
+        "path": "templates/web/static-html-css-js/styles.css"
       },
       {
-        "path": "templates/web/vite-ts-tailwind/index.html",
-        "bytes": 264
+        "path": "templates/web/vite-ts-tailwind/index.html"
       },
       {
-        "path": "templates/web/vite-ts-tailwind/package.json",
-        "bytes": 320
+        "path": "templates/web/vite-ts-tailwind/package.json"
       },
       {
-        "path": "templates/web/vite-ts-tailwind/tsconfig.json",
-        "bytes": 183
+        "path": "templates/web/vite-ts-tailwind/src/main.ts"
       },
       {
-        "path": "templates/web/vite-ts-tailwind/vite.config.ts",
-        "bytes": 94
+        "path": "templates/web/vite-ts-tailwind/src/style.css"
       },
       {
-        "path": "templates/web/vite-ts-tailwind/src/main.ts",
-        "bytes": 226
+        "path": "templates/web/vite-ts-tailwind/tsconfig.json"
       },
       {
-        "path": "templates/web/vite-ts-tailwind/src/style.css",
-        "bytes": 23
+        "path": "templates/web/vite-ts-tailwind/vite.config.ts"
       },
       {
-        "path": "templates/windows-gui/avalonia-win11-x64/App.axaml",
-        "bytes": 294
+        "path": "templates/windows-gui/avalonia-win11-x64/App.axaml"
       },
       {
-        "path": "templates/windows-gui/avalonia-win11-x64/App.axaml.cs",
-        "bytes": 577
+        "path": "templates/windows-gui/avalonia-win11-x64/App.axaml.cs"
       },
       {
-        "path": "templates/windows-gui/avalonia-win11-x64/AvaloniaApp.csproj",
-        "bytes": 659
+        "path": "templates/windows-gui/avalonia-win11-x64/AvaloniaApp.csproj"
       },
       {
-        "path": "templates/windows-gui/avalonia-win11-x64/MainWindow.axaml",
-        "bytes": 413
+        "path": "templates/windows-gui/avalonia-win11-x64/MainWindow.axaml"
       },
       {
-        "path": "templates/windows-gui/avalonia-win11-x64/MainWindow.axaml.cs",
-        "bytes": 162
+        "path": "templates/windows-gui/avalonia-win11-x64/MainWindow.axaml.cs"
       },
       {
-        "path": "templates/windows-gui/avalonia-win11-x64/Program.cs",
-        "bytes": 325
+        "path": "templates/windows-gui/avalonia-win11-x64/Program.cs"
       },
       {
-        "path": "templates/windows-gui/avalonia-win11-x64/ViewModels/MainViewModel.cs",
-        "bytes": 561
+        "path": "templates/windows-gui/avalonia-win11-x64/ViewModels/MainViewModel.cs"
       },
       {
-        "path": "templates/windows-gui/tauri-win11-x64/index.html",
-        "bytes": 324
+        "path": "templates/windows-gui/tauri-win11-x64/index.html"
       },
       {
-        "path": "templates/windows-gui/tauri-win11-x64/package.json",
-        "bytes": 394
+        "path": "templates/windows-gui/tauri-win11-x64/package.json"
       },
       {
-        "path": "templates/windows-gui/tauri-win11-x64/src/main.ts",
-        "bytes": 298
+        "path": "templates/windows-gui/tauri-win11-x64/src-tauri/.cargo/config.toml"
       },
       {
-        "path": "templates/windows-gui/tauri-win11-x64/src-tauri/Cargo.toml",
-        "bytes": 343
+        "path": "templates/windows-gui/tauri-win11-x64/src-tauri/Cargo.toml"
       },
       {
-        "path": "templates/windows-gui/tauri-win11-x64/src-tauri/build.rs",
-        "bytes": 35
+        "path": "templates/windows-gui/tauri-win11-x64/src-tauri/build.rs"
       },
       {
-        "path": "templates/windows-gui/tauri-win11-x64/src-tauri/tauri.conf.json",
-        "bytes": 503
+        "path": "templates/windows-gui/tauri-win11-x64/src-tauri/src/lib.rs"
       },
       {
-        "path": "templates/windows-gui/tauri-win11-x64/src-tauri/.cargo/config.toml",
-        "bytes": 42
+        "path": "templates/windows-gui/tauri-win11-x64/src-tauri/src/main.rs"
       },
       {
-        "path": "templates/windows-gui/tauri-win11-x64/src-tauri/src/lib.rs",
-        "bytes": 353
+        "path": "templates/windows-gui/tauri-win11-x64/src-tauri/tauri.conf.json"
       },
       {
-        "path": "templates/windows-gui/tauri-win11-x64/src-tauri/src/main.rs",
-        "bytes": 114
+        "path": "templates/windows-gui/tauri-win11-x64/src/main.ts"
       },
       {
-        "path": "templates/windows-gui/winui3-win11-x64/App.xaml",
-        "bytes": 528
+        "path": "templates/windows-gui/winui3-win11-x64/App.xaml"
       },
       {
-        "path": "templates/windows-gui/winui3-win11-x64/App.xaml.cs",
-        "bytes": 327
+        "path": "templates/windows-gui/winui3-win11-x64/App.xaml.cs"
       },
       {
-        "path": "templates/windows-gui/winui3-win11-x64/MainWindow.xaml",
-        "bytes": 609
+        "path": "templates/windows-gui/winui3-win11-x64/MainWindow.xaml"
       },
       {
-        "path": "templates/windows-gui/winui3-win11-x64/MainWindow.xaml.cs",
-        "bytes": 345
+        "path": "templates/windows-gui/winui3-win11-x64/MainWindow.xaml.cs"
       },
       {
-        "path": "templates/windows-gui/winui3-win11-x64/WinUiApp.csproj",
-        "bytes": 911
+        "path": "templates/windows-gui/winui3-win11-x64/WinUiApp.csproj"
       },
       {
-        "path": "templates/windows-gui/winui3-win11-x64/app.manifest",
-        "bytes": 548
+        "path": "templates/windows-gui/winui3-win11-x64/app.manifest"
       },
       {
-        "path": "templates/windows-gui/wpf-win11-x64/App.xaml",
-        "bytes": 271
+        "path": "templates/windows-gui/wpf-win11-x64/App.xaml"
       },
       {
-        "path": "templates/windows-gui/wpf-win11-x64/App.xaml.cs",
-        "bytes": 82
+        "path": "templates/windows-gui/wpf-win11-x64/App.xaml.cs"
       },
       {
-        "path": "templates/windows-gui/wpf-win11-x64/MainWindow.xaml",
-        "bytes": 427
+        "path": "templates/windows-gui/wpf-win11-x64/MainWindow.xaml"
       },
       {
-        "path": "templates/windows-gui/wpf-win11-x64/MainWindow.xaml.cs",
-        "bytes": 136
+        "path": "templates/windows-gui/wpf-win11-x64/MainWindow.xaml.cs"
       },
       {
-        "path": "templates/windows-gui/wpf-win11-x64/WpfApp.csproj",
-        "bytes": 409
+        "path": "templates/windows-gui/wpf-win11-x64/WpfApp.csproj"
       },
       {
-        "path": "templates/windows-installers/inno-win11-x64/build-inno.ps1",
-        "bytes": 305
+        "path": "templates/windows-installers/inno-win11-x64/build-inno.ps1"
       },
       {
-        "path": "templates/windows-installers/inno-win11-x64/setup.iss",
-        "bytes": 436
+        "path": "templates/windows-installers/inno-win11-x64/setup.iss"
       },
       {
-        "path": "templates/windows-installers/msix-win11-x64/AppxManifest.xml",
-        "bytes": 1272
+        "path": "templates/windows-installers/msix-win11-x64/AppxManifest.xml"
       },
       {
-        "path": "templates/windows-installers/msix-win11-x64/make-msix.ps1",
-        "bytes": 895
+        "path": "templates/windows-installers/msix-win11-x64/make-msix.ps1"
       },
       {
-        "path": "templates/windows-installers/msix-win11-x64/mapping.txt",
-        "bytes": 86
+        "path": "templates/windows-installers/msix-win11-x64/mapping.txt"
       },
       {
-        "path": "templates/windows-installers/nsis-win11-x64/build-nsis.ps1",
-        "bytes": 320
+        "path": "templates/windows-installers/nsis-win11-x64/build-nsis.ps1"
       },
       {
-        "path": "templates/windows-installers/nsis-win11-x64/installer.nsi",
-        "bytes": 1077
+        "path": "templates/windows-installers/nsis-win11-x64/installer.nsi"
       },
       {
-        "path": "templates/windows-installers/wix4-win11-x64/Package.wxs",
-        "bytes": 785
+        "path": "templates/windows-installers/wix4-win11-x64/Package.wxs"
       },
       {
-        "path": "templates/windows-installers/wix4-win11-x64/Product.wixproj",
-        "bytes": 181
+        "path": "templates/windows-installers/wix4-win11-x64/Product.wixproj"
       },
       {
-        "path": "templates/windows-installers/wix4-win11-x64/build-msi.ps1",
-        "bytes": 465
+        "path": "templates/windows-installers/wix4-win11-x64/build-msi.ps1"
       },
       {
-        "path": "templates/windows-langs/c-win11-x64/CMakeLists.txt",
-        "bytes": 148
+        "path": "templates/windows-langs/c-win11-x64/CMakeLists.txt"
       },
       {
-        "path": "templates/windows-langs/c-win11-x64/src/main.c",
-        "bytes": 250
+        "path": "templates/windows-langs/c-win11-x64/src/main.c"
       },
       {
-        "path": "templates/windows-langs/cpp-win11-x64/CMakeLists.txt",
-        "bytes": 298
+        "path": "templates/windows-langs/cpp-win11-x64/CMakeLists.txt"
       },
       {
-        "path": "templates/windows-langs/cpp-win11-x64/CMakePresets.json",
-        "bytes": 293
+        "path": "templates/windows-langs/cpp-win11-x64/CMakePresets.json"
       },
       {
-        "path": "templates/windows-langs/cpp-win11-x64/src/main.cpp",
-        "bytes": 320
+        "path": "templates/windows-langs/cpp-win11-x64/src/main.cpp"
       },
       {
-        "path": "templates/windows-langs/cpp-win11-x64/tests/test_main.cpp",
-        "bytes": 72
+        "path": "templates/windows-langs/cpp-win11-x64/tests/test_main.cpp"
       },
       {
-        "path": "templates/windows-langs/csharp-win11-x64/Program.cs",
-        "bytes": 426
+        "path": "templates/windows-langs/csharp-win11-x64/Program.cs"
       },
       {
-        "path": "templates/windows-langs/csharp-win11-x64/WinApp.csproj",
-        "bytes": 428
+        "path": "templates/windows-langs/csharp-win11-x64/WinApp.csproj"
       },
       {
-        "path": "templates/windows-langs/fsharp-win11-x64/Program.fs",
-        "bytes": 183
+        "path": "templates/windows-langs/fsharp-win11-x64/Program.fs"
       },
       {
-        "path": "templates/windows-langs/fsharp-win11-x64/WinApp.fsproj",
-        "bytes": 370
+        "path": "templates/windows-langs/fsharp-win11-x64/WinApp.fsproj"
       },
       {
-        "path": "templates/windows-langs/go-win11-x64/go.mod",
-        "bytes": 40
+        "path": "templates/windows-langs/go-win11-x64/cmd/app/main.go"
       },
       {
-        "path": "templates/windows-langs/go-win11-x64/cmd/app/main.go",
-        "bytes": 285
+        "path": "templates/windows-langs/go-win11-x64/cmd/app/main_test.go"
       },
       {
-        "path": "templates/windows-langs/go-win11-x64/cmd/app/main_test.go",
-        "bytes": 109
+        "path": "templates/windows-langs/go-win11-x64/go.mod"
       },
       {
-        "path": "templates/windows-langs/java-win11-x64/build.gradle.kts",
-        "bytes": 168
+        "path": "templates/windows-langs/java-win11-x64/build.gradle.kts"
       },
       {
-        "path": "templates/windows-langs/java-win11-x64/settings.gradle.kts",
-        "bytes": 36
+        "path": "templates/windows-langs/java-win11-x64/settings.gradle.kts"
       },
       {
-        "path": "templates/windows-langs/java-win11-x64/src/main/java/com/aitools/App.java",
-        "bytes": 355
+        "path": "templates/windows-langs/java-win11-x64/src/main/java/com/aitools/App.java"
       },
       {
-        "path": "templates/windows-langs/kotlin-win11-x64/build.gradle.kts",
-        "bytes": 134
+        "path": "templates/windows-langs/kotlin-win11-x64/build.gradle.kts"
       },
       {
-        "path": "templates/windows-langs/kotlin-win11-x64/settings.gradle.kts",
-        "bytes": 38
+        "path": "templates/windows-langs/kotlin-win11-x64/settings.gradle.kts"
       },
       {
-        "path": "templates/windows-langs/kotlin-win11-x64/src/main/kotlin/Main.kt",
-        "bytes": 185
+        "path": "templates/windows-langs/kotlin-win11-x64/src/main/kotlin/Main.kt"
       },
       {
-        "path": "templates/windows-langs/powershell-win11-x64/WinKit.Tests.ps1",
-        "bytes": 163
+        "path": "templates/windows-langs/powershell-win11-x64/WinKit.Tests.ps1"
       },
       {
-        "path": "templates/windows-langs/powershell-win11-x64/WinKit.psd1",
-        "bytes": 311
+        "path": "templates/windows-langs/powershell-win11-x64/WinKit.psd1"
       },
       {
-        "path": "templates/windows-langs/powershell-win11-x64/WinKit.psm1",
-        "bytes": 235
+        "path": "templates/windows-langs/powershell-win11-x64/WinKit.psm1"
       },
       {
-        "path": "templates/windows-langs/python-win11-x64/pyproject.toml",
-        "bytes": 215
+        "path": "templates/windows-langs/python-win11-x64/pyproject.toml"
       },
       {
-        "path": "templates/windows-langs/python-win11-x64/src/winapp/__init__.py",
-        "bytes": 22
+        "path": "templates/windows-langs/python-win11-x64/src/winapp/__init__.py"
       },
       {
-        "path": "templates/windows-langs/python-win11-x64/src/winapp/cli.py",
-        "bytes": 332
+        "path": "templates/windows-langs/python-win11-x64/src/winapp/cli.py"
       },
       {
-        "path": "templates/windows-langs/python-win11-x64/tests/test_cli.py",
-        "bytes": 139
+        "path": "templates/windows-langs/python-win11-x64/tests/test_cli.py"
       },
       {
-        "path": "templates/windows-langs/rust-win11-x64/Cargo.toml",
-        "bytes": 84
+        "path": "templates/windows-langs/rust-win11-x64/.cargo/config.toml"
       },
       {
-        "path": "templates/windows-langs/rust-win11-x64/.cargo/config.toml",
-        "bytes": 124
+        "path": "templates/windows-langs/rust-win11-x64/Cargo.toml"
       },
       {
-        "path": "templates/windows-langs/rust-win11-x64/src/lib.rs",
-        "bytes": 248
+        "path": "templates/windows-langs/rust-win11-x64/src/lib.rs"
       },
       {
-        "path": "templates/windows-langs/rust-win11-x64/src/main.rs",
-        "bytes": 259
+        "path": "templates/windows-langs/rust-win11-x64/src/main.rs"
       },
       {
-        "path": "templates/windows-langs/typescript-win11-x64/package.json",
-        "bytes": 299
+        "path": "templates/windows-langs/typescript-win11-x64/package.json"
       },
       {
-        "path": "templates/windows-langs/typescript-win11-x64/tsconfig.json",
-        "bytes": 188
+        "path": "templates/windows-langs/typescript-win11-x64/src/index.ts"
       },
       {
-        "path": "templates/windows-langs/typescript-win11-x64/src/index.ts",
-        "bytes": 225
+        "path": "templates/windows-langs/typescript-win11-x64/tsconfig.json"
       },
       {
-        "path": "templates/windows-langs/zig-win11-x64/build.zig",
-        "bytes": 489
+        "path": "templates/windows-langs/zig-win11-x64/build.zig"
       },
       {
-        "path": "templates/windows-langs/zig-win11-x64/src/main.zig",
-        "bytes": 158
+        "path": "templates/windows-langs/zig-win11-x64/src/main.zig"
       },
       {
-        "path": "templates/windows-services/dotnet-windows-service-x64/Program.cs",
-        "bytes": 292
+        "path": "templates/windows-services/dotnet-windows-service-x64/Program.cs"
       },
       {
-        "path": "templates/windows-services/dotnet-windows-service-x64/WinService.csproj",
-        "bytes": 547
+        "path": "templates/windows-services/dotnet-windows-service-x64/WinService.csproj"
       },
       {
-        "path": "templates/windows-services/dotnet-windows-service-x64/Worker.cs",
-        "bytes": 484
+        "path": "templates/windows-services/dotnet-windows-service-x64/Worker.cs"
       },
       {
-        "path": "templates/windows-services/dotnet-windows-service-x64/install-service.ps1",
-        "bytes": 432
+        "path": "templates/windows-services/dotnet-windows-service-x64/install-service.ps1"
       },
       {
-        "path": "templates/windows-services/rust-win-tray-x64/Cargo.toml",
-        "bytes": 122
+        "path": "templates/windows-services/rust-win-tray-x64/.cargo/config.toml"
       },
       {
-        "path": "templates/windows-services/rust-win-tray-x64/.cargo/config.toml",
-        "bytes": 42
+        "path": "templates/windows-services/rust-win-tray-x64/Cargo.toml"
       },
       {
-        "path": "templates/windows-services/rust-win-tray-x64/src/main.rs",
-        "bytes": 165
+        "path": "templates/windows-services/rust-win-tray-x64/src/main.rs"
       },
       {
-        "path": "templates/windows-services/win-scheduled-task-x64/register-task.ps1",
-        "bytes": 368
+        "path": "templates/windows-services/win-scheduled-task-x64/register-task.ps1"
       },
       {
-        "path": "templates/windows-services/win-scheduled-task-x64/task.xml",
-        "bytes": 719
+        "path": "templates/windows-services/win-scheduled-task-x64/task.xml"
       },
       {
-        "path": "templates/wow/ace3-style-modular-addon/AceStyleDemo.toc",
-        "bytes": 285
+        "path": "templates/wow/ace3-style-modular-addon/AceStyleDemo.toc"
       },
       {
-        "path": "templates/wow/ace3-style-modular-addon/Bootstrap.lua",
-        "bytes": 1899
+        "path": "templates/wow/ace3-style-modular-addon/Bootstrap.lua"
       },
       {
-        "path": "templates/wow/ace3-style-modular-addon/Database.lua",
-        "bytes": 762
+        "path": "templates/wow/ace3-style-modular-addon/Database.lua"
       },
       {
-        "path": "templates/wow/ace3-style-modular-addon/Options.lua",
-        "bytes": 1229
+        "path": "templates/wow/ace3-style-modular-addon/Modules/Tracker.lua"
       },
       {
-        "path": "templates/wow/ace3-style-modular-addon/Modules/Tracker.lua",
-        "bytes": 463
+        "path": "templates/wow/ace3-style-modular-addon/Options.lua"
       },
       {
-        "path": "templates/wow/ci/wow-addon-ci.yml",
-        "bytes": 641
+        "path": "templates/wow/ci/wow-addon-ci.yml"
       },
       {
-        "path": "templates/wow/frame-ui-addon/FrameDemo.toc",
-        "bytes": 217
+        "path": "templates/wow/frame-ui-addon/FrameDemo.toc"
       },
       {
-        "path": "templates/wow/frame-ui-addon/MainFrame.lua",
-        "bytes": 417
+        "path": "templates/wow/frame-ui-addon/MainFrame.lua"
       },
       {
-        "path": "templates/wow/frame-ui-addon/MainFrame.xml",
-        "bytes": 673
+        "path": "templates/wow/frame-ui-addon/MainFrame.xml"
       },
       {
-        "path": "templates/wow/frame-ui-addon/SettingsPanel.lua",
-        "bytes": 279
+        "path": "templates/wow/frame-ui-addon/SettingsPanel.lua"
       },
       {
-        "path": "templates/wow/minimal-addon/.luacheckrc",
-        "bytes": 255
+        "path": "templates/wow/minimal-addon/.luacheckrc"
       },
       {
-        "path": "templates/wow/minimal-addon/.luarc.json",
-        "bytes": 336
+        "path": "templates/wow/minimal-addon/.luarc.json"
       },
       {
-        "path": "templates/wow/minimal-addon/.pkgmeta",
-        "bytes": 103
+        "path": "templates/wow/minimal-addon/.pkgmeta"
       },
       {
-        "path": "templates/wow/minimal-addon/Core.lua",
-        "bytes": 1115
+        "path": "templates/wow/minimal-addon/Core.lua"
       },
       {
-        "path": "templates/wow/minimal-addon/MyAddon.toc",
-        "bytes": 206
+        "path": "templates/wow/minimal-addon/MyAddon.toc"
       },
       {
-        "path": "templates/wow/minimal-addon/MyAddon_Cata.toc",
-        "bytes": 188
+        "path": "templates/wow/minimal-addon/MyAddon_Cata.toc"
       },
       {
-        "path": "templates/wow/minimal-addon/MyAddon_Mainline.toc",
-        "bytes": 178
+        "path": "templates/wow/minimal-addon/MyAddon_Mainline.toc"
       },
       {
-        "path": "templates/wow/minimal-addon/MyAddon_Vanilla.toc",
-        "bytes": 182
+        "path": "templates/wow/minimal-addon/MyAddon_Vanilla.toc"
       },
       {
-        "path": "templates/wow/minimap-ldb-addon/Core.lua",
-        "bytes": 1041
+        "path": "templates/wow/minimap-ldb-addon/Core.lua"
       },
       {
-        "path": "templates/wow/minimap-ldb-addon/MinimapButton.lua",
-        "bytes": 2762
+        "path": "templates/wow/minimap-ldb-addon/MinimapButton.lua"
       },
       {
-        "path": "templates/wow/minimap-ldb-addon/MinimapDemo.toc",
-        "bytes": 242
+        "path": "templates/wow/minimap-ldb-addon/MinimapDemo.toc"
       },
       {
-        "path": "templates/wow/modular-addon/.pkgmeta",
-        "bytes": 63
+        "path": "templates/wow/modular-addon/.pkgmeta"
       },
       {
-        "path": "templates/wow/modular-addon/Core.lua",
-        "bytes": 670
+        "path": "templates/wow/modular-addon/Core.lua"
       },
       {
-        "path": "templates/wow/modular-addon/ModularAddon.toc",
-        "bytes": 266
+        "path": "templates/wow/modular-addon/Locales/enUS.lua"
       },
       {
-        "path": "templates/wow/modular-addon/Options.lua",
-        "bytes": 460
+        "path": "templates/wow/modular-addon/ModularAddon.toc"
       },
       {
-        "path": "templates/wow/modular-addon/embeds.xml",
-        "bytes": 299
+        "path": "templates/wow/modular-addon/Modules/Tracker.lua"
       },
       {
-        "path": "templates/wow/modular-addon/Locales/enUS.lua",
-        "bytes": 257
+        "path": "templates/wow/modular-addon/Options.lua"
       },
       {
-        "path": "templates/wow/modular-addon/Modules/Tracker.lua",
-        "bytes": 580
+        "path": "templates/wow/modular-addon/embeds.xml"
       },
       {
-        "path": "templates/wow/slash-savedvars-addon/Core.lua",
-        "bytes": 649
+        "path": "templates/wow/slash-savedvars-addon/Core.lua"
       },
       {
-        "path": "templates/wow/slash-savedvars-addon/Migrations.lua",
-        "bytes": 399
+        "path": "templates/wow/slash-savedvars-addon/Migrations.lua"
       },
       {
-        "path": "templates/wow/slash-savedvars-addon/Slash.lua",
-        "bytes": 340
+        "path": "templates/wow/slash-savedvars-addon/Slash.lua"
       },
       {
-        "path": "templates/wow/slash-savedvars-addon/SlashDBAddon.toc",
-        "bytes": 230
+        "path": "templates/wow/slash-savedvars-addon/SlashDBAddon.toc"
       }
     ],
     "harnesses": [
       {
-        "path": "harnesses/android/validate_android_jni.py",
-        "bytes": 2257
+        "path": "harnesses/android/validate_android_jni.py"
       },
       {
-        "path": "harnesses/catalog/validate_ai_catalog.py",
-        "bytes": 5699
+        "path": "harnesses/catalog/validate_ai_catalog.py"
       },
       {
-        "path": "harnesses/cli-tui/validate_cli_tui.py",
-        "bytes": 1886
+        "path": "harnesses/cli-tui/validate_cli_tui.py"
       },
       {
-        "path": "harnesses/database/validate_db_and_services.py",
-        "bytes": 2843
+        "path": "harnesses/database/validate_db_and_services.py"
       },
       {
-        "path": "harnesses/godot/validate_godot_project.py",
-        "bytes": 2518
+        "path": "harnesses/godot/validate_godot_project.py"
       },
       {
-        "path": "harnesses/localization/l10n_checker.py",
-        "bytes": 1742
+        "path": "harnesses/localization/l10n_checker.py"
       },
       {
-        "path": "harnesses/orig-libs/test_orig_libs.py",
-        "bytes": 1514
+        "path": "harnesses/orig-libs/test_orig_libs.py"
       },
       {
-        "path": "harnesses/portableapps/paf_validator.py",
-        "bytes": 3727
+        "path": "harnesses/portableapps/paf_validator.py"
       },
       {
-        "path": "harnesses/portableapps/smoke_test.py",
-        "bytes": 1287
+        "path": "harnesses/portableapps/smoke_test.py"
       },
       {
-        "path": "harnesses/profiling/bench_runner.py",
-        "bytes": 1999
+        "path": "harnesses/profiling/bench_runner.py"
       },
       {
-        "path": "harnesses/save-game/save_validator.py",
-        "bytes": 2647
+        "path": "harnesses/save-game/save_validator.py"
       },
       {
-        "path": "harnesses/testing/fuzz_json.py",
-        "bytes": 1171
+        "path": "harnesses/testing/fuzz_json.py"
       },
       {
-        "path": "harnesses/testing/golden_diff.py",
-        "bytes": 1409
+        "path": "harnesses/testing/golden_diff.py"
       },
       {
-        "path": "harnesses/userstyles/validate_userstyle.py",
-        "bytes": 1211
+        "path": "harnesses/userstyles/validate_userstyle.py"
       },
       {
-        "path": "harnesses/web/validate_web_and_ci.py",
-        "bytes": 3384
+        "path": "harnesses/web/validate_web_and_ci.py"
       },
       {
-        "path": "harnesses/windows/cli_contract_harness.py",
-        "bytes": 1539
+        "path": "harnesses/windows/cli_contract_harness.py"
       },
       {
-        "path": "harnesses/windows/validate_win_gui.py",
-        "bytes": 1947
+        "path": "harnesses/windows/validate_win_gui.py"
       },
       {
-        "path": "harnesses/windows/validate_win_installers.py",
-        "bytes": 2262
+        "path": "harnesses/windows/validate_win_installers.py"
       },
       {
-        "path": "harnesses/windows/validate_win_kits.py",
-        "bytes": 2388
+        "path": "harnesses/windows/validate_win_kits.py"
       },
       {
-        "path": "harnesses/wow/smoke_test.py",
-        "bytes": 1898
+        "path": "harnesses/wow/smoke_test.py"
       },
       {
-        "path": "harnesses/wow/test_runner.lua",
-        "bytes": 2267
+        "path": "harnesses/wow/test_runner.lua"
       },
       {
-        "path": "harnesses/wow/toc_validator.py",
-        "bytes": 4482
+        "path": "harnesses/wow/toc_validator.py"
       },
       {
-        "path": "harnesses/wow/wow_api_mock.lua",
-        "bytes": 6615
+        "path": "harnesses/wow/wow_api_mock.lua"
       }
     ],
     "fixtures": [
       {
-        "path": "fixtures/android/adb_logcat_crash_sample.txt",
-        "bytes": 582
+        "path": "fixtures/android/adb_logcat_crash_sample.txt"
       },
       {
-        "path": "fixtures/android/jni_signatures.json",
-        "bytes": 597
+        "path": "fixtures/android/jni_signatures.json"
       },
       {
-        "path": "fixtures/godot/input_map.json",
-        "bytes": 323
+        "path": "fixtures/godot/input_map.json"
       },
       {
-        "path": "fixtures/godot/save_slot_v1.json",
-        "bytes": 283
+        "path": "fixtures/godot/save_slot_v1.json"
       },
       {
-        "path": "fixtures/localization/broken_fr.json",
-        "bytes": 75
+        "path": "fixtures/localization/broken_fr.json"
       },
       {
-        "path": "fixtures/localization/en.json",
-        "bytes": 136
+        "path": "fixtures/localization/en.json"
       },
       {
-        "path": "fixtures/localization/es.json",
-        "bytes": 144
+        "path": "fixtures/localization/es.json"
       },
       {
-        "path": "fixtures/portableapps/paf_spec_matrix.json",
-        "bytes": 545
+        "path": "fixtures/portableapps/invalid-paf/App/AppInfo/appinfo.ini"
       },
       {
-        "path": "fixtures/portableapps/invalid-paf/App/AppInfo/appinfo.ini",
-        "bytes": 194
+        "path": "fixtures/portableapps/invalid-paf/Data/.keep"
       },
       {
-        "path": "fixtures/portableapps/invalid-paf/Data/.keep",
-        "bytes": 0
+        "path": "fixtures/portableapps/paf_spec_matrix.json"
       },
       {
-        "path": "fixtures/portableapps/valid-paf/App/AppInfo/appinfo.ini",
-        "bytes": 282
+        "path": "fixtures/portableapps/valid-paf/App/AppInfo/Launcher/DemoPortable.ini"
       },
       {
-        "path": "fixtures/portableapps/valid-paf/App/AppInfo/Launcher/DemoPortable.ini",
-        "bytes": 65
+        "path": "fixtures/portableapps/valid-paf/App/AppInfo/appinfo.ini"
       },
       {
-        "path": "fixtures/portableapps/valid-paf/Data/.keep",
-        "bytes": 0
+        "path": "fixtures/portableapps/valid-paf/Data/.keep"
       },
       {
-        "path": "fixtures/portableapps/valid-paf/Other/.keep",
-        "bytes": 0
+        "path": "fixtures/portableapps/valid-paf/Other/.keep"
       },
       {
-        "path": "fixtures/save/save_v1.json",
-        "bytes": 145
+        "path": "fixtures/save/save_v1.json"
       },
       {
-        "path": "fixtures/windows/gui-frameworks-matrix.json",
-        "bytes": 761
+        "path": "fixtures/windows/cli-contracts/sample_contract.json"
       },
       {
-        "path": "fixtures/windows/installer-pipelines-matrix.json",
-        "bytes": 792
+        "path": "fixtures/windows/env/win11-x64-toolchain-matrix.json"
       },
       {
-        "path": "fixtures/windows/cli-contracts/sample_contract.json",
-        "bytes": 335
+        "path": "fixtures/windows/gui-frameworks-matrix.json"
       },
       {
-        "path": "fixtures/windows/env/win11-x64-toolchain-matrix.json",
-        "bytes": 1914
+        "path": "fixtures/windows/installer-pipelines-matrix.json"
       },
       {
-        "path": "fixtures/windows/manifests/win11-dpi-aware.manifest",
-        "bytes": 786
+        "path": "fixtures/windows/manifests/win11-dpi-aware.manifest"
       },
       {
-        "path": "fixtures/windows/msi/product.wxs",
-        "bytes": 777
+        "path": "fixtures/windows/msi/product.wxs"
       },
       {
-        "path": "fixtures/windows/winget/package-manifest.yaml",
-        "bytes": 464
+        "path": "fixtures/windows/winget/package-manifest.yaml"
       },
       {
-        "path": "fixtures/wow/wow_globals_luacheck.lua",
-        "bytes": 679
+        "path": "fixtures/wow/api-catalog/interface_versions.json"
       },
       {
-        "path": "fixtures/wow/api-catalog/interface_versions.json",
-        "bytes": 648
+        "path": "fixtures/wow/combatlog/sample_cleu_events.json"
       },
       {
-        "path": "fixtures/wow/combatlog/sample_cleu_events.json",
-        "bytes": 1033
+        "path": "fixtures/wow/savedvariables/MyAddonDB_v1.lua"
       },
       {
-        "path": "fixtures/wow/savedvariables/MyAddonDB_v1.lua",
-        "bytes": 212
+        "path": "fixtures/wow/savedvariables/MyAddonDB_v2.lua"
       },
       {
-        "path": "fixtures/wow/savedvariables/MyAddonDB_v2.lua",
-        "bytes": 356
+        "path": "fixtures/wow/toc/invalid_bad_interface.toc"
       },
       {
-        "path": "fixtures/wow/toc/invalid_bad_interface.toc",
-        "bytes": 117
+        "path": "fixtures/wow/toc/invalid_missing_file.toc"
       },
       {
-        "path": "fixtures/wow/toc/invalid_missing_file.toc",
-        "bytes": 117
+        "path": "fixtures/wow/toc/sample_core.lua"
       },
       {
-        "path": "fixtures/wow/toc/sample_core.lua",
-        "bytes": 35
+        "path": "fixtures/wow/toc/valid_multi_flavor.toc"
       },
       {
-        "path": "fixtures/wow/toc/valid_multi_flavor.toc",
-        "bytes": 164
+        "path": "fixtures/wow/toc/valid_retail.toc"
       },
       {
-        "path": "fixtures/wow/toc/valid_retail.toc",
-        "bytes": 182
+        "path": "fixtures/wow/wow_globals_luacheck.lua"
       }
     ],
     "tutorials": [
       {
-        "path": "tutorials/cli-tui/01-cli-tui-and-ps-module/README.md",
-        "bytes": 225
+        "path": "tutorials/cli-tui/01-cli-tui-and-ps-module/README.md"
       },
       {
-        "path": "tutorials/cli-tui/01-cli-tui-and-ps-module/verify.sh",
-        "bytes": 405
+        "path": "tutorials/cli-tui/01-cli-tui-and-ps-module/verify.sh"
       },
       {
-        "path": "tutorials/core-utilities/01-profiling-l10n-save-userstyles/README.md",
-        "bytes": 248
+        "path": "tutorials/core-utilities/01-profiling-l10n-save-userstyles/README.md"
       },
       {
-        "path": "tutorials/core-utilities/01-profiling-l10n-save-userstyles/verify.sh",
-        "bytes": 1857
+        "path": "tutorials/core-utilities/01-profiling-l10n-save-userstyles/verify.sh"
       },
       {
-        "path": "tutorials/core-utilities/02-original-libs-and-audits/README.md",
-        "bytes": 368
+        "path": "tutorials/core-utilities/02-original-libs-and-audits/README.md"
       },
       {
-        "path": "tutorials/core-utilities/02-original-libs-and-audits/verify.sh",
-        "bytes": 1740
+        "path": "tutorials/core-utilities/02-original-libs-and-audits/verify.sh"
       },
       {
-        "path": "tutorials/database/01-sqlite-and-win-services/README.md",
-        "bytes": 265
+        "path": "tutorials/database/01-sqlite-and-win-services/README.md"
       },
       {
-        "path": "tutorials/database/01-sqlite-and-win-services/verify.sh",
-        "bytes": 509
+        "path": "tutorials/database/01-sqlite-and-win-services/verify.sh"
       },
       {
-        "path": "tutorials/godot-android/01-godot4-gdscript-and-shaders/README.md",
-        "bytes": 245
+        "path": "tutorials/godot-android/01-godot4-gdscript-and-shaders/README.md"
       },
       {
-        "path": "tutorials/godot-android/01-godot4-gdscript-and-shaders/verify.sh",
-        "bytes": 328
+        "path": "tutorials/godot-android/01-godot4-gdscript-and-shaders/verify.sh"
       },
       {
-        "path": "tutorials/godot-android/02-android-kotlin-jni-bridge/README.md",
-        "bytes": 291
+        "path": "tutorials/godot-android/02-android-kotlin-jni-bridge/README.md"
       },
       {
-        "path": "tutorials/godot-android/02-android-kotlin-jni-bridge/verify.sh",
-        "bytes": 249
+        "path": "tutorials/godot-android/02-android-kotlin-jni-bridge/verify.sh"
       },
       {
-        "path": "tutorials/godot-android/03-shaders-and-audio-physics/README.md",
-        "bytes": 350
+        "path": "tutorials/godot-android/03-shaders-and-audio-physics/README.md"
       },
       {
-        "path": "tutorials/godot-android/03-shaders-and-audio-physics/verify.sh",
-        "bytes": 1681
+        "path": "tutorials/godot-android/03-shaders-and-audio-physics/verify.sh"
       },
       {
-        "path": "tutorials/portableapps/01-paf-scaffold-validate-pack/README.md",
-        "bytes": 300
+        "path": "tutorials/portableapps/01-paf-scaffold-validate-pack/README.md"
       },
       {
-        "path": "tutorials/portableapps/01-paf-scaffold-validate-pack/verify.sh",
-        "bytes": 460
+        "path": "tutorials/portableapps/01-paf-scaffold-validate-pack/verify.sh"
       },
       {
-        "path": "tutorials/web/01-web-starters-and-ci-workflows/README.md",
-        "bytes": 267
+        "path": "tutorials/web/01-web-starters-and-ci-workflows/README.md"
       },
       {
-        "path": "tutorials/web/01-web-starters-and-ci-workflows/verify.sh",
-        "bytes": 613
+        "path": "tutorials/web/01-web-starters-and-ci-workflows/verify.sh"
       },
       {
-        "path": "tutorials/windows/01-win11-x64-cli-contract/README.md",
-        "bytes": 229
+        "path": "tutorials/windows/01-win11-x64-cli-contract/README.md"
       },
       {
-        "path": "tutorials/windows/01-win11-x64-cli-contract/verify.sh",
-        "bytes": 318
+        "path": "tutorials/windows/01-win11-x64-cli-contract/verify.sh"
       },
       {
-        "path": "tutorials/windows/02-cross-language-x64-packaging/README.md",
-        "bytes": 262
+        "path": "tutorials/windows/02-cross-language-x64-packaging/README.md"
       },
       {
-        "path": "tutorials/windows/02-cross-language-x64-packaging/verify.sh",
-        "bytes": 501
+        "path": "tutorials/windows/02-cross-language-x64-packaging/verify.sh"
       },
       {
-        "path": "tutorials/windows/03-win11-gui-frameworks/README.md",
-        "bytes": 248
+        "path": "tutorials/windows/03-win11-gui-frameworks/README.md"
       },
       {
-        "path": "tutorials/windows/03-win11-gui-frameworks/verify.sh",
-        "bytes": 433
+        "path": "tutorials/windows/03-win11-gui-frameworks/verify.sh"
       },
       {
-        "path": "tutorials/windows/04-win11-installer-pipelines/README.md",
-        "bytes": 252
+        "path": "tutorials/windows/04-win11-installer-pipelines/README.md"
       },
       {
-        "path": "tutorials/windows/04-win11-installer-pipelines/verify.sh",
-        "bytes": 459
+        "path": "tutorials/windows/04-win11-installer-pipelines/verify.sh"
       },
       {
-        "path": "tutorials/wow/01-first-addon-walkthrough/Core.lua",
-        "bytes": 493
+        "path": "tutorials/wow/01-first-addon-walkthrough/Core.lua"
       },
       {
-        "path": "tutorials/wow/01-first-addon-walkthrough/README.md",
-        "bytes": 235
+        "path": "tutorials/wow/01-first-addon-walkthrough/README.md"
       },
       {
-        "path": "tutorials/wow/01-first-addon-walkthrough/StarterAddon.toc",
-        "bytes": 135
+        "path": "tutorials/wow/01-first-addon-walkthrough/StarterAddon.toc"
       },
       {
-        "path": "tutorials/wow/01-first-addon-walkthrough/test_starter.lua",
-        "bytes": 292
+        "path": "tutorials/wow/01-first-addon-walkthrough/test_starter.lua"
       },
       {
-        "path": "tutorials/wow/01-first-addon-walkthrough/verify.sh",
-        "bytes": 378
+        "path": "tutorials/wow/01-first-addon-walkthrough/verify.sh"
       },
       {
-        "path": "tutorials/wow/02-events-and-savedvars/EventLogger.lua",
-        "bytes": 663
+        "path": "tutorials/wow/02-events-and-savedvars/EventLogger.lua"
       },
       {
-        "path": "tutorials/wow/02-events-and-savedvars/EventLogger.toc",
-        "bytes": 181
+        "path": "tutorials/wow/02-events-and-savedvars/EventLogger.toc"
       },
       {
-        "path": "tutorials/wow/02-events-and-savedvars/README.md",
-        "bytes": 231
+        "path": "tutorials/wow/02-events-and-savedvars/README.md"
       },
       {
-        "path": "tutorials/wow/02-events-and-savedvars/test_event_logger.lua",
-        "bytes": 408
+        "path": "tutorials/wow/02-events-and-savedvars/test_event_logger.lua"
       },
       {
-        "path": "tutorials/wow/02-events-and-savedvars/verify.sh",
-        "bytes": 382
+        "path": "tutorials/wow/02-events-and-savedvars/verify.sh"
       },
       {
-        "path": "tutorials/wow/03-settings-and-ui-frame/PanelDemo.lua",
-        "bytes": 281
+        "path": "tutorials/wow/03-settings-and-ui-frame/PanelDemo.lua"
       },
       {
-        "path": "tutorials/wow/03-settings-and-ui-frame/PanelDemo.toc",
-        "bytes": 158
+        "path": "tutorials/wow/03-settings-and-ui-frame/PanelDemo.toc"
       },
       {
-        "path": "tutorials/wow/03-settings-and-ui-frame/PanelDemo.xml",
-        "bytes": 202
+        "path": "tutorials/wow/03-settings-and-ui-frame/PanelDemo.xml"
       },
       {
-        "path": "tutorials/wow/03-settings-and-ui-frame/README.md",
-        "bytes": 233
+        "path": "tutorials/wow/03-settings-and-ui-frame/README.md"
       },
       {
-        "path": "tutorials/wow/03-settings-and-ui-frame/verify.sh",
-        "bytes": 180
+        "path": "tutorials/wow/03-settings-and-ui-frame/verify.sh"
       },
       {
-        "path": "tutorials/wow/04-minimap-and-modular-options/README.md",
-        "bytes": 266
+        "path": "tutorials/wow/04-minimap-and-modular-options/README.md"
       },
       {
-        "path": "tutorials/wow/04-minimap-and-modular-options/verify.sh",
-        "bytes": 341
+        "path": "tutorials/wow/04-minimap-and-modular-options/verify.sh"
       }
     ],
     "vendor": [
       {
-        "path": "vendor/README.md",
-        "bytes": 5482
+        "path": "vendor/README.md"
       },
       {
-        "path": "vendor/aitools-orig/LICENSE",
-        "bytes": 1093
+        "path": "vendor/aitools-orig/LICENSE"
       },
       {
-        "path": "vendor/aitools-orig/cpp/aitools_ini.h",
-        "bytes": 991
+        "path": "vendor/aitools-orig/cpp/aitools_ini.h"
       },
       {
-        "path": "vendor/aitools-orig/cpp/aitools_math.h",
-        "bytes": 1385
+        "path": "vendor/aitools-orig/cpp/aitools_math.h"
       },
       {
-        "path": "vendor/aitools-orig/cpp/aitools_spsc_ring.h",
-        "bytes": 1358
+        "path": "vendor/aitools-orig/cpp/aitools_spsc_ring.h"
       },
       {
-        "path": "vendor/aitools-orig/cpp/aitools_wav.h",
-        "bytes": 1908
+        "path": "vendor/aitools-orig/cpp/aitools_wav.h"
       },
       {
-        "path": "vendor/aitools-orig/python/tiny_ecs.py",
-        "bytes": 965
+        "path": "vendor/aitools-orig/python/tiny_ecs.py"
       },
       {
-        "path": "vendor/aitools-orig/python/tiny_fsm.py",
-        "bytes": 893
+        "path": "vendor/aitools-orig/python/tiny_fsm.py"
       },
       {
-        "path": "vendor/aitools-orig/python/tiny_retry.py",
-        "bytes": 574
+        "path": "vendor/aitools-orig/python/tiny_retry.py"
       },
       {
-        "path": "vendor/cpm/CPM.cmake",
-        "bytes": 41036
+        "path": "vendor/cpm/CPM.cmake"
       },
       {
-        "path": "vendor/cpm/LICENSE",
-        "bytes": 1092
+        "path": "vendor/cpm/LICENSE"
       },
       {
-        "path": "vendor/flatbuffers/LICENSE",
-        "bytes": 11358
+        "path": "vendor/flatbuffers/LICENSE"
       },
       {
-        "path": "vendor/flatbuffers/flatbuffers/allocator.h",
-        "bytes": 2588
+        "path": "vendor/flatbuffers/flatbuffers/allocator.h"
       },
       {
-        "path": "vendor/flatbuffers/flatbuffers/array.h",
-        "bytes": 9117
+        "path": "vendor/flatbuffers/flatbuffers/array.h"
       },
       {
-        "path": "vendor/flatbuffers/flatbuffers/base.h",
-        "bytes": 17516
+        "path": "vendor/flatbuffers/flatbuffers/base.h"
       },
       {
-        "path": "vendor/flatbuffers/flatbuffers/buffer.h",
-        "bytes": 8144
+        "path": "vendor/flatbuffers/flatbuffers/buffer.h"
       },
       {
-        "path": "vendor/flatbuffers/flatbuffers/buffer_ref.h",
-        "bytes": 1512
+        "path": "vendor/flatbuffers/flatbuffers/buffer_ref.h"
       },
       {
-        "path": "vendor/flatbuffers/flatbuffers/code_generator.h",
-        "bytes": 3048
+        "path": "vendor/flatbuffers/flatbuffers/code_generator.h"
       },
       {
-        "path": "vendor/flatbuffers/flatbuffers/code_generators.h",
-        "bytes": 8287
+        "path": "vendor/flatbuffers/flatbuffers/code_generators.h"
       },
       {
-        "path": "vendor/flatbuffers/flatbuffers/default_allocator.h",
-        "bytes": 2380
+        "path": "vendor/flatbuffers/flatbuffers/default_allocator.h"
       },
       {
-        "path": "vendor/flatbuffers/flatbuffers/detached_buffer.h",
-        "bytes": 3266
+        "path": "vendor/flatbuffers/flatbuffers/detached_buffer.h"
       },
       {
-        "path": "vendor/flatbuffers/flatbuffers/file_manager.h",
-        "bytes": 1909
+        "path": "vendor/flatbuffers/flatbuffers/file_manager.h"
       },
       {
-        "path": "vendor/flatbuffers/flatbuffers/flatbuffer_builder.h",
-        "bytes": 63212
+        "path": "vendor/flatbuffers/flatbuffers/flatbuffer_builder.h"
       },
       {
-        "path": "vendor/flatbuffers/flatbuffers/flatbuffers.h",
-        "bytes": 10995
+        "path": "vendor/flatbuffers/flatbuffers/flatbuffers.h"
       },
       {
-        "path": "vendor/flatbuffers/flatbuffers/flatc.h",
-        "bytes": 4035
+        "path": "vendor/flatbuffers/flatbuffers/flatc.h"
       },
       {
-        "path": "vendor/flatbuffers/flatbuffers/flex_flat_util.h",
-        "bytes": 1249
+        "path": "vendor/flatbuffers/flatbuffers/flex_flat_util.h"
       },
       {
-        "path": "vendor/flatbuffers/flatbuffers/flexbuffers.h",
-        "bytes": 68292
+        "path": "vendor/flatbuffers/flatbuffers/flexbuffers.h"
       },
       {
-        "path": "vendor/flatbuffers/flatbuffers/grpc.h",
-        "bytes": 9968
+        "path": "vendor/flatbuffers/flatbuffers/grpc.h"
       },
       {
-        "path": "vendor/flatbuffers/flatbuffers/hash.h",
-        "bytes": 3634
+        "path": "vendor/flatbuffers/flatbuffers/hash.h"
       },
       {
-        "path": "vendor/flatbuffers/flatbuffers/idl.h",
-        "bytes": 47926
+        "path": "vendor/flatbuffers/flatbuffers/idl.h"
       },
       {
-        "path": "vendor/flatbuffers/flatbuffers/minireflect.h",
-        "bytes": 13780
+        "path": "vendor/flatbuffers/flatbuffers/minireflect.h"
       },
       {
-        "path": "vendor/flatbuffers/flatbuffers/reflection.h",
-        "bytes": 22134
+        "path": "vendor/flatbuffers/flatbuffers/pch/flatc_pch.h"
       },
       {
-        "path": "vendor/flatbuffers/flatbuffers/reflection_generated.h",
-        "bytes": 59052
+        "path": "vendor/flatbuffers/flatbuffers/pch/pch.h"
       },
       {
-        "path": "vendor/flatbuffers/flatbuffers/registry.h",
-        "bytes": 4518
+        "path": "vendor/flatbuffers/flatbuffers/reflection.h"
       },
       {
-        "path": "vendor/flatbuffers/flatbuffers/stl_emulation.h",
-        "bytes": 19148
+        "path": "vendor/flatbuffers/flatbuffers/reflection_generated.h"
       },
       {
-        "path": "vendor/flatbuffers/flatbuffers/string.h",
-        "bytes": 2197
+        "path": "vendor/flatbuffers/flatbuffers/registry.h"
       },
       {
-        "path": "vendor/flatbuffers/flatbuffers/struct.h",
-        "bytes": 1581
+        "path": "vendor/flatbuffers/flatbuffers/stl_emulation.h"
       },
       {
-        "path": "vendor/flatbuffers/flatbuffers/table.h",
-        "bytes": 9602
+        "path": "vendor/flatbuffers/flatbuffers/string.h"
       },
       {
-        "path": "vendor/flatbuffers/flatbuffers/util.h",
-        "bytes": 26963
+        "path": "vendor/flatbuffers/flatbuffers/struct.h"
       },
       {
-        "path": "vendor/flatbuffers/flatbuffers/vector.h",
-        "bytes": 14430
+        "path": "vendor/flatbuffers/flatbuffers/table.h"
       },
       {
-        "path": "vendor/flatbuffers/flatbuffers/vector_downward.h",
-        "bytes": 8699
+        "path": "vendor/flatbuffers/flatbuffers/util.h"
       },
       {
-        "path": "vendor/flatbuffers/flatbuffers/verifier.h",
-        "bytes": 13516
+        "path": "vendor/flatbuffers/flatbuffers/vector.h"
       },
       {
-        "path": "vendor/flatbuffers/flatbuffers/pch/flatc_pch.h",
-        "bytes": 1120
+        "path": "vendor/flatbuffers/flatbuffers/vector_downward.h"
       },
       {
-        "path": "vendor/flatbuffers/flatbuffers/pch/pch.h",
-        "bytes": 996
+        "path": "vendor/flatbuffers/flatbuffers/verifier.h"
       },
       {
-        "path": "vendor/forgestat/LICENSE",
-        "bytes": 1079
+        "path": "vendor/forgestat/LICENSE"
       },
       {
-        "path": "vendor/forgestat/env.example",
-        "bytes": 324
+        "path": "vendor/forgestat/env.example"
       },
       {
-        "path": "vendor/go/color/LICENSE.md",
-        "bytes": 1079
+        "path": "vendor/go/color/LICENSE.md"
       },
       {
-        "path": "vendor/go/color/color.go",
-        "bytes": 22147
+        "path": "vendor/go/color/color.go"
       },
       {
-        "path": "vendor/go/color/color_windows.go",
-        "bytes": 539
+        "path": "vendor/go/color/color_windows.go"
       },
       {
-        "path": "vendor/go/color/go.mod",
-        "bytes": 155
+        "path": "vendor/go/color/go.mod"
       },
       {
-        "path": "vendor/go/gjson/LICENSE",
-        "bytes": 1077
+        "path": "vendor/go/gjson/LICENSE"
       },
       {
-        "path": "vendor/go/gjson/gjson.go",
-        "bytes": 78654
+        "path": "vendor/go/gjson/gjson.go"
       },
       {
-        "path": "vendor/go/gjson/go.mod",
-        "bytes": 121
+        "path": "vendor/go/gjson/go.mod"
       },
       {
-        "path": "vendor/godot-addons/asset_check/LICENSE",
-        "bytes": 1068
+        "path": "vendor/godot-addons/asset_check/LICENSE"
       },
       {
-        "path": "vendor/godot-addons/asset_check/README.md",
-        "bytes": 8778
+        "path": "vendor/godot-addons/asset_check/README.md"
       },
       {
-        "path": "vendor/godot-addons/asset_check/asset_check/plugin.cfg",
-        "bytes": 235
+        "path": "vendor/godot-addons/asset_check/asset_check/cli/ac_cli.gd"
       },
       {
-        "path": "vendor/godot-addons/asset_check/asset_check/plugin.gd",
-        "bytes": 873
+        "path": "vendor/godot-addons/asset_check/asset_check/core/ac_report.gd"
       },
       {
-        "path": "vendor/godot-addons/asset_check/asset_check/cli/ac_cli.gd",
-        "bytes": 4807
+        "path": "vendor/godot-addons/asset_check/asset_check/core/ac_scanner.gd"
       },
       {
-        "path": "vendor/godot-addons/asset_check/asset_check/core/ac_report.gd",
-        "bytes": 4073
+        "path": "vendor/godot-addons/asset_check/asset_check/plugin.cfg"
       },
       {
-        "path": "vendor/godot-addons/asset_check/asset_check/core/ac_scanner.gd",
-        "bytes": 10059
+        "path": "vendor/godot-addons/asset_check/asset_check/plugin.gd"
       },
       {
-        "path": "vendor/godot-addons/asset_check/asset_check/templates/report_template.html",
-        "bytes": 4583
+        "path": "vendor/godot-addons/asset_check/asset_check/templates/report_template.html"
       },
       {
-        "path": "vendor/godot-addons/asset_check/asset_check/ui/ac_dock.gd",
-        "bytes": 4755
+        "path": "vendor/godot-addons/asset_check/asset_check/ui/ac_dock.gd"
       },
       {
-        "path": "vendor/godot-addons/brackeys_particle_controls/LICENSE",
-        "bytes": 1065
+        "path": "vendor/godot-addons/brackeys_particle_controls/LICENSE"
       },
       {
-        "path": "vendor/godot-addons/brackeys_particle_controls/brackeys_particle_controls/BrackeysParticleControlsUI.tscn",
-        "bytes": 2619
+        "path": "vendor/godot-addons/brackeys_particle_controls/brackeys_particle_controls/BrackeysParticleControlsUI.tscn"
       },
       {
-        "path": "vendor/godot-addons/brackeys_particle_controls/brackeys_particle_controls/bpc_particle_preview.gd",
-        "bytes": 3072
+        "path": "vendor/godot-addons/brackeys_particle_controls/brackeys_particle_controls/bpc_particle_preview.gd"
       },
       {
-        "path": "vendor/godot-addons/brackeys_particle_controls/brackeys_particle_controls/bpc_particle_preview.gd.uid",
-        "bytes": 19
+        "path": "vendor/godot-addons/brackeys_particle_controls/brackeys_particle_controls/bpc_particle_preview.gd.uid"
       },
       {
-        "path": "vendor/godot-addons/brackeys_particle_controls/brackeys_particle_controls/bpc_preview_director.gd",
-        "bytes": 6154
+        "path": "vendor/godot-addons/brackeys_particle_controls/brackeys_particle_controls/bpc_preview_director.gd"
       },
       {
-        "path": "vendor/godot-addons/brackeys_particle_controls/brackeys_particle_controls/bpc_preview_director.gd.uid",
-        "bytes": 19
+        "path": "vendor/godot-addons/brackeys_particle_controls/brackeys_particle_controls/bpc_preview_director.gd.uid"
       },
       {
-        "path": "vendor/godot-addons/brackeys_particle_controls/brackeys_particle_controls/brackeys_particle_controls.gd",
-        "bytes": 4806
+        "path": "vendor/godot-addons/brackeys_particle_controls/brackeys_particle_controls/brackeys_particle_controls.gd"
       },
       {
-        "path": "vendor/godot-addons/brackeys_particle_controls/brackeys_particle_controls/brackeys_particle_controls.gd.uid",
-        "bytes": 20
+        "path": "vendor/godot-addons/brackeys_particle_controls/brackeys_particle_controls/brackeys_particle_controls.gd.uid"
       },
       {
-        "path": "vendor/godot-addons/brackeys_particle_controls/brackeys_particle_controls/plugin.cfg",
-        "bytes": 174
+        "path": "vendor/godot-addons/brackeys_particle_controls/brackeys_particle_controls/plugin.cfg"
       },
       {
-        "path": "vendor/godot-addons/debug_menu/LICENSE",
-        "bytes": 1096
+        "path": "vendor/godot-addons/debug_menu/LICENSE"
       },
       {
-        "path": "vendor/godot-addons/debug_menu/LICENSE.md",
-        "bytes": 1096
+        "path": "vendor/godot-addons/debug_menu/LICENSE.md"
       },
       {
-        "path": "vendor/godot-addons/debug_menu/debug_menu.gd",
-        "bytes": 21894
+        "path": "vendor/godot-addons/debug_menu/debug_menu.gd"
       },
       {
-        "path": "vendor/godot-addons/debug_menu/debug_menu.gd.uid",
-        "bytes": 20
+        "path": "vendor/godot-addons/debug_menu/debug_menu.gd.uid"
       },
       {
-        "path": "vendor/godot-addons/debug_menu/debug_menu.tscn",
-        "bytes": 14748
+        "path": "vendor/godot-addons/debug_menu/debug_menu.tscn"
       },
       {
-        "path": "vendor/godot-addons/debug_menu/plugin.cfg",
-        "bytes": 169
+        "path": "vendor/godot-addons/debug_menu/plugin.cfg"
       },
       {
-        "path": "vendor/godot-addons/debug_menu/plugin.gd",
-        "bytes": 823
+        "path": "vendor/godot-addons/debug_menu/plugin.gd"
       },
       {
-        "path": "vendor/godot-addons/debug_menu/plugin.gd.uid",
-        "bytes": 20
+        "path": "vendor/godot-addons/debug_menu/plugin.gd.uid"
       },
       {
-        "path": "vendor/godot-addons/editor_tweaks/LICENSE",
-        "bytes": 1064
+        "path": "vendor/godot-addons/editor_tweaks/LICENSE"
       },
       {
-        "path": "vendor/godot-addons/editor_tweaks/editor_tweaks/CreateActor.svg",
-        "bytes": 1857
+        "path": "vendor/godot-addons/editor_tweaks/editor_tweaks/CreateActor.svg"
       },
       {
-        "path": "vendor/godot-addons/editor_tweaks/editor_tweaks/CreateRandomizer.svg",
-        "bytes": 1362
+        "path": "vendor/godot-addons/editor_tweaks/editor_tweaks/CreateRandomizer.svg"
       },
       {
-        "path": "vendor/godot-addons/editor_tweaks/editor_tweaks/create_actor.gd",
-        "bytes": 793
+        "path": "vendor/godot-addons/editor_tweaks/editor_tweaks/create_actor.gd"
       },
       {
-        "path": "vendor/godot-addons/editor_tweaks/editor_tweaks/create_actor.gd.uid",
-        "bytes": 20
+        "path": "vendor/godot-addons/editor_tweaks/editor_tweaks/create_actor.gd.uid"
       },
       {
-        "path": "vendor/godot-addons/editor_tweaks/editor_tweaks/create_actor_popup.gd",
-        "bytes": 5672
+        "path": "vendor/godot-addons/editor_tweaks/editor_tweaks/create_actor_popup.gd"
       },
       {
-        "path": "vendor/godot-addons/editor_tweaks/editor_tweaks/create_actor_popup.gd.uid",
-        "bytes": 20
+        "path": "vendor/godot-addons/editor_tweaks/editor_tweaks/create_actor_popup.gd.uid"
       },
       {
-        "path": "vendor/godot-addons/editor_tweaks/editor_tweaks/create_actor_popup.tscn",
-        "bytes": 8234
+        "path": "vendor/godot-addons/editor_tweaks/editor_tweaks/create_actor_popup.tscn"
       },
       {
-        "path": "vendor/godot-addons/editor_tweaks/editor_tweaks/create_randomizer.gd",
-        "bytes": 1316
+        "path": "vendor/godot-addons/editor_tweaks/editor_tweaks/create_randomizer.gd"
       },
       {
-        "path": "vendor/godot-addons/editor_tweaks/editor_tweaks/create_randomizer.gd.uid",
-        "bytes": 20
+        "path": "vendor/godot-addons/editor_tweaks/editor_tweaks/create_randomizer.gd.uid"
       },
       {
-        "path": "vendor/godot-addons/editor_tweaks/editor_tweaks/plugin.cfg",
-        "bytes": 159
+        "path": "vendor/godot-addons/editor_tweaks/editor_tweaks/plugin.cfg"
       },
       {
-        "path": "vendor/godot-addons/editor_tweaks/editor_tweaks/plugin.gd",
-        "bytes": 1459
+        "path": "vendor/godot-addons/editor_tweaks/editor_tweaks/plugin.gd"
       },
       {
-        "path": "vendor/godot-addons/editor_tweaks/editor_tweaks/plugin.gd.uid",
-        "bytes": 20
+        "path": "vendor/godot-addons/editor_tweaks/editor_tweaks/plugin.gd.uid"
       },
       {
-        "path": "vendor/godot-addons/editor_tweaks/editor_tweaks/retarget_animation_gui.gd",
-        "bytes": 5365
+        "path": "vendor/godot-addons/editor_tweaks/editor_tweaks/retarget_animation_gui.gd"
       },
       {
-        "path": "vendor/godot-addons/editor_tweaks/editor_tweaks/retarget_animation_gui.gd.uid",
-        "bytes": 20
+        "path": "vendor/godot-addons/editor_tweaks/editor_tweaks/retarget_animation_gui.gd.uid"
       },
       {
-        "path": "vendor/godot-addons/editor_tweaks/editor_tweaks/retarget_animation_gui.tscn",
-        "bytes": 1921
+        "path": "vendor/godot-addons/editor_tweaks/editor_tweaks/retarget_animation_gui.tscn"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/LICENSE",
-        "bytes": 1070
+        "path": "vendor/godot-addons/gd_yafsm/LICENSE"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/README.md",
-        "bytes": 3601
+        "path": "vendor/godot-addons/gd_yafsm/README.md"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/YAFSM.gd",
-        "bytes": 805
+        "path": "vendor/godot-addons/gd_yafsm/YAFSM.gd"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/plugin.cfg",
-        "bytes": 124
+        "path": "vendor/godot-addons/gd_yafsm/assets/fonts/sans_serif.tres"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/plugin.gd",
-        "bytes": 6685
+        "path": "vendor/godot-addons/gd_yafsm/assets/icons/add-white-18dp.svg"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/assets/fonts/sans_serif.tres",
-        "bytes": 166
+        "path": "vendor/godot-addons/gd_yafsm/assets/icons/arrow_right-white-18dp.svg"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/assets/icons/add-white-18dp.svg",
-        "bytes": 190
+        "path": "vendor/godot-addons/gd_yafsm/assets/icons/close-white-18dp.svg"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/assets/icons/add-white-18dp.svg.import",
-        "bytes": 907
+        "path": "vendor/godot-addons/gd_yafsm/assets/icons/compare_arrows-white-18dp.svg"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/assets/icons/arrow_right-white-18dp.svg",
-        "bytes": 176
+        "path": "vendor/godot-addons/gd_yafsm/assets/icons/remove-white-18dp.svg"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/assets/icons/arrow_right-white-18dp.svg.import",
-        "bytes": 930
+        "path": "vendor/godot-addons/gd_yafsm/assets/icons/stack_player_icon.png"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/assets/icons/close-white-18dp.svg",
-        "bytes": 256
+        "path": "vendor/godot-addons/gd_yafsm/assets/icons/state_machine_icon.png"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/assets/icons/close-white-18dp.svg.import",
-        "bytes": 911
+        "path": "vendor/godot-addons/gd_yafsm/assets/icons/state_machine_player_icon.png"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/assets/icons/compare_arrows-white-18dp.svg",
-        "bytes": 306
+        "path": "vendor/godot-addons/gd_yafsm/assets/icons/subdirectory_arrow_right-white-18dp.svg"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/assets/icons/compare_arrows-white-18dp.svg.import",
-        "bytes": 940
+        "path": "vendor/godot-addons/gd_yafsm/plugin.cfg"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/assets/icons/remove-white-18dp.svg",
-        "bytes": 172
+        "path": "vendor/godot-addons/gd_yafsm/plugin.gd"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/assets/icons/remove-white-18dp.svg.import",
-        "bytes": 915
+        "path": "vendor/godot-addons/gd_yafsm/scenes/ContextMenu.tscn"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/assets/icons/stack_player_icon.png",
-        "bytes": 781
+        "path": "vendor/godot-addons/gd_yafsm/scenes/ParametersPanel.gd"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/assets/icons/stack_player_icon.png.import",
-        "bytes": 819
+        "path": "vendor/godot-addons/gd_yafsm/scenes/PathViewer.gd"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/assets/icons/state_machine_icon.png",
-        "bytes": 883
+        "path": "vendor/godot-addons/gd_yafsm/scenes/StateMachineEditor.gd"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/assets/icons/state_machine_icon.png.import",
-        "bytes": 821
+        "path": "vendor/godot-addons/gd_yafsm/scenes/StateMachineEditor.tscn"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/assets/icons/state_machine_player_icon.png",
-        "bytes": 947
+        "path": "vendor/godot-addons/gd_yafsm/scenes/StateMachineEditorLayer.gd"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/assets/icons/state_machine_player_icon.png.import",
-        "bytes": 843
+        "path": "vendor/godot-addons/gd_yafsm/scenes/StateNodeContextMenu.tscn"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/assets/icons/subdirectory_arrow_right-white-18dp.svg",
-        "bytes": 222
+        "path": "vendor/godot-addons/gd_yafsm/scenes/condition_editors/BoolConditionEditor.gd"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/assets/icons/subdirectory_arrow_right-white-18dp.svg.import",
-        "bytes": 970
+        "path": "vendor/godot-addons/gd_yafsm/scenes/condition_editors/BoolConditionEditor.tscn"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/scenes/ContextMenu.tscn",
-        "bytes": 265
+        "path": "vendor/godot-addons/gd_yafsm/scenes/condition_editors/ConditionEditor.gd"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/scenes/ParametersPanel.gd",
-        "bytes": 1698
+        "path": "vendor/godot-addons/gd_yafsm/scenes/condition_editors/ConditionEditor.tscn"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/scenes/PathViewer.gd",
-        "bytes": 1403
+        "path": "vendor/godot-addons/gd_yafsm/scenes/condition_editors/FloatConditionEditor.gd"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/scenes/StateMachineEditor.gd",
-        "bytes": 26310
+        "path": "vendor/godot-addons/gd_yafsm/scenes/condition_editors/FloatConditionEditor.tscn"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/scenes/StateMachineEditor.tscn",
-        "bytes": 3160
+        "path": "vendor/godot-addons/gd_yafsm/scenes/condition_editors/IntegerConditionEditor.gd"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/scenes/StateMachineEditorLayer.gd",
-        "bytes": 6549
+        "path": "vendor/godot-addons/gd_yafsm/scenes/condition_editors/IntegerConditionEditor.tscn"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/scenes/StateNodeContextMenu.tscn",
-        "bytes": 369
+        "path": "vendor/godot-addons/gd_yafsm/scenes/condition_editors/StringConditionEditor.gd"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/scenes/condition_editors/BoolConditionEditor.gd",
-        "bytes": 582
+        "path": "vendor/godot-addons/gd_yafsm/scenes/condition_editors/StringConditionEditor.tscn"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/scenes/condition_editors/BoolConditionEditor.tscn",
-        "bytes": 1049
+        "path": "vendor/godot-addons/gd_yafsm/scenes/condition_editors/ValueConditionEditor.gd"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/scenes/condition_editors/ConditionEditor.gd",
-        "bytes": 2162
+        "path": "vendor/godot-addons/gd_yafsm/scenes/condition_editors/ValueConditionEditor.tscn"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/scenes/condition_editors/ConditionEditor.tscn",
-        "bytes": 735
+        "path": "vendor/godot-addons/gd_yafsm/scenes/flowchart/FlowChart.gd"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/scenes/condition_editors/FloatConditionEditor.gd",
-        "bytes": 1330
+        "path": "vendor/godot-addons/gd_yafsm/scenes/flowchart/FlowChartGrid.gd"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/scenes/condition_editors/FloatConditionEditor.tscn",
-        "bytes": 864
+        "path": "vendor/godot-addons/gd_yafsm/scenes/flowchart/FlowChartLayer.gd"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/scenes/condition_editors/IntegerConditionEditor.gd",
-        "bytes": 1301
+        "path": "vendor/godot-addons/gd_yafsm/scenes/flowchart/FlowChartLine.gd"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/scenes/condition_editors/IntegerConditionEditor.tscn",
-        "bytes": 870
+        "path": "vendor/godot-addons/gd_yafsm/scenes/flowchart/FlowChartLine.tscn"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/scenes/condition_editors/StringConditionEditor.gd",
-        "bytes": 1308
+        "path": "vendor/godot-addons/gd_yafsm/scenes/flowchart/FlowChartNode.gd"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/scenes/condition_editors/StringConditionEditor.tscn",
-        "bytes": 937
+        "path": "vendor/godot-addons/gd_yafsm/scenes/flowchart/FlowChartNode.tscn"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/scenes/condition_editors/ValueConditionEditor.gd",
-        "bytes": 1728
+        "path": "vendor/godot-addons/gd_yafsm/scenes/state_nodes/StateInspector.gd"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/scenes/condition_editors/ValueConditionEditor.tscn",
-        "bytes": 1169
+        "path": "vendor/godot-addons/gd_yafsm/scenes/state_nodes/StateNode.gd"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/scenes/flowchart/FlowChart.gd",
-        "bytes": 23692
+        "path": "vendor/godot-addons/gd_yafsm/scenes/state_nodes/StateNode.tscn"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/scenes/flowchart/FlowChartGrid.gd",
-        "bytes": 1969
+        "path": "vendor/godot-addons/gd_yafsm/scenes/transition_editors/TransitionEditor.gd"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/scenes/flowchart/FlowChartLayer.gd",
-        "bytes": 4607
+        "path": "vendor/godot-addons/gd_yafsm/scenes/transition_editors/TransitionEditor.tscn"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/scenes/flowchart/FlowChartLine.gd",
-        "bytes": 2253
+        "path": "vendor/godot-addons/gd_yafsm/scenes/transition_editors/TransitionInspector.gd"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/scenes/flowchart/FlowChartLine.tscn",
-        "bytes": 8447
+        "path": "vendor/godot-addons/gd_yafsm/scenes/transition_editors/TransitionLine.gd"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/scenes/flowchart/FlowChartNode.gd",
-        "bytes": 750
+        "path": "vendor/godot-addons/gd_yafsm/scenes/transition_editors/TransitionLine.tscn"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/scenes/flowchart/FlowChartNode.tscn",
-        "bytes": 1041
+        "path": "vendor/godot-addons/gd_yafsm/scripts/Utils.gd"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/scenes/state_nodes/StateInspector.gd",
-        "bytes": 282
+        "path": "vendor/godot-addons/gd_yafsm/src/StackPlayer.gd"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/scenes/state_nodes/StateNode.gd",
-        "bytes": 2279
+        "path": "vendor/godot-addons/gd_yafsm/src/StateDirectory.gd"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/scenes/state_nodes/StateNode.tscn",
-        "bytes": 2381
+        "path": "vendor/godot-addons/gd_yafsm/src/StateMachinePlayer.gd"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/scenes/transition_editors/TransitionEditor.gd",
-        "bytes": 6501
+        "path": "vendor/godot-addons/gd_yafsm/src/conditions/BooleanCondition.gd"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/scenes/transition_editors/TransitionEditor.tscn",
-        "bytes": 8323
+        "path": "vendor/godot-addons/gd_yafsm/src/conditions/Condition.gd"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/scenes/transition_editors/TransitionInspector.gd",
-        "bytes": 973
+        "path": "vendor/godot-addons/gd_yafsm/src/conditions/FloatCondition.gd"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/scenes/transition_editors/TransitionLine.gd",
-        "bytes": 3999
+        "path": "vendor/godot-addons/gd_yafsm/src/conditions/IntegerCondition.gd"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/scenes/transition_editors/TransitionLine.tscn",
-        "bytes": 1032
+        "path": "vendor/godot-addons/gd_yafsm/src/conditions/StringCondition.gd"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/scripts/Utils.gd",
-        "bytes": 3964
+        "path": "vendor/godot-addons/gd_yafsm/src/conditions/ValueCondition.gd"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/src/StackPlayer.gd",
-        "bytes": 2174
+        "path": "vendor/godot-addons/gd_yafsm/src/debugger/StackItem.tscn"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/src/StateDirectory.gd",
-        "bytes": 2193
+        "path": "vendor/godot-addons/gd_yafsm/src/debugger/StackPlayerDebugger.gd"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/src/StateMachinePlayer.gd",
-        "bytes": 12230
+        "path": "vendor/godot-addons/gd_yafsm/src/debugger/StackPlayerDebugger.tscn"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/src/conditions/BooleanCondition.gd",
-        "bytes": 378
+        "path": "vendor/godot-addons/gd_yafsm/src/states/State.gd"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/src/conditions/Condition.gd",
-        "bytes": 429
+        "path": "vendor/godot-addons/gd_yafsm/src/states/StateMachine.gd"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/src/conditions/FloatCondition.gd",
-        "bytes": 473
+        "path": "vendor/godot-addons/gd_yafsm/src/transitions/Transition.gd"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/src/conditions/IntegerCondition.gd",
-        "bytes": 377
+        "path": "vendor/godot-addons/godot_state_charts/LICENSE"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/src/conditions/StringCondition.gd",
-        "bytes": 432
+        "path": "vendor/godot-addons/godot_state_charts/all_of_guard.gd"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/src/conditions/ValueCondition.gd",
-        "bytes": 1693
+        "path": "vendor/godot-addons/godot_state_charts/all_of_guard.gd.uid"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/src/debugger/StackItem.tscn",
-        "bytes": 236
+        "path": "vendor/godot-addons/godot_state_charts/all_of_guard.svg"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/src/debugger/StackPlayerDebugger.gd",
-        "bytes": 1439
+        "path": "vendor/godot-addons/godot_state_charts/animation_player_state.gd"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/src/debugger/StackPlayerDebugger.tscn",
-        "bytes": 672
+        "path": "vendor/godot-addons/godot_state_charts/animation_player_state.gd.uid"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/src/states/State.gd",
-        "bytes": 836
+        "path": "vendor/godot-addons/godot_state_charts/animation_player_state.svg"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/src/states/StateMachine.gd",
-        "bytes": 7977
+        "path": "vendor/godot-addons/godot_state_charts/animation_tree_state.gd"
       },
       {
-        "path": "vendor/godot-addons/gd_yafsm/src/transitions/Transition.gd",
-        "bytes": 2582
+        "path": "vendor/godot-addons/godot_state_charts/animation_tree_state.gd.uid"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/LICENSE",
-        "bytes": 1067
+        "path": "vendor/godot-addons/godot_state_charts/animation_tree_state.svg"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/all_of_guard.gd",
-        "bytes": 686
+        "path": "vendor/godot-addons/godot_state_charts/any_of_guard.gd"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/all_of_guard.gd.uid",
-        "bytes": 20
+        "path": "vendor/godot-addons/godot_state_charts/any_of_guard.gd.uid"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/all_of_guard.svg",
-        "bytes": 2105
+        "path": "vendor/godot-addons/godot_state_charts/any_of_guard.svg"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/all_of_guard.svg.import",
-        "bytes": 919
+        "path": "vendor/godot-addons/godot_state_charts/atomic_state.gd"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/animation_player_state.gd",
-        "bytes": 2008
+        "path": "vendor/godot-addons/godot_state_charts/atomic_state.gd.uid"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/animation_player_state.gd.uid",
-        "bytes": 20
+        "path": "vendor/godot-addons/godot_state_charts/atomic_state.svg"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/animation_player_state.svg",
-        "bytes": 526
+        "path": "vendor/godot-addons/godot_state_charts/compound_state.gd"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/animation_player_state.svg.import",
-        "bytes": 950
+        "path": "vendor/godot-addons/godot_state_charts/compound_state.gd.uid"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/animation_tree_state.gd",
-        "bytes": 1852
+        "path": "vendor/godot-addons/godot_state_charts/compound_state.svg"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/animation_tree_state.gd.uid",
-        "bytes": 19
+        "path": "vendor/godot-addons/godot_state_charts/csharp/CompoundState.cs"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/animation_tree_state.svg",
-        "bytes": 821
+        "path": "vendor/godot-addons/godot_state_charts/csharp/CompoundState.cs.uid"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/animation_tree_state.svg.import",
-        "bytes": 942
+        "path": "vendor/godot-addons/godot_state_charts/csharp/NodeWrapper.cs"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/any_of_guard.gd",
-        "bytes": 706
+        "path": "vendor/godot-addons/godot_state_charts/csharp/NodeWrapper.cs.uid"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/any_of_guard.gd.uid",
-        "bytes": 20
+        "path": "vendor/godot-addons/godot_state_charts/csharp/ResourceWrapper.cs"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/any_of_guard.svg",
-        "bytes": 418
+        "path": "vendor/godot-addons/godot_state_charts/csharp/ResourceWrapper.cs.uid"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/any_of_guard.svg.import",
-        "bytes": 920
+        "path": "vendor/godot-addons/godot_state_charts/csharp/SerializedStateChart.cs"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/atomic_state.gd",
-        "bytes": 908
+        "path": "vendor/godot-addons/godot_state_charts/csharp/SerializedStateChart.cs.uid"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/atomic_state.gd.uid",
-        "bytes": 20
+        "path": "vendor/godot-addons/godot_state_charts/csharp/SerializedStateChartState.cs"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/atomic_state.svg",
-        "bytes": 498
+        "path": "vendor/godot-addons/godot_state_charts/csharp/SerializedStateChartState.cs.uid"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/atomic_state.svg.import",
-        "bytes": 920
+        "path": "vendor/godot-addons/godot_state_charts/csharp/StateChart.cs"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/compound_state.gd",
-        "bytes": 9931
+        "path": "vendor/godot-addons/godot_state_charts/csharp/StateChart.cs.uid"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/compound_state.gd.uid",
-        "bytes": 19
+        "path": "vendor/godot-addons/godot_state_charts/csharp/StateChartDebugger.cs"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/compound_state.svg",
-        "bytes": 1103
+        "path": "vendor/godot-addons/godot_state_charts/csharp/StateChartDebugger.cs.uid"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/compound_state.svg.import",
-        "bytes": 926
+        "path": "vendor/godot-addons/godot_state_charts/csharp/StateChartSerializer.cs"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/debug_util.gd",
-        "bytes": 283
+        "path": "vendor/godot-addons/godot_state_charts/csharp/StateChartSerializer.cs.uid"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/debug_util.gd.uid",
-        "bytes": 20
+        "path": "vendor/godot-addons/godot_state_charts/csharp/StateChartState.cs"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/expression_guard.gd",
-        "bytes": 1111
+        "path": "vendor/godot-addons/godot_state_charts/csharp/StateChartState.cs.uid"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/expression_guard.gd.uid",
-        "bytes": 19
+        "path": "vendor/godot-addons/godot_state_charts/csharp/Transition.cs"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/expression_guard.svg",
-        "bytes": 1027
+        "path": "vendor/godot-addons/godot_state_charts/csharp/Transition.cs.uid"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/expression_guard.svg.import",
-        "bytes": 931
+        "path": "vendor/godot-addons/godot_state_charts/debug_util.gd"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/expression_util.gd",
-        "bytes": 1072
+        "path": "vendor/godot-addons/godot_state_charts/debug_util.gd.uid"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/expression_util.gd.uid",
-        "bytes": 20
+        "path": "vendor/godot-addons/godot_state_charts/expression_guard.gd"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/godot_state_charts.gd",
-        "bytes": 4332
+        "path": "vendor/godot-addons/godot_state_charts/expression_guard.gd.uid"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/godot_state_charts.gd.uid",
-        "bytes": 20
+        "path": "vendor/godot-addons/godot_state_charts/expression_guard.svg"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/guard.gd",
-        "bytes": 606
+        "path": "vendor/godot-addons/godot_state_charts/expression_util.gd"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/guard.gd.uid",
-        "bytes": 20
+        "path": "vendor/godot-addons/godot_state_charts/expression_util.gd.uid"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/guard.svg",
-        "bytes": 348
+        "path": "vendor/godot-addons/godot_state_charts/godot_state_charts.gd"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/guard.svg.import",
-        "bytes": 898
+        "path": "vendor/godot-addons/godot_state_charts/godot_state_charts.gd.uid"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/history_state.gd",
-        "bytes": 1846
+        "path": "vendor/godot-addons/godot_state_charts/guard.gd"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/history_state.gd.uid",
-        "bytes": 20
+        "path": "vendor/godot-addons/godot_state_charts/guard.gd.uid"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/history_state.svg",
-        "bytes": 810
+        "path": "vendor/godot-addons/godot_state_charts/guard.svg"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/history_state.svg.import",
-        "bytes": 923
+        "path": "vendor/godot-addons/godot_state_charts/history_state.gd"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/not_guard.gd",
-        "bytes": 577
+        "path": "vendor/godot-addons/godot_state_charts/history_state.gd.uid"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/not_guard.gd.uid",
-        "bytes": 20
+        "path": "vendor/godot-addons/godot_state_charts/history_state.svg"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/not_guard.svg",
-        "bytes": 459
+        "path": "vendor/godot-addons/godot_state_charts/not_guard.gd"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/not_guard.svg.import",
-        "bytes": 911
+        "path": "vendor/godot-addons/godot_state_charts/not_guard.gd.uid"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/parallel_state.gd",
-        "bytes": 3498
+        "path": "vendor/godot-addons/godot_state_charts/not_guard.svg"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/parallel_state.gd.uid",
-        "bytes": 20
+        "path": "vendor/godot-addons/godot_state_charts/parallel_state.gd"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/parallel_state.svg",
-        "bytes": 666
+        "path": "vendor/godot-addons/godot_state_charts/parallel_state.gd.uid"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/parallel_state.svg.import",
-        "bytes": 926
+        "path": "vendor/godot-addons/godot_state_charts/parallel_state.svg"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/plugin.cfg",
-        "bytes": 187
+        "path": "vendor/godot-addons/godot_state_charts/plugin.cfg"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/saved_state.gd",
-        "bytes": 1188
+        "path": "vendor/godot-addons/godot_state_charts/saved_state.gd"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/saved_state.gd.uid",
-        "bytes": 20
+        "path": "vendor/godot-addons/godot_state_charts/saved_state.gd.uid"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/serialized_state_chart.gd",
-        "bytes": 1501
+        "path": "vendor/godot-addons/godot_state_charts/serialized_state_chart.gd"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/serialized_state_chart.gd.uid",
-        "bytes": 20
+        "path": "vendor/godot-addons/godot_state_charts/serialized_state_chart.gd.uid"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/serialized_state_chart_state.gd",
-        "bytes": 1172
+        "path": "vendor/godot-addons/godot_state_charts/serialized_state_chart_state.gd"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/serialized_state_chart_state.gd.uid",
-        "bytes": 20
+        "path": "vendor/godot-addons/godot_state_charts/serialized_state_chart_state.gd.uid"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/state_chart.gd",
-        "bytes": 13528
+        "path": "vendor/godot-addons/godot_state_charts/state_chart.gd"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/state_chart.gd.uid",
-        "bytes": 20
+        "path": "vendor/godot-addons/godot_state_charts/state_chart.gd.uid"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/state_chart.svg",
-        "bytes": 672
+        "path": "vendor/godot-addons/godot_state_charts/state_chart.svg"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/state_chart.svg.import",
-        "bytes": 916
+        "path": "vendor/godot-addons/godot_state_charts/state_chart_serializer.gd"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/state_chart_serializer.gd",
-        "bytes": 9015
+        "path": "vendor/godot-addons/godot_state_charts/state_chart_serializer.gd.uid"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/state_chart_serializer.gd.uid",
-        "bytes": 20
+        "path": "vendor/godot-addons/godot_state_charts/state_chart_state.gd"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/state_chart_state.gd",
-        "bytes": 11857
+        "path": "vendor/godot-addons/godot_state_charts/state_chart_state.gd.uid"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/state_chart_state.gd.uid",
-        "bytes": 20
+        "path": "vendor/godot-addons/godot_state_charts/state_is_active_guard.gd"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/state_is_active_guard.gd",
-        "bytes": 865
+        "path": "vendor/godot-addons/godot_state_charts/state_is_active_guard.gd.uid"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/state_is_active_guard.gd.uid",
-        "bytes": 20
+        "path": "vendor/godot-addons/godot_state_charts/state_is_active_guard.svg"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/state_is_active_guard.svg",
-        "bytes": 747
+        "path": "vendor/godot-addons/godot_state_charts/toggle_sidebar.svg"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/state_is_active_guard.svg.import",
-        "bytes": 946
+        "path": "vendor/godot-addons/godot_state_charts/transition.gd"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/toggle_sidebar.svg",
-        "bytes": 154
+        "path": "vendor/godot-addons/godot_state_charts/transition.gd.uid"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/toggle_sidebar.svg.import",
-        "bytes": 898
+        "path": "vendor/godot-addons/godot_state_charts/transition.svg"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/transition.gd",
-        "bytes": 7165
+        "path": "vendor/godot-addons/godot_state_charts/utilities/debugger_history.gd"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/transition.gd.uid",
-        "bytes": 20
+        "path": "vendor/godot-addons/godot_state_charts/utilities/debugger_history.gd.uid"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/transition.svg",
-        "bytes": 549
+        "path": "vendor/godot-addons/godot_state_charts/utilities/editor_debugger/editor_debugger.gd"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/transition.svg.import",
-        "bytes": 914
+        "path": "vendor/godot-addons/godot_state_charts/utilities/editor_debugger/editor_debugger.gd.uid"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/csharp/CompoundState.cs",
-        "bytes": 2274
+        "path": "vendor/godot-addons/godot_state_charts/utilities/editor_debugger/editor_debugger.tscn"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/csharp/CompoundState.cs.uid",
-        "bytes": 20
+        "path": "vendor/godot-addons/godot_state_charts/utilities/editor_debugger/editor_debugger_message.gd"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/csharp/NodeWrapper.cs",
-        "bytes": 1434
+        "path": "vendor/godot-addons/godot_state_charts/utilities/editor_debugger/editor_debugger_message.gd.uid"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/csharp/NodeWrapper.cs.uid",
-        "bytes": 20
+        "path": "vendor/godot-addons/godot_state_charts/utilities/editor_debugger/editor_debugger_plugin.gd"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/csharp/ResourceWrapper.cs",
-        "bytes": 1139
+        "path": "vendor/godot-addons/godot_state_charts/utilities/editor_debugger/editor_debugger_plugin.gd.uid"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/csharp/ResourceWrapper.cs.uid",
-        "bytes": 20
+        "path": "vendor/godot-addons/godot_state_charts/utilities/editor_debugger/editor_debugger_remote.gd"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/csharp/SerializedStateChart.cs",
-        "bytes": 2793
+        "path": "vendor/godot-addons/godot_state_charts/utilities/editor_debugger/editor_debugger_remote.gd.uid"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/csharp/SerializedStateChart.cs.uid",
-        "bytes": 20
+        "path": "vendor/godot-addons/godot_state_charts/utilities/editor_debugger/editor_debugger_settings_propagator.gd"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/csharp/SerializedStateChartState.cs",
-        "bytes": 2744
+        "path": "vendor/godot-addons/godot_state_charts/utilities/editor_debugger/editor_debugger_settings_propagator.gd.uid"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/csharp/SerializedStateChartState.cs.uid",
-        "bytes": 20
+        "path": "vendor/godot-addons/godot_state_charts/utilities/editor_debugger/editor_debugger_state_info.gd"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/csharp/StateChart.cs",
-        "bytes": 5415
+        "path": "vendor/godot-addons/godot_state_charts/utilities/editor_debugger/editor_debugger_state_info.gd.uid"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/csharp/StateChart.cs.uid",
-        "bytes": 20
+        "path": "vendor/godot-addons/godot_state_charts/utilities/editor_sidebar.gd"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/csharp/StateChartDebugger.cs",
-        "bytes": 2511
+        "path": "vendor/godot-addons/godot_state_charts/utilities/editor_sidebar.gd.uid"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/csharp/StateChartDebugger.cs.uid",
-        "bytes": 20
+        "path": "vendor/godot-addons/godot_state_charts/utilities/editor_sidebar.tscn"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/csharp/StateChartSerializer.cs",
-        "bytes": 1303
+        "path": "vendor/godot-addons/godot_state_charts/utilities/event_editor/event_editor.gd"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/csharp/StateChartSerializer.cs.uid",
-        "bytes": 20
+        "path": "vendor/godot-addons/godot_state_charts/utilities/event_editor/event_editor.gd.uid"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/csharp/StateChartState.cs",
-        "bytes": 6154
+        "path": "vendor/godot-addons/godot_state_charts/utilities/event_editor/event_inspector_plugin.gd"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/csharp/StateChartState.cs.uid",
-        "bytes": 20
+        "path": "vendor/godot-addons/godot_state_charts/utilities/event_editor/event_inspector_plugin.gd.uid"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/csharp/Transition.cs",
-        "bytes": 1729
+        "path": "vendor/godot-addons/godot_state_charts/utilities/event_refactor/event_refactor.gd"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/csharp/Transition.cs.uid",
-        "bytes": 19
+        "path": "vendor/godot-addons/godot_state_charts/utilities/event_refactor/event_refactor.gd.uid"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/utilities/debugger_history.gd",
-        "bytes": 1549
+        "path": "vendor/godot-addons/godot_state_charts/utilities/event_refactor/event_refactor.tscn"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/utilities/debugger_history.gd.uid",
-        "bytes": 19
+        "path": "vendor/godot-addons/godot_state_charts/utilities/ring_buffer.gd"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/utilities/editor_sidebar.gd",
-        "bytes": 2842
+        "path": "vendor/godot-addons/godot_state_charts/utilities/ring_buffer.gd.uid"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/utilities/editor_sidebar.gd.uid",
-        "bytes": 20
+        "path": "vendor/godot-addons/godot_state_charts/utilities/state_chart_debugger.gd"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/utilities/editor_sidebar.tscn",
-        "bytes": 4717
+        "path": "vendor/godot-addons/godot_state_charts/utilities/state_chart_debugger.gd.uid"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/utilities/ring_buffer.gd",
-        "bytes": 1059
+        "path": "vendor/godot-addons/godot_state_charts/utilities/state_chart_debugger.svg"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/utilities/ring_buffer.gd.uid",
-        "bytes": 20
+        "path": "vendor/godot-addons/godot_state_charts/utilities/state_chart_debugger.tscn"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/utilities/state_chart_debugger.gd",
-        "bytes": 8280
+        "path": "vendor/godot-addons/godot_state_charts/utilities/state_chart_util.gd"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/utilities/state_chart_debugger.gd.uid",
-        "bytes": 19
+        "path": "vendor/godot-addons/godot_state_charts/utilities/state_chart_util.gd.uid"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/utilities/state_chart_debugger.svg",
-        "bytes": 939
+        "path": "vendor/imgui/LICENSE"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/utilities/state_chart_debugger.svg.import",
-        "bytes": 954
+        "path": "vendor/imgui/backends/imgui_impl_glfw.cpp"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/utilities/state_chart_debugger.tscn",
-        "bytes": 3589
+        "path": "vendor/imgui/backends/imgui_impl_glfw.h"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/utilities/state_chart_util.gd",
-        "bytes": 1380
+        "path": "vendor/imgui/backends/imgui_impl_opengl3.cpp"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/utilities/state_chart_util.gd.uid",
-        "bytes": 20
+        "path": "vendor/imgui/backends/imgui_impl_opengl3.h"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/utilities/editor_debugger/editor_debugger.gd",
-        "bytes": 13700
+        "path": "vendor/imgui/imgui.cpp"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/utilities/editor_debugger/editor_debugger.gd.uid",
-        "bytes": 20
+        "path": "vendor/imgui/imgui.h"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/utilities/editor_debugger/editor_debugger.tscn",
-        "bytes": 5057
+        "path": "vendor/imgui/imgui_demo.cpp"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/utilities/editor_debugger/editor_debugger_message.gd",
-        "bytes": 4089
+        "path": "vendor/imgui/imgui_draw.cpp"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/utilities/editor_debugger/editor_debugger_message.gd.uid",
-        "bytes": 20
+        "path": "vendor/imgui/imgui_tables.cpp"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/utilities/editor_debugger/editor_debugger_plugin.gd",
-        "bytes": 1902
+        "path": "vendor/imgui/imgui_widgets.cpp"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/utilities/editor_debugger/editor_debugger_plugin.gd.uid",
-        "bytes": 20
+        "path": "vendor/json/LICENSE"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/utilities/editor_debugger/editor_debugger_remote.gd",
-        "bytes": 3228
+        "path": "vendor/json/json.hpp"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/utilities/editor_debugger/editor_debugger_remote.gd.uid",
-        "bytes": 20
+        "path": "vendor/prompts/3dcodeverse/LICENSE"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/utilities/editor_debugger/editor_debugger_settings_propagator.gd",
-        "bytes": 2248
+        "path": "vendor/prompts/3dcodeverse/README.md"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/utilities/editor_debugger/editor_debugger_settings_propagator.gd.uid",
-        "bytes": 20
+        "path": "vendor/prompts/3dcodeverse/batteries/articulated_v2.yaml"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/utilities/editor_debugger/editor_debugger_state_info.gd",
-        "bytes": 2899
+        "path": "vendor/prompts/3dcodeverse/batteries/compare_v4.yaml"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/utilities/editor_debugger/editor_debugger_state_info.gd.uid",
-        "bytes": 20
+        "path": "vendor/prompts/3dcodeverse/batteries/complexity_v3.yaml"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/utilities/event_editor/event_editor.gd",
-        "bytes": 3025
+        "path": "vendor/prompts/3dcodeverse/batteries/fancy_v1_blender.yaml"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/utilities/event_editor/event_editor.gd.uid",
-        "bytes": 20
+        "path": "vendor/prompts/3dcodeverse/batteries/fancy_v1_cadquery.yaml"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/utilities/event_editor/event_inspector_plugin.gd",
-        "bytes": 836
+        "path": "vendor/prompts/3dcodeverse/batteries/fancy_v1_threejs.yaml"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/utilities/event_editor/event_inspector_plugin.gd.uid",
-        "bytes": 20
+        "path": "vendor/prompts/3dcodeverse/batteries/graphics_v2.yaml"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/utilities/event_refactor/event_refactor.gd",
-        "bytes": 2949
+        "path": "vendor/prompts/3dcodeverse/batteries/static_objects_v1.yaml"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/utilities/event_refactor/event_refactor.gd.uid",
-        "bytes": 19
+        "path": "vendor/prompts/3dcodeverse/batteries/static_objects_v2.yaml"
       },
       {
-        "path": "vendor/godot-addons/godot_state_charts/utilities/event_refactor/event_refactor.tscn",
-        "bytes": 2190
+        "path": "vendor/prompts/3dcodeverse/batteries/teaser_v1_static.yaml"
       },
       {
-        "path": "vendor/imgui/LICENSE",
-        "bytes": 1083
+        "path": "vendor/prompts/3dcodeverse/image_judge.txt"
       },
       {
-        "path": "vendor/imgui/imgui.cpp",
-        "bytes": 1004322
+        "path": "vendor/prompts/3dcodeverse/image_to_3d_system_prompt.txt"
       },
       {
-        "path": "vendor/imgui/imgui.h",
-        "bytes": 445209
+        "path": "vendor/prompts/3dcodeverse/text_to_3d_system_prompt.txt"
       },
       {
-        "path": "vendor/imgui/imgui_demo.cpp",
-        "bytes": 608571
+        "path": "vendor/prompts/README.md"
       },
       {
-        "path": "vendor/imgui/imgui_draw.cpp",
-        "bytes": 448838
+        "path": "vendor/prompts/cyclopsctl/LICENSE"
       },
       {
-        "path": "vendor/imgui/imgui_tables.cpp",
-        "bytes": 274138
+        "path": "vendor/prompts/cyclopsctl/SKILL.md"
       },
       {
-        "path": "vendor/imgui/imgui_widgets.cpp",
-        "bytes": 566217
+        "path": "vendor/prompts/cyclopsctl/cyclopsctl.toml.example"
       },
       {
-        "path": "vendor/imgui/backends/imgui_impl_glfw.cpp",
-        "bytes": 62453
+        "path": "vendor/prompts/cyclopsctl/handover-prompt.md"
       },
       {
-        "path": "vendor/imgui/backends/imgui_impl_glfw.h",
-        "bytes": 5180
+        "path": "vendor/python/bottle/LICENSE"
       },
       {
-        "path": "vendor/imgui/backends/imgui_impl_opengl3.cpp",
-        "bytes": 62796
+        "path": "vendor/python/bottle/bottle.py"
       },
       {
-        "path": "vendor/imgui/backends/imgui_impl_opengl3.h",
-        "bytes": 4803
+        "path": "vendor/python/tomli/LICENSE"
       },
       {
-        "path": "vendor/json/LICENSE",
-        "bytes": 1076
+        "path": "vendor/python/tomli/__init__.py"
       },
       {
-        "path": "vendor/json/json.hpp",
-        "bytes": 1982205
+        "path": "vendor/python/tomli/_parser.py"
       },
       {
-        "path": "vendor/prompts/README.md",
-        "bytes": 1001
+        "path": "vendor/python/tomli/_re.py"
       },
       {
-        "path": "vendor/prompts/3dcodeverse/LICENSE",
-        "bytes": 11357
+        "path": "vendor/python/tomli/_types.py"
       },
       {
-        "path": "vendor/prompts/3dcodeverse/README.md",
-        "bytes": 7683
+        "path": "vendor/python/tomli/py.typed"
       },
       {
-        "path": "vendor/prompts/3dcodeverse/image_judge.txt",
-        "bytes": 1786
+        "path": "vendor/rust/fastrand/Cargo.toml"
       },
       {
-        "path": "vendor/prompts/3dcodeverse/image_to_3d_system_prompt.txt",
-        "bytes": 6177
+        "path": "vendor/rust/fastrand/LICENSE-APACHE"
       },
       {
-        "path": "vendor/prompts/3dcodeverse/text_to_3d_system_prompt.txt",
-        "bytes": 3890
+        "path": "vendor/rust/fastrand/LICENSE-MIT"
       },
       {
-        "path": "vendor/prompts/3dcodeverse/batteries/articulated_v2.yaml",
-        "bytes": 12699
+        "path": "vendor/rust/fastrand/src/global_rng.rs"
       },
       {
-        "path": "vendor/prompts/3dcodeverse/batteries/compare_v4.yaml",
-        "bytes": 25127
+        "path": "vendor/rust/fastrand/src/lib.rs"
       },
       {
-        "path": "vendor/prompts/3dcodeverse/batteries/complexity_v3.yaml",
-        "bytes": 14327
+        "path": "vendor/rust/pico-args/Cargo.toml"
       },
       {
-        "path": "vendor/prompts/3dcodeverse/batteries/fancy_v1_blender.yaml",
-        "bytes": 19859
+        "path": "vendor/rust/pico-args/LICENSE"
       },
       {
-        "path": "vendor/prompts/3dcodeverse/batteries/fancy_v1_cadquery.yaml",
-        "bytes": 6631
+        "path": "vendor/rust/pico-args/src/lib.rs"
       },
       {
-        "path": "vendor/prompts/3dcodeverse/batteries/fancy_v1_threejs.yaml",
-        "bytes": 6464
+        "path": "vendor/spdlog/LICENSE"
       },
       {
-        "path": "vendor/prompts/3dcodeverse/batteries/graphics_v2.yaml",
-        "bytes": 9092
+        "path": "vendor/spdlog/spdlog/async.h"
       },
       {
-        "path": "vendor/prompts/3dcodeverse/batteries/static_objects_v1.yaml",
-        "bytes": 8091
+        "path": "vendor/spdlog/spdlog/async_logger-inl.h"
       },
       {
-        "path": "vendor/prompts/3dcodeverse/batteries/static_objects_v2.yaml",
-        "bytes": 21488
+        "path": "vendor/spdlog/spdlog/async_logger.h"
       },
       {
-        "path": "vendor/prompts/3dcodeverse/batteries/teaser_v1_static.yaml",
-        "bytes": 14876
+        "path": "vendor/spdlog/spdlog/cfg/argv.h"
       },
       {
-        "path": "vendor/prompts/cyclopsctl/LICENSE",
-        "bytes": 1060
+        "path": "vendor/spdlog/spdlog/cfg/env.h"
       },
       {
-        "path": "vendor/prompts/cyclopsctl/SKILL.md",
-        "bytes": 9346
+        "path": "vendor/spdlog/spdlog/cfg/helpers-inl.h"
       },
       {
-        "path": "vendor/prompts/cyclopsctl/cyclopsctl.toml.example",
-        "bytes": 12240
+        "path": "vendor/spdlog/spdlog/cfg/helpers.h"
       },
       {
-        "path": "vendor/prompts/cyclopsctl/handover-prompt.md",
-        "bytes": 1494
+        "path": "vendor/spdlog/spdlog/common-inl.h"
       },
       {
-        "path": "vendor/python/bottle/LICENSE",
-        "bytes": 1066
+        "path": "vendor/spdlog/spdlog/common.h"
       },
       {
-        "path": "vendor/python/bottle/bottle.py",
-        "bytes": 176521
+        "path": "vendor/spdlog/spdlog/details/backtracer-inl.h"
       },
       {
-        "path": "vendor/python/tomli/LICENSE",
-        "bytes": 1072
+        "path": "vendor/spdlog/spdlog/details/backtracer.h"
       },
       {
-        "path": "vendor/python/tomli/__init__.py",
-        "bytes": 314
+        "path": "vendor/spdlog/spdlog/details/circular_q.h"
       },
       {
-        "path": "vendor/python/tomli/_parser.py",
-        "bytes": 26727
+        "path": "vendor/spdlog/spdlog/details/console_globals.h"
       },
       {
-        "path": "vendor/python/tomli/_re.py",
-        "bytes": 3396
+        "path": "vendor/spdlog/spdlog/details/file_helper-inl.h"
       },
       {
-        "path": "vendor/python/tomli/_types.py",
-        "bytes": 254
+        "path": "vendor/spdlog/spdlog/details/file_helper.h"
       },
       {
-        "path": "vendor/python/tomli/py.typed",
-        "bytes": 26
+        "path": "vendor/spdlog/spdlog/details/fmt_helper.h"
       },
       {
-        "path": "vendor/rust/fastrand/Cargo.toml",
-        "bytes": 1076
+        "path": "vendor/spdlog/spdlog/details/log_msg-inl.h"
       },
       {
-        "path": "vendor/rust/fastrand/LICENSE-APACHE",
-        "bytes": 10847
+        "path": "vendor/spdlog/spdlog/details/log_msg.h"
       },
       {
-        "path": "vendor/rust/fastrand/LICENSE-MIT",
-        "bytes": 1023
+        "path": "vendor/spdlog/spdlog/details/log_msg_buffer-inl.h"
       },
       {
-        "path": "vendor/rust/fastrand/src/global_rng.rs",
-        "bytes": 6347
+        "path": "vendor/spdlog/spdlog/details/log_msg_buffer.h"
       },
       {
-        "path": "vendor/rust/fastrand/src/lib.rs",
-        "bytes": 22676
+        "path": "vendor/spdlog/spdlog/details/mpmc_blocking_q.h"
       },
       {
-        "path": "vendor/rust/pico-args/Cargo.toml",
-        "bytes": 447
+        "path": "vendor/spdlog/spdlog/details/null_mutex.h"
       },
       {
-        "path": "vendor/rust/pico-args/LICENSE",
-        "bytes": 1061
+        "path": "vendor/spdlog/spdlog/details/os-inl.h"
       },
       {
-        "path": "vendor/rust/pico-args/src/lib.rs",
-        "bytes": 26228
+        "path": "vendor/spdlog/spdlog/details/os.h"
       },
       {
-        "path": "vendor/spdlog/LICENSE",
-        "bytes": 1323
+        "path": "vendor/spdlog/spdlog/details/periodic_worker-inl.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/async.h",
-        "bytes": 3990
+        "path": "vendor/spdlog/spdlog/details/periodic_worker.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/async_logger-inl.h",
-        "bytes": 2856
+        "path": "vendor/spdlog/spdlog/details/registry-inl.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/async_logger.h",
-        "bytes": 2558
+        "path": "vendor/spdlog/spdlog/details/registry.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/common-inl.h",
-        "bytes": 3017
+        "path": "vendor/spdlog/spdlog/details/synchronous_factory.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/common.h",
-        "bytes": 11681
+        "path": "vendor/spdlog/spdlog/details/tcp_client-windows.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/formatter.h",
-        "bytes": 465
+        "path": "vendor/spdlog/spdlog/details/tcp_client.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/fwd.h",
-        "bytes": 338
+        "path": "vendor/spdlog/spdlog/details/thread_pool-inl.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/logger-inl.h",
-        "bytes": 6661
+        "path": "vendor/spdlog/spdlog/details/thread_pool.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/logger.h",
-        "bytes": 13568
+        "path": "vendor/spdlog/spdlog/details/udp_client-windows.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/mdc-inl.h",
-        "bytes": 528
+        "path": "vendor/spdlog/spdlog/details/udp_client.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/mdc.h",
-        "bytes": 1829
+        "path": "vendor/spdlog/spdlog/details/windows_include.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/namespace.h",
-        "bytes": 1201
+        "path": "vendor/spdlog/spdlog/fmt/bin_to_hex.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/pattern_formatter-inl.h",
-        "bytes": 47591
+        "path": "vendor/spdlog/spdlog/fmt/bundled/args.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/pattern_formatter.h",
-        "bytes": 3746
+        "path": "vendor/spdlog/spdlog/fmt/bundled/base.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/rate_limit.h",
-        "bytes": 9639
+        "path": "vendor/spdlog/spdlog/fmt/bundled/chrono.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/spdlog-inl.h",
-        "bytes": 3309
+        "path": "vendor/spdlog/spdlog/fmt/bundled/color.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/spdlog.h",
-        "bytes": 12036
+        "path": "vendor/spdlog/spdlog/fmt/bundled/compile.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/stopwatch.h",
-        "bytes": 1918
+        "path": "vendor/spdlog/spdlog/fmt/bundled/core.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/tweakme.h",
-        "bytes": 6610
+        "path": "vendor/spdlog/spdlog/fmt/bundled/format-inl.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/version.h",
-        "bytes": 417
+        "path": "vendor/spdlog/spdlog/fmt/bundled/format.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/cfg/argv.h",
-        "bytes": 1223
+        "path": "vendor/spdlog/spdlog/fmt/bundled/os.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/cfg/env.h",
-        "bytes": 1025
+        "path": "vendor/spdlog/spdlog/fmt/bundled/ostream.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/cfg/helpers-inl.h",
-        "bytes": 3196
+        "path": "vendor/spdlog/spdlog/fmt/bundled/printf.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/cfg/helpers.h",
-        "bytes": 724
+        "path": "vendor/spdlog/spdlog/fmt/bundled/ranges.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/details/backtracer-inl.h",
-        "bytes": 2002
+        "path": "vendor/spdlog/spdlog/fmt/bundled/std.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/details/backtracer.h",
-        "bytes": 1163
+        "path": "vendor/spdlog/spdlog/fmt/bundled/xchar.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/details/circular_q.h",
-        "bytes": 3423
+        "path": "vendor/spdlog/spdlog/fmt/chrono.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/details/console_globals.h",
-        "bytes": 605
+        "path": "vendor/spdlog/spdlog/fmt/compile.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/details/file_helper-inl.h",
-        "bytes": 5525
+        "path": "vendor/spdlog/spdlog/fmt/fmt.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/details/file_helper.h",
-        "bytes": 1923
+        "path": "vendor/spdlog/spdlog/fmt/ostr.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/details/fmt_helper.h",
-        "bytes": 4437
+        "path": "vendor/spdlog/spdlog/fmt/ranges.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/details/log_msg-inl.h",
-        "bytes": 1322
+        "path": "vendor/spdlog/spdlog/fmt/std.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/details/log_msg.h",
-        "bytes": 1202
+        "path": "vendor/spdlog/spdlog/fmt/xchar.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/details/log_msg_buffer-inl.h",
-        "bytes": 2927
+        "path": "vendor/spdlog/spdlog/formatter.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/details/log_msg_buffer.h",
-        "bytes": 959
+        "path": "vendor/spdlog/spdlog/fwd.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/details/mpmc_blocking_q.h",
-        "bytes": 5265
+        "path": "vendor/spdlog/spdlog/logger-inl.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/details/null_mutex.h",
-        "bytes": 966
+        "path": "vendor/spdlog/spdlog/logger.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/details/os-inl.h",
-        "bytes": 17077
+        "path": "vendor/spdlog/spdlog/mdc-inl.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/details/os.h",
-        "bytes": 4044
+        "path": "vendor/spdlog/spdlog/mdc.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/details/periodic_worker-inl.h",
-        "bytes": 618
+        "path": "vendor/spdlog/spdlog/namespace.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/details/periodic_worker.h",
-        "bytes": 1811
+        "path": "vendor/spdlog/spdlog/pattern_formatter-inl.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/details/registry-inl.h",
-        "bytes": 8849
+        "path": "vendor/spdlog/spdlog/pattern_formatter.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/details/registry.h",
-        "bytes": 4454
+        "path": "vendor/spdlog/spdlog/rate_limit.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/details/synchronous_factory.h",
-        "bytes": 737
+        "path": "vendor/spdlog/spdlog/sinks/android_sink.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/details/tcp_client-windows.h",
-        "bytes": 7041
+        "path": "vendor/spdlog/spdlog/sinks/ansicolor_sink-inl.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/details/tcp_client.h",
-        "bytes": 6439
+        "path": "vendor/spdlog/spdlog/sinks/ansicolor_sink.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/details/thread_pool-inl.h",
-        "bytes": 4392
+        "path": "vendor/spdlog/spdlog/sinks/base_sink-inl.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/details/thread_pool.h",
-        "bytes": 3509
+        "path": "vendor/spdlog/spdlog/sinks/base_sink.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/details/udp_client-windows.h",
-        "bytes": 3126
+        "path": "vendor/spdlog/spdlog/sinks/basic_file_sink-inl.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/details/udp_client.h",
-        "bytes": 2216
+        "path": "vendor/spdlog/spdlog/sinks/basic_file_sink.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/details/windows_include.h",
-        "bytes": 180
+        "path": "vendor/spdlog/spdlog/sinks/callback_sink.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/fmt/bin_to_hex.h",
-        "bytes": 7394
+        "path": "vendor/spdlog/spdlog/sinks/daily_file_sink.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/fmt/chrono.h",
-        "bytes": 467
+        "path": "vendor/spdlog/spdlog/sinks/dist_sink.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/fmt/compile.h",
-        "bytes": 475
+        "path": "vendor/spdlog/spdlog/sinks/dup_filter_sink.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/fmt/fmt.h",
-        "bytes": 712
+        "path": "vendor/spdlog/spdlog/sinks/hourly_file_sink.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/fmt/ostr.h",
-        "bytes": 470
+        "path": "vendor/spdlog/spdlog/sinks/kafka_sink.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/fmt/ranges.h",
-        "bytes": 467
+        "path": "vendor/spdlog/spdlog/sinks/loki_sink.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/fmt/std.h",
-        "bytes": 557
+        "path": "vendor/spdlog/spdlog/sinks/mongo_sink.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/fmt/xchar.h",
-        "bytes": 464
+        "path": "vendor/spdlog/spdlog/sinks/msvc_sink.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/fmt/bundled/args.h",
-        "bytes": 7192
+        "path": "vendor/spdlog/spdlog/sinks/null_sink.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/fmt/bundled/base.h",
-        "bytes": 102347
+        "path": "vendor/spdlog/spdlog/sinks/ostream_sink.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/fmt/bundled/chrono.h",
-        "bytes": 77401
+        "path": "vendor/spdlog/spdlog/sinks/qt_sinks.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/fmt/bundled/color.h",
-        "bytes": 25322
+        "path": "vendor/spdlog/spdlog/sinks/ringbuffer_sink.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/fmt/bundled/compile.h",
-        "bytes": 21096
+        "path": "vendor/spdlog/spdlog/sinks/rotating_file_sink-inl.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/fmt/bundled/core.h",
-        "bytes": 389
+        "path": "vendor/spdlog/spdlog/sinks/rotating_file_sink.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/fmt/bundled/format-inl.h",
-        "bytes": 82878
+        "path": "vendor/spdlog/spdlog/sinks/sink-inl.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/fmt/bundled/format.h",
-        "bytes": 163246
+        "path": "vendor/spdlog/spdlog/sinks/sink.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/fmt/bundled/os.h",
-        "bytes": 12612
+        "path": "vendor/spdlog/spdlog/sinks/stdout_color_sinks-inl.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/fmt/bundled/ostream.h",
-        "bytes": 5046
+        "path": "vendor/spdlog/spdlog/sinks/stdout_color_sinks.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/fmt/bundled/printf.h",
-        "bytes": 21172
+        "path": "vendor/spdlog/spdlog/sinks/stdout_sinks-inl.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/fmt/bundled/ranges.h",
-        "bytes": 28782
+        "path": "vendor/spdlog/spdlog/sinks/stdout_sinks.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/fmt/bundled/std.h",
-        "bytes": 26206
+        "path": "vendor/spdlog/spdlog/sinks/syslog_sink.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/fmt/bundled/xchar.h",
-        "bytes": 14224
+        "path": "vendor/spdlog/spdlog/sinks/systemd_namespace_sink.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/sinks/android_sink.h",
-        "bytes": 4647
+        "path": "vendor/spdlog/spdlog/sinks/systemd_sink.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/sinks/ansicolor_sink-inl.h",
-        "bytes": 5073
+        "path": "vendor/spdlog/spdlog/sinks/tcp_sink.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/sinks/ansicolor_sink.h",
-        "bytes": 4017
+        "path": "vendor/spdlog/spdlog/sinks/udp_sink.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/sinks/base_sink-inl.h",
-        "bytes": 1746
+        "path": "vendor/spdlog/spdlog/sinks/win_eventlog_sink.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/sinks/base_sink.h",
-        "bytes": 1570
+        "path": "vendor/spdlog/spdlog/sinks/wincolor_sink-inl.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/sinks/basic_file_sink-inl.h",
-        "bytes": 1914
+        "path": "vendor/spdlog/spdlog/sinks/wincolor_sink.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/sinks/basic_file_sink.h",
-        "bytes": 2591
+        "path": "vendor/spdlog/spdlog/spdlog-inl.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/sinks/callback_sink.h",
-        "bytes": 1691
+        "path": "vendor/spdlog/spdlog/spdlog.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/sinks/daily_file_sink.h",
-        "bytes": 10400
+        "path": "vendor/spdlog/spdlog/stopwatch.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/sinks/dist_sink.h",
-        "bytes": 2370
+        "path": "vendor/spdlog/spdlog/tweakme.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/sinks/dup_filter_sink.h",
-        "bytes": 3577
+        "path": "vendor/spdlog/spdlog/version.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/sinks/hourly_file_sink.h",
-        "bytes": 7256
+        "path": "vendor/stb/LICENSE"
       },
       {
-        "path": "vendor/spdlog/spdlog/sinks/kafka_sink.h",
-        "bytes": 4359
+        "path": "vendor/stb/stb_ds.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/sinks/loki_sink.h",
-        "bytes": 5915
+        "path": "vendor/stb/stb_image.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/sinks/mongo_sink.h",
-        "bytes": 3973
+        "path": "vendor/stb/stb_image_write.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/sinks/msvc_sink.h",
-        "bytes": 1990
+        "path": "vendor/stb/stb_rect_pack.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/sinks/null_sink.h",
-        "bytes": 1226
+        "path": "vendor/stb/stb_truetype.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/sinks/ostream_sink.h",
-        "bytes": 1224
+        "path": "vendor/stb/stb_vorbis.c"
       },
       {
-        "path": "vendor/spdlog/spdlog/sinks/qt_sinks.h",
-        "bytes": 12631
+        "path": "vendor/userstyles/feedly-clean-sidebar.LICENSE"
       },
       {
-        "path": "vendor/spdlog/spdlog/sinks/ringbuffer_sink.h",
-        "bytes": 2198
+        "path": "vendor/userstyles/feedly-clean-sidebar.README.md"
       },
       {
-        "path": "vendor/spdlog/spdlog/sinks/rotating_file_sink-inl.h",
-        "bytes": 6973
+        "path": "vendor/userstyles/feedly-clean-sidebar.user.js"
       },
       {
-        "path": "vendor/spdlog/spdlog/sinks/rotating_file_sink.h",
-        "bytes": 3680
+        "path": "vendor/windows/argparse/LICENSE"
       },
       {
-        "path": "vendor/spdlog/spdlog/sinks/sink-inl.h",
-        "bytes": 719
+        "path": "vendor/windows/argparse/argparse.hpp"
       },
       {
-        "path": "vendor/spdlog/spdlog/sinks/sink.h",
-        "bytes": 883
+        "path": "vendor/windows/cjson/LICENSE"
       },
       {
-        "path": "vendor/spdlog/spdlog/sinks/stdout_color_sinks-inl.h",
-        "bytes": 1433
+        "path": "vendor/windows/cjson/cJSON.c"
       },
       {
-        "path": "vendor/spdlog/spdlog/sinks/stdout_color_sinks.h",
-        "bytes": 1750
+        "path": "vendor/windows/cjson/cJSON.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/sinks/stdout_sinks-inl.h",
-        "bytes": 4314
+        "path": "vendor/windows/cpp-httplib/LICENSE"
       },
       {
-        "path": "vendor/spdlog/spdlog/sinks/stdout_sinks.h",
-        "bytes": 2375
+        "path": "vendor/windows/cpp-httplib/httplib.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/sinks/syslog_sink.h",
-        "bytes": 4234
+        "path": "vendor/windows/cxxopts/LICENSE"
       },
       {
-        "path": "vendor/spdlog/spdlog/sinks/systemd_namespace_sink.h",
-        "bytes": 6473
+        "path": "vendor/windows/cxxopts/cxxopts.hpp"
       },
       {
-        "path": "vendor/spdlog/spdlog/sinks/systemd_sink.h",
-        "bytes": 4853
+        "path": "vendor/windows/doctest/LICENSE"
       },
       {
-        "path": "vendor/spdlog/spdlog/sinks/tcp_sink.h",
-        "bytes": 2662
+        "path": "vendor/windows/doctest/doctest.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/sinks/udp_sink.h",
-        "bytes": 1817
+        "path": "vendor/windows/logc/LICENSE"
       },
       {
-        "path": "vendor/spdlog/spdlog/sinks/win_eventlog_sink.h",
-        "bytes": 8890
+        "path": "vendor/windows/logc/log.c"
       },
       {
-        "path": "vendor/spdlog/spdlog/sinks/wincolor_sink-inl.h",
-        "bytes": 7070
+        "path": "vendor/windows/logc/log.h"
       },
       {
-        "path": "vendor/spdlog/spdlog/sinks/wincolor_sink.h",
-        "bytes": 2674
+        "path": "vendor/windows/magic_enum/LICENSE"
       },
       {
-        "path": "vendor/stb/LICENSE",
-        "bytes": 2588
+        "path": "vendor/windows/magic_enum/magic_enum.hpp"
       },
       {
-        "path": "vendor/stb/stb_ds.h",
-        "bytes": 71265
+        "path": "vendor/windows/magic_enum/magic_enum_all.hpp"
       },
       {
-        "path": "vendor/stb/stb_image.h",
-        "bytes": 278442
+        "path": "vendor/windows/magic_enum/magic_enum_bitwise.hpp"
       },
       {
-        "path": "vendor/stb/stb_image_write.h",
-        "bytes": 80947
+        "path": "vendor/windows/magic_enum/magic_enum_containers.hpp"
       },
       {
-        "path": "vendor/stb/stb_rect_pack.h",
-        "bytes": 20331
+        "path": "vendor/windows/magic_enum/magic_enum_flags.hpp"
       },
       {
-        "path": "vendor/stb/stb_truetype.h",
-        "bytes": 209182
+        "path": "vendor/windows/magic_enum/magic_enum_format.hpp"
       },
       {
-        "path": "vendor/stb/stb_vorbis.c",
-        "bytes": 199371
+        "path": "vendor/windows/magic_enum/magic_enum_fuse.hpp"
       },
       {
-        "path": "vendor/userstyles/feedly-clean-sidebar.LICENSE",
-        "bytes": 1069
+        "path": "vendor/windows/magic_enum/magic_enum_iostream.hpp"
       },
       {
-        "path": "vendor/userstyles/feedly-clean-sidebar.README.md",
-        "bytes": 3442
+        "path": "vendor/windows/magic_enum/magic_enum_switch.hpp"
       },
       {
-        "path": "vendor/userstyles/feedly-clean-sidebar.user.js",
-        "bytes": 15726
+        "path": "vendor/windows/magic_enum/magic_enum_utility.hpp"
       },
       {
-        "path": "vendor/windows/argparse/LICENSE",
-        "bytes": 1098
+        "path": "vendor/windows/ordered-map/LICENSE"
       },
       {
-        "path": "vendor/windows/argparse/argparse.hpp",
-        "bytes": 90801
+        "path": "vendor/windows/ordered-map/tsl/ordered_hash.h"
       },
       {
-        "path": "vendor/windows/cjson/LICENSE",
-        "bytes": 1084
+        "path": "vendor/windows/ordered-map/tsl/ordered_map.h"
       },
       {
-        "path": "vendor/windows/cjson/cJSON.c",
-        "bytes": 80692
+        "path": "vendor/windows/ordered-map/tsl/ordered_set.h"
       },
       {
-        "path": "vendor/windows/cjson/cJSON.h",
-        "bytes": 16394
+        "path": "vendor/windows/tomlplusplus/LICENSE"
       },
       {
-        "path": "vendor/windows/cpp-httplib/LICENSE",
-        "bytes": 1075
+        "path": "vendor/windows/tomlplusplus/toml.hpp"
       },
       {
-        "path": "vendor/windows/cpp-httplib/httplib.h",
-        "bytes": 914884
+        "path": "vendor/windows/utest/LICENSE"
       },
       {
-        "path": "vendor/windows/cxxopts/LICENSE",
-        "bytes": 1055
+        "path": "vendor/windows/utest/utest.h"
       },
       {
-        "path": "vendor/windows/cxxopts/cxxopts.hpp",
-        "bytes": 68225
+        "path": "vendor/wow/LibDeflate/LICENSE.txt"
       },
       {
-        "path": "vendor/windows/doctest/LICENSE",
-        "bytes": 1086
+        "path": "vendor/wow/LibDeflate/LibDeflate.lua"
       },
       {
-        "path": "vendor/windows/doctest/doctest.h",
-        "bytes": 363071
+        "path": "vendor/wow/LibDeflate/LibDeflate.toc"
       },
       {
-        "path": "vendor/windows/logc/LICENSE",
-        "bytes": 1047
+        "path": "vendor/wow/LibDeflate/README.md"
       },
       {
-        "path": "vendor/windows/logc/log.c",
-        "bytes": 3918
+        "path": "vendor/wow/LibDeflate/examples/example.lua"
       },
       {
-        "path": "vendor/windows/logc/log.h",
-        "bytes": 1410
+        "path": "vendor/wow/LibDeflate/lib.xml"
       },
       {
-        "path": "vendor/windows/magic_enum/LICENSE",
-        "bytes": 1080
+        "path": "vendor/wow/LibDeflate/tests/README.md"
       },
       {
-        "path": "vendor/windows/magic_enum/magic_enum.hpp",
-        "bytes": 102199
+        "path": "vendor/wow/LibDeflate/tests/Test.lua"
       },
       {
-        "path": "vendor/windows/magic_enum/magic_enum_all.hpp",
-        "bytes": 2256
+        "path": "vendor/wow/LibPubSub-1.0/LibPubSub-1.0.lua"
       },
       {
-        "path": "vendor/windows/magic_enum/magic_enum_bitwise.hpp",
-        "bytes": 7566
+        "path": "vendor/wow/LibPubSub-1.0/LibPubSub-1.0.toc"
       },
       {
-        "path": "vendor/windows/magic_enum/magic_enum_containers.hpp",
-        "bytes": 59752
+        "path": "vendor/wow/LibPubSub-1.0/LibPubSub-1.0.xml"
       },
       {
-        "path": "vendor/windows/magic_enum/magic_enum_flags.hpp",
-        "bytes": 11574
+        "path": "vendor/wow/LibPubSub-1.0/README.md"
       },
       {
-        "path": "vendor/windows/magic_enum/magic_enum_format.hpp",
-        "bytes": 6243
+        "path": "vendor/wow/LibPubSub-1.0/license.txt"
       },
       {
-        "path": "vendor/windows/magic_enum/magic_enum_fuse.hpp",
-        "bytes": 4983
+        "path": "vendor/wow/LibPubSub-1.0/test/api-mocks.lua"
       },
       {
-        "path": "vendor/windows/magic_enum/magic_enum_iostream.hpp",
-        "bytes": 8370
+        "path": "vendor/wow/LibSHA1/Create-Lib.lua"
       },
       {
-        "path": "vendor/windows/magic_enum/magic_enum_switch.hpp",
-        "bytes": 13198
+        "path": "vendor/wow/LibSHA1/LICENSE"
       },
       {
-        "path": "vendor/windows/magic_enum/magic_enum_utility.hpp",
-        "bytes": 8192
+        "path": "vendor/wow/LibSHA1/LibSHA1-1.0.toc"
       },
       {
-        "path": "vendor/windows/ordered-map/LICENSE",
-        "bytes": 1102
+        "path": "vendor/wow/LibSHA1/LibSHA1-1.0.xml"
       },
       {
-        "path": "vendor/windows/ordered-map/tsl/ordered_hash.h",
-        "bytes": 54830
+        "path": "vendor/wow/LibSHA1/WoW_Tests/benchmark.lua"
       },
       {
-        "path": "vendor/windows/ordered-map/tsl/ordered_map.h",
-        "bytes": 34539
+        "path": "vendor/wow/LibSHA1/WoW_Tests/validation.lua"
       },
       {
-        "path": "vendor/windows/ordered-map/tsl/ordered_set.h",
-        "bytes": 29052
+        "path": "vendor/wow/LibSHA1/common.lua"
       },
       {
-        "path": "vendor/windows/tomlplusplus/LICENSE",
-        "bytes": 1094
+        "path": "vendor/wow/LibSHA1/init.lua"
       },
       {
-        "path": "vendor/windows/tomlplusplus/toml.hpp",
-        "bytes": 549080
+        "path": "vendor/wow/LibSHA1/wow_bit_ops.lua"
       },
       {
-        "path": "vendor/windows/utest/LICENSE",
-        "bytes": 1211
+        "path": "vendor/wow/LibSerialize/LICENSE"
       },
       {
-        "path": "vendor/windows/utest/utest.h",
-        "bytes": 96168
+        "path": "vendor/wow/LibSerialize/LibSerialize.lua"
       },
       {
-        "path": "vendor/wow/LibDeflate/LICENSE.txt",
-        "bytes": 859
+        "path": "vendor/wow/LibSerialize/LibSerialize.toc"
       },
       {
-        "path": "vendor/wow/LibDeflate/LibDeflate.lua",
-        "bytes": 129887
+        "path": "vendor/wow/LibSerialize/README.md"
       },
       {
-        "path": "vendor/wow/LibDeflate/LibDeflate.toc",
-        "bytes": 436
+        "path": "vendor/wow/LibSerialize/buildreadme.lua"
       },
       {
-        "path": "vendor/wow/LibDeflate/README.md",
-        "bytes": 8153
+        "path": "vendor/wow/LibSerialize/lib.xml"
       },
       {
-        "path": "vendor/wow/LibDeflate/lib.xml",
-        "bytes": 210
+        "path": "vendor/wow/LibSerialize/tests.lua"
       },
       {
-        "path": "vendor/wow/LibDeflate/examples/example.lua",
-        "bytes": 5294
+        "path": "vendor/wow/LibStub/LICENSE"
       },
       {
-        "path": "vendor/wow/LibDeflate/tests/README.md",
-        "bytes": 4283
+        "path": "vendor/wow/LibStub/LibStub.lua"
       },
       {
-        "path": "vendor/wow/LibDeflate/tests/Test.lua",
-        "bytes": 119019
+        "path": "vendor/wow/LibStub/README.md"
       },
       {
-        "path": "vendor/wow/LibPubSub-1.0/LibPubSub-1.0.lua",
-        "bytes": 3871
+        "path": "vendor/wow/UTF8/!!UTF8.toc"
       },
       {
-        "path": "vendor/wow/LibPubSub-1.0/LibPubSub-1.0.toc",
-        "bytes": 336
+        "path": "vendor/wow/UTF8/LICENSE"
       },
       {
-        "path": "vendor/wow/LibPubSub-1.0/LibPubSub-1.0.xml",
-        "bytes": 213
+        "path": "vendor/wow/UTF8/README.md"
       },
       {
-        "path": "vendor/wow/LibPubSub-1.0/README.md",
-        "bytes": 3277
+        "path": "vendor/wow/UTF8/utf8.lua"
       },
       {
-        "path": "vendor/wow/LibPubSub-1.0/license.txt",
-        "bytes": 1070
-      },
-      {
-        "path": "vendor/wow/LibPubSub-1.0/test/api-mocks.lua",
-        "bytes": 171
-      },
-      {
-        "path": "vendor/wow/LibSHA1/Create-Lib.lua",
-        "bytes": 477
-      },
-      {
-        "path": "vendor/wow/LibSHA1/LICENSE",
-        "bytes": 1172
-      },
-      {
-        "path": "vendor/wow/LibSHA1/LibSHA1-1.0.toc",
-        "bytes": 505
-      },
-      {
-        "path": "vendor/wow/LibSHA1/LibSHA1-1.0.xml",
-        "bytes": 303
-      },
-      {
-        "path": "vendor/wow/LibSHA1/common.lua",
-        "bytes": 1797
-      },
-      {
-        "path": "vendor/wow/LibSHA1/init.lua",
-        "bytes": 6993
-      },
-      {
-        "path": "vendor/wow/LibSHA1/wow_bit_ops.lua",
-        "bytes": 1459
-      },
-      {
-        "path": "vendor/wow/LibSHA1/WoW_Tests/benchmark.lua",
-        "bytes": 1682
-      },
-      {
-        "path": "vendor/wow/LibSHA1/WoW_Tests/validation.lua",
-        "bytes": 83313
-      },
-      {
-        "path": "vendor/wow/LibSerialize/LICENSE",
-        "bytes": 1069
-      },
-      {
-        "path": "vendor/wow/LibSerialize/LibSerialize.lua",
-        "bytes": 75914
-      },
-      {
-        "path": "vendor/wow/LibSerialize/LibSerialize.toc",
-        "bytes": 261
-      },
-      {
-        "path": "vendor/wow/LibSerialize/README.md",
-        "bytes": 22308
-      },
-      {
-        "path": "vendor/wow/LibSerialize/buildreadme.lua",
-        "bytes": 820
-      },
-      {
-        "path": "vendor/wow/LibSerialize/lib.xml",
-        "bytes": 214
-      },
-      {
-        "path": "vendor/wow/LibSerialize/tests.lua",
-        "bytes": 60423
-      },
-      {
-        "path": "vendor/wow/LibStub/LICENSE",
-        "bytes": 1067
-      },
-      {
-        "path": "vendor/wow/LibStub/LibStub.lua",
-        "bytes": 1407
-      },
-      {
-        "path": "vendor/wow/LibStub/README.md",
-        "bytes": 73
-      },
-      {
-        "path": "vendor/wow/UTF8/!!UTF8.toc",
-        "bytes": 209
-      },
-      {
-        "path": "vendor/wow/UTF8/LICENSE",
-        "bytes": 1067
-      },
-      {
-        "path": "vendor/wow/UTF8/README.md",
-        "bytes": 678
-      },
-      {
-        "path": "vendor/wow/UTF8/utf8.lua",
-        "bytes": 28765
-      },
-      {
-        "path": "vendor/wow/UTF8/utf8data.lua",
-        "bytes": 31622
+        "path": "vendor/wow/UTF8/utf8data.lua"
       }
     ]
   },
