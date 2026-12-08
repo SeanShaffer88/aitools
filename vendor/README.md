@@ -60,3 +60,9 @@ docs or scripts; vendor the content instead.
 | `vendor/godot-addons/debug_menu/` | Godot 4 FPS/frametime/hardware debug overlay | MIT (`LICENSE`) |
 | `vendor/godot-addons/godot_state_charts/` | Godot 4 hierarchical state charts addon | MIT (`LICENSE`) |
 | `vendor/godot-addons/gd_yafsm/` | Godot 4 visual finite state machine addon | MIT (`LICENSE`) |
+| `vendor/windows/tomlplusplus/` | Single-header C++ TOML parser (`toml.hpp`) | MIT (`LICENSE`) |
+| `vendor/windows/magic_enum/` | Header-only C++ enum reflection (`magic_enum.hpp`) | MIT (`LICENSE`) |
+| `vendor/windows/cpp-httplib/` | Single-header C++ HTTP/HTTPS library (`httplib.h`) | MIT (`LICENSE`) |
+| `vendor/windows/argparse/` | Single-header C++17 CLI parser (`argparse.hpp`) | MIT (`LICENSE`) |
+| `vendor/windows/cjson/` | Ultralightweight C JSON parser (`cJSON.c/.h`) | MIT (`LICENSE`) |
+| `vendor/windows/logc/` | Tiny C logging library (`log.c/.h`) | MIT (`LICENSE`) |

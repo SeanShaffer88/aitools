@@ -16,7 +16,7 @@ cannot be stored are fetched externally by the install scripts — see
 
 1. [AGENTS.md](AGENTS.md) — entry point and rules
 2. [docs/AGENT_GUIDE.md](docs/AGENT_GUIDE.md) — discovery & invocation rules
-3. [tools/manifest.json](tools/manifest.json) — machine-readable index of all 132 tools (path, kind, dry-run support)
+3. [tools/manifest.json](tools/manifest.json) — machine-readable index of all 136 tools (path, kind, dry-run support)
 4. Run tools: `pwsh -NoProfile -File tools/<path>.ps1` or `bash tools/<path>.sh` — always `--help` / `-WhatIf` / `--dry-run` first, check exit codes (0/1/2)
 
 ## Map
@@ -24,8 +24,8 @@ cannot be stored are fetched externally by the install scripts — see
 | Path | Contents |
 | --- | --- |
 | `AGENTS.md` | AI entry point |
-| `tools/manifest.json` | generated index of all 132 tools (`python3 tools/utils/generate-manifest.py`) |
-| `tools/<category>/` | 20 categories, 132 scripts: `wow`, `windows`, `godot`, `android-ndk`, `portableapps`, `asset-pipeline`, `unreal`, `unity`, `python`, `web`, `userstyles`, `kotlin`, `cpp`, `localization`, `save-game`, `publishing`, `profiling`, `testing`, `ci`, `utils` |
+| `tools/manifest.json` | generated index of all 136 tools (`python3 tools/utils/generate-manifest.py`) |
+| `tools/<category>/` | 20 categories, 136 scripts: `wow`, `windows`, `godot`, `android-ndk`, `portableapps`, `asset-pipeline`, `unreal`, `unity`, `python`, `web`, `userstyles`, `kotlin`, `cpp`, `localization`, `save-game`, `publishing`, `profiling`, `testing`, `ci`, `utils` |
 | `templates/` | copy-into-project starters across WoW addons, 12 Windows 11 x64 languages, Godot 4, Android Kotlin/C++, PortableApps.com, CI, prompts (see `templates/README.md`) |
 | `harnesses/` | offline validators & test harnesses for `wow/`, `windows/`, `godot/`, `android/`, `portableapps/` |
 | `fixtures/` | machine-readable test fixtures (SavedVariables, CLEU, TOCs, Win11 manifests/MSI/WinGet, Godot input/saves, Android JNI/logcat, PAF 3.8) |

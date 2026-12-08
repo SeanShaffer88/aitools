@@ -28,3 +28,10 @@ All templates in `templates/windows-langs/` target **Windows 11 x64** exclusivel
 - **Fixtures (`fixtures/windows/`):** Win11 PerMonitorV2 DPI/UTF-8 manifest, WiX v4 x64 MSI `.wxs`, WinGet x64 manifest, CLI contract JSON, 12-language toolchain matrix
 - **Walkthroughs (`tutorials/windows/`):** `01-win11-x64-cli-contract`, `02-cross-language-x64-packaging`
 - **Vendored libs (`vendor/windows/`):** `doctest` (MIT), `cxxopts` (MIT), `utest` (Unlicense), `ordered-map` (MIT)
+
+## Windows 11 x64 GUI Frameworks (WinUI 3, Avalonia, Tauri v2, WPF)
+
+- **Templates (`templates/windows-gui/`):** `winui3-win11-x64/`, `avalonia-win11-x64/`, `tauri-win11-x64/`, `wpf-win11-x64/` (all strictly x64, zero ARM64)
+- **Tools (`tools/windows/`):** `new-win-gui.(ps1|sh)`, `validate-win-gui.(ps1|sh)`
+- **Harness & Fixture:** `harnesses/windows/validate_win_gui.py`, `fixtures/windows/gui-frameworks-matrix.json`
+- **Additional MIT Vendored Libraries (`vendor/windows/`):** `tomlplusplus`, `magic_enum`, `cpp-httplib`, `argparse`, `cjson`, `logc`
