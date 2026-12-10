@@ -27,15 +27,17 @@ def scan():
             full = os.path.join(dirpath, name)
             rel = os.path.relpath(full, ROOT).replace(os.sep, "/")
             category = os.path.relpath(dirpath, TOOLS).split(os.sep)[0]
-            with open(full, encoding="utf-8", errors="replace") as f:
-                text = f.read()
+            # Report repository text size independently of checkout line endings.
+            with open(full, "rb") as f:
+                content = f.read().replace(b"\r\n", b"\n")
+            text = content.decode("utf-8", errors="replace")
             entries.append({
                 "path": rel,
                 "category": category,
                 "kind": KINDS[ext],
                 "help": bool(re.search(r"--help|-h\b|HelpMessage", text)),
                 "dry_run": bool(re.search(r"--dry-run|-WhatIf|ShouldProcess", text)),
-                "size_bytes": os.path.getsize(full),
+                "size_bytes": len(content),
             })
     entries.sort(key=lambda e: e["path"])
     return entries

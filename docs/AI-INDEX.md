@@ -23,9 +23,11 @@ the generated JSON catalog and tool manifest are the authoritative inventories.
 | Web frontends, APIs and Docker Compose | `docs/WEB-USERSTYLES.md` | `templates/web/`, `tools/web/`, `harnesses/web/`, `templates/ci/` |
 | SQLite persistence | `docs/AI-CATALOG.json` (`embedded-databases`) | `templates/database/`, `tools/database/`, `harnesses/database/`, `tutorials/database/` |
 | Terminal apps and PowerShell modules | `docs/AI-CATALOG.json` (`cli-tui-and-powershell-modules`) | `templates/cli-tui/`, `tools/cli-tui/`, `harnesses/cli-tui/` |
+| Draft English prose with project-approved replacements | [STE drafting](STE-DRAFTING.md) | `tools/writing/ste-draft.py`, `harnesses/writing/` |
 | Localization | `docs/LOCALIZATION.md` | `tools/localization/`, `templates/localization/`, `fixtures/localization/` |
 | Save files | `docs/SAVE-GAMES.md` | `tools/save-game/`, `templates/save/`, `fixtures/save/` |
 | Tests, benchmarks and releases | `docs/TESTING.md`, `docs/PROFILING.md`, `docs/PUBLISHING.md` | `tools/testing/`, `tools/profiling/`, `tools/publishing/`, `harnesses/` |
+| Check for a stable app update, without downloading it | [Publishing: update checks](PUBLISHING.md#check-for-a-stable-update) | `tools/publishing/check-update.py`, `fixtures/publishing/` |
 | Assets | `docs/WORKFLOWS.md` | `tools/asset-pipeline/` |
 | Userstyles | `docs/WEB-USERSTYLES.md` | `tools/userstyles/`, `templates/userstyle/`, `harnesses/userstyles/` |
 | Offline third-party and original code | `vendor/README.md` | `vendor/`, each package's adjacent license |
