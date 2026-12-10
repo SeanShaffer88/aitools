@@ -366,7 +366,7 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 3201
+      "size_bytes": 3443
     },
     {
       "path": "tools/ci/run-all-checks.sh",
@@ -374,7 +374,7 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 2563
+      "size_bytes": 2657
     },
     {
       "path": "tools/ci/run-ci-locally.sh",
@@ -766,7 +766,7 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 841
+      "size_bytes": 1281
     },
     {
       "path": "tools/portableapps/paf-launcher-init.sh",
@@ -774,7 +774,7 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 884
+      "size_bytes": 1324
     },
     {
       "path": "tools/portableapps/paf-pack.ps1",
@@ -782,7 +782,7 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 780
+      "size_bytes": 1220
     },
     {
       "path": "tools/portableapps/paf-pack.sh",
@@ -790,7 +790,7 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1417
+      "size_bytes": 1857
     },
     {
       "path": "tools/portableapps/paf-scaffold.ps1",
@@ -798,7 +798,7 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1009
+      "size_bytes": 1449
     },
     {
       "path": "tools/portableapps/paf-scaffold.sh",
@@ -806,7 +806,7 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1600
+      "size_bytes": 2040
     },
     {
       "path": "tools/portableapps/paf-validate.ps1",
@@ -814,7 +814,7 @@
       "kind": "powershell",
       "help": true,
       "dry_run": false,
-      "size_bytes": 1655
+      "size_bytes": 2095
     },
     {
       "path": "tools/portableapps/paf-validate.sh",
@@ -822,7 +822,7 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 557
+      "size_bytes": 997
     },
     {
       "path": "tools/profiling/bench-cmd.ps1",
@@ -863,6 +863,14 @@
       "help": true,
       "dry_run": true,
       "size_bytes": 1195
+    },
+    {
+      "path": "tools/publishing/check-update.py",
+      "category": "publishing",
+      "kind": "python",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 7144
     },
     {
       "path": "tools/publishing/gen-changelog.ps1",
@@ -1150,7 +1158,7 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 11405
+      "size_bytes": 11588
     },
     {
       "path": "tools/utils/generate-manifest.py",
@@ -1158,7 +1166,7 @@
       "kind": "python",
       "help": true,
       "dry_run": true,
-      "size_bytes": 2866
+      "size_bytes": 2997
     },
     {
       "path": "tools/utils/license-audit.ps1",
@@ -1583,6 +1591,14 @@
       "help": true,
       "dry_run": false,
       "size_bytes": 849
+    },
+    {
+      "path": "tools/writing/ste-draft.py",
+      "category": "writing",
+      "kind": "python",
+      "help": false,
+      "dry_run": true,
+      "size_bytes": 12364
     }
   ]
 }

@@ -2,7 +2,7 @@
 param()
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
-$py = if (Get-Command python3 -ErrorAction SilentlyContinue) { 'python3' } else { 'python' }
+$py = if (Get-Command python -ErrorAction SilentlyContinue) { 'python' } else { 'python3' }
 
 Write-Host '=== [1/9] PowerShell AST syntax check ==='
 $psFiles = Get-ChildItem -Path (Join-Path $root 'tools'), (Join-Path $root 'templates') -Recurse -Filter '*.ps1'
@@ -41,7 +41,9 @@ Write-Host '=== [8/9] Localization & UserCSS ==='
 & $py (Join-Path $root 'harnesses\localization\l10n_checker.py') --base (Join-Path $root 'fixtures\localization\en.json') (Join-Path $root 'fixtures\localization\es.json'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py (Join-Path $root 'harnesses\userstyles\validate_userstyle.py') (Join-Path $root 'templates\userstyle\dark-minimal.user.css') (Join-Path $root 'templates\userstyle\compact-dashboard.user.css'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-Write-Host '=== [9/9] Original libraries & AI catalog ==='
+Write-Host '=== [9/9] Original libraries, update checks & AI catalog ==='
+& $py (Join-Path $root 'harnesses\publishing\test_update_check.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+& $py (Join-Path $root 'harnesses\writing\test_ste_draft.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py (Join-Path $root 'harnesses\orig-libs\test_orig_libs.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py (Join-Path $root 'harnesses\catalog\validate_ai_catalog.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 

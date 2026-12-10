@@ -61,6 +61,8 @@ python3 harnesses/cli-tui/validate_cli_tui.py
 for v in tutorials/cli-tui/*/verify.sh; do bash "$v"; done
 
 echo "=== [10/10] Profiling, testing, localization, save-game, userstyles & publishing ==="
+python3 harnesses/publishing/test_update_check.py
+python3 harnesses/writing/test_ste_draft.py
 for v in tutorials/core-utilities/*/verify.sh; do bash "$v"; done
 
 echo "=== ALL 10 CROSS-REPO SUITES PASSED ==="
