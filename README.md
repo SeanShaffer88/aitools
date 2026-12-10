@@ -5,8 +5,26 @@ harnesses, fixtures, tutorials, and vendored code. Covers Windows 11 x64,
 Godot 4 and Android Kotlin/C++, WoW addons, Web APIs, SQLite, CLI/TUI,
 PortableApps, asset processing, localization, testing, and release tooling.
 
+**On this page:** [Start here](#get-started) · [Guide](#help-and-reference)
+
+## Get started
+
 This is a toolbox, not a reference article library. The separate DevTools
 library holds reference material. See [the resource policy](docs/RESOURCES.md).
+
+## Quick starts
+
+```powershell
+pwsh -NoProfile -File .\tools\wow\new-wow-addon.ps1 -Name CombatPulse -Dir .\CombatPulse -Template modular
+pwsh -NoProfile -File .\tools\windows\new-win-project.ps1 -Lang rust -Dir .\MyWinApp
+pwsh -NoProfile -File .\tools\godot\new-godot-project.ps1 -Template starter-2d-game -Dir .\MyGame
+pwsh -NoProfile -File .\tools\web\new-web-starter.ps1 -Template fastapi-python -Dir .\MyApi
+```
+
+## Help and reference
+
+<details>
+<summary>Usage and troubleshooting</summary>
 
 ## Start here
 
@@ -15,20 +33,6 @@ Search [the generated AI catalog](docs/AI-CATALOG.json) for resource paths and
 [the tool manifest](tools/manifest.json) for runnable commands. Before running a
 tool, read its help. Dry-run mutations when supported. Exit codes: `0` success,
 `1` runtime failure, `2` usage error.
-
-## Repository map
-
-| Path | Contents |
-| --- | --- |
-| `AGENTS.md`, `llms.txt` | Agent rules and compact LLM entry point |
-| `docs/AI-INDEX.md`, `docs/AI-CATALOG.json` | Curated domain routing and generated resource inventory |
-| `tools/` | PowerShell, Bash, and Python tools; `tools/manifest.json` is authoritative |
-| `templates/` | Copyable project starters, workflows, configs, and app/game kits |
-| `harnesses/` | Offline validators and executable tests |
-| `fixtures/` | Positive/negative inputs and test data |
-| `tutorials/` | Runnable walkthroughs and verification scripts |
-| `vendor/` | Third-party code with adjacent licenses and original aitools libraries |
-| `docs/` | Domain guides, setup, safety, and troubleshooting |
 
 ## Main domains
 
@@ -40,15 +44,6 @@ tool, read its help. Dry-run mutations when supported. Exit codes: `0` success,
   linux/amd64 Docker/Compose starters.
 - **Core tooling:** SQLite, CLI/TUI, localization, save migration, profiling,
   tests, userstyles, asset processing, and publishing.
-
-## Quick starts
-
-```powershell
-pwsh -NoProfile -File .\tools\wow\new-wow-addon.ps1 -Name CombatPulse -Dir .\CombatPulse -Template modular
-pwsh -NoProfile -File .\tools\windows\new-win-project.ps1 -Lang rust -Dir .\MyWinApp
-pwsh -NoProfile -File .\tools\godot\new-godot-project.ps1 -Template starter-2d-game -Dir .\MyGame
-pwsh -NoProfile -File .\tools\web\new-web-starter.ps1 -Template fastapi-python -Dir .\MyApi
-```
 
 ## Validate and refresh indexes
 
@@ -67,3 +62,24 @@ python3 tools/utils/generate-ai-catalog.py
 
 Repository-authored code is MIT-licensed; see [LICENSE](LICENSE). Vendored
 packages retain their own license files next to the code.
+
+</details>
+
+<details>
+<summary>Build, tests and automation</summary>
+
+## Repository map
+
+| Path | Contents |
+| --- | --- |
+| `AGENTS.md`, `llms.txt` | Agent rules and compact LLM entry point |
+| `docs/AI-INDEX.md`, `docs/AI-CATALOG.json` | Curated domain routing and generated resource inventory |
+| `tools/` | PowerShell, Bash, and Python tools; `tools/manifest.json` is authoritative |
+| `templates/` | Copyable project starters, workflows, configs, and app/game kits |
+| `harnesses/` | Offline validators and executable tests |
+| `fixtures/` | Positive/negative inputs and test data |
+| `tutorials/` | Runnable walkthroughs and verification scripts |
+| `vendor/` | Third-party code with adjacent licenses and original aitools libraries |
+| `docs/` | Domain guides, setup, safety, and troubleshooting |
+
+</details>
