@@ -900,6 +900,9 @@
         "path": "templates/prompts/rust-file-split-policy.md"
       },
       {
+        "path": "templates/prompts/staged-windows-release-proof.md"
+      },
+      {
         "path": "templates/python/pyproject.toml"
       },
       {

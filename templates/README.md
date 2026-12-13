@@ -29,6 +29,7 @@ lists every resource path under `templates/`.
 | `ci/rust-ci.yml` / `ci/rust-release.yml` | Rust CI + release workflow templates (copied from forgeStat, MIT) |
 | `prompts/rust-file-split-policy.md` | Recreated policy for splitting large Rust files (original) |
 | `prompts/dotfiles-coach-prompt.md` | Recreated privacy-first shell-history coaching prompt (original) |
+| `prompts/staged-windows-release-proof.md` | Record proof for the exact staged Windows Setup |
 
 After copying a preset into `export_presets.cfg`, renumber the `[preset.N]`
 sections so they stay sequential.
