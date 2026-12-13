@@ -107,7 +107,7 @@
         "service",
         "tray"
       ],
-      "tool_count": 27
+      "tool_count": 29
     },
     {
       "id": "godot-android-game-development",
@@ -192,7 +192,7 @@
         "Retail",
         "Classic"
       ],
-      "tool_count": 12
+      "tool_count": 13
     },
     {
       "id": "web-and-docker",
@@ -232,7 +232,7 @@
         "Postgres",
         "Redis"
       ],
-      "tool_count": 13
+      "tool_count": 15
     },
     {
       "id": "embedded-databases",
@@ -457,7 +457,7 @@
         "update check",
         "SemVer"
       ],
-      "tool_count": 17
+      "tool_count": 20
     },
     {
       "id": "portableapps",
