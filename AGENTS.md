@@ -19,6 +19,7 @@ articles belong in the separate DevTools library; do not duplicate them here.
 - Game development support is Godot 4 and Kotlin/C++ only. Do not add Unreal or Unity.
 - Prefer local files. Third-party vendored code must retain its license.
 - Do not put secrets in source, docs, logs, fixtures, or browser-delivered content.
+- This repository is public. Publish generic inputs and sanitized test results. Keep private project handoffs in ProjectHandbook; keep raw logs and personal or machine-specific data out of Git.
 - Do not add reference-library content that overlaps DevTools.
 
 ## Safe tool use

@@ -47,5 +47,10 @@ Scripts an AI agent would plausibly run on a dev machine: installs, asset
 processing, NDK/CMake builds, Godot export/validation, CI helpers. Do not commit
 game content, binaries, keystores, or logs.
 
+For a tool taken from another project, remove fixed workstation paths and replace
+private data with synthetic test inputs. Keep the reusable tool here and summarize
+its checks without copying chat, logs, credentials, or private project details.
+Put project-specific decisions and next steps in the private ProjectHandbook.
+
 Windows support targets Windows 11 x64 only. Game-development resources are
 Godot 4 and Kotlin/C++ only; do not add Unreal or Unity content.
