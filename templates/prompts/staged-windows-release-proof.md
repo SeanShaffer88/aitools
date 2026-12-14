@@ -49,3 +49,30 @@ scope. Replace each blank only with an observed result.
 - Record application removal, registration removal, user data preservation, and uninstaller cleanup separately. Check for a leftover owned uninstaller immediately and after a normal restart. Do not delete it by hand or treat a registry check as full cleanup.
 - If an installer refuses a retained folder it no longer owns, record the refusal. Use a clean test fixture for the next upgrade. Do not force installation over preserved user data.
 - Check documented exit codes for negative tests, such as a missing file or optional dependency. Verify the error and that the program did not write or change files when it should not.
+
+## Change the installer format
+
+- Test the exact old public installer and the exact new staged installer.
+  If the new installer must refuse the old format, test that refusal.
+  Verify that it does not change the old installation or user data.
+- Follow the documented change procedure. If it tells the user to do a
+  manual removal first, test that procedure through Windows Settings.
+  Check user files, settings, and the new app. Report this as a manual
+  change, not as an in-place upgrade.
+- When the app changes a Windows setting, start with a known test value.
+  If removal must restore that value, check it after removal. A clean
+  exit that restores the value first is a separate test.
+
+## Publish the packages that passed
+
+- Include the source commit, run attempt, archive hash, and file hashes
+  in the proof. Keep the source commit that built the packages separate
+  from later commits merged into the default branch.
+- Inspect what the tag would trigger. Do not start a second build to
+  publish files that must match the tests. Use the approved promotion
+  workflow to upload the tested files to a draft and verify the uploads.
+- Check that the release tag points to the source commit that built the
+  packages. After publication, download the public files and compare
+  their hashes. Check that the stable or prerelease label is correct.
+- If a check fails, stop. Report what differs. Do not replace a public
+  file or move a tag to make the proof agree.
