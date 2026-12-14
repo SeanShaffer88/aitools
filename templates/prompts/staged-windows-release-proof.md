@@ -42,3 +42,10 @@ scope. Replace each blank only with an observed result.
 - Get the supported Windows release and architecture before staging. Verify them on the test system and name them in the report. An unsupported OS is not a release gate. A Windows test does not qualify a different release or architecture.
 - For a PortableApps installer, test an upgrade with a file in Data and a separate old file in App. Verify which file stays. Move the complete folder and run its launcher. If a wizard appears during a quiet command, record the interaction instead of reporting unattended success.
 - For an MCP bundle, check the manifest and test the extracted server with a real MCP client. List tools and read a synthetic file. A client test does not prove that a separate desktop app can install the bundle.
+
+## Keep distinct lifecycle outcomes
+
+- Before upgrade, set a few non-default preferences and create synthetic user files. Check the values after upgrade. If the installer rewrites the settings format without changing the values, record the new file hash. Use that hash to check that keep-data uninstall leaves the settings file unchanged.
+- Record application removal, registration removal, user data preservation, and uninstaller cleanup separately. Check for a leftover owned uninstaller immediately and after a normal restart. Do not delete it by hand or treat a registry check as full cleanup.
+- If an installer refuses a retained folder it no longer owns, record the refusal. Use a clean test fixture for the next upgrade. Do not force installation over preserved user data.
+- Check documented exit codes for negative tests, such as a missing file or optional dependency. Verify the error and that the program did not write or change files when it should not.
