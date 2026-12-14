@@ -36,3 +36,9 @@ scope. Replace each blank only with an observed result.
   run. Keep raw logs, names, and paths out of public notes.
 - A staging pass is not publication approval. Do not tag or publish unless
   the user approves that separate action.
+
+## Support scope and other package formats
+
+- Get the supported Windows release and architecture before staging. Verify them on the test system and name them in the report. An unsupported OS is not a release gate. A Windows test does not qualify a different release or architecture.
+- For a PortableApps installer, test an upgrade with a file in Data and a separate old file in App. Verify which file stays. Move the complete folder and run its launcher. If a wizard appears during a quiet command, record the interaction instead of reporting unattended success.
+- For an MCP bundle, check the manifest and test the extracted server with a real MCP client. List tools and read a synthetic file. A client test does not prove that a separate desktop app can install the bundle.
