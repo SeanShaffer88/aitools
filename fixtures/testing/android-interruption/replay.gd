@@ -84,4 +84,3 @@ func replay() -> void:
 	out.store_string(JSON.stringify(result))
 	out.close()
 	quit()
-
