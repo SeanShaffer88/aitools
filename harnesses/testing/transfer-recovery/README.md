@@ -40,3 +40,33 @@ This does not test speed, power loss, NTFS metadata, or byte-offset resume.
 It does not verify the copier's own status labels or count operator actions.
 
 Run `python -m unittest -v` from this folder to test the harness itself.
+
+## Move safety fixture
+
+`move_recovery_fixture.py` creates and checks synthetic files only. It
+does not run a copier, remove a source, or inject a fault.
+
+```powershell
+$fixture = python move_recovery_fixture.py init
+python move_recovery_fixture.py check $fixture initial
+```
+
+Use `source/move-sample.bin` with the `first` and `second` targets.
+The second target initially holds different data of the same size.
+Use a no-overwrite mode. After a first-target success and second-target
+refusal, check `partial`. The source and conflict must both stay intact.
+After a supported retry and reported Move success, check `complete`.
+Both targets must match and the source must be absent.
+
+Use fresh seeds for fault cases:
+
+- `init --seed ready`: both targets and source match. If source removal
+  fails, check `ready`; the source must remain and Move must not report success.
+- `init --seed changed-source` and `init --seed changed-destination`:
+  test a stale removal request when one file was replaced with different bytes
+  of the same size. Check the corresponding phase; the source must remain.
+
+The fixtures describe the expected states. A separate test must inject
+faults and check the app's reported status. Snapshots cannot prove the
+order of writes, crash durability, or filesystem metadata. Run
+`python -m unittest -v` to check the fixture itself.
