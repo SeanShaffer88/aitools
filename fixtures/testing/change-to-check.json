@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "checks": [
+    {
+      "id": "docs",
+      "label": "Check changed documentation",
+      "kind": "automatic",
+      "rank": 5,
+      "always": false,
+      "patterns": [
+        "*.md"
+      ]
+    },
+    {
+      "id": "touch-replay",
+      "label": "Run the Godot input replay",
+      "kind": "automatic",
+      "rank": 20,
+      "always": false,
+      "patterns": [
+        "game/input/*"
+      ]
+    },
+    {
+      "id": "installer-lifecycle",
+      "label": "Check clean install, upgrade, and uninstall in an isolated Windows 11 guest",
+      "kind": "manual",
+      "rank": 50,
+      "always": false,
+      "patterns": [
+        "packaging/*"
+      ]
+    },
+    {
+      "id": "release-review",
+      "label": "Keep existing release evidence requirements",
+      "kind": "release",
+      "rank": 100,
+      "always": true,
+      "patterns": []
+    }
+  ]
+}
