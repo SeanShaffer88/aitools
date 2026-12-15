@@ -6,6 +6,8 @@
   otherwise it reports its headless validation fallback.
 - `tools/testing/golden-diff.(ps1|sh)` compares command output with a checked-in snapshot.
 - `tools/testing/fuzz-json.(ps1|sh)` feeds deterministic JSON boundary cases to a CLI via stdin.
+- [Failure Brief](FAILURE-BRIEF.md) points to the first recognized error in a
+  saved GateRunner run without executing the log or marking the gate passed.
 - Domain-specific harnesses live in `harnesses/`; runnable examples are in `tutorials/`.
 
 ## Test this repository
