@@ -601,6 +601,9 @@
         "path": "docs/WINDOWS-DEV.md"
       },
       {
+        "path": "docs/WINDOWS-SEQUENTIAL-COPY.md"
+      },
+      {
         "path": "docs/WORKFLOWS.md"
       },
       {
@@ -1392,6 +1395,9 @@
       },
       {
         "path": "harnesses/profiling/windows_copy_bench.py"
+      },
+      {
+        "path": "harnesses/profiling/windows_sequential_copy.py"
       },
       {
         "path": "harnesses/publishing/test_update_check.py"
