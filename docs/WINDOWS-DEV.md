@@ -45,3 +45,40 @@ This checks message dispatch and stale-result rejection **in the fixture only**.
 It does not prove visual responsiveness or cancellation of actual background
 work. It does not replace an app-specific test with real preview, input,
 rendering, or disk activity.
+
+### Synthetic app-data fixture
+
+From the repository root, run:
+
+```powershell
+python harnesses/windows/app_data_fixture.py --require-windows-lock
+python harnesses/windows/app_data_fixture.py --scenario changed-canary
+python harnesses/windows/app_data_fixture.py --scenario missing-canary
+```
+
+Expect exit 0 for the first command on Windows, and exit 1 for both negative
+controls. The harness uses Python 3.10 or later and no external tools. It makes
+a new temporary directory (never an existing profile) with a Unicode path,
+version 1 settings, a canary document and a file to lock. It simulates a settings
+upgrade. The JSON contains relative paths, byte counts and SHA-256 hashes before
+and after. It does not include file contents or the temporary directory path.
+
+On Windows, the fixture opens the lock file exclusively, checks that a second
+open fails with sharing violation 32, closes the first handle, and checks that
+the file can reopen with the expected bytes. It does not wait or start another
+process. On other platforms, the lock is marked `not-run`; use
+`--require-windows-lock` to make this an error.
+
+To use the fixture in your own isolated Python test, import
+`seeded_fixture` from `harnesses/windows/app_data_fixture.py`. The context
+manager seeds the tree before returning. Use its `path(relative)` and
+`snapshot()` methods before and after your synchronous test. Do not attach a
+live app or run concurrent, untrusted writers against the tree. The snapshot
+rejects links, junctions, hard links and special files, and has limits on file
+size, total bytes, entry count and depth. Cleanup removes the three seed files
+and their directories only. Remove any files your test adds before leaving the
+context. The fixture does not change environment variables or access your
+actual application data, registry, permissions or installed applications.
+
+A pass verifies the synthetic case only. It does not replace a live app,
+installer, permissions, recovery or migration check.

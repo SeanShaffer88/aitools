@@ -32,6 +32,7 @@ echo "=== [4/10] Windows 11 x64 kits, GUI, installers & zero-ARM64 ==="
 python3 harnesses/windows/validate_win_kits.py
 python3 harnesses/windows/validate_win_gui.py
 python3 harnesses/windows/validate_win_installers.py
+python3 harnesses/windows/check_app_data_fixture.py
 for v in tutorials/windows/*/verify.sh; do bash "$v"; done
 
 echo "=== [5/10] Godot 4 & Android Kotlin/C++ ==="
