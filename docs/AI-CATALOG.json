@@ -1433,6 +1433,15 @@
         "path": "harnesses/testing/test_tool_dispatcher.py"
       },
       {
+        "path": "harnesses/testing/transfer-recovery/README.md"
+      },
+      {
+        "path": "harnesses/testing/transfer-recovery/test_transfer_recovery_fixture.py"
+      },
+      {
+        "path": "harnesses/testing/transfer-recovery/transfer_recovery_fixture.py"
+      },
+      {
         "path": "harnesses/userstyles/validate_userstyle.py"
       },
       {
