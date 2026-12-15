@@ -48,7 +48,7 @@ def trial(command, dest, expected, engine, timeout, cwd):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--copythat", type=Path, help="Optional trusted CopyThat executable")
+    parser.add_argument("--candidate", type=Path, help="Optional trusted candidate executable")
     parser.add_argument("--runs", type=int, choices=range(1, 7), default=2, metavar="1..6")
     parser.add_argument("--workers", type=int, choices=range(1, 17), default=4, metavar="1..16")
     parser.add_argument("--profile", choices=("small", "large", "mixed"), default="mixed")
@@ -56,9 +56,9 @@ def main():
     if os.name != "nt":
         parser.error("Run this harness on Windows with stock Robocopy.")
     robo = Path(os.environ["SystemRoot"]) / "System32" / "robocopy.exe"
-    candidate = args.copythat.resolve(strict=True) if args.copythat else None
+    candidate = args.candidate.resolve(strict=True) if args.candidate else None
     if candidate and (candidate.suffix.lower() != ".exe" or not candidate.is_file()):
-        parser.error("Supply the path of a trusted CopyThat .exe.")
+        parser.error("Supply the path of a trusted candidate .exe.")
     # No user data. Keep each trial below 48 MiB and never accumulate output across runs.
     profiles = {"small": (8192,) * 256, "large": (12 * 1024**2,) * 4,
                 "mixed": (8192,) * 128 + (4 * 1024**2,) * 4}
@@ -78,7 +78,7 @@ def main():
             path.write_bytes(payload)
             expected[path.name] = hashlib.sha256(payload).hexdigest()
         for run in range(args.runs):
-            order = ["robocopy", "copythat"] if candidate else ["robocopy"]
+            order = ["robocopy", "candidate"] if candidate else ["robocopy"]
             if run % 2:
                 order.reverse()
             for engine in order:
@@ -94,7 +94,7 @@ def main():
                         cmd = [candidate, manifest, "--workers", str(args.workers)]
                     row = trial(cmd, dest, expected, engine, 60, root)
                     rows.append({"run": run + 1, "engine": engine,
-                                 "engine_internal_verification": engine == "copythat", **row})
+                                 "engine_internal_verification": engine == "candidate", **row})
         if snapshot(source) != expected:
             raise RuntimeError("Synthetic source changed during the trial.")
     print(json.dumps({"schema": 1, "windows_build": platform.version(), "profile": args.profile,
