@@ -457,7 +457,7 @@
         "update check",
         "SemVer"
       ],
-      "tool_count": 21
+      "tool_count": 22
     },
     {
       "id": "portableapps",
@@ -566,6 +566,9 @@
       },
       {
         "path": "docs/STE-DRAFTING.md"
+      },
+      {
+        "path": "docs/TEST-BENCH-PREFLIGHT.md"
       },
       {
         "path": "docs/TESTING.md"
@@ -1367,6 +1370,9 @@
         "path": "harnesses/testing/golden_diff.py"
       },
       {
+        "path": "harnesses/testing/test_bench_preflight.py"
+      },
+      {
         "path": "harnesses/testing/test_junit_evidence.py"
       },
       {
@@ -1451,6 +1457,9 @@
       },
       {
         "path": "fixtures/save/save_v1.json"
+      },
+      {
+        "path": "fixtures/testing/bench-running-not-responsive.json"
       },
       {
         "path": "fixtures/testing/junit-pass.xml"

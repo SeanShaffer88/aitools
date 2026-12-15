@@ -382,7 +382,7 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 3560
+      "size_bytes": 3678
     },
     {
       "path": "tools/ci/run-all-checks.sh",
@@ -390,7 +390,7 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 2707
+      "size_bytes": 2757
     },
     {
       "path": "tools/ci/run-ci-locally.sh",
@@ -1127,6 +1127,14 @@
       "help": true,
       "dry_run": false,
       "size_bytes": 4064
+    },
+    {
+      "path": "tools/testing/test-bench-preflight.py",
+      "category": "testing",
+      "kind": "python",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 5015
     },
     {
       "path": "tools/userstyles/new-userstyle.sh",

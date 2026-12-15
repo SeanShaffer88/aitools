@@ -22,3 +22,7 @@ runs Linux and Windows x64 checks for changes through `.github/workflows/ci.yml`
 The suite covers Bash syntax, manifests, WoW, Windows x64, Godot/Android,
 PortableApps, Web, SQLite/services, CLI/TUI, and core utilities. It does not
 replace project-specific end-to-end testing in the actual target environment.
+
+## Test bench readiness
+
+Run [Test Bench Preflight](TEST-BENCH-PREFLIGHT.md) before a long VM or emulator test. It does not replace a native test.
