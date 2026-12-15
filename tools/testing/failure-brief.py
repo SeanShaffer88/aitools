@@ -13,7 +13,7 @@ MAX_LOG = 4 * 1024 * 1024
 MAX_LINE = 16 * 1024
 MAX_EXCERPT = 240
 LIMIT = "Redaction is best effort. Review before sharing. Not a gate verdict."
-START = re.compile(r"^\[step (\d+)/(\d+) - [^]\n]{1,80}\] ")
+START = re.compile(r"^\[step (\d+)/(\d+) [-\u2014] [^]\n]{1,80}\] ")
 ERROR = re.compile(
     r"^(?:error(?:\[[A-Z0-9]+\])?(?:[ :]|$)|fatal(?: error)?(?:[ :]|$)"
     r"|(?:E\s+)?(?:[A-Za-z.]+(?:Error|Exception)|AssertionError):"
@@ -118,10 +118,11 @@ def log_excerpt(path, steps, selected):
         if step["result"] not in ("FAIL", "TIMEOUT"):
             continue
         end = next((n for n, _ in headers if n > line_no), summary[0])
-        action = ("required) - stopping gate." if step["required"]
-                  else "optional) - continuing.")
+        action = ("required) {dash} stopping gate." if step["required"]
+                  else "optional) {dash} continuing.")
         finish = f"Step '{step['name']}' {step['result']} ({action}"
-        if sum(line == finish for line in lines[line_no + 1:end]) != 1:
+        valid = {finish.format(dash=dash) for dash in ("-", "\u2014")}
+        if sum(line in valid for line in lines[line_no + 1:end]) != 1:
             raise Invalid("failed-step result does not match the progress log")
     target = next(i for i, (_, step) in enumerate(ran) if step is selected)
     start = headers[target][0] + 1

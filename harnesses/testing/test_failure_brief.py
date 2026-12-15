@@ -19,10 +19,10 @@ def run_data(*results):
                       for name, result, required in results]}
 
 
-def transcript(payload, status="FAIL", step="build", newline="\n"):
-    lines = ["Gate: fixture (1 step)", f"[step 1/1 - 0% - ETA unknown] {step}: fixture"]
+def transcript(payload, status="FAIL", step="build", newline="\n", dash="-"):
+    lines = ["Gate: fixture (1 step)", f"[step 1/1 {dash} 0% {dash} ETA unknown] {step}: fixture"]
     lines += [f"[{step}] {line}" for line in payload]
-    lines += [f"Step '{step}' {status} (required) - stopping gate.", "", "Summary:", ""]
+    lines += [f"Step '{step}' {status} (required) {dash} stopping gate.", "", "Summary:", ""]
     return newline.join(lines).encode("utf-8")
 
 
@@ -55,7 +55,7 @@ class FailureBrief(unittest.TestCase):
             "src/demo.rs:17:9: error: not a valid fixture",
             "error: last error should not appear",
         ]
-        log = transcript(payload, newline="\r\n")
+        log = transcript(payload, newline="\r\n", dash="\u2014")
         result = self.invoke(log)
         brief = self.ok(result)
         self.assertEqual(brief["first_error"],

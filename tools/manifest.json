@@ -1102,7 +1102,7 @@
       "kind": "python",
       "help": true,
       "dry_run": false,
-      "size_bytes": 8778
+      "size_bytes": 8866
     },
     {
       "path": "tools/testing/fuzz-json.ps1",
