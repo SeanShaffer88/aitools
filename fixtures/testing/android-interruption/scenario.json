@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "seed": 1,
+  "events": [
+    {
+      "type": "press",
+      "data": {
+        "index": 0
+      },
+      "tick": 0
+    },
+    {
+      "type": "press",
+      "data": {
+        "index": 1
+      },
+      "tick": 1
+    },
+    {
+      "type": "release",
+      "data": {
+        "index": 1
+      },
+      "tick": 2
+    },
+    {
+      "type": "drag",
+      "data": {
+        "index": 0,
+        "assertion": "second-finger",
+        "points": 1,
+        "owner": 0
+      },
+      "tick": 3
+    },
+    {
+      "type": "cancel",
+      "data": {
+        "index": 0
+      },
+      "tick": 4
+    },
+    {
+      "type": "drag",
+      "data": {
+        "index": 0,
+        "assertion": "canceled",
+        "points": 1,
+        "owner": -1
+      },
+      "tick": 5
+    },
+    {
+      "type": "press",
+      "data": {
+        "index": 0
+      },
+      "tick": 6
+    },
+    {
+      "type": "pause",
+      "data": {},
+      "tick": 7
+    },
+    {
+      "type": "resume",
+      "data": {},
+      "tick": 8
+    },
+    {
+      "type": "drag",
+      "data": {
+        "index": 0,
+        "assertion": "background",
+        "points": 1,
+        "owner": -1
+      },
+      "tick": 9
+    },
+    {
+      "type": "reopen",
+      "data": {
+        "assertion": "save-reopen",
+        "points": 1,
+        "owner": -1
+      },
+      "tick": 10
+    }
+  ],
+  "rules": [
+    "second-finger",
+    "canceled",
+    "background",
+    "save-reopen"
+  ],
+  "checkpoints": [
+    3,
+    5,
+    9,
+    10
+  ]
+}

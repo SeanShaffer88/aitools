@@ -1073,6 +1073,14 @@
       "size_bytes": 1461
     },
     {
+      "path": "tools/testing/android-interruption-replay.py",
+      "category": "testing",
+      "kind": "python",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 1830
+    },
+    {
       "path": "tools/testing/check-junit-evidence.py",
       "category": "testing",
       "kind": "python",
