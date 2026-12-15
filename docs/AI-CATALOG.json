@@ -1376,6 +1376,21 @@
         "path": "harnesses/profiling/bench_runner.py"
       },
       {
+        "path": "harnesses/profiling/blake3-memory/.gitignore"
+      },
+      {
+        "path": "harnesses/profiling/blake3-memory/Cargo.lock"
+      },
+      {
+        "path": "harnesses/profiling/blake3-memory/Cargo.toml"
+      },
+      {
+        "path": "harnesses/profiling/blake3-memory/README.md"
+      },
+      {
+        "path": "harnesses/profiling/blake3-memory/src/main.rs"
+      },
+      {
         "path": "harnesses/profiling/windows_copy_bench.py"
       },
       {

@@ -16,6 +16,9 @@ jobs:
       - name: Run full cross-repo suite
         run: bash tools/ci/run-all-checks.sh
 
+      - name: Check synthetic BLAKE3 digest parity
+        run: cargo run --locked --release --manifest-path harnesses/profiling/blake3-memory/Cargo.toml -- --parity-only
+
   validate-windows-x64:
     runs-on: windows-latest
     steps:
@@ -32,3 +35,6 @@ jobs:
 
       - name: Verify synthetic Robocopy outputs
         run: python harnesses/profiling/windows_copy_bench.py --profile small --runs 2
+
+      - name: Check synthetic BLAKE3 digest parity
+        run: cargo run --locked --release --manifest-path harnesses/profiling/blake3-memory/Cargo.toml -- --parity-only

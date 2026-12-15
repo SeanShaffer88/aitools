@@ -1,0 +1,8 @@
+[package]
+name = "aitools-blake3-memory"
+version = "0.0.0"
+edition = "2021"
+publish = false
+[dependencies]
+blake3 = { version = "=1.8.9", features = ["rayon"] }
+rayon = "=1.12.0"

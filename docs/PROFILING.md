@@ -24,3 +24,10 @@ a single noisy run as a reliable performance regression signal.
 Use the [Windows copy benchmark](WINDOWS-COPY-BENCH.md) to time stock
 Robocopy and check the output of a trusted candidate executable on the
 same synthetic file batch. The report keeps verification time separate.
+
+## Compare BLAKE3 hashing in memory
+
+Use the [BLAKE3 memory harness](../harnesses/profiling/blake3-memory/README.md)
+to compare single-thread and bounded two-thread hashing on the same synthetic
+bytes. Use parity mode to verify the digest on boundary cases without timing.
+This check does not estimate full copy performance.
