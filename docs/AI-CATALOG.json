@@ -457,7 +457,7 @@
         "update check",
         "SemVer"
       ],
-      "tool_count": 26
+      "tool_count": 27
     },
     {
       "id": "portableapps",
@@ -548,6 +548,9 @@
       },
       {
         "path": "docs/PORTABLEAPPS.md"
+      },
+      {
+        "path": "docs/PREP-CACHE.md"
       },
       {
         "path": "docs/PREREQUISITES.md"
@@ -1397,6 +1400,9 @@
         "path": "harnesses/testing/test_junit_evidence.py"
       },
       {
+        "path": "harnesses/testing/test_prep_cache.py"
+      },
+      {
         "path": "harnesses/testing/test_tool_dispatcher.py"
       },
       {
@@ -1523,6 +1529,9 @@
       },
       {
         "path": "fixtures/testing/junit-required.json"
+      },
+      {
+        "path": "fixtures/testing/prep-cache-synthetic.txt"
       },
       {
         "path": "fixtures/testing/tool-dispatcher.json"

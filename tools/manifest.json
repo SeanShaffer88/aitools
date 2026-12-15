@@ -382,7 +382,7 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 4146
+      "size_bytes": 4258
     },
     {
       "path": "tools/ci/run-all-checks.sh",
@@ -390,7 +390,7 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 2957
+      "size_bytes": 3002
     },
     {
       "path": "tools/ci/run-ci-locally.sh",
@@ -1135,6 +1135,14 @@
       "help": true,
       "dry_run": false,
       "size_bytes": 315
+    },
+    {
+      "path": "tools/testing/prep-cache.py",
+      "category": "testing",
+      "kind": "python",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 7085
     },
     {
       "path": "tools/testing/run-gdunit.sh",
