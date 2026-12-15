@@ -18,3 +18,9 @@ analysis; deep integrations that require custom binaries are listed in
 
 Keep repeatable reports and thresholds in the target project's CI. Do not treat
 a single noisy run as a reliable performance regression signal.
+
+## File copy on Windows
+
+Use the [Windows copy benchmark](WINDOWS-COPY-BENCH.md) to time stock
+Robocopy and check the output of a trusted candidate executable on the
+same synthetic file batch. The report keeps verification time separate.

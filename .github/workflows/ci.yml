@@ -29,3 +29,6 @@ jobs:
 
       - name: Check responsive and blocking FreezeLab fixture
         run: python harnesses/windows/check_freezelab.py
+
+      - name: Verify synthetic Robocopy outputs
+        run: python harnesses/profiling/windows_copy_bench.py --profile small --runs 2
