@@ -71,7 +71,7 @@ class FailureBrief(unittest.TestCase):
             f'password="{SECRET}"', f'"api_key": "{SECRET}"',
             f"Authorization: Bearer {SECRET}", f"https://user:{SECRET}@example.invalid",
             f"client_secret={SECRET}", f"X-Auth-Token: {SECRET}", f"Cookie: {SECRET}",
-            "ghp_" + "demo" * 9, "github_pat_" + "demo_" * 6, "-----BEGIN PRIVATE KEY-----",
+            "ghp_" + "demo" * 9, "github_pat_" + "demo_" * 6, "".join(("-----BEGIN ", "PRIVATE KEY-----")),
             f"--token {SECRET}",
         ):
             with self.subTest(label=label):
