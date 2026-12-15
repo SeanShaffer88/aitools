@@ -27,3 +27,10 @@ same synthetic file batch. The report keeps verification time separate.
 
 To compare native buffered and unbuffered copies with matching verification,
 use the [Windows sequential copy pilot](WINDOWS-SEQUENTIAL-COPY.md).
+
+## Compare BLAKE3 hashing in memory
+
+Use the [BLAKE3 memory harness](../harnesses/profiling/blake3-memory/README.md)
+to compare single-thread and bounded two-thread hashing on the same synthetic
+bytes. Use parity mode to verify the digest on boundary cases without timing.
+This check does not estimate full copy performance.
