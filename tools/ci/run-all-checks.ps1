@@ -47,4 +47,6 @@ Write-Host '=== [9/9] Original libraries, update checks & AI catalog ==='
 & $py (Join-Path $root 'harnesses\orig-libs\test_orig_libs.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py (Join-Path $root 'harnesses\catalog\validate_ai_catalog.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
+& $py (Join-Path $root 'harnesses\testing\test_junit_evidence.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
 Write-Host '=== ALL WINDOWS CROSS-REPO CHECKS PASSED ==='

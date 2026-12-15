@@ -382,7 +382,7 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 3443
+      "size_bytes": 3560
     },
     {
       "path": "tools/ci/run-all-checks.sh",
@@ -390,7 +390,7 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 2657
+      "size_bytes": 2707
     },
     {
       "path": "tools/ci/run-ci-locally.sh",
@@ -1071,6 +1071,14 @@
       "help": true,
       "dry_run": false,
       "size_bytes": 1461
+    },
+    {
+      "path": "tools/testing/check-junit-evidence.py",
+      "category": "testing",
+      "kind": "python",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 3896
     },
     {
       "path": "tools/testing/fuzz-json.ps1",
