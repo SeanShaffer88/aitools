@@ -41,3 +41,6 @@ Thumbs.db
 __pycache__/
 *.pyc
 .venv/
+
+# Local synthetic fixture preparation
+.prep-cache/
