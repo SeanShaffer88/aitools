@@ -30,3 +30,5 @@ all supplied paths matched (or none changed), not that any test passed. The tool
 does not run Git, invoke tests, read the checkout, or verify the completeness of
 a recipe. No commands can be placed in recipes. Always review the plan before
 using it with GateRunner. Do not treat the plan as approval to release.
+
+Use the [Tool Dispatcher](TOOL-DISPATCHER.md) after you confirm the job scope.

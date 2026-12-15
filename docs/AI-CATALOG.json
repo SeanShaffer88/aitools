@@ -457,7 +457,7 @@
         "update check",
         "SemVer"
       ],
-      "tool_count": 24
+      "tool_count": 25
     },
     {
       "id": "portableapps",
@@ -578,6 +578,9 @@
       },
       {
         "path": "docs/TESTING.md"
+      },
+      {
+        "path": "docs/TOOL-DISPATCHER.md"
       },
       {
         "path": "docs/TROUBLESHOOTING.md"
@@ -1388,6 +1391,9 @@
         "path": "harnesses/testing/test_junit_evidence.py"
       },
       {
+        "path": "harnesses/testing/test_tool_dispatcher.py"
+      },
+      {
         "path": "harnesses/userstyles/validate_userstyle.py"
       },
       {
@@ -1505,6 +1511,9 @@
       },
       {
         "path": "fixtures/testing/junit-required.json"
+      },
+      {
+        "path": "fixtures/testing/tool-dispatcher.json"
       },
       {
         "path": "fixtures/windows/cli-contracts/sample_contract.json"

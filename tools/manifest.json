@@ -382,7 +382,7 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 3914
+      "size_bytes": 4031
     },
     {
       "path": "tools/ci/run-all-checks.sh",
@@ -390,7 +390,7 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 2859
+      "size_bytes": 2909
     },
     {
       "path": "tools/ci/run-ci-locally.sh",
@@ -1151,6 +1151,14 @@
       "help": false,
       "dry_run": false,
       "size_bytes": 5015
+    },
+    {
+      "path": "tools/testing/tool-dispatcher.py",
+      "category": "testing",
+      "kind": "python",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 5480
     },
     {
       "path": "tools/userstyles/new-userstyle.sh",
