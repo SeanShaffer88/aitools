@@ -37,8 +37,12 @@ def init() -> Path:
 def check(root: Path, phase: str) -> list[dict]:
     completed = PHASES[phase]
     expected_destination = BLOCKERS | {name: SOURCE[name] for name in completed}
+    return check_layout(root, {"source": SOURCE, "destination": expected_destination})
+
+
+def check_layout(root: Path, layout: dict[str, dict[str, bytes]]) -> list[dict]:
     checks = []
-    for directory, expected in (("source", SOURCE), ("destination", expected_destination)):
+    for directory, expected in layout.items():
         folder = root / directory
         try:
             actual_names = {item.name for item in folder.iterdir()}
