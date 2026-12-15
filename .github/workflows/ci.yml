@@ -18,6 +18,9 @@ jobs:
 
       - name: Check synthetic BLAKE3 digest parity
         run: cargo run --locked --release --manifest-path harnesses/profiling/blake3-memory/Cargo.toml -- --parity-only
+      - name: Check the transfer recovery fixture
+        working-directory: harnesses/testing/transfer-recovery
+        run: python -B -m unittest -v
 
   validate-windows-x64:
     runs-on: windows-latest
@@ -41,3 +44,6 @@ jobs:
 
       - name: Check synthetic BLAKE3 digest parity
         run: cargo run --locked --release --manifest-path harnesses/profiling/blake3-memory/Cargo.toml -- --parity-only
+      - name: Check the transfer recovery fixture
+        working-directory: harnesses/testing/transfer-recovery
+        run: python -B -m unittest -v
