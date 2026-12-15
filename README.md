@@ -12,6 +12,26 @@ PortableApps, asset processing, localization, testing, and release tooling.
 This is a toolbox, not a reference article library. The separate DevTools
 library holds reference material. See [the resource policy](docs/RESOURCES.md).
 
+### Pick a validation helper
+
+At project kickoff or when you resume work, start with the
+[AI index](docs/AI-INDEX.md). Use the helper that fits the next check:
+
+| Task | Helper |
+| --- | --- |
+| Select a reviewed recipe | [Tool Dispatcher](docs/TOOL-DISPATCHER.md) |
+| Suggest checks for a Git change | [Change-to-Check Planner](docs/CHANGE-TO-CHECK.md) |
+| Check test-bench facts before a long run | [Test Bench Preflight](docs/TEST-BENCH-PREFLIGHT.md) |
+| Check required results in an existing report | [JUnit evidence checker](docs/JUNIT-EVIDENCE.md) |
+| Find the first diagnostic in a failed GateRunner step | [Failure Brief](docs/FAILURE-BRIEF.md) |
+| Reuse a prepared synthetic fixture index | [Prep Cache](docs/PREP-CACHE.md) |
+| Test touch ownership and save handling in a Godot fixture | [Android interruption replay](docs/ANDROID-INTERRUPTION-REPLAY.md) |
+
+Read the helper's prerequisites and limits. In the project handoff, record the
+check you ran, what it proved, and what remains open. A fixture or report check
+does not replace a required device or release test unless it verifies the same
+behavior.
+
 ## Quick starts
 
 ```powershell
