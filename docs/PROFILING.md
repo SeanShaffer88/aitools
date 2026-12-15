@@ -24,3 +24,6 @@ a single noisy run as a reliable performance regression signal.
 Use the [Windows copy benchmark](WINDOWS-COPY-BENCH.md) to time stock
 Robocopy and check the output of a trusted candidate executable on the
 same synthetic file batch. The report keeps verification time separate.
+
+To compare native buffered and unbuffered copies with matching verification,
+use the [Windows sequential copy pilot](WINDOWS-SEQUENTIAL-COPY.md).

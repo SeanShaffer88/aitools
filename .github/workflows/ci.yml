@@ -32,3 +32,6 @@ jobs:
 
       - name: Verify synthetic Robocopy outputs
         run: python harnesses/profiling/windows_copy_bench.py --profile small --runs 2
+
+      - name: Check sequential copy collision and cancellation
+        run: python harnesses/profiling/windows_sequential_copy.py --safety-only
