@@ -382,7 +382,7 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 4031
+      "size_bytes": 4146
     },
     {
       "path": "tools/ci/run-all-checks.sh",
@@ -390,7 +390,7 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 2909
+      "size_bytes": 2957
     },
     {
       "path": "tools/ci/run-ci-locally.sh",
@@ -1095,6 +1095,14 @@
       "help": true,
       "dry_run": false,
       "size_bytes": 3896
+    },
+    {
+      "path": "tools/testing/failure-brief.py",
+      "category": "testing",
+      "kind": "python",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 8778
     },
     {
       "path": "tools/testing/fuzz-json.ps1",
