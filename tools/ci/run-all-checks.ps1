@@ -22,6 +22,7 @@ Write-Host '=== [3/9] Windows 11 x64 kits, GUI & installers ==='
 & $py (Join-Path $root 'harnesses\windows\validate_win_kits.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py (Join-Path $root 'harnesses\windows\validate_win_gui.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py (Join-Path $root 'harnesses\windows\validate_win_installers.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+& $py (Join-Path $root 'harnesses\windows\check_app_data_fixture.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 Write-Host '=== [4/9] Godot 4, Android JNI & PortableApps ==='
 & $py (Join-Path $root 'harnesses\godot\validate_godot_project.py') (Join-Path $root 'templates\godot\shaders'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

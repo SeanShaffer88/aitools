@@ -382,7 +382,7 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 3795
+      "size_bytes": 3914
     },
     {
       "path": "tools/ci/run-all-checks.sh",
@@ -390,7 +390,7 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 2807
+      "size_bytes": 2859
     },
     {
       "path": "tools/ci/run-ci-locally.sh",
