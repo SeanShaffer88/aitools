@@ -595,6 +595,9 @@
         "path": "docs/WEB-USERSTYLES.md"
       },
       {
+        "path": "docs/WINDOWS-COPY-BENCH.md"
+      },
+      {
         "path": "docs/WINDOWS-DEV.md"
       },
       {
@@ -1371,6 +1374,9 @@
       },
       {
         "path": "harnesses/profiling/bench_runner.py"
+      },
+      {
+        "path": "harnesses/profiling/windows_copy_bench.py"
       },
       {
         "path": "harnesses/publishing/test_update_check.py"
