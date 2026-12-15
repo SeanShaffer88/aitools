@@ -1394,7 +1394,16 @@
         "path": "harnesses/web/validate_web_and_ci.py"
       },
       {
+        "path": "harnesses/windows/check_freezelab.py"
+      },
+      {
         "path": "harnesses/windows/cli_contract_harness.py"
+      },
+      {
+        "path": "harnesses/windows/freezelab.py"
+      },
+      {
+        "path": "harnesses/windows/freezelab_fixture.py"
       },
       {
         "path": "harnesses/windows/validate_win_gui.py"
