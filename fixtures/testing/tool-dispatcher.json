@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "recipes": [
+    {
+      "id": "windows-installer-lifecycle",
+      "job_kind": "installer",
+      "platform": "windows-11-x64",
+      "scope": "lifecycle",
+      "benches": [
+        "windows-11-x64"
+      ],
+      "prerequisites": [
+        "isolated-windows-bench",
+        "exact-package",
+        "synthetic-user-data"
+      ]
+    },
+    {
+      "id": "android-godot-touch",
+      "job_kind": "godot",
+      "platform": "android",
+      "scope": "touch",
+      "benches": [
+        "android-device",
+        "android-emulator"
+      ],
+      "prerequisites": [
+        "exact-debug-apk",
+        "touch-fixture",
+        "physical-touch"
+      ]
+    },
+    {
+      "id": "offline-docs-review",
+      "job_kind": "docs",
+      "platform": "any",
+      "scope": "docs-only",
+      "benches": [
+        "offline"
+      ],
+      "prerequisites": [
+        "reviewed-docs-diff"
+      ]
+    }
+  ]
+}

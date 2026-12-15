@@ -47,6 +47,7 @@ tool, read its help. Dry-run mutations when supported. Exit codes: `0` success,
 
 - [JUnit evidence checker](docs/JUNIT-EVIDENCE.md): verify required results in an offline test report.
 
+- [Tool Dispatcher](docs/TOOL-DISPATCHER.md): select one reviewed validation recipe without running it.
 - [Change-to-Check Planner](docs/CHANGE-TO-CHECK.md): suggest tests from changed paths without dropping required checks.
 
 ## Validate and refresh indexes

@@ -49,6 +49,7 @@ Write-Host '=== [9/9] Original libraries, update checks & AI catalog ==='
 & $py (Join-Path $root 'harnesses\catalog\validate_ai_catalog.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 & $py (Join-Path $root 'harnesses\testing\test_change_to_check.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+& $py (Join-Path $root 'harnesses\testing\test_tool_dispatcher.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py (Join-Path $root 'harnesses\testing\test_junit_evidence.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 & $py (Join-Path $root 'harnesses\testing\test_bench_preflight.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
