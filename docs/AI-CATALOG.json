@@ -457,7 +457,7 @@
         "update check",
         "SemVer"
       ],
-      "tool_count": 20
+      "tool_count": 21
     },
     {
       "id": "portableapps",
@@ -527,6 +527,9 @@
       },
       {
         "path": "docs/ENGINES.md"
+      },
+      {
+        "path": "docs/JUNIT-EVIDENCE.md"
       },
       {
         "path": "docs/KOTLIN-CPP.md"
@@ -1364,6 +1367,9 @@
         "path": "harnesses/testing/golden_diff.py"
       },
       {
+        "path": "harnesses/testing/test_junit_evidence.py"
+      },
+      {
         "path": "harnesses/userstyles/validate_userstyle.py"
       },
       {
@@ -1445,6 +1451,12 @@
       },
       {
         "path": "fixtures/save/save_v1.json"
+      },
+      {
+        "path": "fixtures/testing/junit-pass.xml"
+      },
+      {
+        "path": "fixtures/testing/junit-required.json"
       },
       {
         "path": "fixtures/windows/cli-contracts/sample_contract.json"

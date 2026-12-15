@@ -45,6 +45,8 @@ tool, read its help. Dry-run mutations when supported. Exit codes: `0` success,
 - **Core tooling:** SQLite, CLI/TUI, localization, save migration, profiling,
   tests, userstyles, asset processing, and publishing.
 
+- [JUnit evidence checker](docs/JUNIT-EVIDENCE.md): verify required results in an offline test report.
+
 ## Validate and refresh indexes
 
 Run the full local suite with `bash tools/ci/run-all-checks.sh`; Windows users can

@@ -1,0 +1,4 @@
+<testsuite>
+  <testcase classname="Demo" name="save" />
+  <testcase classname="Demo" name="reopen" />
+</testsuite>
