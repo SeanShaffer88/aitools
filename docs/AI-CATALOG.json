@@ -457,7 +457,7 @@
         "update check",
         "SemVer"
       ],
-      "tool_count": 22
+      "tool_count": 23
     },
     {
       "id": "portableapps",
@@ -524,6 +524,9 @@
       },
       {
         "path": "docs/AI-INDEX.md"
+      },
+      {
+        "path": "docs/ANDROID-INTERRUPTION-REPLAY.md"
       },
       {
         "path": "docs/ENGINES.md"
@@ -1370,6 +1373,9 @@
         "path": "harnesses/testing/golden_diff.py"
       },
       {
+        "path": "harnesses/testing/test_android_interruption_replay.py"
+      },
+      {
         "path": "harnesses/testing/test_bench_preflight.py"
       },
       {
@@ -1457,6 +1463,15 @@
       },
       {
         "path": "fixtures/save/save_v1.json"
+      },
+      {
+        "path": "fixtures/testing/android-interruption/project.godot"
+      },
+      {
+        "path": "fixtures/testing/android-interruption/replay.gd"
+      },
+      {
+        "path": "fixtures/testing/android-interruption/scenario.json"
       },
       {
         "path": "fixtures/testing/bench-running-not-responsive.json"
