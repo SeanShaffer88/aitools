@@ -26,3 +26,6 @@ jobs:
       - name: Run Windows 11 x64 PowerShell + harness checks
         shell: pwsh
         run: pwsh -NoProfile -File tools/ci/run-all-checks.ps1
+
+      - name: Check responsive and blocking FreezeLab fixture
+        run: python harnesses/windows/check_freezelab.py

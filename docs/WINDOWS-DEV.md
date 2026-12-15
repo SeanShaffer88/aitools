@@ -19,3 +19,29 @@ Read `Get-Help` first. Use `-WhatIf` before writes where supported.
 
 Run Windows checks with `pwsh -NoProfile -File tools/ci/run-all-checks.ps1`.
 For prerequisites and external SDKs, see `docs/PREREQUISITES.md`.
+
+### FreezeLab: synthetic UI freeze check
+
+Run from the repository root on Windows 11 x64 with Python 3:
+
+```powershell
+python harnesses/windows/freezelab.py
+python harnesses/windows/freezelab.py --mode blocking
+```
+
+Expect exit 0 for the first command and exit 1 for the blocking control.
+The JSON report gives monotonic milliseconds from fixture start, including when
+the worker queued the request and when the UI handled it. Use
+`--max-dispatch-ms` (1 to 600; default 300) to set the deadline from fixture start.
+
+The fixture uses a real, windowless Win32 message loop. A worker queues a view
+switch and cancellation after about 100 ms. In responsive mode, the UI handles
+both and discards a late preview result at about 750 ms. In blocking mode the
+message loop cannot handle the request until the synthetic work ends. A 20-second
+subprocess timeout stops a hung fixture. The harness does not show a window,
+send keyboard or mouse input, or open user files.
+
+This checks message dispatch and stale-result rejection **in the fixture only**.
+It does not prove visual responsiveness or cancellation of actual background
+work. It does not replace an app-specific test with real preview, input,
+rendering, or disk activity.
