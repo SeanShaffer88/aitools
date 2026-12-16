@@ -1,7 +1,8 @@
 # Toolbox roadmap
 
 Use the [plan status](TOOLBOX-PLAN-STATUS.md) for installed capabilities.
-Advance the first independent item that has a safe, repeatable test.
+The eight phases below passed their completion checks. The scope and
+limits are in the verification table.
 Use synthetic files for shared checks. Keep project release requirements
 and publication separate. Do not add a new service only to make a demo.
 
@@ -19,3 +20,19 @@ and publication separate. Do not add a new service only to make a demo.
 Use the linked checks to confirm each phase. For routine use, record
 which checks ran and which results came from the cache. Leave unrelated
 projects and production credentials unchanged.
+
+## Verification
+
+| Phase | Result | Limit |
+| --- | --- | --- |
+| [Approved sandbox handoff](TOOLBOX-CANDIDATE-RUN.md) | Windows ran a reviewed Python output check in the sandbox. It accepted the correct output, rejected different output and stale approval, and checked cleanup. | The original stayed unchanged. The check does not prove arbitrary build behavior. |
+| [Interrupted queue checks](TOOLBOX-QUEUE.md#restart-a-reviewed-read-only-queue) | A Windows fixture checked the live owner, a different process start time, and an unknown owner. An interrupted run kept its old lease. A newly approved run reused only the completed check. | No lease removal, remote owner proof, or power-loss test. |
+| [Private audit maintenance](TOOLBOX-AUDIT-RETENTION.md) | A Windows read-only plan selected one eligible old record and protected six others, including incomplete runs, recent records, and unknown or invalid entries. The fixture blocked reads of the prompt. | No prompt contents were read. No audit file was changed or removed. The tool does not decide who owns an incomplete run. |
+| [Project adoption](TOOLBOX-PROJECT-ADOPTION.md) | The approved remote repositories had the shared handoff rules. Both exact PortableProfiles 1.0.0 examples passed in a separate work area. | The local and remote versions can differ. No live checkout update, native launcher, or USB check. |
+| [Release evidence continuity](TOOLBOX-RELEASE-EVIDENCE.md) | The reviewed GateRunner 0.1.3 wheel and source archive matched their saved evidence. A change to the evidence was refused. | The check does not publish a release or waive a required test. |
+| [Storage and restart checks](TOOLBOX-CACHE-INSPECT.md) | The cache inventory distinguished current, stale, corrupt, and unknown entries. The queue interruption fixture preserved its old state and refused stale approval. | All maintenance tools are read-only. A stale cache result can still belong to another job. |
+| [Routine use review](CTXSLICE.md) | PublishPilot ran two syntax checks once. Five identical repeats reused both results. A separate context check selected one function from the same source: 780 UTF-8 bytes instead of a 26,169-byte file. | No project test suite or model ran during these measurements. Byte counts are not billed tokens. |
+| [Queue review before approval](TOOLBOX-QUEUE.md#run-an-approved-toolbox-check-queue) | The installed Windows launcher showed check types and relative paths. Preview and run used the same approval hash. A changed file stopped the queue before it wrote state. | The preview does not show contents or run checks. |
+
+This closes the eight phases above. It does not authorize automatic
+cleanup, project publication, or removal of any project release check.

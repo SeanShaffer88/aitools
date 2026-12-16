@@ -27,3 +27,14 @@ It scans at most 4,096 top-level entries and 512 entries per run. An
 over-limit scan refuses the entire plan. Byte totals count regular
 single-link files inside recognized runs, not allocation on disk,
 excluded links, or unrelated directories.
+
+
+## Test the read limits
+
+Run this from the aitools root with Python:
+
+    python -B harnesses/testing/test_toolbox_audit_retention.py -v
+
+The test checks that only the outer records are opened. It also checks
+that a 512-entry run can be inspected, but a 513-entry run prevents the
+entire plan. It does not test simultaneous writes or authorize cleanup.
