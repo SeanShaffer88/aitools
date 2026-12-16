@@ -1238,7 +1238,7 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 3967
+      "size_bytes": 6181
     },
     {
       "path": "tools/testing/toolbox-check-plan.py",
@@ -1286,7 +1286,7 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 9333
+      "size_bytes": 9418
     },
     {
       "path": "tools/testing/toolbox-portable-proof.py",
@@ -1311,6 +1311,14 @@
       "help": false,
       "dry_run": false,
       "size_bytes": 4673
+    },
+    {
+      "path": "tools/testing/toolbox-stdout-probe.py",
+      "category": "testing",
+      "kind": "python",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 2692
     },
     {
       "path": "tools/testing/toolbox-worker-receipt.py",

@@ -42,3 +42,35 @@ The plan and staging steps do not start WSL or run Python from the project.
 The sandbox compiles the staged file but does not execute it. This checks
 Python syntax only. It does not check imports, verify behavior, run a Windows
 build, or replace any required project or release test.
+
+## Check what the program prints
+
+Add --expect-stdout with the absolute path of a JSON file that contains
+one string. For example, "42\n" means the two digits followed by a line
+break. Use the [behavior sample](../fixtures/testing/toolbox-candidate-behavior)
+to try it:
+
+- Use sample.py as the source, fix.diff as the patch, and expected.json
+  as the expected output. The original prints 41. The copy prints 42.
+- Run a new job with wrong.diff. The code is valid Python, but it prints
+  43. The syntax step passes and the output check fails.
+
+Preview the plan and approve it as shown above. In the installed Toolbox,
+use candidate-check in place of the direct Python command. The plan names
+the recipe and records hashes for the two scripts, the expected output,
+the comparison script, and the job definition. Before you run the job,
+check that the staged files still match those hashes.
+
+This is an option for trusted, reviewed, self-contained scripts only.
+The sandbox runs both the original and the proposed copy without input,
+arguments, or project packages. It requires both scripts to return zero,
+with no error output. The original must print something different from
+the expected output. The proposed copy must print the exact expected
+bytes. If the original is already correct, the proof fails. Each script
+has five seconds and a 4 KiB output limit for comparison. The receipt
+shows the match result and the byte count. It does not print the output.
+
+Run only in the disposable Linux sandbox, with no DevTools mount and no
+network. The staging command never runs either script. This is proof of
+one output for one selected input condition, not a general project test
+or proof that code is safe to run.

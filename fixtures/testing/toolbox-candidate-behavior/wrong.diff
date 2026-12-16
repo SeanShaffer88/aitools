@@ -1,0 +1,6 @@
+--- a/sample.py
++++ b/sample.py
+@@ -1,2 +1,2 @@
+ def answer():
+-    return 41
++    return 43
