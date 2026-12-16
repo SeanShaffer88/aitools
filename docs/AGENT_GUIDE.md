@@ -11,14 +11,15 @@ For a short tool chooser and the files to provide, start with the
 
 1. Read `AGENTS.md` for constraints and required first steps.
 2. Search `docs/AI-INDEX.md` for task routing.
-3. Search `docs/AI-CATALOG.json` for domain names, search terms, and exact paths.
+3. Search [the compact tool catalog](AI-CATALOG.min.json) for a runnable tool.
+   Use `docs/AI-CATALOG.json` when you need templates, examples, or other files.
 4. Search `tools/manifest.json` for runnable scripts by category and language.
 5. Read the domain guide and inspect a matching template, harness, fixture, and
    tutorial when available.
 
 The resource catalog lists files under docs, templates, harnesses, fixtures,
 tutorials, and vendor. The tool manifest is authoritative for tools. Regenerate
-both after content changes with `generate-manifest.py` and `generate-ai-catalog.py`.
+the generated files after content changes with `generate-manifest.py` and `generate-ai-catalog.py`.
 
 ## Hard constraints
 

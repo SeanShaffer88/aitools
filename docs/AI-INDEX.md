@@ -9,7 +9,8 @@ For a Toolbox task in ChatGPT, use the
 ## Fast discovery
 
 1. Read `AGENTS.md` for constraints and the required read order.
-2. Search `docs/AI-CATALOG.json` for a domain, keyword, or exact relative path.
+2. Search the [compact tool catalog](AI-CATALOG.min.json) first for a tool.
+   Use `docs/AI-CATALOG.json` for domains, templates, fixtures, and other files.
 3. Search `tools/manifest.json` for runnable tools; it records path, category,
    language, help support, and dry-run support.
 4. Read the relevant domain guide and `--help` / `Get-Help` before invoking a tool.

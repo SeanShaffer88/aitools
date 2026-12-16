@@ -36,6 +36,10 @@
       "use": "Tool discovery, invocation safety and conventions."
     },
     {
+      "path": "docs/AI-CATALOG.min.json",
+      "use": "Compact generated tool and requirement lookup."
+    },
+    {
       "path": "tools/manifest.json",
       "use": "Authoritative generated index of every runnable tool."
     },
@@ -457,7 +461,7 @@
         "update check",
         "SemVer"
       ],
-      "tool_count": 61
+      "tool_count": 62
     },
     {
       "id": "portableapps",
@@ -523,6 +527,9 @@
         "path": "docs/AGENT_GUIDE.md"
       },
       {
+        "path": "docs/AI-CATALOG.min.json"
+      },
+      {
         "path": "docs/AI-INDEX.md"
       },
       {
@@ -530,6 +537,9 @@
       },
       {
         "path": "docs/CHANGE-TO-CHECK.md"
+      },
+      {
+        "path": "docs/CHANGELOG.md"
       },
       {
         "path": "docs/CHATGPT-QUICKSTART.md"
@@ -604,6 +614,9 @@
         "path": "docs/TOOL-DISPATCHER.md"
       },
       {
+        "path": "docs/TOOL-SELECTION.md"
+      },
+      {
         "path": "docs/TOOLBOX-AUDIT-RETENTION.md"
       },
       {
@@ -625,7 +638,13 @@
         "path": "docs/TOOLBOX-DRAFT-REVIEW.md"
       },
       {
+        "path": "docs/TOOLBOX-FIXTURE-PROVENANCE.md"
+      },
+      {
         "path": "docs/TOOLBOX-GIT-TASK.md"
+      },
+      {
+        "path": "docs/TOOLBOX-MCP-DESIGN.md"
       },
       {
         "path": "docs/TOOLBOX-METRICS.md"
@@ -1508,6 +1527,9 @@
         "path": "harnesses/android/validate_android_jni.py"
       },
       {
+        "path": "harnesses/catalog/test_tool_metadata.py"
+      },
+      {
         "path": "harnesses/catalog/validate_ai_catalog.py"
       },
       {
@@ -1626,6 +1648,9 @@
       },
       {
         "path": "harnesses/testing/test_toolbox_draft_review.py"
+      },
+      {
+        "path": "harnesses/testing/test_toolbox_fixture_provenance.py"
       },
       {
         "path": "harnesses/testing/test_toolbox_git_task.py"
@@ -1916,6 +1941,9 @@
       },
       {
         "path": "fixtures/testing/toolbox-daily-rehearsal/rehearse.py"
+      },
+      {
+        "path": "fixtures/testing/toolbox-fixture-provenance.json"
       },
       {
         "path": "fixtures/testing/toolbox-plugins/report.xml"
