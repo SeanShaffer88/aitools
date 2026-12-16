@@ -15,7 +15,7 @@ import tempfile
 import time
 import uuid
 
-VERSION = "0.7.0"
+VERSION = "0.8.0"
 HEX = re.compile(r"[0-9a-f]{64}\Z")
 NAME = re.compile(r"[a-z][a-z0-9-]{0,47}\Z")
 CONTEXT = "TOOLBOX_INVOCATION_AUDIT"
