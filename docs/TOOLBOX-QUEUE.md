@@ -26,10 +26,10 @@ The queue also checks the input hashes again after it runs.
 
 One queue can run at a time per state folder. A failed launch leaves
 an existing queue lease alone. If a process stops without cleaning up
-its lease, verify that it is no longer running before removing that
-lease. The receipt contains only check results and times. The original
-files stay unchanged. The queue does not create scheduled tasks or
-decide which new job to approve.
+its lease, leave the lease in place for review. A process check alone
+does not authorize removal. The receipt contains only check results and
+times. The original files stay unchanged. The queue does not create
+scheduled tasks or decide which new job to approve.
 
 ## Inspect an existing lease
 
@@ -51,3 +51,29 @@ in place. For unrelated new work, use a separate private state directory.
 Do not start a second copy of the same task in another directory while the
 original might still be active. Review the previous work and its receipts
 before you schedule the task again.
+
+## Restart a reviewed read-only queue
+
+First confirm that the original job has stopped. Keep the old state
+directory and its receipts. Use a new private state directory. Review
+the new plan and approve its new hash. The old hash does not cover the
+new directory. You can use the same separate private cache. It can reuse
+a completed check if its inputs still match. The new run writes its own
+receipt. It does not treat the interrupted run as complete.
+
+Run the synthetic test from the aitools root:
+
+    python -B harnesses/testing/test_toolbox_queue.py -v
+
+The fixture runs a Python syntax check, then stops its own test process
+before a dependent text check. It checks that a second run is refused
+while the owner is active and after it stops. On Windows, it checks the
+owner's process identity. On other systems, the identity stays unknown.
+After it starts a newly approved run, it confirms that only the syntax
+result comes from the cache. A later file change makes approval stale.
+The old lease, the completed receipt, and the original source stay
+unchanged by the queue.
+
+This test does not simulate power loss, a second machine, or every point
+at which a process can stop. It does not test lease removal, automatic
+recovery, or deletion of cache entries.

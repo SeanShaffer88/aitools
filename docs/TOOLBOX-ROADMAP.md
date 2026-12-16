@@ -12,9 +12,9 @@ and publication separate. Do not add a new service only to make a demo.
 | Private audit maintenance | Inventory finished and incomplete records without reading prompts. Preview eligible retention only. Protect recent, active, malformed, and unknown entries. |
 | [Project adoption](TOOLBOX-PROJECT-ADOPTION.md) | Make a read-only report of which active repositories have the Toolbox handoff rules and a useful repeatable check. Test one opted-in project from a separate work area. Do not change work that another agent owns. |
 | [Release evidence continuity](TOOLBOX-RELEASE-EVIDENCE.md) | Bind the output of a reviewed build to test and package hashes in a single local record. Refuse a changed or missing file. Do not upload or publish anything. |
-| [Storage and restart checks](TOOLBOX-CACHE-INSPECT.md) | Add safe cache and job retention checks, with clear rules for keeping necessary evidence. Test interruption, restart, and a result that becomes stale. Do not erase user data to clear a warning. |
+| [Storage and restart checks](TOOLBOX-CACHE-INSPECT.md) | Inventory the cache and preview audit retention. A [synthetic restart test](TOOLBOX-QUEUE.md#restart-a-reviewed-read-only-queue) checks an interrupted process, a newly approved run, and stale inputs. No tool removes old leases or evidence. |
 | Routine use review | Use Toolbox for a real, scoped task. Measure how much input it avoids and which checks it actually saved. Fix repeatable friction. Do not infer token costs or fix rates from successful process exits. |
 
-The first three phases have independent tests. Revisit the others in
-order when a local checkout or signed-in service is available. Leave
-unrelated projects and production credentials unchanged.
+Use the linked checks to confirm each phase. For routine use, record
+which checks ran and which results came from the cache. Leave unrelated
+projects and production credentials unchanged.
