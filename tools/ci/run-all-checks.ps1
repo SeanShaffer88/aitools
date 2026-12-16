@@ -62,6 +62,7 @@ Write-Host '=== [9/9] Original libraries, update checks & AI catalog ==='
 & $py -B (Join-Path $root 'harnesses\testing\test_toolbox_patch_check.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py -B (Join-Path $root 'harnesses\testing\test_toolbox_worker_receipt.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py -B (Join-Path $root 'harnesses\testing\test_toolbox_draft_review.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+& $py -B (Join-Path $root 'harnesses\testing\test_toolbox_check_plan.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py -B (Join-Path $root 'harnesses\testing\test_ctxslice.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py -B (Join-Path $root 'harnesses\testing\test_ctxslice_diagnostics.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py -B (Join-Path $root 'harnesses\testing\test_ctxslice_symbols.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

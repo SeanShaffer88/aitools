@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "checks": [
+    {
+      "id": "docs",
+      "label": "Check documentation links and instructions",
+      "kind": "automatic",
+      "rank": 10,
+      "always": false,
+      "patterns": [
+        "*.md",
+        "docs/*"
+      ]
+    },
+    {
+      "id": "source",
+      "label": "Run the project's fast source checks",
+      "kind": "automatic",
+      "rank": 20,
+      "always": false,
+      "patterns": [
+        "*.py",
+        "*.rs",
+        "*.ps1",
+        "*.gd",
+        "*.cs"
+      ]
+    },
+    {
+      "id": "installer",
+      "label": "Run the project's installer and portable package checks",
+      "kind": "manual",
+      "rank": 45,
+      "always": false,
+      "patterns": [
+        "*.wxs",
+        "*.iss",
+        "*.nsi",
+        "*.paf.*",
+        "packaging/*"
+      ]
+    },
+    {
+      "id": "release",
+      "label": "Keep all required release checks when you prepare a release",
+      "kind": "release",
+      "rank": 90,
+      "always": true,
+      "patterns": []
+    }
+  ]
+}

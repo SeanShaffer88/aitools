@@ -78,6 +78,7 @@ python3 -B harnesses/testing/test_toolbox_worker_builtin.py
 python3 -B harnesses/testing/test_toolbox_patch_check.py
 python3 -B harnesses/testing/test_toolbox_worker_receipt.py
 python3 -B harnesses/testing/test_toolbox_draft_review.py
+python3 -B harnesses/testing/test_toolbox_check_plan.py
 python3 -B harnesses/testing/test_ctxslice.py
 python3 -B harnesses/testing/test_ctxslice_diagnostics.py
 python3 -B harnesses/testing/test_ctxslice_symbols.py
