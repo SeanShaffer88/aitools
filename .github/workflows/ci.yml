@@ -47,3 +47,7 @@ jobs:
       - name: Check the transfer recovery fixture
         working-directory: harnesses/testing/transfer-recovery
         run: python -B -m unittest -v
+
+      - name: Check native NTFS no-replace rename on synthetic files
+        shell: pwsh
+        run: ./harnesses/testing/transfer-recovery/ntfs-rename-probe.ps1

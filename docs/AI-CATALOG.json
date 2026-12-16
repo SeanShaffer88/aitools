@@ -1445,6 +1445,9 @@
         "path": "harnesses/testing/transfer-recovery/move_recovery_fixture.py"
       },
       {
+        "path": "harnesses/testing/transfer-recovery/ntfs-rename-probe.ps1"
+      },
+      {
         "path": "harnesses/testing/transfer-recovery/test_move_receipt_replay.py"
       },
       {

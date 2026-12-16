@@ -95,3 +95,24 @@ or hash any source or destination, establish actual file identity, detect
 every kind of record corruption, prove durability, or test an operating
 system's behavior. The separate Move fixture can check expected file
 contents, but neither tool replaces fault injection on a real candidate.
+
+## Native NTFS rename probe
+
+Run on Windows x64 with PowerShell 7:
+
+~~~powershell
+./ntfs-rename-probe.ps1
+~~~
+
+It creates one new folder under the local temporary directory. Optionally
+pass an existing ordinary NTFS directory with `-ScratchParent`. The probe
+uses known synthetic bytes only. It asks Windows to rename a held file
+without replacing an existing target. It checks that a collision preserves
+both files and, after parking that synthetic target, that the successful
+rename preserves file identity, payload SHA-256, last-write time and a
+synthetic origin marker. The JSON reports the scratch directory so you can
+inspect or remove it. The script does not remove existing files.
+
+This checks the stated move on one Windows host. It does not certify a
+copier, recovery after a restart, remote volumes, replacement, or ACLs.
+It does not permit a product to skip its own path-race or interruption tests.
