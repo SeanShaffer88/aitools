@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Local browser test</title>
+<h1>Test list</h1>
+<form>
+  <label>Item <input name="item"></label>
+  <button>Add</button>
+</form>
+<p role="status"></p>
+<ul aria-label="Items"></ul>
+<script>
+const form = document.querySelector("form");
+const list = document.querySelector("ul");
+const feedback = document.querySelector("[role=status]");
+const items = JSON.parse(sessionStorage.getItem("sample-items") || "[]");
+function render() {
+  const nodes = items.map(item => {
+    const li = document.createElement("li");
+    li.textContent = item;
+    return li;
+  });
+  list.replaceChildren(...nodes);
+}
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  const item = form.elements.namedItem("item").value.trim();
+  feedback.textContent = item ? "" : "Enter an item.";
+  if (!item) return;
+  items.push(item);
+  sessionStorage.setItem("sample-items", JSON.stringify(items));
+  form.reset();
+  render();
+});
+render();
+</script>
+</html>

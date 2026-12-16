@@ -1,0 +1,16 @@
+set windows-shell := ["pwsh", "-NoProfile", "-Command"]
+
+default:
+    @just --list
+
+browser:
+    & './browser/Test-Browser.ps1'
+
+godot:
+    & './godot/Invoke-GutStarter.ps1'
+
+services:
+    & './services/Test-Compose.ps1'
+
+blender:
+    & './blender/Test-AssetStarter.ps1'
