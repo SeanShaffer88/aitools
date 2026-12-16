@@ -4,6 +4,17 @@ For installation and daily use, read the
 [Toolbox guide](TOOLBOX-DAILY.md). This file records changes that affect
 how an agent selects a command or interprets a result.
 
+## Toolbox 0.14.0, December 16, 2026
+
+- Use `commands` or `--help` on the Windows launcher to list the routes
+  it registers. Use `ready` to check readiness separately.
+- Use [find](TOOLBOX-FIND.md) to search the compact source catalog, or
+  [fixture-provenance](TOOLBOX-FIXTURE-PROVENANCE.md) to verify reviewed
+  synthetic inputs. Both are local checks. Neither starts a project job.
+- The Windows launcher checks the installed lock before it uses the pins.
+  The readiness and gate routes also check the installed local catalog.
+  An older approval does not authorize a changed tool, plan, or input.
+
 ## Discovery update
 
 - Start with the [ChatGPT quick start](CHATGPT-QUICKSTART.md) for the files

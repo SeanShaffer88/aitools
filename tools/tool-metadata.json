@@ -170,6 +170,17 @@
       "git"
     ]
   },
+  "tools/testing/toolbox-find.py": {
+    "summary": "Find Toolbox source tools by name and purpose without running them",
+    "platforms": [
+      "windows",
+      "linux"
+    ],
+    "requires": [
+      "python>=3.11",
+      "generated compact tool catalog"
+    ]
+  },
   "tools/testing/toolbox-fixture-provenance.py": {
     "summary": "Verify exact bytes of reviewed synthetic fixture inputs",
     "platforms": [

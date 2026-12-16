@@ -7,6 +7,10 @@ line-ending variants. Unlisted, missing, linked or changed inputs do not pass.
 
     python -B tools/testing/toolbox-fixture-provenance.py fixtures/testing/toolbox-workers/sample.py
 
+With a configured Toolbox 0.14.0 or later, use:
+
+    & 'E:\DevTools\Toolbox.ps1' fixture-provenance fixtures/testing/toolbox-workers/sample.py
+
 Use `--json` to save machine-readable provenance beside a separate harness
 output. Supply all fixture paths that you intend to check, up to 64 per call. Exit 0 verifies
 all named inputs; exit 1 leaves one or more inputs unverified; exit 2 is
