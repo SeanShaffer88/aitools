@@ -68,6 +68,8 @@ Write-Host '=== [9/9] Original libraries, update checks & AI catalog ==='
 & $py -B (Join-Path $root 'harnesses\testing\test_toolbox_candidate_run.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py -B (Join-Path $root 'harnesses\testing\test_toolbox_audit_retention.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py -B (Join-Path $root 'harnesses\testing\test_toolbox_project_adoption.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+& $py -B (Join-Path $root 'harnesses\testing\test_toolbox_cache_inspect.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+& $py -B (Join-Path $root 'harnesses\testing\test_toolbox_release_evidence.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py -B (Join-Path $root 'harnesses\testing\test_toolbox_ready.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py -B (Join-Path $root 'harnesses\testing\test_toolbox_queue.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py -B (Join-Path $root 'harnesses\testing\test_toolbox_secret_env.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

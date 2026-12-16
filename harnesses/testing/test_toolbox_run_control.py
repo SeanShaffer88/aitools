@@ -43,7 +43,7 @@ class ControlTests(unittest.TestCase):
 
     def write_lock(self):
         self.lock.write_text(json.dumps({
-            "schema": 1, "version": "0.12.0", "python": pin(Path(sys.executable).resolve()),
+            "schema": 1, "version": "0.13.0", "python": pin(Path(sys.executable).resolve()),
             "tools": {
                 "example": {"kind": "python", "entry": pin(self.script), "requires": [],
                             "uses_prompt_audit": False},

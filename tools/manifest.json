@@ -382,7 +382,7 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 7686
+      "size_bytes": 7941
     },
     {
       "path": "tools/ci/run-all-checks.sh",
@@ -390,7 +390,7 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 4554
+      "size_bytes": 4675
     },
     {
       "path": "tools/ci/run-ci-locally.sh",
@@ -1241,6 +1241,14 @@
       "size_bytes": 5953
     },
     {
+      "path": "tools/testing/toolbox-cache-inspect.py",
+      "category": "testing",
+      "kind": "python",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 3829
+    },
+    {
       "path": "tools/testing/toolbox-candidate-check.py",
       "category": "testing",
       "kind": "python",
@@ -1351,6 +1359,14 @@
       "help": false,
       "dry_run": false,
       "size_bytes": 7459
+    },
+    {
+      "path": "tools/testing/toolbox-release-evidence.py",
+      "category": "testing",
+      "kind": "python",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 7615
     },
     {
       "path": "tools/testing/toolbox-release-plan.py",
