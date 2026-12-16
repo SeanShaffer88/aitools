@@ -83,6 +83,7 @@ python3 -B harnesses/testing/test_toolbox_portable_proof.py
 python3 -B harnesses/testing/test_toolbox_candidate_check.py
 python3 -B harnesses/testing/test_toolbox_candidate_run.py
 python3 -B harnesses/testing/test_toolbox_audit_retention.py
+python3 -B harnesses/testing/test_toolbox_project_adoption.py
 python3 -B harnesses/testing/test_toolbox_ready.py
 python3 -B harnesses/testing/test_toolbox_queue.py
 python3 -B harnesses/testing/test_toolbox_secret_env.py

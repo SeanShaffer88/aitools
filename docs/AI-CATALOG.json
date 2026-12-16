@@ -457,7 +457,7 @@
         "update check",
         "SemVer"
       ],
-      "tool_count": 57
+      "tool_count": 58
     },
     {
       "id": "portableapps",
@@ -629,6 +629,9 @@
       },
       {
         "path": "docs/TOOLBOX-PORTABLE-PROOF.md"
+      },
+      {
+        "path": "docs/TOOLBOX-PROJECT-ADOPTION.md"
       },
       {
         "path": "docs/TOOLBOX-QUEUE.md"
@@ -1545,6 +1548,9 @@
       },
       {
         "path": "harnesses/testing/test_toolbox_portable_proof.py"
+      },
+      {
+        "path": "harnesses/testing/test_toolbox_project_adoption.py"
       },
       {
         "path": "harnesses/testing/test_toolbox_queue.py"

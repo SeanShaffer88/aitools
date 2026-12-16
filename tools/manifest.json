@@ -382,7 +382,7 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 7557
+      "size_bytes": 7686
     },
     {
       "path": "tools/ci/run-all-checks.sh",
@@ -390,7 +390,7 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 4492
+      "size_bytes": 4554
     },
     {
       "path": "tools/ci/run-ci-locally.sh",
@@ -1327,6 +1327,14 @@
       "help": false,
       "dry_run": false,
       "size_bytes": 6124
+    },
+    {
+      "path": "tools/testing/toolbox-project-adoption.py",
+      "category": "testing",
+      "kind": "python",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 4929
     },
     {
       "path": "tools/testing/toolbox-queue.py",
