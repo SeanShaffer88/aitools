@@ -24,10 +24,24 @@ try {
  [IO.File]::WriteAllText($expected,'"42\n"')
  git -C $root init -q -b synthetic
  if($LASTEXITCODE){throw 'Git initialization failed.'}
- git -C $root -c core.autocrlf=false add -- sample.py
+ git -C $root config --local core.autocrlf false
+ if($LASTEXITCODE){throw 'Git fixture setup failed.'}
+ git -C $root add -- sample.py
  if($LASTEXITCODE){throw 'Git staging failed.'}
  git -C $root -c core.autocrlf=false -c user.name=Synthetic -c user.email=fixture@example.invalid -c core.hooksPath=NUL commit -qm fixture
  if($LASTEXITCODE){throw 'Synthetic commit failed.'}
+ $phase='git-task'
+ $workRoot=Join-Path $Scratch tasks
+ New-Item -ItemType Directory -Path $workRoot | Out-Null
+ $taskArgs=@('prepare','--repo',$root,'--work-root',$workRoot,'--task','synthetic-ai')
+ $taskPlan=& $Launcher git-task @taskArgs | ConvertFrom-Json
+ if($LASTEXITCODE -or $taskPlan.plan_sha256 -cnotmatch '^[a-f0-9]{64}$'){throw 'No usable Git task plan.'}
+ $task=& $Launcher git-task @taskArgs --create --approve-sha256 $taskPlan.plan_sha256 | ConvertFrom-Json
+ if($LASTEXITCODE -or !$task.work_area){throw 'Toolbox did not create the synthetic task area.'}
+ $root=(Resolve-Path -LiteralPath $task.work_area).Path
+ if(!(Split-Path -Parent $root).Equals($workRoot,[StringComparison]::OrdinalIgnoreCase)){throw 'Task area is outside the synthetic task folder.'}
+ $source=Join-Path $root sample.py
+ if([IO.File]::ReadAllText($source) -cne $original){throw 'Git task did not preserve fixture bytes.'}
  $hash=(Get-FileHash -LiteralPath $source).Hash
  $head=(git -C $root rev-parse HEAD)
  function Confirm-Source {
@@ -46,7 +60,12 @@ try {
  Confirm-Source
  $patch=Join-Path $Scratch proposal.patch
  Copy-Item -LiteralPath $draft.patch -Destination $patch
- # Validate exact replacement text independently in a disposable duplicate index.
+ $patchText=Get-Content -LiteralPath $patch
+ $headers=@($patchText|Where-Object {$_ -match '^(---|\+\+\+) '})
+ if(($headers -join "`n") -cne "--- a/sample.py`n+++ b/sample.py"){throw 'Patch does not target only sample.py.'}
+ $edits=@($patchText|Where-Object {$_ -match '^[+-]' -and $_ -notmatch '^(---|\+\+\+) '})
+ if(($edits -join "`n") -cne "-    return 41`n+    return 42"){throw 'Patch does not contain exactly the approved literal change.'}
+ # Validate exact replacement text independently in a disposable copy.
  $review=Join-Path $Scratch patch-review
  New-Item -ItemType Directory -Path $review | Out-Null
  [IO.File]::WriteAllText((Join-Path $review sample.py),$original)
