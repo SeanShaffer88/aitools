@@ -77,3 +77,5 @@ Use [the Toolbox check planner](TOOLBOX-CHECK-PLAN.md) to select checks from sav
 
 Use [PortableProof and the sandbox test fixture](TOOLBOX-PORTABLE-PROOF.md) to record portable file changes and check the Linux build boundary.
 Use [candidate syntax staging](TOOLBOX-CANDIDATE-CHECK.md) to prepare one reviewed Python change for a sandbox check.
+
+Use the [daily start guide](TOOLBOX-DAILY.md) for the ready check, build resources, and a sample with no publication.

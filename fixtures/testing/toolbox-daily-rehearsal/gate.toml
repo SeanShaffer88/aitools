@@ -1,0 +1,12 @@
+[gate]
+name = "toolbox-daily-rehearsal"
+
+[[step]]
+name = "build-package"
+command = ["python", "-B", "rehearse.py", "build"]
+timeout_sec = 10
+
+[[step]]
+name = "check-package"
+command = ["python", "-B", "rehearse.py", "check"]
+timeout_sec = 10
