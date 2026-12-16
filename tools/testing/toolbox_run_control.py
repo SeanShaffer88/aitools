@@ -15,7 +15,7 @@ import tempfile
 import time
 import uuid
 
-VERSION = "0.6.0"
+VERSION = "0.7.0"
 HEX = re.compile(r"[0-9a-f]{64}\Z")
 NAME = re.compile(r"[a-z][a-z0-9-]{0,47}\Z")
 CONTEXT = "TOOLBOX_INVOCATION_AUDIT"
@@ -158,9 +158,10 @@ def audited_external(argv, *, cwd=None):
         scripts = [Path(v) for v in parts if Path(v).is_absolute() and Path(v).suffix.lower() == ".py"]
         if "-m" in parts:
             at = parts.index("-m")
-            if not cwd or at + 1 >= len(parts) or parts[at + 1] != "portableprofiles" or scripts:
-                raise ValueError("only the pinned PortableProfiles module is permitted")
-            selected.extend(Path(cwd) / "portableprofiles" / name for name in
+            modules = {"portableprofiles", "portableproof"}
+            if not cwd or at + 1 >= len(parts) or parts[at + 1] not in modules or scripts:
+                raise ValueError("only a pinned portable verification module is permitted")
+            selected.extend(Path(cwd) / parts[at + 1] / name for name in
                             ("__init__.py", "__main__.py", "cli.py", "core.py"))
         elif scripts:
             selected.append(scripts[0])

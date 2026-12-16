@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "timeoutSeconds": 60,
+  "continueOnFailure": false,
+  "steps": [
+    {
+      "name": "boundary",
+      "executable": "python3",
+      "arguments": [
+        "proof.py"
+      ],
+      "workingDirectory": ".",
+      "timeoutSeconds": 20,
+      "expectedExitCodes": [
+        0
+      ]
+    }
+  ]
+}

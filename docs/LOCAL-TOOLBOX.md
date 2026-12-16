@@ -74,3 +74,5 @@ Use [separate Toolbox workers](TOOLBOX-WORKERS.md) to run small checks, reuse ap
 Use [local draft review](TOOLBOX-DRAFT-REVIEW.md) to plan one local AI draft and check it in a clean Git work area without applying the patch.
 
 Use [the Toolbox check planner](TOOLBOX-CHECK-PLAN.md) to select checks from saved Git changes without starting tests.
+
+Use [PortableProof and the sandbox test fixture](TOOLBOX-PORTABLE-PROOF.md) to record portable file changes and check the Linux build boundary.
