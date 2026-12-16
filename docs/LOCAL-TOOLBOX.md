@@ -68,3 +68,5 @@ Before forwarding code or logs to a model, use [ctxslice](CTXSLICE.md) to build 
 Use [Toolbox run controls](TOOLBOX-RUN-CONTROLS.md) for dry runs, checked proposals, tool pins, and local audit records.
 
 Use [Git task work areas](TOOLBOX-GIT-TASK.md) to preview and start a separate local task and prepare review notes.
+
+Use [separate Toolbox workers](TOOLBOX-WORKERS.md) to run small checks, reuse approved results, and review text patches without editing the project.

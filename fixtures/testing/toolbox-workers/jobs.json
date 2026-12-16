@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "allow": [
+    "message.txt",
+    "sample.py"
+  ],
+  "jobs": [
+    {
+      "id": "check-python",
+      "kind": "python-parse",
+      "options": {
+        "file": "sample.py"
+      }
+    },
+    {
+      "id": "edit-message",
+      "kind": "text-proposal",
+      "options": {
+        "file": "message.txt",
+        "old": "old",
+        "new": "new"
+      }
+    }
+  ]
+}

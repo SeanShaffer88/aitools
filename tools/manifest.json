@@ -382,7 +382,7 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 5703
+      "size_bytes": 6201
     },
     {
       "path": "tools/ci/run-all-checks.sh",
@@ -390,7 +390,7 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 3643
+      "size_bytes": 3873
     },
     {
       "path": "tools/ci/run-ci-locally.sh",
@@ -1257,6 +1257,14 @@
       "size_bytes": 7035
     },
     {
+      "path": "tools/testing/toolbox-patch-check.py",
+      "category": "testing",
+      "kind": "python",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 8070
+    },
+    {
       "path": "tools/testing/toolbox-release-plan.py",
       "category": "testing",
       "kind": "python",
@@ -1273,12 +1281,36 @@
       "size_bytes": 4673
     },
     {
+      "path": "tools/testing/toolbox-worker-receipt.py",
+      "category": "testing",
+      "kind": "python",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 8634
+    },
+    {
+      "path": "tools/testing/toolbox-workers.py",
+      "category": "testing",
+      "kind": "python",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 17615
+    },
+    {
       "path": "tools/testing/toolbox_run_control.py",
       "category": "testing",
       "kind": "python",
       "help": false,
       "dry_run": false,
       "size_bytes": 11465
+    },
+    {
+      "path": "tools/testing/toolbox_worker_builtin.py",
+      "category": "testing",
+      "kind": "python",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 4944
     },
     {
       "path": "tools/userstyles/new-userstyle.sh",

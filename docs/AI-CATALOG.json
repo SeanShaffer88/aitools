@@ -457,7 +457,7 @@
         "update check",
         "SemVer"
       ],
-      "tool_count": 40
+      "tool_count": 44
     },
     {
       "id": "portableapps",
@@ -602,6 +602,9 @@
       },
       {
         "path": "docs/TOOLBOX-RUN-CONTROLS.md"
+      },
+      {
+        "path": "docs/TOOLBOX-WORKERS.md"
       },
       {
         "path": "docs/TROUBLESHOOTING.md"
@@ -1475,6 +1478,9 @@
         "path": "harnesses/testing/test_toolbox_isolated_run.py"
       },
       {
+        "path": "harnesses/testing/test_toolbox_patch_check.py"
+      },
+      {
         "path": "harnesses/testing/test_toolbox_release_plan.py"
       },
       {
@@ -1482,6 +1488,15 @@
       },
       {
         "path": "harnesses/testing/test_toolbox_run_control.py"
+      },
+      {
+        "path": "harnesses/testing/test_toolbox_worker_builtin.py"
+      },
+      {
+        "path": "harnesses/testing/test_toolbox_worker_receipt.py"
+      },
+      {
+        "path": "harnesses/testing/test_toolbox_workers.py"
       },
       {
         "path": "harnesses/testing/transfer-recovery/README.md"
@@ -1700,6 +1715,18 @@
       },
       {
         "path": "fixtures/testing/toolbox-run-controls/release.json"
+      },
+      {
+        "path": "fixtures/testing/toolbox-workers/example.patch"
+      },
+      {
+        "path": "fixtures/testing/toolbox-workers/jobs.json"
+      },
+      {
+        "path": "fixtures/testing/toolbox-workers/message.txt"
+      },
+      {
+        "path": "fixtures/testing/toolbox-workers/sample.py"
       },
       {
         "path": "fixtures/windows/cli-contracts/sample_contract.json"
