@@ -457,7 +457,7 @@
         "update check",
         "SemVer"
       ],
-      "tool_count": 46
+      "tool_count": 47
     },
     {
       "id": "portableapps",
@@ -605,6 +605,9 @@
       },
       {
         "path": "docs/TOOLBOX-GIT-TASK.md"
+      },
+      {
+        "path": "docs/TOOLBOX-PORTABLE-PROOF.md"
       },
       {
         "path": "docs/TOOLBOX-RUN-CONTROLS.md"
@@ -1493,6 +1496,9 @@
         "path": "harnesses/testing/test_toolbox_patch_check.py"
       },
       {
+        "path": "harnesses/testing/test_toolbox_portable_proof.py"
+      },
+      {
         "path": "harnesses/testing/test_toolbox_release_plan.py"
       },
       {
@@ -1717,6 +1723,9 @@
         "path": "fixtures/testing/toolbox-check-plan/starter.json"
       },
       {
+        "path": "fixtures/testing/toolbox-portable-proof/sample-app.py"
+      },
+      {
         "path": "fixtures/testing/toolbox-run-controls/bad.py.fixture"
       },
       {
@@ -1760,6 +1769,18 @@
       },
       {
         "path": "fixtures/windows/msi/product.wxs"
+      },
+      {
+        "path": "fixtures/windows/toolbox-sandbox-boundary/canary/keep.txt"
+      },
+      {
+        "path": "fixtures/windows/toolbox-sandbox-boundary/job/job.json"
+      },
+      {
+        "path": "fixtures/windows/toolbox-sandbox-boundary/job/src/payload.txt"
+      },
+      {
+        "path": "fixtures/windows/toolbox-sandbox-boundary/job/src/proof.py"
       },
       {
         "path": "fixtures/windows/winget/package-manifest.yaml"

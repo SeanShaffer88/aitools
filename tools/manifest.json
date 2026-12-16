@@ -382,7 +382,7 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 6449
+      "size_bytes": 6576
     },
     {
       "path": "tools/ci/run-all-checks.sh",
@@ -390,7 +390,7 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 3987
+      "size_bytes": 4047
     },
     {
       "path": "tools/ci/run-ci-locally.sh",
@@ -1281,6 +1281,14 @@
       "size_bytes": 8070
     },
     {
+      "path": "tools/testing/toolbox-portable-proof.py",
+      "category": "testing",
+      "kind": "python",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 6123
+    },
+    {
       "path": "tools/testing/toolbox-release-plan.py",
       "category": "testing",
       "kind": "python",
@@ -1318,7 +1326,7 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 11465
+      "size_bytes": 11516
     },
     {
       "path": "tools/testing/toolbox_worker_builtin.py",
