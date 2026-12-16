@@ -15,6 +15,7 @@
     "readme": "README.md",
     "llms_txt": "llms.txt",
     "ai_index": "docs/AI-INDEX.md",
+    "ai_catalog_compact": "docs/AI-CATALOG.min.json",
     "ai_catalog": "docs/AI-CATALOG.json",
     "agent_guide": "docs/AGENT_GUIDE.md",
     "agents_md": "AGENTS.md",
@@ -30,7 +31,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 2590
+      "size_bytes": 2590,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/android-ndk/adb-helpers.sh",
@@ -38,7 +42,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 2532
+      "size_bytes": 2532,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/android-ndk/build-cmake-android.ps1",
@@ -46,7 +53,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1344
+      "size_bytes": 1344,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/android-ndk/build-cmake-android.sh",
@@ -54,7 +64,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1326
+      "size_bytes": 1326,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/android-ndk/configure-cmake-android.ps1",
@@ -62,7 +75,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 2464
+      "size_bytes": 2464,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/android-ndk/configure-cmake-android.sh",
@@ -70,7 +86,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 2234
+      "size_bytes": 2234,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/android-ndk/create-debug-keystore.ps1",
@@ -78,7 +97,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1233
+      "size_bytes": 1233,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/android-ndk/create-debug-keystore.sh",
@@ -86,7 +108,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1550
+      "size_bytes": 1550,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/android-ndk/inspect-so.ps1",
@@ -94,7 +119,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": false,
-      "size_bytes": 1872
+      "size_bytes": 1872,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/android-ndk/inspect-so.sh",
@@ -102,7 +130,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 1892
+      "size_bytes": 1892,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/android-ndk/install-android-ndk.ps1",
@@ -110,7 +141,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 2397
+      "size_bytes": 2397,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/android-ndk/install-android-ndk.sh",
@@ -118,7 +152,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 2620
+      "size_bytes": 2620,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/android-ndk/list-android-abis.ps1",
@@ -126,7 +163,10 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 1268
+      "size_bytes": 1268,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/android-ndk/list-ndk-versions.ps1",
@@ -134,7 +174,10 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 1058
+      "size_bytes": 1058,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/android-ndk/new-android-jni-app.ps1",
@@ -142,7 +185,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 799
+      "size_bytes": 799,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/android-ndk/new-android-jni-app.sh",
@@ -150,7 +196,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 813
+      "size_bytes": 813,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/android-ndk/new-game-audio-physics.ps1",
@@ -158,7 +207,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 797
+      "size_bytes": 797,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/android-ndk/new-game-audio-physics.sh",
@@ -166,7 +218,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 831
+      "size_bytes": 831,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/android-ndk/sdkmanager-install.ps1",
@@ -174,7 +229,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1255
+      "size_bytes": 1255,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/android-ndk/sdkmanager-install.sh",
@@ -182,7 +240,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1389
+      "size_bytes": 1389,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/android-ndk/strip-so.ps1",
@@ -190,7 +251,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1838
+      "size_bytes": 1838,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/android-ndk/strip-so.sh",
@@ -198,7 +262,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1637
+      "size_bytes": 1637,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/android-ndk/symbolize-ndk-crash.ps1",
@@ -206,7 +273,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1379
+      "size_bytes": 1379,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/android-ndk/symbolize-ndk-crash.sh",
@@ -214,7 +284,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 1204
+      "size_bytes": 1204,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/android-ndk/validate-jni-bridge.ps1",
@@ -222,7 +295,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": false,
-      "size_bytes": 421
+      "size_bytes": 421,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/android-ndk/validate-jni-bridge.sh",
@@ -230,7 +306,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 471
+      "size_bytes": 471,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/asset-pipeline/batch-rename.ps1",
@@ -238,7 +317,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1214
+      "size_bytes": 1214,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/asset-pipeline/batch-resize-images.ps1",
@@ -246,7 +328,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 2686
+      "size_bytes": 2686,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/asset-pipeline/batch-resize-images.sh",
@@ -254,7 +339,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 2696
+      "size_bytes": 2696,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/asset-pipeline/check-assets.ps1",
@@ -262,7 +350,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": false,
-      "size_bytes": 1967
+      "size_bytes": 1967,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/asset-pipeline/convert-video.ps1",
@@ -270,7 +361,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 2657
+      "size_bytes": 2657,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/asset-pipeline/convert-video.sh",
@@ -278,7 +372,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 2251
+      "size_bytes": 2251,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/asset-pipeline/extract-frames.sh",
@@ -286,7 +383,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1358
+      "size_bytes": 1358,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/asset-pipeline/make-spritesheet.ps1",
@@ -294,7 +394,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1628
+      "size_bytes": 1628,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/asset-pipeline/normalize-audio.ps1",
@@ -302,7 +405,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 2806
+      "size_bytes": 2806,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/asset-pipeline/normalize-audio.sh",
@@ -310,7 +416,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 2736
+      "size_bytes": 2736,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/asset-pipeline/optimize-images.ps1",
@@ -318,7 +427,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 2415
+      "size_bytes": 2415,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/asset-pipeline/strip-image-metadata.ps1",
@@ -326,7 +438,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1299
+      "size_bytes": 1299,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/asset-pipeline/trim-borders.ps1",
@@ -334,7 +449,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1659
+      "size_bytes": 1659,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/ci/audit-local-trees.sh",
@@ -342,7 +460,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 2250
+      "size_bytes": 2250,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/ci/check-live-head.sh",
@@ -350,7 +471,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 1284
+      "size_bytes": 1284,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/ci/check-scripts.sh",
@@ -358,7 +482,10 @@
       "kind": "bash",
       "help": false,
       "dry_run": false,
-      "size_bytes": 1551
+      "size_bytes": 1551,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/ci/new-release-workflow.ps1",
@@ -366,7 +493,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 903
+      "size_bytes": 903,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/ci/new-release-workflow.sh",
@@ -374,7 +504,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 984
+      "size_bytes": 984,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/ci/run-all-checks.ps1",
@@ -382,7 +515,10 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 7941
+      "size_bytes": 7941,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/ci/run-all-checks.sh",
@@ -390,7 +526,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 4675
+      "size_bytes": 4675,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/ci/run-ci-locally.sh",
@@ -398,7 +537,10 @@
       "kind": "bash",
       "help": false,
       "dry_run": false,
-      "size_bytes": 986
+      "size_bytes": 986,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/cli-tui/new-cli-tui.ps1",
@@ -406,7 +548,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 962
+      "size_bytes": 962,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/cli-tui/new-cli-tui.sh",
@@ -414,7 +559,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1007
+      "size_bytes": 1007,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/cli-tui/validate-cli-tui.ps1",
@@ -422,7 +570,10 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 304
+      "size_bytes": 304,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/cli-tui/validate-cli-tui.sh",
@@ -430,7 +581,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 282
+      "size_bytes": 282,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/cpp/clang-format-check.sh",
@@ -438,7 +592,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1212
+      "size_bytes": 1212,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/cpp/cmake-build-host.sh",
@@ -446,7 +603,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1002
+      "size_bytes": 1002,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/cpp/cmake-configure-host.sh",
@@ -454,7 +614,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1271
+      "size_bytes": 1271,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/cpp/cpp-check-headers.ps1",
@@ -462,7 +625,10 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 399
+      "size_bytes": 399,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/cpp/cpp-check-headers.sh",
@@ -470,7 +636,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 740
+      "size_bytes": 740,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/cpp/cpp-gen-cmake.ps1",
@@ -478,7 +647,10 @@
       "kind": "powershell",
       "help": false,
       "dry_run": true,
-      "size_bytes": 649
+      "size_bytes": 649,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/cpp/cpp-gen-cmake.sh",
@@ -486,7 +658,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 886
+      "size_bytes": 886,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/cpp/run-ctest.sh",
@@ -494,7 +669,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 756
+      "size_bytes": 756,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/database/new-sqlite-kit.ps1",
@@ -502,7 +680,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 888
+      "size_bytes": 888,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/database/new-sqlite-kit.sh",
@@ -510,7 +691,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 975
+      "size_bytes": 975,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/database/sqlite-backup.ps1",
@@ -518,7 +702,10 @@
       "kind": "powershell",
       "help": false,
       "dry_run": true,
-      "size_bytes": 589
+      "size_bytes": 589,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/database/sqlite-backup.sh",
@@ -526,7 +713,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 398
+      "size_bytes": 398,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/database/sqlite-inspect.ps1",
@@ -534,7 +724,10 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 505
+      "size_bytes": 505,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/database/sqlite-inspect.sh",
@@ -542,7 +735,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 583
+      "size_bytes": 583,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/download-common-tools.ps1",
@@ -550,7 +746,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 2206
+      "size_bytes": 2206,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/download-common-tools.sh",
@@ -558,7 +757,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 2076
+      "size_bytes": 2076,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/godot/asset-check.sh",
@@ -566,7 +768,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1688
+      "size_bytes": 1688,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/godot/bump-version.ps1",
@@ -574,7 +779,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1761
+      "size_bytes": 1761,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/godot/bump-version.sh",
@@ -582,7 +790,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1989
+      "size_bytes": 1989,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/godot/export-all-presets.sh",
@@ -590,7 +801,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 2172
+      "size_bytes": 2172,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/godot/export-android.ps1",
@@ -598,7 +812,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 2145
+      "size_bytes": 2145,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/godot/export-android.sh",
@@ -606,7 +823,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1911
+      "size_bytes": 1911,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/godot/export-desktop.sh",
@@ -614,7 +834,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 2254
+      "size_bytes": 2254,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/godot/lint-gdscript.sh",
@@ -622,7 +845,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 1449
+      "size_bytes": 1449,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/godot/new-godot-project.ps1",
@@ -630,7 +856,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1002
+      "size_bytes": 1002,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/godot/new-godot-project.sh",
@@ -638,7 +867,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1036
+      "size_bytes": 1036,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/godot/run-godot-ci-locally.sh",
@@ -646,7 +878,10 @@
       "kind": "bash",
       "help": false,
       "dry_run": false,
-      "size_bytes": 673
+      "size_bytes": 673,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/godot/validate-gdextension.ps1",
@@ -654,7 +889,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": false,
-      "size_bytes": 425
+      "size_bytes": 425,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/godot/validate-gdextension.sh",
@@ -662,7 +900,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 466
+      "size_bytes": 466,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/godot/validate-project.sh",
@@ -670,7 +911,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1432
+      "size_bytes": 1432,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/kotlin/gradle-build.sh",
@@ -678,7 +922,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1207
+      "size_bytes": 1207,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/kotlin/kotlinc-run.sh",
@@ -686,7 +933,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 950
+      "size_bytes": 950,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/kotlin/kt-gen-data-class.ps1",
@@ -694,7 +944,10 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 606
+      "size_bytes": 606,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/kotlin/kt-gen-data-class.sh",
@@ -702,7 +955,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 732
+      "size_bytes": 732,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/kotlin/kt-lint-check.ps1",
@@ -710,7 +966,10 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 349
+      "size_bytes": 349,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/kotlin/kt-lint-check.sh",
@@ -718,7 +977,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 772
+      "size_bytes": 772,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/kotlin/new-kotlin-project.sh",
@@ -726,7 +988,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1677
+      "size_bytes": 1677,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/localization/check-locale-coverage.ps1",
@@ -734,7 +999,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": false,
-      "size_bytes": 2146
+      "size_bytes": 2146,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/localization/extract-strings-godot.sh",
@@ -742,7 +1010,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1180
+      "size_bytes": 1180,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/localization/l10n-extract.ps1",
@@ -750,7 +1021,10 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 717
+      "size_bytes": 717,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/localization/l10n-extract.sh",
@@ -758,7 +1032,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 1107
+      "size_bytes": 1107,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/localization/l10n-validate.ps1",
@@ -766,7 +1043,10 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 430
+      "size_bytes": 430,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/localization/l10n-validate.sh",
@@ -774,7 +1054,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 313
+      "size_bytes": 313,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/portableapps/paf-launcher-init.ps1",
@@ -782,7 +1065,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1281
+      "size_bytes": 1281,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/portableapps/paf-launcher-init.sh",
@@ -790,7 +1076,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1324
+      "size_bytes": 1324,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/portableapps/paf-pack.ps1",
@@ -798,7 +1087,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1220
+      "size_bytes": 1220,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/portableapps/paf-pack.sh",
@@ -806,7 +1098,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1857
+      "size_bytes": 1857,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/portableapps/paf-scaffold.ps1",
@@ -814,7 +1109,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1449
+      "size_bytes": 1449,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/portableapps/paf-scaffold.sh",
@@ -822,7 +1120,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 2040
+      "size_bytes": 2040,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/portableapps/paf-validate.ps1",
@@ -830,7 +1131,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": false,
-      "size_bytes": 2095
+      "size_bytes": 2095,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/portableapps/paf-validate.sh",
@@ -838,7 +1142,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 997
+      "size_bytes": 997,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/profiling/bench-cmd.ps1",
@@ -846,7 +1153,10 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 659
+      "size_bytes": 659,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/profiling/bench-cmd.sh",
@@ -854,7 +1164,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 342
+      "size_bytes": 342,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/profiling/mem-profile.ps1",
@@ -862,7 +1175,10 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 711
+      "size_bytes": 711,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/profiling/mem-profile.sh",
@@ -870,7 +1186,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 550
+      "size_bytes": 550,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/profiling/profile-godot.sh",
@@ -878,7 +1197,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1195
+      "size_bytes": 1195,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/publishing/check-update.py",
@@ -886,7 +1208,10 @@
       "kind": "python",
       "help": true,
       "dry_run": false,
-      "size_bytes": 7144
+      "size_bytes": 7144,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/publishing/gen-changelog.ps1",
@@ -894,7 +1219,10 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 290
+      "size_bytes": 290,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/publishing/gen-changelog.sh",
@@ -902,7 +1230,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 504
+      "size_bytes": 504,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/publishing/itch-upload.sh",
@@ -910,7 +1241,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1444
+      "size_bytes": 1444,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/publishing/serial-push.sh",
@@ -918,7 +1252,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 6971
+      "size_bytes": 6971,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/publishing/steam-upload.ps1",
@@ -926,7 +1263,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1851
+      "size_bytes": 1851,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/publishing/verify-release-assets.sh",
@@ -934,7 +1274,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 3771
+      "size_bytes": 3771,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/publishing/verify-release-bundle.ps1",
@@ -942,7 +1285,10 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 629
+      "size_bytes": 629,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/publishing/verify-release-bundle.sh",
@@ -950,7 +1296,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 1368
+      "size_bytes": 1368,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/python/freeze-requirements.sh",
@@ -958,7 +1307,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 864
+      "size_bytes": 864,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/python/lint-python.sh",
@@ -966,7 +1318,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1423
+      "size_bytes": 1423,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/python/new-python-project.sh",
@@ -974,7 +1329,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1299
+      "size_bytes": 1299,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/python/py-audit.ps1",
@@ -982,7 +1340,10 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 293
+      "size_bytes": 293,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/python/py-audit.sh",
@@ -990,7 +1351,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 768
+      "size_bytes": 768,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/python/run-with-venv.sh",
@@ -998,7 +1362,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 902
+      "size_bytes": 902,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/python/setup-venv.ps1",
@@ -1006,7 +1373,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1392
+      "size_bytes": 1392,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/python/setup-venv.sh",
@@ -1014,7 +1384,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1325
+      "size_bytes": 1325,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/save-game/backup-saves.sh",
@@ -1022,7 +1395,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1001
+      "size_bytes": 1001,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/save-game/migrate-save.ps1",
@@ -1030,7 +1406,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1547
+      "size_bytes": 1547,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/save-game/save-migrate.ps1",
@@ -1038,7 +1417,10 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 424
+      "size_bytes": 424,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/save-game/save-migrate.sh",
@@ -1046,7 +1428,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 320
+      "size_bytes": 320,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/save-game/save-validate.ps1",
@@ -1054,7 +1439,10 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 362
+      "size_bytes": 362,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/save-game/save-validate.sh",
@@ -1062,7 +1450,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 303
+      "size_bytes": 303,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/save-game/validate-save.ps1",
@@ -1070,7 +1461,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": false,
-      "size_bytes": 1461
+      "size_bytes": 1461,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/testing/android-interruption-replay.py",
@@ -1078,7 +1472,10 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 1830
+      "size_bytes": 1830,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/testing/change-to-check.py",
@@ -1086,7 +1483,10 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 3875
+      "size_bytes": 3875,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/testing/check-junit-evidence.py",
@@ -1094,7 +1494,10 @@
       "kind": "python",
       "help": true,
       "dry_run": false,
-      "size_bytes": 3896
+      "size_bytes": 3896,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/testing/ctxroute.py",
@@ -1102,7 +1505,14 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 6640
+      "size_bytes": 6640,
+      "summary": "Recommend a model tier without running it",
+      "platforms": [
+        "windows"
+      ],
+      "requires": [
+        "python>=3.11"
+      ]
     },
     {
       "path": "tools/testing/ctxslice.py",
@@ -1110,7 +1520,15 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 32855
+      "size_bytes": 32855,
+      "summary": "Extract bounded context from code and saved logs",
+      "platforms": [
+        "windows"
+      ],
+      "requires": [
+        "python>=3.11",
+        "git (optional for Git modes)"
+      ]
     },
     {
       "path": "tools/testing/ctxslice_diagnostics.py",
@@ -1118,7 +1536,10 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 3956
+      "size_bytes": 3956,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/testing/ctxslice_ledger.py",
@@ -1126,7 +1547,14 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 5650
+      "size_bytes": 5650,
+      "summary": "Summarize local context usage",
+      "platforms": [
+        "windows"
+      ],
+      "requires": [
+        "python>=3.11"
+      ]
     },
     {
       "path": "tools/testing/ctxslice_symbols.py",
@@ -1134,7 +1562,10 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 7391
+      "size_bytes": 7391,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/testing/failure-brief.py",
@@ -1142,7 +1573,10 @@
       "kind": "python",
       "help": true,
       "dry_run": false,
-      "size_bytes": 8866
+      "size_bytes": 8866,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/testing/folder-export-cli-tests.py",
@@ -1150,7 +1584,16 @@
       "kind": "python",
       "help": true,
       "dry_run": false,
-      "size_bytes": 6415
+      "size_bytes": 6415,
+      "summary": "Check a trusted folder exporter on synthetic files",
+      "platforms": [
+        "windows"
+      ],
+      "requires": [
+        "python",
+        "pwsh (Windows junction check)",
+        "compatible folder exporter"
+      ]
     },
     {
       "path": "tools/testing/fuzz-json.ps1",
@@ -1158,7 +1601,10 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 357
+      "size_bytes": 357,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/testing/fuzz-json.sh",
@@ -1166,7 +1612,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 284
+      "size_bytes": 284,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/testing/golden-diff.ps1",
@@ -1174,7 +1623,10 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 517
+      "size_bytes": 517,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/testing/golden-diff.sh",
@@ -1182,7 +1634,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 315
+      "size_bytes": 315,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/testing/local-helper-handoff.py",
@@ -1190,7 +1645,10 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 6266
+      "size_bytes": 6266,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/testing/local-toolbox.py",
@@ -1198,7 +1656,14 @@
       "kind": "python",
       "help": false,
       "dry_run": true,
-      "size_bytes": 7293
+      "size_bytes": 7293,
+      "summary": "Find registered tools and preview reviewed local gates",
+      "platforms": [
+        "windows"
+      ],
+      "requires": [
+        "python>=3.11"
+      ]
     },
     {
       "path": "tools/testing/prep-cache.py",
@@ -1206,7 +1671,10 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 7085
+      "size_bytes": 7085,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/testing/run-gdunit.sh",
@@ -1214,7 +1682,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1753
+      "size_bytes": 1753,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/testing/run-xunit-console-tests.sh",
@@ -1222,7 +1693,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 4064
+      "size_bytes": 4064,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/testing/test-bench-preflight.py",
@@ -1230,7 +1704,10 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 5015
+      "size_bytes": 5015,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/testing/tool-dispatcher.py",
@@ -1238,7 +1715,10 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 6088
+      "size_bytes": 6088,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/testing/toolbox-audit-retention.py",
@@ -1246,7 +1726,14 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 5953
+      "size_bytes": 5953,
+      "summary": "Preview retention of local audit records",
+      "platforms": [
+        "windows"
+      ],
+      "requires": [
+        "python>=3.11"
+      ]
     },
     {
       "path": "tools/testing/toolbox-cache-inspect.py",
@@ -1254,7 +1741,14 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 3829
+      "size_bytes": 3829,
+      "summary": "Inspect saved worker cache records",
+      "platforms": [
+        "windows"
+      ],
+      "requires": [
+        "python>=3.11"
+      ]
     },
     {
       "path": "tools/testing/toolbox-candidate-check.py",
@@ -1262,7 +1756,14 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 6181
+      "size_bytes": 6181,
+      "summary": "Prepare a reviewed Python candidate",
+      "platforms": [
+        "windows"
+      ],
+      "requires": [
+        "python>=3.11"
+      ]
     },
     {
       "path": "tools/testing/toolbox-candidate-run.py",
@@ -1270,7 +1771,15 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 12694
+      "size_bytes": 12694,
+      "summary": "Preview or run a candidate in the pinned sandbox",
+      "platforms": [
+        "windows"
+      ],
+      "requires": [
+        "python>=3.11",
+        "PowerShell and approved WSL image (execution only)"
+      ]
     },
     {
       "path": "tools/testing/toolbox-check-plan.py",
@@ -1278,7 +1787,15 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 3356
+      "size_bytes": 3356,
+      "summary": "Select checks for saved Git changes",
+      "platforms": [
+        "windows"
+      ],
+      "requires": [
+        "python>=3.11",
+        "git"
+      ]
     },
     {
       "path": "tools/testing/toolbox-draft-review.py",
@@ -1286,7 +1803,15 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 7218
+      "size_bytes": 7218,
+      "summary": "Review one local model draft",
+      "platforms": [
+        "windows"
+      ],
+      "requires": [
+        "python>=3.11",
+        "git"
+      ]
     },
     {
       "path": "tools/testing/toolbox-git-task.py",
@@ -1294,7 +1819,15 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 11522
+      "size_bytes": 11522,
+      "summary": "Prepare a separate Git work area",
+      "platforms": [
+        "windows"
+      ],
+      "requires": [
+        "python>=3.11",
+        "git"
+      ]
     },
     {
       "path": "tools/testing/toolbox-isolated-run.py",
@@ -1302,7 +1835,14 @@
       "kind": "python",
       "help": false,
       "dry_run": true,
-      "size_bytes": 6633
+      "size_bytes": 6633,
+      "summary": "Check a proposed text change without applying it",
+      "platforms": [
+        "windows"
+      ],
+      "requires": [
+        "python>=3.11"
+      ]
     },
     {
       "path": "tools/testing/toolbox-metrics.py",
@@ -1310,7 +1850,14 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 4922
+      "size_bytes": 4922,
+      "summary": "Summarize reviewed local outcomes",
+      "platforms": [
+        "windows"
+      ],
+      "requires": [
+        "python>=3.11"
+      ]
     },
     {
       "path": "tools/testing/toolbox-model-draft.py",
@@ -1318,7 +1865,14 @@
       "kind": "python",
       "help": false,
       "dry_run": true,
-      "size_bytes": 7035
+      "size_bytes": 7035,
+      "summary": "Prepare a bounded local model draft",
+      "platforms": [
+        "windows"
+      ],
+      "requires": [
+        "python>=3.11"
+      ]
     },
     {
       "path": "tools/testing/toolbox-patch-check.py",
@@ -1326,7 +1880,14 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 9418
+      "size_bytes": 9418,
+      "summary": "Check where a patch would apply",
+      "platforms": [
+        "windows"
+      ],
+      "requires": [
+        "python>=3.11"
+      ]
     },
     {
       "path": "tools/testing/toolbox-plugins.py",
@@ -1334,7 +1895,14 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 8374
+      "size_bytes": 8374,
+      "summary": "Check local Toolbox recipe definitions",
+      "platforms": [
+        "windows"
+      ],
+      "requires": [
+        "python>=3.11"
+      ]
     },
     {
       "path": "tools/testing/toolbox-portable-proof.py",
@@ -1342,7 +1910,14 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 6124
+      "size_bytes": 6124,
+      "summary": "Compare file snapshots of a portable app",
+      "platforms": [
+        "windows"
+      ],
+      "requires": [
+        "python>=3.11"
+      ]
     },
     {
       "path": "tools/testing/toolbox-project-adoption.py",
@@ -1350,7 +1925,14 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 4929
+      "size_bytes": 4929,
+      "summary": "Check project Toolbox adoption",
+      "platforms": [
+        "windows"
+      ],
+      "requires": [
+        "python>=3.11"
+      ]
     },
     {
       "path": "tools/testing/toolbox-queue.py",
@@ -1358,7 +1940,14 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 13641
+      "size_bytes": 13641,
+      "summary": "Plan staged checks in dependency order",
+      "platforms": [
+        "windows"
+      ],
+      "requires": [
+        "python>=3.11"
+      ]
     },
     {
       "path": "tools/testing/toolbox-ready.py",
@@ -1366,7 +1955,14 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 7459
+      "size_bytes": 7459,
+      "summary": "Verify registered paths and tool hashes",
+      "platforms": [
+        "windows"
+      ],
+      "requires": [
+        "python>=3.11"
+      ]
     },
     {
       "path": "tools/testing/toolbox-release-evidence.py",
@@ -1374,7 +1970,14 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 7615
+      "size_bytes": 7615,
+      "summary": "Match release records to the approved file hashes",
+      "platforms": [
+        "windows"
+      ],
+      "requires": [
+        "python>=3.11"
+      ]
     },
     {
       "path": "tools/testing/toolbox-release-plan.py",
@@ -1382,7 +1985,14 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 11344
+      "size_bytes": 11344,
+      "summary": "Preview the stages of a release without running them",
+      "platforms": [
+        "windows"
+      ],
+      "requires": [
+        "python>=3.11"
+      ]
     },
     {
       "path": "tools/testing/toolbox-repro.py",
@@ -1390,7 +2000,14 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 4673
+      "size_bytes": 4673,
+      "summary": "Reduce a supported failure to a small example",
+      "platforms": [
+        "windows"
+      ],
+      "requires": [
+        "python>=3.11"
+      ]
     },
     {
       "path": "tools/testing/toolbox-stdout-probe.py",
@@ -1398,7 +2015,14 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 2692
+      "size_bytes": 2692,
+      "summary": "Compare captured standard output",
+      "platforms": [
+        "windows"
+      ],
+      "requires": [
+        "python>=3.11"
+      ]
     },
     {
       "path": "tools/testing/toolbox-windows-caps.ps1",
@@ -1406,7 +2030,15 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 4338
+      "size_bytes": 4338,
+      "summary": "Limit resources for one reviewed Windows program",
+      "platforms": [
+        "windows"
+      ],
+      "requires": [
+        "pwsh>=7.4",
+        "Windows x64"
+      ]
     },
     {
       "path": "tools/testing/toolbox-worker-receipt.py",
@@ -1414,7 +2046,14 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 8634
+      "size_bytes": 8634,
+      "summary": "Verify a worker receipt",
+      "platforms": [
+        "windows"
+      ],
+      "requires": [
+        "python>=3.11"
+      ]
     },
     {
       "path": "tools/testing/toolbox-workers.py",
@@ -1422,7 +2061,14 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 17615
+      "size_bytes": 17615,
+      "summary": "Plan one list of bounded file checks",
+      "platforms": [
+        "windows"
+      ],
+      "requires": [
+        "python>=3.11"
+      ]
     },
     {
       "path": "tools/testing/toolbox_run_control.py",
@@ -1430,7 +2076,14 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 12233
+      "size_bytes": 12233,
+      "summary": "Check tool pins and record local runs",
+      "platforms": [
+        "windows"
+      ],
+      "requires": [
+        "python>=3.11"
+      ]
     },
     {
       "path": "tools/testing/toolbox_secret_env.py",
@@ -1438,7 +2091,14 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 4420
+      "size_bytes": 4420,
+      "summary": "Pass only selected environment variables to a reviewed job",
+      "platforms": [
+        "windows"
+      ],
+      "requires": [
+        "python>=3.11"
+      ]
     },
     {
       "path": "tools/testing/toolbox_worker_builtin.py",
@@ -1446,7 +2106,10 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 4944
+      "size_bytes": 4944,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/userstyles/new-userstyle.sh",
@@ -1454,7 +2117,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1204
+      "size_bytes": 1204,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/userstyles/pack-userstyle.sh",
@@ -1462,7 +2128,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1272
+      "size_bytes": 1272,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/userstyles/userstyle-validate.ps1",
@@ -1470,7 +2139,10 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 362
+      "size_bytes": 362,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/userstyles/userstyle-validate.sh",
@@ -1478,7 +2150,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 308
+      "size_bytes": 308,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/userstyles/validate-userstyle.sh",
@@ -1486,7 +2161,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 2232
+      "size_bytes": 2232,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/utils/backup-project.sh",
@@ -1494,7 +2172,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1111
+      "size_bytes": 1111,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/utils/ensure-on-path.ps1",
@@ -1502,7 +2183,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1276
+      "size_bytes": 1276,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/utils/find-secrets.ps1",
@@ -1510,7 +2194,10 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 499
+      "size_bytes": 499,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/utils/find-secrets.sh",
@@ -1518,7 +2205,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 1060
+      "size_bytes": 1060,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/utils/generate-ai-catalog.py",
@@ -1526,7 +2216,10 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 11588
+      "size_bytes": 11588,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/utils/generate-manifest.py",
@@ -1534,7 +2227,10 @@
       "kind": "python",
       "help": true,
       "dry_run": true,
-      "size_bytes": 2997
+      "size_bytes": 5992,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/utils/license-audit.ps1",
@@ -1542,7 +2238,10 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 707
+      "size_bytes": 707,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/utils/license-audit.sh",
@@ -1550,7 +2249,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 1139
+      "size_bytes": 1139,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/utils/new-tool.ps1",
@@ -1558,7 +2260,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 2148
+      "size_bytes": 2148,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/utils/run-as-admin.ps1",
@@ -1566,7 +2271,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": false,
-      "size_bytes": 1068
+      "size_bytes": 1068,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/utils/set-user-env.ps1",
@@ -1574,7 +2282,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 912
+      "size_bytes": 912,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/utils/tree-stats.ps1",
@@ -1582,7 +2293,10 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 382
+      "size_bytes": 382,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/utils/tree-stats.sh",
@@ -1590,7 +2304,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 587
+      "size_bytes": 587,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/web/html-lint.sh",
@@ -1598,7 +2315,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 2392
+      "size_bytes": 2392,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/web/minify-html.py",
@@ -1606,7 +2326,10 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 849
+      "size_bytes": 849,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/web/new-docker-compose.ps1",
@@ -1614,7 +2337,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 568
+      "size_bytes": 568,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/web/new-docker-compose.sh",
@@ -1622,7 +2348,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 649
+      "size_bytes": 649,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/web/new-web-starter.ps1",
@@ -1630,7 +2359,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 988
+      "size_bytes": 988,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/web/new-web-starter.sh",
@@ -1638,7 +2370,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1024
+      "size_bytes": 1024,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/web/serve-dir.sh",
@@ -1646,7 +2381,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 885
+      "size_bytes": 885,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/windows/audit-no-arm64.ps1",
@@ -1654,7 +2392,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": false,
-      "size_bytes": 498
+      "size_bytes": 498,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/windows/audit-no-arm64.sh",
@@ -1662,7 +2403,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 674
+      "size_bytes": 674,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/windows/build-win-x64.ps1",
@@ -1670,7 +2414,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 2162
+      "size_bytes": 2162,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/windows/build-win-x64.sh",
@@ -1678,7 +2425,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1477
+      "size_bytes": 1477,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/windows/check-win-toolchain.ps1",
@@ -1686,7 +2436,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": false,
-      "size_bytes": 540
+      "size_bytes": 540,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/windows/check-win-toolchain.sh",
@@ -1694,7 +2447,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 795
+      "size_bytes": 795,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/windows/dotnet-scaffold.ps1",
@@ -1702,7 +2458,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1184
+      "size_bytes": 1184,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/windows/enable-dev-mode.ps1",
@@ -1710,7 +2469,10 @@
       "kind": "powershell",
       "help": false,
       "dry_run": true,
-      "size_bytes": 748
+      "size_bytes": 748,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/windows/list-installed-software.ps1",
@@ -1718,7 +2480,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": false,
-      "size_bytes": 1425
+      "size_bytes": 1425,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/windows/new-win-gui.ps1",
@@ -1726,7 +2491,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 958
+      "size_bytes": 958,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/windows/new-win-gui.sh",
@@ -1734,7 +2502,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1020
+      "size_bytes": 1020,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/windows/new-win-installer.ps1",
@@ -1742,7 +2513,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 956
+      "size_bytes": 956,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/windows/new-win-installer.sh",
@@ -1750,7 +2524,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 993
+      "size_bytes": 993,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/windows/new-win-project.ps1",
@@ -1758,7 +2535,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1119
+      "size_bytes": 1119,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/windows/new-win-project.sh",
@@ -1766,7 +2546,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1249
+      "size_bytes": 1249,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/windows/new-win-service.ps1",
@@ -1774,7 +2557,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 948
+      "size_bytes": 948,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/windows/new-win-service.sh",
@@ -1782,7 +2568,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1018
+      "size_bytes": 1018,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/windows/open-in-vscode.ps1",
@@ -1790,7 +2579,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 594
+      "size_bytes": 594,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/windows/package-win-x64.ps1",
@@ -1798,7 +2590,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 984
+      "size_bytes": 984,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/windows/package-win-x64.sh",
@@ -1806,7 +2601,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1542
+      "size_bytes": 1542,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/windows/pe-imports.py",
@@ -1814,7 +2612,10 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 7270
+      "size_bytes": 7270,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/windows/pe-rsrc-order.py",
@@ -1822,7 +2623,10 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 2419
+      "size_bytes": 2419,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/windows/set-console-utf8.ps1",
@@ -1830,7 +2634,10 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 417
+      "size_bytes": 417,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/windows/test-win-x64.ps1",
@@ -1838,7 +2645,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": false,
-      "size_bytes": 910
+      "size_bytes": 910,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/windows/test-win-x64.sh",
@@ -1846,7 +2656,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1120
+      "size_bytes": 1120,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/windows/validate-win-gui.ps1",
@@ -1854,7 +2667,10 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 304
+      "size_bytes": 304,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/windows/validate-win-gui.sh",
@@ -1862,7 +2678,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 282
+      "size_bytes": 282,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/windows/validate-win-installers.ps1",
@@ -1870,7 +2689,10 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 311
+      "size_bytes": 311,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/windows/validate-win-installers.sh",
@@ -1878,7 +2700,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 296
+      "size_bytes": 296,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/wow/compile-check-lua51.py",
@@ -1886,7 +2711,10 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 2336
+      "size_bytes": 2336,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/wow/deploy-wow-addon.ps1",
@@ -1894,7 +2722,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1318
+      "size_bytes": 1318,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/wow/deploy-wow-addon.sh",
@@ -1902,7 +2733,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1270
+      "size_bytes": 1270,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/wow/lint-wow-lua.ps1",
@@ -1910,7 +2744,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": false,
-      "size_bytes": 619
+      "size_bytes": 619,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/wow/lint-wow-lua.sh",
@@ -1918,7 +2755,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 776
+      "size_bytes": 776,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/wow/new-wow-addon.ps1",
@@ -1926,7 +2766,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1826
+      "size_bytes": 1826,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/wow/new-wow-addon.sh",
@@ -1934,7 +2777,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1874
+      "size_bytes": 1874,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/wow/package-wow-addon.ps1",
@@ -1942,7 +2788,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 1879
+      "size_bytes": 1879,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/wow/package-wow-addon.sh",
@@ -1950,7 +2799,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 2070
+      "size_bytes": 2070,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/wow/run-wow-tests.ps1",
@@ -1958,7 +2810,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": false,
-      "size_bytes": 967
+      "size_bytes": 967,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/wow/run-wow-tests.sh",
@@ -1966,7 +2821,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 1163
+      "size_bytes": 1163,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/wow/validate-toc.ps1",
@@ -1974,7 +2832,10 @@
       "kind": "powershell",
       "help": true,
       "dry_run": false,
-      "size_bytes": 740
+      "size_bytes": 740,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/wow/validate-toc.sh",
@@ -1982,7 +2843,10 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 849
+      "size_bytes": 849,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/writing/ste-draft.py",
@@ -1990,7 +2854,10 @@
       "kind": "python",
       "help": false,
       "dry_run": true,
-      "size_bytes": 12364
+      "size_bytes": 12364,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     }
   ]
 }

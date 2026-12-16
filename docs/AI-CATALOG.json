@@ -523,6 +523,9 @@
         "path": "docs/AGENT_GUIDE.md"
       },
       {
+        "path": "docs/AI-CATALOG.min.json"
+      },
+      {
         "path": "docs/AI-INDEX.md"
       },
       {
@@ -1506,6 +1509,9 @@
     "harnesses": [
       {
         "path": "harnesses/android/validate_android_jni.py"
+      },
+      {
+        "path": "harnesses/catalog/test_tool_metadata.py"
       },
       {
         "path": "harnesses/catalog/validate_ai_catalog.py"

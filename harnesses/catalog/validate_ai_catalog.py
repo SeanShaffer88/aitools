@@ -3,6 +3,8 @@
 import json
 import os
 import re
+import runpy
+from pathlib import Path
 import subprocess
 import sys
 
@@ -79,6 +81,18 @@ def main() -> int:
             errors.append(f"manifest missing tools: {missing[:5]}")
         if stale:
             errors.append(f"manifest has stale tools: {stale[:5]}")
+
+    try:
+        generator = runpy.run_path(os.path.join(ROOT, "tools", "utils", "generate-manifest.py"))
+        expected = generator["scan"]()
+        actual = manifest.get("tools", [])
+        if actual != expected:
+            errors.append("tool manifest is not current; regenerate the tool catalogs")
+        compact = json.loads(Path(ROOT, "docs", "AI-CATALOG.min.json").read_text(encoding="utf-8"))
+        if compact != generator["compact_catalog"](expected):
+            errors.append("compact tool catalog is not current; regenerate the tool catalogs")
+    except (OSError, ValueError) as error:
+        errors.append(f"cannot validate tool metadata/catalogs: {error}")
 
     catalog = json.load(open(CATALOG_PATH, encoding="utf-8"))
     if catalog.get("catalog_version") != 1:
