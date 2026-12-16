@@ -29,3 +29,6 @@ lines is not proof that the change is correct.
 For a direct preview use `python -B tools/testing/toolbox-draft-review.py --help`.
 Use the configured Toolbox command for the actual draft, so the local
 model prompt and selected tools can be audited.
+
+Use the [synthetic acceptance check](TOOLBOX-LOCAL-AI-ACCEPTANCE.md) to verify
+the full draft and sandbox workflow without using project files.

@@ -1,6 +1,6 @@
 # Design: read-only Toolbox discovery through MCP
 
-This is a proposal. It does not add a server or change access to the Toolbox.
+This is the design for the [opt-in stdio pilot](TOOLBOX-MCP-PILOT.md). It does not change access to the Toolbox.
 Use the [ChatGPT quick start](CHATGPT-QUICKSTART.md) and
 [local Toolbox CLI](LOCAL-TOOLBOX.md) today.
 
@@ -67,4 +67,4 @@ on this interface.
    the CLI or its approvals.
 
 Record the exact client, platform, source revision, and tested limits.
-Keep the design unimplemented until a local connection has a concrete use.
+Do not enable a connection until the selected client and its access are reviewed.

@@ -515,7 +515,7 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 8307,
+      "size_bytes": 8498,
       "summary": null,
       "platforms": null,
       "requires": null
@@ -526,7 +526,7 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 4840,
+      "size_bytes": 4899,
       "summary": null,
       "platforms": null,
       "requires": null
@@ -1912,6 +1912,23 @@
       ],
       "requires": [
         "python>=3.11"
+      ]
+    },
+    {
+      "path": "tools/testing/toolbox-mcp-discovery.py",
+      "category": "testing",
+      "kind": "python",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 5653,
+      "summary": "List or describe a fixed set of Toolbox tools over local MCP stdio",
+      "platforms": [
+        "windows",
+        "linux"
+      ],
+      "requires": [
+        "python>=3.11",
+        "compatible local MCP stdio client"
       ]
     },
     {
