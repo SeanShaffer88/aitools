@@ -15,11 +15,12 @@ import tempfile
 import time
 import uuid
 
-VERSION = "0.13.0"
+VERSION = "0.14.0"
 HEX = re.compile(r"[0-9a-f]{64}\Z")
 NAME = re.compile(r"[a-z][a-z0-9-]{0,47}\Z")
 CONTEXT = "TOOLBOX_INVOCATION_AUDIT"
 LOCK_CONTEXT = "TOOLBOX_PIN_FILE"
+BASE_ROUTES = ("status", "path", "gate", "headroom", "handoff", "publish-check", "portable-check")
 FILE_LIMIT = 512 * 1024 * 1024
 
 
@@ -239,7 +240,8 @@ def run(args):
         env.update(TOOLBOX_INVOCATION_AUDIT=str(job), TOOLBOX_PIN_FILE=str(args.lock))
         state = "started"
         # Only these built-in workers have a no-child-process contract.
-        timeouts = {"run-plan": 30, "release-plan": 45, "repro": 20}
+        timeouts = {"run-plan": 30, "release-plan": 45, "repro": 20,
+                    "find": 10, "fixture-provenance": 20}
         try:
             result = subprocess.run([*command, *tail], env=env, stdin=subprocess.DEVNULL,
                                     check=False, timeout=timeouts.get(args.tool)).returncode
@@ -254,12 +256,32 @@ def run(args):
                                            "exit_code": result, "elapsed_ms": round((time.monotonic() - started) * 1000)})
 
 
+def describe_commands(cfg, *, text=False):
+    """List registered front-door names without revealing paths or starting tools."""
+    names = sorted(cfg["tools"])
+    if any(not NAME.fullmatch(name) for name in names):
+        raise ValueError("invalid registered Toolbox tool name")
+    pinned = [name for name in names if name != "local-toolbox"]
+    notes = "Registered commands only. Use ready to check files and pins."
+    if text:
+        print(f"Toolbox {VERSION} commands")
+        print("Base: " + ", ".join(BASE_ROUTES))
+        print("Pinned: " + ", ".join(pinned))
+        print("Use <command> --help for options. " + notes)
+    else:
+        print(json.dumps({"schema": 1, "version": VERSION, "base": BASE_ROUTES,
+                          "pinned": pinned, "verified_readiness": False, "note": notes}))
+    return 0
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--version", action="version", version=f"Toolbox {VERSION}")
     sub = parser.add_subparsers(dest="action", required=True)
     verify = sub.add_parser("verify", help="check pinned files without running tools")
     verify.add_argument("--lock", type=Path, required=True)
+    commands = sub.add_parser("commands", help="list registered commands without starting tools")
+    commands.add_argument("--lock", type=Path, required=True)
+    commands.add_argument("--text", action="store_true")
     invoke = sub.add_parser("invoke", help="audit and run a pinned tool")
     invoke.add_argument("--lock", type=Path, required=True)
     invoke.add_argument("--audit-root", type=Path, required=True)
@@ -272,6 +294,8 @@ def main(argv=None):
                 raise ValueError("invalid Toolbox tool name")
             return run(args)
         cfg = decode_lock(args.lock)
+        if args.action == "commands":
+            return describe_commands(cfg, text=args.text)
         for name in sorted(cfg["tools"]):
             verify_tool(cfg, name)
         for row in cfg["child_pins"]:
