@@ -72,6 +72,7 @@ python3 -B harnesses/testing/test_toolbox_repro.py
 python3 -B harnesses/testing/test_toolbox_isolated_run.py
 python3 -B harnesses/testing/test_toolbox_release_plan.py
 python3 -B harnesses/testing/test_toolbox_run_control.py
+python3 -B harnesses/testing/test_toolbox_git_task.py
 python3 -B harnesses/testing/test_ctxslice.py
 python3 -B harnesses/testing/test_ctxslice_diagnostics.py
 python3 -B harnesses/testing/test_ctxslice_symbols.py

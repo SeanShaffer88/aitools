@@ -66,3 +66,5 @@ Run the synthetic offline tests:
 Before forwarding code or logs to a model, use [ctxslice](CTXSLICE.md) to build a bounded packet. Use ctxroute to plan which tier should handle it. The planner sends nothing.
 
 Use [Toolbox run controls](TOOLBOX-RUN-CONTROLS.md) for dry runs, checked proposals, tool pins, and local audit records.
+
+Use [Git task work areas](TOOLBOX-GIT-TASK.md) to preview and start a separate local task and prepare review notes.
