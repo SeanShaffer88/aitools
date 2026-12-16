@@ -1,3 +1,4 @@
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -5,6 +6,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 TOOL = Path(__file__).resolve().parents[2] / "tools/testing/toolbox-audit-retention.py"
 STAMP = "2000-01-01T00:00:00+00:00"
@@ -77,6 +79,52 @@ class Retention(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertEqual(result["runs"]["unexpected"], 2)
         self.assertEqual(result["candidate_run_ids"], [])
+
+    def test_reads_only_outer_records(self):
+        spec = importlib.util.spec_from_file_location("retention_probe", TOOL)
+        probe = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(probe)
+        run = self.old_run(1)
+        for side in ("start", "finish"):
+            (run / ("child-" + "a" * 32 + f"-{side}.json")).write_bytes(b"\xff")
+        stamp = 946684801
+        paths = sorted(run.iterdir())
+        for p in [*paths, run]:
+            os.utime(p, (stamp, stamp))
+        first = [(p.read_bytes(), p.stat().st_mtime_ns) for p in paths]
+        seen = []
+        real_open = Path.open
+
+        def outer_only(file, *args, **kwargs):
+            seen.append(file.name)
+            if file.name not in ("start.json", "finish.json"):
+                raise AssertionError("retention opened a private record")
+            return real_open(file, *args, **kwargs)
+
+        with patch.object(Path, "open", outer_only):
+            report = probe.inventory(self.root, 30, 0, True)
+        self.assertEqual(seen, ["start.json", "finish.json"])
+        self.assertEqual(report["candidate_run_ids"], [run.name])
+        self.assertFalse(report["deleted"])
+        self.assertEqual(first, [(p.read_bytes(), p.stat().st_mtime_ns) for p in paths])
+
+    def test_boundary_refuses_entire_over_limit_plan(self):
+        self.old_run(1)
+        d = self.old_run(2)
+        for i in range(254):
+            for side in ("start", "finish"):
+                (d / f"child-{i:032x}-{side}.json").write_bytes(b"")
+        (d / "prompt-refused.json").write_bytes(b"")
+        self.assertEqual(len(list(d.iterdir())), 512)
+        code, data = self.call("--keep-newest", "0", "--plan")
+        self.assertEqual(code, 0)
+        self.assertEqual(data["runs"]["completed"], 2)
+        (d / "foreign.dat").write_text("do not remove")
+        code, data = self.call("--keep-newest", "0", "--plan")
+        self.assertEqual(code, 2)
+        self.assertEqual(data, {"schema": 1, "error": "invalid_unreadable_or_over_limit",
+                                "deleted": False})
+        self.assertEqual(len(list(d.iterdir())), 513)
 
 
 if __name__ == "__main__":
