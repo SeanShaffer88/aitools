@@ -62,3 +62,5 @@ commands pass through the helper's JSON and exit status.
 Run the synthetic offline tests:
 
     python -B harnesses/testing/test_local_toolbox.py
+
+Before forwarding code or logs to a model, use [ctxslice](CTXSLICE.md) to build a bounded packet. Use ctxroute to plan which tier should handle it. The planner sends nothing.
