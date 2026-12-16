@@ -1145,6 +1145,14 @@
       "size_bytes": 8866
     },
     {
+      "path": "tools/testing/folder-export-cli-tests.py",
+      "category": "testing",
+      "kind": "python",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 6415
+    },
+    {
       "path": "tools/testing/fuzz-json.ps1",
       "category": "testing",
       "kind": "powershell",

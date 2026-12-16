@@ -110,3 +110,5 @@ packages retain their own license files next to the code.
 | `docs/` | Domain guides, setup, safety, and troubleshooting |
 
 </details>
+
+- [Folder-export CLI contract tests](docs/FOLDER-EXPORT-CLI-TESTS.md): Run a trusted exporter against synthetic files without using project data.
