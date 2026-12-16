@@ -1005,6 +1005,18 @@
         "path": "templates/local-dev-starters/justfile"
       },
       {
+        "path": "templates/local-dev-starters/local-ai/README.md"
+      },
+      {
+        "path": "templates/local-dev-starters/local-ai/aider_smoke.py"
+      },
+      {
+        "path": "templates/local-dev-starters/local-ai/ollama_ready.py"
+      },
+      {
+        "path": "templates/local-dev-starters/local-ai/test_ollama_ready.py"
+      },
+      {
         "path": "templates/local-dev-starters/services/README.md"
       },
       {

@@ -9,4 +9,6 @@ Prepare these on Windows 11 x64 before a project needs them. Start with syntheti
 | [Mock service](services/README.md) | Docker Compose checks four HTTP responses on a temporary loopback port. | Does not test a database or a production service. |
 | [Blender](blender/README.md) | Generate a synthetic GLB and check named meshes after re-import. | Does not test rendering, Godot import, or game performance. |
 
+Use the [local AI readiness check](local-ai/README.md) before a terminal AI job.
+
 Set up each dependency first. Versions and hashes are in the individual guides or lock files. Run only the check you need. The `justfile` is optional. Run `just --list` to see the checks. No recipe installs tools, uses a local AI model, or publishes files.
