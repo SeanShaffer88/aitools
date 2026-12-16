@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "sha256_options": {
+    "fixtures/testing/toolbox-candidate-behavior/expected.json": [
+      "4cb5e71f3fd0c3b0813b5acf5c838c919f41b1aebace8052b2b9cfbf4b454ad8",
+      "ba67d858e93660a6ce846fe4550ca8c319213bd195cb642a4083e122ea51a733"
+    ],
+    "fixtures/testing/toolbox-candidate-behavior/fix.diff": [
+      "641923f5befeea29844254223ba3521c13150fb89d79966e8a7e3263ae602ca6",
+      "65d9d57e4b64666115dc61de6e4ad20eac42302b81cbf7aeb191d73c32761dc1"
+    ],
+    "fixtures/testing/toolbox-candidate-behavior/sample.py": [
+      "145e346fcf20f04af269f43d73ce2694eb580bcac0bc21436ba3fbb3c265a88e",
+      "bc90716cc71d6b3cdb6c0f7705cda953dfb424f5658c233c78fbf8ec3b39ff1b"
+    ],
+    "fixtures/testing/toolbox-candidate-behavior/wrong.diff": [
+      "7dd92861d4cbd73c6006f81cc62d90e9c258c4a76e229a61cf52709e27edad08",
+      "b5585afaf522be085dec7bb486c42672ad4add82f5d16fc28f1d9409031ceb7c"
+    ],
+    "fixtures/testing/toolbox-candidate-check/bad.diff": [
+      "01394fc265b94bedc1e2b369acb575b8d7e79ee7f60d9358e9cf09a77ea266a5",
+      "91c8741654d4ec2a5277fcb42661a23ae403a623f76907cf64c1d24193fcb5b3"
+    ],
+    "fixtures/testing/toolbox-candidate-check/example.py": [
+      "13a9a87ac29f4390f21f663795236b14c8cd0b2b802a4d5b5f7c61935100782f",
+      "37c34e9349b1c8fbf58d311b2b9c16b5dd2eca0112a22c691c9ac91551281bfa"
+    ],
+    "fixtures/testing/toolbox-candidate-check/good.diff": [
+      "86e6c205080c96432b1bc91624739966a1003988e479e53c83c8f28ac8bfd7b4",
+      "b2390b417effe54f996cea48c3ddecf8144c90f5e39934f0b48e786e203ea073"
+    ],
+    "fixtures/testing/toolbox-check-plan/starter.json": [
+      "52fcb956922e3b05a295439b316863ff5e2eed92d11cc7f25fd606e2454314a3",
+      "700e77c7f7608783cc1b915e511adf1ab5ddb034fdddc7b8b2a96f5ad5b795ae"
+    ],
+    "fixtures/testing/toolbox-daily-rehearsal/gate.toml": [
+      "d93d568f20ae81cc5434e04711c01600b38463416f2fc455c14d1da0d60927bf",
+      "ef6ea6b53466875e626c1d68a37ce8f09e52bfc21e5b79b62b519852d4e866bb"
+    ],
+    "fixtures/testing/toolbox-daily-rehearsal/hello.py": [
+      "70127f7dd36d23bbd9ed12d226d26fdc258c976030cf1cf5282adc13d35acbc7",
+      "741d24ba88ee82f40fb76370d32dba8065c8f291ae72912075ad3e2e0874e450"
+    ],
+    "fixtures/testing/toolbox-daily-rehearsal/rehearse.py": [
+      "05eda851959d071703a74ffbff26e40afbe4d511aae645057ebfedbcb685f1bd",
+      "ff25e76f29b99bb0b3abb547cf92f3562b5f1b95fa3d61eb3012a823bba7afaf"
+    ],
+    "fixtures/testing/toolbox-plugins/report.xml": [
+      "7108efef9f8bbfa053a7d979691291303c8270305e93e29023723e3f931e8500",
+      "c581ad757897c0cfebec68643d424d9c4561f344b3bd2f0892531cc227e8b31d"
+    ],
+    "fixtures/testing/toolbox-plugins/required.txt": [
+      "5aebdb0e6a073936d59e37075d46a6cf418529f92c8211f077397d4b45ebb4ae",
+      "aad4b74975110b50b2de5c35a47d41de881fd858eefabf80b14ecd1abf22620a"
+    ],
+    "fixtures/testing/toolbox-plugins/sample-junit.json": [
+      "01dc180ccce837d74baff8ab2122457ea47fb91be59eb3e0899807e34dc39bc5",
+      "17d9d8bbb5973630324d2c02d84449de0c6d11a76236b87bee01158eb5346ac8"
+    ],
+    "fixtures/testing/toolbox-portable-proof/sample-app.py": [
+      "1c292126f82d4f9bdcf1475bd565cd5c5799984293886389c917337292f55feb",
+      "4b03b52153488460781813545839cda850d5ae1c2a2cc539718305621a134981"
+    ],
+    "fixtures/testing/toolbox-run-controls/bad.py.fixture": [
+      "08d8a646f3831e42d4ae3e48e44130ec825f6603e1db2bea899f8bd568e2dda3",
+      "a6b212395edb513a3507147d0b76d881d6f270a7acea9bbf7724f6eb54b6e16e"
+    ],
+    "fixtures/testing/toolbox-run-controls/change.json": [
+      "63131f8bc1acc32b2e3dff9b1193dcb55aea6282b7f6866de1ed30276c91ba55",
+      "74508af2fef29ec6ed93db1340b74c3eccf38f8bb605f161a5aa69e70bc16c44"
+    ],
+    "fixtures/testing/toolbox-run-controls/example.txt": [
+      "31816806ed7039250ee9c2a7bc5ea1165a6589079d61d143de012e26d3571f28",
+      "5f1a909fdfe186bf9a8c1d36703c1a3ff809cca2e0874fe41bc6acd83c155588"
+    ],
+    "fixtures/testing/toolbox-run-controls/notes.txt": [
+      "a9e328e6814a651d34e9eac856a2f3fe2aa440b5aa511f6644ec978806f2f705",
+      "c88f2df51c89c0593023c89e13ae645ea70eaf827cfed0f5f449ff1794b58d6a"
+    ],
+    "fixtures/testing/toolbox-run-controls/release.json": [
+      "358f600ff0f9ecb2080f1be700937a0bc7aa06ccf5e9c31b5f31f97fe4c5cdda",
+      "eeb1d08648d7e82d57a2c82e36cf767f2ce98e490662fca93ef2f76e440bd2f2"
+    ],
+    "fixtures/testing/toolbox-workers/example.patch": [
+      "48badaaf863117761e44b0af8a244757c3cdac202873c3170522aeb35a7d99ab",
+      "ab7e5a09b20baef5306e3f33d2555ac91321b55ca8a7b5a5e92f2b0527387add"
+    ],
+    "fixtures/testing/toolbox-workers/jobs.json": [
+      "5fa1d514e5ee6670a34d48cef1db721ca5e92892781b2008464f03709b228d16",
+      "f329320930d7b830f8dd73d96e5bd00519d02c2542896c71fd2d435186ae77aa"
+    ],
+    "fixtures/testing/toolbox-workers/message.txt": [
+      "7d15cfcd9d59cbfcd345164d788a5b01ac7ae3b77e4086f9972ca6a12f971b1c",
+      "c90290789929aefef03db649fab653810558883388ef26eb54a4f01bc4f7927a"
+    ],
+    "fixtures/testing/toolbox-workers/sample.py": [
+      "0a775022744f64c352863f165f2e125898419999bc57c83204772036d0ef6b2e",
+      "3f441c58bb2e71d1bbe5d18b3dc4c039a2757a2dfe64507f67a581b634150974"
+    ]
+  }
+}
