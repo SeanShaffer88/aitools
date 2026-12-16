@@ -20,6 +20,7 @@ At project kickoff or when you resume work, start with the
 | Task | Helper |
 | --- | --- |
 | Select a reviewed recipe | [Tool Dispatcher](docs/TOOL-DISPATCHER.md) |
+| Hand off one reviewed offline evidence check | [Local Helper Handoff](docs/LOCAL-HELPER-HANDOFF.md) |
 | Suggest checks for a Git change | [Change-to-Check Planner](docs/CHANGE-TO-CHECK.md) |
 | Check test-bench facts before a long run | [Test Bench Preflight](docs/TEST-BENCH-PREFLIGHT.md) |
 | Check required results in an existing report | [JUnit evidence checker](docs/JUNIT-EVIDENCE.md) |

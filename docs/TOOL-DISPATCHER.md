@@ -38,3 +38,5 @@ or approve publication. There is no network or VM access in the tool.
 Run the offline CLI checks:
 
     python harnesses/testing/test_tool_dispatcher.py
+
+For one reviewed offline evidence check, use [Local Helper Handoff](LOCAL-HELPER-HANDOFF.md). It runs only its fixed adapters and never executes arbitrary recipes.
