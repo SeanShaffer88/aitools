@@ -1466,6 +1466,12 @@
         "path": "harnesses/windows/cli_contract_harness.py"
       },
       {
+        "path": "harnesses/windows/display-inventory/DisplayInventory.cs"
+      },
+      {
+        "path": "harnesses/windows/display-inventory/README.md"
+      },
+      {
         "path": "harnesses/windows/freezelab.py"
       },
       {
