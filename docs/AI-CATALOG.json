@@ -457,7 +457,7 @@
         "update check",
         "SemVer"
       ],
-      "tool_count": 29
+      "tool_count": 34
     },
     {
       "id": "portableapps",
@@ -530,6 +530,9 @@
       },
       {
         "path": "docs/CHANGE-TO-CHECK.md"
+      },
+      {
+        "path": "docs/CTXSLICE.md"
       },
       {
         "path": "docs/ENGINES.md"
@@ -1427,6 +1430,21 @@
         "path": "harnesses/testing/test_change_to_check.py"
       },
       {
+        "path": "harnesses/testing/test_ctxroute.py"
+      },
+      {
+        "path": "harnesses/testing/test_ctxslice.py"
+      },
+      {
+        "path": "harnesses/testing/test_ctxslice_diagnostics.py"
+      },
+      {
+        "path": "harnesses/testing/test_ctxslice_ledger.py"
+      },
+      {
+        "path": "harnesses/testing/test_ctxslice_symbols.py"
+      },
+      {
         "path": "harnesses/testing/test_failure_brief.py"
       },
       {
@@ -1595,6 +1613,12 @@
       },
       {
         "path": "fixtures/testing/change-to-check.json"
+      },
+      {
+        "path": "fixtures/testing/ctxslice/build.txt"
+      },
+      {
+        "path": "fixtures/testing/ctxslice/runner.rs"
       },
       {
         "path": "fixtures/testing/failure-brief-progress.txt"

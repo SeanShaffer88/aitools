@@ -59,3 +59,5 @@ or removing tools or resources.
 - `templates/README.md` and `vendor/README.md`: focused resource indexes.
 
 Use the [Local Toolbox CLI](LOCAL-TOOLBOX.md) to find installed paths and preview reviewed local gates.
+
+Use [ctxslice, ctxroute and ctxstats](CTXSLICE.md) for bounded local context, read-only routing, and size estimates.
