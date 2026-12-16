@@ -20,11 +20,16 @@ bash tools/ci/run-all-checks.sh
 ```
 
 On Windows, run `pwsh -NoProfile -File tools/ci/run-all-checks.ps1`. GitHub Actions
-runs Linux and Windows x64 checks for changes through `.github/workflows/ci.yml`.
+invokes these same platform-specific runners through `.github/workflows/ci.yml`;
+the workflow provisions Python and declares no extra test gates of its own.
 
-The suite covers Bash syntax, manifests, WoW, Windows x64, Godot/Android,
-PortableApps, Web, SQLite/services, CLI/TUI, and core utilities. It does not
-replace project-specific end-to-end testing in the actual target environment.
+The Linux runner requires Cargo/Rust for the synthetic BLAKE3 parity check; its
+first build may fetch the locked crates. The Windows runner additionally runs
+Windows-only FreezeLab, copy-safety, and NTFS rename checks. A Linux host cannot
+substitute for those platform checks. The suites cover Bash syntax, manifests,
+WoW, Windows x64, Godot/Android, PortableApps, Web, SQLite/services, CLI/TUI,
+core utilities, and CI parity/recovery checks. They do not replace
+project-specific end-to-end testing in the actual target environment.
 
 ## Test bench readiness
 

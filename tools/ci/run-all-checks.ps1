@@ -4,7 +4,7 @@ $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $py = if (Get-Command python -ErrorAction SilentlyContinue) { 'python' } else { 'python3' }
 
-Write-Host '=== [1/9] PowerShell AST syntax check ==='
+Write-Host '=== [1/10] PowerShell AST syntax check ==='
 $psFiles = Get-ChildItem -Path (Join-Path $root 'tools'), (Join-Path $root 'templates') -Recurse -Filter '*.ps1'
 foreach ($f in $psFiles) {
     $tokens = $null; $errors = $null
@@ -15,34 +15,34 @@ foreach ($f in $psFiles) {
 }
 Write-Host "OK   $($psFiles.Count) PowerShell scripts parsed cleanly"
 
-Write-Host '=== [2/9] WoW smoke tests ==='
+Write-Host '=== [2/10] WoW smoke tests ==='
 & $py (Join-Path $root 'harnesses\wow\smoke_test.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-Write-Host '=== [3/9] Windows 11 x64 kits, GUI & installers ==='
+Write-Host '=== [3/10] Windows 11 x64 kits, GUI & installers ==='
 & $py (Join-Path $root 'harnesses\windows\validate_win_kits.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py (Join-Path $root 'harnesses\windows\validate_win_gui.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py (Join-Path $root 'harnesses\windows\validate_win_installers.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py (Join-Path $root 'harnesses\windows\check_app_data_fixture.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-Write-Host '=== [4/9] Godot 4, Android JNI & PortableApps ==='
+Write-Host '=== [4/10] Godot 4, Android JNI & PortableApps ==='
 & $py (Join-Path $root 'harnesses\godot\validate_godot_project.py') (Join-Path $root 'templates\godot\shaders'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py (Join-Path $root 'harnesses\android\validate_android_jni.py') (Join-Path $root 'templates\android-kotlin-cpp\game-audio-physics'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py (Join-Path $root 'harnesses\portableapps\smoke_test.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-Write-Host '=== [5/9] Web starters & CI workflows ==='
+Write-Host '=== [5/10] Web starters & CI workflows ==='
 & $py (Join-Path $root 'harnesses\web\validate_web_and_ci.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-Write-Host '=== [6/9] SQLite & Windows services ==='
+Write-Host '=== [6/10] SQLite & Windows services ==='
 & $py (Join-Path $root 'harnesses\database\validate_db_and_services.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-Write-Host '=== [7/9] CLI/TUI starters ==='
+Write-Host '=== [7/10] CLI/TUI starters ==='
 & $py (Join-Path $root 'harnesses\cli-tui\validate_cli_tui.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-Write-Host '=== [8/9] Localization & UserCSS ==='
+Write-Host '=== [8/10] Localization & UserCSS ==='
 & $py (Join-Path $root 'harnesses\localization\l10n_checker.py') --base (Join-Path $root 'fixtures\localization\en.json') (Join-Path $root 'fixtures\localization\es.json'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py (Join-Path $root 'harnesses\userstyles\validate_userstyle.py') (Join-Path $root 'templates\userstyle\dark-minimal.user.css') (Join-Path $root 'templates\userstyle\compact-dashboard.user.css'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-Write-Host '=== [9/9] Original libraries, update checks & AI catalog ==='
+Write-Host '=== [9/10] Original libraries, update checks & AI catalog ==='
 & $py (Join-Path $root 'harnesses\publishing\test_update_check.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py (Join-Path $root 'harnesses\writing\test_ste_draft.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py (Join-Path $root 'harnesses\orig-libs\test_orig_libs.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -90,5 +90,23 @@ Write-Host '=== [9/9] Original libraries, update checks & AI catalog ==='
 & $py (Join-Path $root 'harnesses\testing\test_junit_evidence.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 & $py (Join-Path $root 'harnesses\testing\test_bench_preflight.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+Write-Host '=== [10/10] Windows CI safety and recovery checks ==='
+& $py (Join-Path $root 'harnesses\windows\check_freezelab.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+& $py (Join-Path $root 'harnesses\profiling\windows_copy_bench.py') --profile small --runs 2; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+& $py (Join-Path $root 'harnesses\profiling\windows_sequential_copy.py') --safety-only; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+& cargo run --locked --release --manifest-path (Join-Path $root 'harnesses\profiling\blake3-memory\Cargo.toml') -- --parity-only
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+Push-Location (Join-Path $root 'harnesses\testing\transfer-recovery')
+try {
+    & $py -B -m unittest -v
+    $transferRecoveryExitCode = $LASTEXITCODE
+}
+finally {
+    Pop-Location
+}
+if ($transferRecoveryExitCode -ne 0) { exit $transferRecoveryExitCode }
+& pwsh -NoProfile -File (Join-Path $root 'harnesses\testing\transfer-recovery\ntfs-rename-probe.ps1')
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 Write-Host '=== ALL WINDOWS CROSS-REPO CHECKS PASSED ==='

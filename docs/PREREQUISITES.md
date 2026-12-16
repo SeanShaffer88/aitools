@@ -20,6 +20,7 @@ Administrator); it winget-installs most of the rows below automatically.
 | PowerShell 7 (`pwsh`) | runs every `.ps1` tool | `Microsoft.PowerShell` | `brew install powershell` / distro package |
 | Git | version control, CI | `Git.Git` | `brew install git` / `apt install git` |
 | Python 3.12 | helper scripts, tooling | `Python.Python.3.12` | `brew install python@3.12` / `apt install python3` |
+| Rust toolchain (Cargo) | full repository CI parity checks | `Rustlang.Rustup` | `rustup` from rustup.rs; `cargo` may fetch the locked BLAKE3 harness dependencies on first build |
 | Node.js LTS | JS-based asset/CI helpers | `OpenJS.NodeJS.LTS` | `brew install node` / `apt install nodejs npm` |
 | CMake | native (NDK) builds | `CMake.CMake` | `brew install cmake` / `apt install cmake` |
 | LLVM/Clang | symbolizing, alternative toolchains | `LLVM.LLVM` | `brew install llvm` / `apt install llvm clang` |
