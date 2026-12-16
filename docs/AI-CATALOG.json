@@ -457,7 +457,7 @@
         "update check",
         "SemVer"
       ],
-      "tool_count": 58
+      "tool_count": 60
     },
     {
       "id": "portableapps",
@@ -601,6 +601,9 @@
         "path": "docs/TOOLBOX-AUDIT-RETENTION.md"
       },
       {
+        "path": "docs/TOOLBOX-CACHE-INSPECT.md"
+      },
+      {
         "path": "docs/TOOLBOX-CANDIDATE-CHECK.md"
       },
       {
@@ -635,6 +638,9 @@
       },
       {
         "path": "docs/TOOLBOX-QUEUE.md"
+      },
+      {
+        "path": "docs/TOOLBOX-RELEASE-EVIDENCE.md"
       },
       {
         "path": "docs/TOOLBOX-ROADMAP.md"
@@ -1520,6 +1526,9 @@
         "path": "harnesses/testing/test_toolbox_audit_retention.py"
       },
       {
+        "path": "harnesses/testing/test_toolbox_cache_inspect.py"
+      },
+      {
         "path": "harnesses/testing/test_toolbox_candidate_check.py"
       },
       {
@@ -1557,6 +1566,9 @@
       },
       {
         "path": "harnesses/testing/test_toolbox_ready.py"
+      },
+      {
+        "path": "harnesses/testing/test_toolbox_release_evidence.py"
       },
       {
         "path": "harnesses/testing/test_toolbox_release_plan.py"

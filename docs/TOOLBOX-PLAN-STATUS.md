@@ -30,3 +30,5 @@ success receipt is not an automatically measured fix. Separate project
 tests, credentials, and release authorization still apply.
 
 See the [current roadmap](TOOLBOX-ROADMAP.md) and the [verified sandbox handoff](TOOLBOX-CANDIDATE-RUN.md) for the next work.
+
+Check [saved release evidence](TOOLBOX-RELEASE-EVIDENCE.md) and [worker cache records](TOOLBOX-CACHE-INSPECT.md) before reusing either.
