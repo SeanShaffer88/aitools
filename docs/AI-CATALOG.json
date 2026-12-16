@@ -951,6 +951,75 @@
         "path": "templates/kotlin/settings.gradle.kts"
       },
       {
+        "path": "templates/local-dev-starters/README.md"
+      },
+      {
+        "path": "templates/local-dev-starters/blender/.gitignore"
+      },
+      {
+        "path": "templates/local-dev-starters/blender/README.md"
+      },
+      {
+        "path": "templates/local-dev-starters/blender/Test-AssetStarter.ps1"
+      },
+      {
+        "path": "templates/local-dev-starters/blender/asset_starter.py"
+      },
+      {
+        "path": "templates/local-dev-starters/blender/requirements-win.lock"
+      },
+      {
+        "path": "templates/local-dev-starters/blender/requirements.in"
+      },
+      {
+        "path": "templates/local-dev-starters/browser/README.md"
+      },
+      {
+        "path": "templates/local-dev-starters/browser/Test-Browser.ps1"
+      },
+      {
+        "path": "templates/local-dev-starters/browser/fixture/index.html"
+      },
+      {
+        "path": "templates/local-dev-starters/browser/requirements-win.lock"
+      },
+      {
+        "path": "templates/local-dev-starters/browser/requirements.in"
+      },
+      {
+        "path": "templates/local-dev-starters/browser/test_browser.py"
+      },
+      {
+        "path": "templates/local-dev-starters/godot/Invoke-GutStarter.ps1"
+      },
+      {
+        "path": "templates/local-dev-starters/godot/README.md"
+      },
+      {
+        "path": "templates/local-dev-starters/godot/project.godot"
+      },
+      {
+        "path": "templates/local-dev-starters/godot/tests/test_bounds.gd"
+      },
+      {
+        "path": "templates/local-dev-starters/justfile"
+      },
+      {
+        "path": "templates/local-dev-starters/services/README.md"
+      },
+      {
+        "path": "templates/local-dev-starters/services/Test-Compose.ps1"
+      },
+      {
+        "path": "templates/local-dev-starters/services/compose.yaml"
+      },
+      {
+        "path": "templates/local-dev-starters/services/mock_api.py"
+      },
+      {
+        "path": "templates/local-dev-starters/services/verify.py"
+      },
+      {
         "path": "templates/localization/en.example.json"
       },
       {

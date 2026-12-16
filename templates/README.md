@@ -6,6 +6,7 @@ lists every resource path under `templates/`.
 
 | Template | Use it for |
 | --- | --- |
+| [Local development starters](local-dev-starters/README.md) | Local browser, Godot, mock service, and Blender checks with synthetic data |
 | `godot/export-preset-android.cfg` | Android APK/AAB export (Godot 4.3+) |
 | `godot/export-preset-android-ci.cfg` | Same preset with CI-friendly debug signing |
 | `godot/export-preset-windows.cfg` | Windows PC export |

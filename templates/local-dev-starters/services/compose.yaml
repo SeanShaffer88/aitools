@@ -1,0 +1,29 @@
+services:
+  mock:
+    image: docker.io/library/python@sha256:03d49e06b761277805c529646a538515c22d7b1e2240fc62b704b0e027a2ae2e
+    pull_policy: never
+    user: "65534:65534"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 64m
+    pids_limit: 32
+    working_dir: /fixture
+    command: ["python", "-IB", "mock_api.py"]
+    environment:
+      MOCK_BIND: "0.0.0.0"
+    volumes:
+      - type: bind
+        source: ./mock_api.py
+        target: /fixture/mock_api.py
+        read_only: true
+        bind:
+          create_host_path: false
+    ports:
+      - target: 8080
+        host_ip: 127.0.0.1
+    healthcheck:
+      test: ["CMD", "python", "-Ic", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8080/health', timeout=2).close()"]
+      interval: 2s
+      timeout: 3s
+      retries: 8
