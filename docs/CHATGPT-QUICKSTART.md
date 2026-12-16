@@ -42,7 +42,8 @@ access, provide only the last column and ask for a plan or review.
 status](TOOLBOX-PLAN-STATUS.md) is a guide to the features, not a test.
 **Workers** handle one job list. **Queue** orders lists. [Run
 controls](TOOLBOX-RUN-CONTROLS.md) check a proposed change, not a queue.
-For other tasks, follow the [Agent Guide](AGENT_GUIDE.md) and use the
+For more choices and the reasons to keep them separate, see
+[tool selection](TOOL-SELECTION.md). Follow the [Agent Guide](AGENT_GUIDE.md) and use the
 [tool manifest](../tools/manifest.json) to confirm exact script paths.
 
 ## Paste this with a task

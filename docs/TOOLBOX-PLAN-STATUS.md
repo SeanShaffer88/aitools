@@ -5,6 +5,9 @@ inspect, and collect evidence. It does not publish a project, apply draft
 patches to the original working tree, or give a model a general command
 runner.
 
+Use [tool selection](TOOL-SELECTION.md) to choose a command and the
+[change log](CHANGELOG.md) to see what changed.
+
 | Planned work | Where to find it |
 | --- | --- |
 | Daily launcher, tool pins, and a no-upload rehearsal | [Daily guide](TOOLBOX-DAILY.md) |
