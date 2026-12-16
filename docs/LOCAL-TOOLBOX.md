@@ -29,6 +29,36 @@ start a background process, accept arbitrary commands, or publish releases.
 Inventory exit 1 means a registered file is missing. Invalid catalog, tool or
 gate input exits 2. Child check exit codes are passed through.
 
+## Project-agent handoff
+
+When a request needs a project check, hand off the smallest repeatable step:
+
+1. Name the checkout, source revision or dirty state, and exact fixture.
+2. Name the required check and its success condition. Use `status` to find
+   installed tools. Before a large job, run the relevant headroom preflight.
+3. Use `gate` for a reviewed GateRunner gate, `publish-check` for explicit
+   files before publication, `portable-check` for a launcher profile, or
+   `handoff` for the two supported offline evidence requests.
+4. Return the result, source revision, command, exit status, evidence
+   location, and any required check you could not run. Do not return
+   credentials or private raw logs.
+
+Use project-pinned versions where required. If the workbench is unavailable,
+use the project's native commands or mark the check Not Run. Plan or evidence
+checks do not install a package, launch a device, verify GitHub readback,
+or authorize a release. Do not start extra services to run an offline check.
+
+With the matching stable helpers configured:
+
+    python tools/testing/local-toolbox.py --config catalog.json publish-check --root release README.md CHANGELOG.md
+    python tools/testing/local-toolbox.py --config catalog.json portable-check profile.json --root package --strict
+
+Use absolute paths when invoking a helper from another checkout. Publishing
+preflight takes 1 to 64 explicitly selected files under the given root; it
+does not contact GitHub or create a manifest. The profile check does not run
+the launcher or change the profile. Add `--strict` to fail on warnings. These
+commands pass through the helper's JSON and exit status.
+
 Run the synthetic offline tests:
 
     python -B harnesses/testing/test_local_toolbox.py
