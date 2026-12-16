@@ -1436,7 +1436,16 @@
         "path": "harnesses/testing/transfer-recovery/README.md"
       },
       {
+        "path": "harnesses/testing/transfer-recovery/move-receipt-example.jsonl"
+      },
+      {
+        "path": "harnesses/testing/transfer-recovery/move_receipt_replay.py"
+      },
+      {
         "path": "harnesses/testing/transfer-recovery/move_recovery_fixture.py"
+      },
+      {
+        "path": "harnesses/testing/transfer-recovery/test_move_receipt_replay.py"
       },
       {
         "path": "harnesses/testing/transfer-recovery/test_move_recovery_fixture.py"
