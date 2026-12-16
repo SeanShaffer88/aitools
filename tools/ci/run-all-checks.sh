@@ -82,6 +82,10 @@ python3 -B harnesses/testing/test_toolbox_check_plan.py
 python3 -B harnesses/testing/test_toolbox_portable_proof.py
 python3 -B harnesses/testing/test_toolbox_candidate_check.py
 python3 -B harnesses/testing/test_toolbox_ready.py
+python3 -B harnesses/testing/test_toolbox_queue.py
+python3 -B harnesses/testing/test_toolbox_secret_env.py
+python3 -B harnesses/testing/test_toolbox_metrics.py
+python3 -B harnesses/testing/test_toolbox_plugins.py
 python3 -B harnesses/testing/test_ctxslice.py
 python3 -B harnesses/testing/test_ctxslice_diagnostics.py
 python3 -B harnesses/testing/test_ctxslice_symbols.py

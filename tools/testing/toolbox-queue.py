@@ -1,0 +1,177 @@
+"""Run an approved queue of fixed read-only Toolbox checks."""
+import argparse
+from contextlib import redirect_stdout
+from datetime import datetime, timezone
+import importlib.util
+import io
+import json
+import os
+from pathlib import Path
+import sys
+import time
+from types import SimpleNamespace
+import uuid
+
+from toolbox_run_control import real_path, write_event
+
+ENTRY = Path(__file__).with_name("toolbox-workers.py")
+SPEC = importlib.util.spec_from_file_location("_toolbox_queue_workers", ENTRY)
+W = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(W)
+MAX_STAGES = 8
+MAX_VALIDITY_SECONDS = 24 * 3600
+
+
+def require(condition, reason):
+    if not condition:
+        raise ValueError(reason)
+
+
+def read_graph(path):
+    doc = W.json_load(W.read_file(path, 32768, one_link=True))
+    require(type(doc) is dict and set(doc) == {"schema", "expires_utc", "stages"}
+            and type(doc["schema"]) is int and doc["schema"] == 1
+            and type(doc["stages"]) is list and 0 < len(doc["stages"]) <= MAX_STAGES
+            and type(doc["expires_utc"]) is str, "invalid queue manifest")
+    expiry = datetime.strptime(doc["expires_utc"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    remaining = (expiry - datetime.now(timezone.utc)).total_seconds()
+    require(0 < remaining <= MAX_VALIDITY_SECONDS, "queue must expire within the next 24 hours")
+    by_id = {}
+    paths = set()
+    for row in doc["stages"]:
+        require(type(row) is dict and set(row) == {"id", "manifest", "needs", "estimate_seconds"}
+                and type(row["id"]) is str and W.IDENT.fullmatch(row["id"])
+                and row["id"] not in by_id and type(row["needs"]) is list
+                and len(row["needs"]) <= MAX_STAGES
+                and all(type(x) is str and W.IDENT.fullmatch(x) for x in row["needs"])
+                and len(set(row["needs"])) == len(row["needs"])
+                and type(row["estimate_seconds"]) is int and 1 <= row["estimate_seconds"] <= 60,
+                "invalid or repeated queue stage")
+        name = W.relative(row["manifest"])
+        require(name.casefold() not in paths, "a worker manifest may appear only once")
+        paths.add(name.casefold())
+        by_id[row["id"]] = row
+    for row in by_id.values():
+        require(all(dep in by_id and dep != row["id"] for dep in row["needs"]), "unknown dependency")
+    ordered = []
+    while len(ordered) < len(by_id):
+        prior = {s["id"] for s in ordered}
+        next_stage = next((row for row in by_id.values()
+                           if row["id"] not in prior and set(row["needs"]) <= prior), None)
+        require(next_stage is not None, "queue has a dependency cycle")
+        ordered.append(next_stage)
+    return expiry, ordered
+
+
+def worker_args(root, row, cache):
+    man = real_path(root / W.relative(row["manifest"]))
+    require(root in man.parents, "worker manifest must be in the approved project")
+    req = W.load_request(man)
+    require(len(req["jobs"]) <= W.MAX_WORKERS and all(job["kind"] in W.PURE for job in req["jobs"]),
+            "each queue stage needs at most four fixed read-only checks")
+    arg = SimpleNamespace(root=root, manifest=man, cache_dir=cache,
+                          receipt_dir=None, workers=len(req["jobs"]))
+    approved = W.prepare(arg)
+    require(len(approved[3]["jobs"]) == arg.workers
+            and all(job["kind"] in W.PURE for job in approved[3]["jobs"]),
+            "worker manifest changed during review")
+    return arg, approved[-1]
+
+
+def prepare(args):
+    root = real_path(args.root, directory=True)
+    state = real_path(args.state_dir, directory=True)
+    cache = real_path(args.cache_dir, directory=True) if args.cache_dir else None
+    require(state != root and root not in state.parents,
+            "queue state must be outside the project")
+    require(not cache or (state != cache and state not in cache.parents and cache not in state.parents),
+            "cache and queue state must be separate")
+    expiry, order = read_graph(args.manifest)
+    work = {row["id"]: worker_args(root, row, cache) for row in order}
+    graph = [{"id": row["id"], "needs": row["needs"], "worker_plan": work[row["id"]][1],
+              "estimate_seconds": row["estimate_seconds"]} for row in order]
+    plan = {"schema": 1, "status": "planned", "originals_modified": False,
+            "model_called": False, "estimated_seconds": sum(row["estimate_seconds"] for row in order),
+            "expires_utc": expiry.strftime("%Y-%m-%dT%H:%M:%SZ"), "stages": graph}
+    plan["plan_sha256"] = W.sha(W.canonical({**plan, "root": str(root), "state": str(state),
+                                            "cache": str(cache) if cache else None,
+                                            "runner": W.sha(W.read_file(ENTRY, 131072))}))
+    return plan, state, work, expiry
+
+
+def execute(plan, state, work, expiry):
+    # One approved queue at a time in a private state directory. Never clear
+    # an existing lease: it might be another run or require recovery.
+    lease = state / "queue.running"
+    receipt = "queue-" + uuid.uuid4().hex + ".json"
+    with lease.open("x", encoding="ascii") as slot:
+        slot.write(receipt + "\n")
+    elapsed = time.monotonic()
+    seen = {}
+    rows = []
+    try:
+        for row in plan["stages"]:
+            name = row["id"]
+            arg, approved = work[name]
+            item = {"id": name, "status": "not_run", "cached_checks": 0, "elapsed_ms": 0}
+            row_start = time.monotonic()
+            if datetime.now(timezone.utc) >= expiry:
+                item["status"] = "expired"
+            elif all(seen[dep] == "passed" for dep in row["needs"]):
+                params = [str(arg.manifest), "--root", str(arg.root), "--workers", str(arg.workers),
+                          "--execute", "--approve-sha256", approved]
+                if arg.cache_dir:
+                    params += ["--cache-dir", str(arg.cache_dir)]
+                memory = io.StringIO()
+                with redirect_stdout(memory):
+                    result = W.main(params)
+                output = json.loads(memory.getvalue())
+                item["status"] = "passed" if result == 0 else "failed"
+                item["cached_checks"] = sum(job.get("cached") is True for job in output.get("jobs", []))
+            item["elapsed_ms"] = round((time.monotonic() - row_start) * 1000)
+            seen[name] = item["status"]
+            rows.append(item)
+        stale = False
+        for arg, prefix in work.values():
+            try:
+                stale |= W.prepare(arg)[-1] != prefix
+            except (OSError, ValueError):
+                stale = True
+        result = {"schema": 1, "plan_sha256": plan["plan_sha256"], "originals_modified": False,
+                  "model_called": False, "status": "stale" if stale else
+                  ("passed" if all(s == "passed" for s in seen.values()) else "failed"),
+                  "elapsed_ms": round((time.monotonic() - elapsed) * 1000), "stages": rows}
+        write_event(state / receipt, result)
+        return {**result, "receipt": receipt}
+    finally:
+        lease.unlink()
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("manifest", type=Path)
+    p.add_argument("--root", type=Path, required=True)
+    p.add_argument("--state-dir", type=Path, required=True)
+    p.add_argument("--cache-dir", type=Path)
+    p.add_argument("--execute", action="store_true")
+    p.add_argument("--approve-sha256")
+    args = p.parse_args()
+    try:
+        plan, state, work, expiry = prepare(args)
+        if args.execute:
+            require(args.approve_sha256 == plan["plan_sha256"], "approved queue plan does not match")
+            result = execute(plan, state, work, expiry)
+            print(json.dumps(result, sort_keys=True))
+            return 0 if result["status"] == "passed" else 1
+        require(args.approve_sha256 is None, "approval is valid only with --execute")
+        print(json.dumps(plan, sort_keys=True))
+        return 0
+    except (OSError, ValueError, RecursionError, TypeError) as exc:
+        error = "queue state is busy or needs review" if isinstance(exc, FileExistsError) else str(exc)
+        print(json.dumps({"schema": 1, "status": "refused", "error": error,
+                          "originals_modified": False, "model_called": False}, sort_keys=True))
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

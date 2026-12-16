@@ -17,11 +17,13 @@ adapters are junit-evidence (report and required) and gate-failure-brief
 Use lowercase recipe IDs and short relative file paths. Links, traversal,
 duplicate names, duplicate JSON keys, and unknown fields are refused.
 
-Preview checks the paths and reports the recipe file digest. It does not
-interpret evidence or approve a release. A digest identifies the recipe
-bytes, not a trusted author or the evidence bytes. Plan output includes
-relative input names; inspect it before sharing. To run a check, use
-the separately approved local evidence handoff. This CLI never runs it.
+Preview checks the paths and reports the recipe, evidence, and tool
+digests. Review that plan. Use run with the same recipe, evidence root,
+and --approve-sha256 to run only the named offline check. The check reads
+a private temporary copy, not files in the project tree. The output gives
+the check status and does not print the underlying log or test report.
 
-Exit 0 means the catalog is valid or the preview is ready. Exit 2 means
-the request was refused.
+The recipe cannot load a new executable or module. It cannot apply a
+change, execute project code, use credentials, or publish files.
+Exit 0 means success, exit 1 means a check did not pass, and exit 2
+means the request was refused. A failure brief does not pass a failed test.

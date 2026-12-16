@@ -5,6 +5,7 @@ param(
     [Parameter(Mandatory)][ValidatePattern('^[0-9a-fA-F]{64}$')][string]$ExecutableSha256,
     [Parameter(Mandatory)][string]$WorkDirectory,
     [string[]]$ArgumentVector=@(),
+    [string]$ArgumentJson,
     [ValidateRange(1,1800)][int]$WallSeconds=60,
     [ValidateRange(64,8192)][int]$MemoryMiB=512,
     [ValidateRange(1,100)][int]$CpuPercent=25,
@@ -36,6 +37,16 @@ try {
     if ([IO.Path]::GetExtension($exe) -ne '.exe' -or
         [IO.Path]::GetFileNameWithoutExtension($exe) -in @('cmd','powershell','pwsh','bash','wsl','wscript','cscript')) {
         throw 'Use a trusted native executable, not a shell.'
+    }
+    if ($PSBoundParameters.ContainsKey("ArgumentJson")) {
+        if ($PSBoundParameters.ContainsKey("ArgumentVector") -or $ArgumentJson.Length -gt 16384) {
+            throw "Use only one argument input and keep JSON under 16384 characters."
+        }
+        $decoded = ConvertFrom-Json -InputObject $ArgumentJson -NoEnumerate
+        if ($decoded -isnot [array] -or @($decoded | Where-Object { $_ -isnot [string] }).Count) {
+            throw "Arguments must be a JSON string array."
+        }
+        $ArgumentVector = @($decoded)
     }
     if ($ArgumentVector.Count -gt 64) { throw 'Too many arguments.' }
     foreach ($a in $ArgumentVector) {

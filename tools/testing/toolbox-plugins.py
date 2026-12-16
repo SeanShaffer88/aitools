@@ -2,11 +2,15 @@
 import argparse
 import hashlib
 import json
+import os
+import subprocess
+import sys
+import tempfile
 from pathlib import Path
 import re
 import stat
 
-from toolbox_run_control import real_path
+from toolbox_run_control import audited_external, clean_environment, digest_file, real_path
 
 ID = re.compile(r"[a-z][a-z0-9-]{0,39}", re.ASCII)
 SEGMENT = re.compile(r"[A-Za-z0-9][A-Za-z0-9 ._-]{0,79}", re.ASCII)
@@ -88,16 +92,58 @@ def catalog(root):
 
 def preview(recipe, digest, root):
     base = real_path(root, directory=True)
+    snapshots = {}
     for key, value in recipe["inputs"].items():
         if key == "revision":
             continue
         path = real_path(base.joinpath(*pathsafe(value)))
-        info = path.stat()
-        if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_size > 8 * 1024 * 1024:
-            raise ValueError("evidence file must be unlinked and at most 8 MiB")
-    return {"schema": 1, "status": "planned", "executed": False,
+        with path.open("rb") as stream:
+            first = os.fstat(stream.fileno())
+            if not stat.S_ISREG(first.st_mode) or first.st_nlink != 1 or first.st_size > 8 * 1024 * 1024:
+                raise ValueError("evidence file must be unlinked and at most 8 MiB")
+            raw = stream.read(first.st_size + 1)
+            after = os.fstat(stream.fileno())
+        if len(raw) != first.st_size or first.st_mtime_ns != after.st_mtime_ns:
+            raise ValueError("evidence changed while reading")
+        snapshots[key] = raw
+    script_name = {"junit-evidence": "check-junit-evidence.py",
+                   "gate-failure-brief": "failure-brief.py"}[recipe["adapter"]]
+    script = real_path(Path(__file__).with_name(script_name))
+    info = {"schema": 1, "status": "planned", "executed": False,
             "recipe": recipe["id"], "definition_sha256": digest,
-            "adapter": recipe["adapter"], "inputs": recipe["inputs"]}
+            "adapter": recipe["adapter"], "inputs": recipe["inputs"],
+            "inputs_sha256": {key: hashlib.sha256(value).hexdigest() for key, value in snapshots.items()},
+            "adapter_sha256": digest_file(script)}
+    info["plan_sha256"] = hashlib.sha256(json.dumps({**info, "root": str(base)},
+                                                   sort_keys=True).encode("utf-8")).hexdigest()
+    return info, script, snapshots
+
+
+def run_recipe(info, script, snapshots):
+    with tempfile.TemporaryDirectory(prefix="toolbox-recipe-") as raw:
+        root = Path(raw).resolve()
+        for key, data in snapshots.items():
+            (root / key).write_bytes(data)
+        original = info["inputs"]
+        if info["adapter"] == "junit-evidence":
+            inputs = [root / "report", root / "required"]
+        else:
+            inputs = ["--run", root / "run", "--log", root / "log", "--revision",
+                      original["revision"], "--format", "json"]
+        command = [str(Path(sys.executable).resolve()), "-I", "-B", str(script), *map(str, inputs)]
+        with audited_external(command, cwd=root) as event:
+            try:
+                result = subprocess.run(command, cwd=root, env=clean_environment(),
+                                        stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                                        stderr=subprocess.DEVNULL, check=False, timeout=20)
+            except subprocess.TimeoutExpired:
+                event.update(status="timed_out", exit_code=124)
+                return 1, {**info, "executed": True, "status": "timeout"}
+            event.update(status="finished", exit_code=result.returncode)
+        status = ("evidence-matched" if info["adapter"] == "junit-evidence" else "brief-check-completed"
+                  ) if result.returncode == 0 else "check-did-not-pass"
+        return (0 if result.returncode == 0 else 1), {
+            **info, "executed": True, "status": status, "exit_code": result.returncode}
 
 
 def main():
@@ -109,18 +155,26 @@ def main():
     plan = actions.add_parser("preview", allow_abbrev=False)
     plan.add_argument("recipe")
     plan.add_argument("--evidence-root", type=Path, required=True)
+    run = actions.add_parser("run", allow_abbrev=False)
+    run.add_argument("recipe")
+    run.add_argument("--evidence-root", type=Path, required=True)
+    run.add_argument("--approve-sha256", required=True)
     args = p.parse_args()
     try:
         items = catalog(args.catalog)
-        if args.action == "preview":
+        code = 0
+        if args.action in {"preview", "run"}:
             if args.recipe not in items:
                 raise ValueError("recipe is not in the catalog")
-            result = preview(*items[args.recipe], args.evidence_root)
+            result, script, snapshots = preview(*items[args.recipe], args.evidence_root)
+            if args.action == "run":
+                if args.approve_sha256 != result["plan_sha256"]:
+                    raise ValueError("approved recipe does not match; nothing ran")
+                code, result = run_recipe(result, script, snapshots)
         else:
             result = {"schema": 1, "status": "valid", "executed": False,
                       "recipes": [{"id": name, "adapter": obj["adapter"], "definition_sha256": digest}
                                   for name, (obj, digest) in sorted(items.items())]}
-        code = 0
     except (ValueError, OSError, RecursionError) as exc:
         reason = str(exc) if not isinstance(exc, OSError) else "required local file or directory is unavailable"
         result = {"schema": 1, "status": "refused", "executed": False, "reason": reason[:160]}

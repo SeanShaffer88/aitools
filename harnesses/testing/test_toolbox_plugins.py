@@ -71,5 +71,20 @@ class Plugins(unittest.TestCase):
         self.assertEqual(self.call("preview", "suite", "--evidence-root", str(self.root))[0], 2)
 
 
+    def test_run_approved_junit_and_refuse_changed_evidence(self):
+        self.save()
+        xml = '<testsuite><testcase classname="fixture" name="pass"/></testsuite>'
+        (self.root / "report.xml").write_text(xml, encoding="utf-8")
+        (self.root / "need.txt").write_text(json.dumps([["fixture","pass"]]), encoding="utf-8")
+        common = ("suite", "--evidence-root", str(self.root))
+        rc, plan = self.call("preview", *common)
+        self.assertEqual(rc, 0)
+        approved = ("run", *common, "--approve-sha256", plan["plan_sha256"])
+        self.assertEqual(self.call(*approved)[1]["status"], "evidence-matched")
+        (self.root / "report.xml").write_text(xml.replace("name=\"pass\"", "name=\"other\""))
+        code, result = self.call(*approved)
+        self.assertEqual((code, result["executed"]), (2, False))
+
+
 if __name__ == "__main__":
     unittest.main()

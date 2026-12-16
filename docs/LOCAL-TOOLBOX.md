@@ -79,3 +79,5 @@ Use [PortableProof and the sandbox test fixture](TOOLBOX-PORTABLE-PROOF.md) to r
 Use [candidate syntax staging](TOOLBOX-CANDIDATE-CHECK.md) to prepare one reviewed Python change for a sandbox check.
 
 Use the [daily start guide](TOOLBOX-DAILY.md) for the ready check, build resources, and a sample with no publication.
+
+See the [Toolbox plan status](TOOLBOX-PLAN-STATUS.md) for the queue, resource limits, recipes, credential rules, and metrics.

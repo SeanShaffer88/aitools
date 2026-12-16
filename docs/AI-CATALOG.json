@@ -457,7 +457,7 @@
         "update check",
         "SemVer"
       ],
-      "tool_count": 50
+      "tool_count": 55
     },
     {
       "id": "portableapps",
@@ -613,10 +613,28 @@
         "path": "docs/TOOLBOX-GIT-TASK.md"
       },
       {
+        "path": "docs/TOOLBOX-METRICS.md"
+      },
+      {
+        "path": "docs/TOOLBOX-PLAN-STATUS.md"
+      },
+      {
+        "path": "docs/TOOLBOX-PLUGINS.md"
+      },
+      {
         "path": "docs/TOOLBOX-PORTABLE-PROOF.md"
       },
       {
+        "path": "docs/TOOLBOX-QUEUE.md"
+      },
+      {
         "path": "docs/TOOLBOX-RUN-CONTROLS.md"
+      },
+      {
+        "path": "docs/TOOLBOX-SECRETS.md"
+      },
+      {
+        "path": "docs/TOOLBOX-WINDOWS-CAPS.md"
       },
       {
         "path": "docs/TOOLBOX-WORKERS.md"
@@ -1502,10 +1520,19 @@
         "path": "harnesses/testing/test_toolbox_isolated_run.py"
       },
       {
+        "path": "harnesses/testing/test_toolbox_metrics.py"
+      },
+      {
         "path": "harnesses/testing/test_toolbox_patch_check.py"
       },
       {
+        "path": "harnesses/testing/test_toolbox_plugins.py"
+      },
+      {
         "path": "harnesses/testing/test_toolbox_portable_proof.py"
+      },
+      {
+        "path": "harnesses/testing/test_toolbox_queue.py"
       },
       {
         "path": "harnesses/testing/test_toolbox_ready.py"
@@ -1518,6 +1545,12 @@
       },
       {
         "path": "harnesses/testing/test_toolbox_run_control.py"
+      },
+      {
+        "path": "harnesses/testing/test_toolbox_secret_env.py"
+      },
+      {
+        "path": "harnesses/testing/test_toolbox_windows_caps.ps1"
       },
       {
         "path": "harnesses/testing/test_toolbox_worker_builtin.py"
@@ -1763,6 +1796,15 @@
       },
       {
         "path": "fixtures/testing/toolbox-daily-rehearsal/rehearse.py"
+      },
+      {
+        "path": "fixtures/testing/toolbox-plugins/report.xml"
+      },
+      {
+        "path": "fixtures/testing/toolbox-plugins/required.txt"
+      },
+      {
+        "path": "fixtures/testing/toolbox-plugins/sample-junit.json"
       },
       {
         "path": "fixtures/testing/toolbox-portable-proof/sample-app.py"
