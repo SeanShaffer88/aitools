@@ -1,6 +1,6 @@
 # Toolbox run controls
 
-Use version 0.2.0 of the Toolbox command line to check work before it can
+Use version 0.3.0 of the Toolbox command line to check work before it can
 affect a project. The commands below can also run directly from aitools
 with Python 3.11 or later.
 
