@@ -382,7 +382,7 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 4258
+      "size_bytes": 4380
     },
     {
       "path": "tools/ci/run-all-checks.sh",
@@ -390,7 +390,7 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 3002
+      "size_bytes": 3057
     },
     {
       "path": "tools/ci/run-ci-locally.sh",
@@ -1137,6 +1137,14 @@
       "size_bytes": 315
     },
     {
+      "path": "tools/testing/local-helper-handoff.py",
+      "category": "testing",
+      "kind": "python",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 6267
+    },
+    {
       "path": "tools/testing/prep-cache.py",
       "category": "testing",
       "kind": "python",
@@ -1174,7 +1182,7 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 5480
+      "size_bytes": 6088
     },
     {
       "path": "tools/userstyles/new-userstyle.sh",

@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "job_kind": "evidence",
+  "platform": "any",
+  "scope": "gate-failure",
+  "inputs": {
+    "run": "run.json",
+    "log": "progress.txt",
+    "revision": "ed47291400000000000000000000000000000000"
+  }
+}

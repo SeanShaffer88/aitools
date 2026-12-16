@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "recipes": [
+    {
+      "id": "junit-evidence",
+      "job_kind": "evidence",
+      "platform": "any",
+      "scope": "junit",
+      "benches": [
+        "offline"
+      ],
+      "prerequisites": [
+        "explicit-evidence-files"
+      ]
+    },
+    {
+      "id": "gate-failure-brief",
+      "job_kind": "evidence",
+      "platform": "any",
+      "scope": "gate-failure",
+      "benches": [
+        "offline"
+      ],
+      "prerequisites": [
+        "explicit-evidence-files",
+        "caller-verified-revision"
+      ]
+    }
+  ]
+}

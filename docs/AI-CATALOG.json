@@ -457,7 +457,7 @@
         "update check",
         "SemVer"
       ],
-      "tool_count": 27
+      "tool_count": 28
     },
     {
       "id": "portableapps",
@@ -542,6 +542,9 @@
       },
       {
         "path": "docs/KOTLIN-CPP.md"
+      },
+      {
+        "path": "docs/LOCAL-HELPER-HANDOFF.md"
       },
       {
         "path": "docs/LOCALIZATION.md"
@@ -1427,6 +1430,9 @@
         "path": "harnesses/testing/test_junit_evidence.py"
       },
       {
+        "path": "harnesses/testing/test_local_helper_handoff.py"
+      },
+      {
         "path": "harnesses/testing/test_prep_cache.py"
       },
       {
@@ -1595,6 +1601,27 @@
       },
       {
         "path": "fixtures/testing/junit-required.json"
+      },
+      {
+        "path": "fixtures/testing/local-helper-handoff/gate-failure.json"
+      },
+      {
+        "path": "fixtures/testing/local-helper-handoff/junit.json"
+      },
+      {
+        "path": "fixtures/testing/local-helper-handoff/progress.txt"
+      },
+      {
+        "path": "fixtures/testing/local-helper-handoff/recipes.json"
+      },
+      {
+        "path": "fixtures/testing/local-helper-handoff/report.xml"
+      },
+      {
+        "path": "fixtures/testing/local-helper-handoff/required.json"
+      },
+      {
+        "path": "fixtures/testing/local-helper-handoff/run.json"
       },
       {
         "path": "fixtures/testing/prep-cache-synthetic.txt"

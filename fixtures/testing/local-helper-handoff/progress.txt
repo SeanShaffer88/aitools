@@ -1,0 +1,10 @@
+Gate: fixture (1 step)
+[step 1/1 - 0% - ETA unknown] build: synthetic command
+[build] warning: synthetic preview was not used
+[build] src/demo.rs:7:3: error: example item is missing
+Step 'build' FAIL (required) - stopping gate.
+
+Summary:
+Step                           Result   Duration
+------------------------------ -------- --------
+build                          FAIL     0.10s

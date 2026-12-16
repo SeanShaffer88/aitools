@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "job_kind": "evidence",
+  "platform": "any",
+  "scope": "junit",
+  "inputs": {
+    "report": "report.xml",
+    "required": "required.json"
+  }
+}

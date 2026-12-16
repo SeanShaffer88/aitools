@@ -9,6 +9,8 @@ LIMIT = 65536
 TOKEN = re.compile(r"[a-z0-9][a-z0-9-]{0,39}", re.ASCII)
 BENCHES = {"windows-11-x64", "android-device", "android-emulator", "offline"}
 PREREQUISITES = {
+    "explicit-evidence-files": "Supply explicit local evidence files for a read-only check.",
+    "caller-verified-revision": "Supply the Git commit from trusted build evidence.",
     "isolated-windows-bench": "Use an isolated Windows 11 x64 test bench.",
     "exact-package": "Identify the exact package and its checksum.",
     "synthetic-user-data": "Prepare synthetic user files and settings.",
@@ -18,6 +20,8 @@ PREREQUISITES = {
     "reviewed-docs-diff": "Confirm the reviewed diff changes only documentation.",
 }
 REASONS = {
+    ("evidence", "any", "junit"): "Check a recorded test report against an explicit required list.",
+    ("evidence", "any", "gate-failure"): "Summarize a recorded GateRunner failure without rerunning any step.",
     ("installer", "windows-11-x64", "lifecycle"):
         "Installer lifecycle checks need the target Windows bench and exact package.",
     ("godot", "android", "touch"):
@@ -67,11 +71,14 @@ def load_catalog(path):
             "installer": {"isolated-windows-bench", "exact-package", "synthetic-user-data"},
             "godot": {"exact-debug-apk", "touch-fixture", "physical-touch"},
             "docs": {"reviewed-docs-diff"},
+            "evidence": ({"explicit-evidence-files", "caller-verified-revision"}
+                         if recipe["scope"] == "gate-failure" else {"explicit-evidence-files"}),
         }[recipe["job_kind"]]
         allowed = {
             "installer": {"windows-11-x64"},
             "godot": {"android-device", "android-emulator"},
             "docs": {"offline"},
+            "evidence": {"offline"},
         }[recipe["job_kind"]]
         if set(recipe["prerequisites"]) != required or not set(recipe["benches"]) <= allowed:
             raise ValueError
