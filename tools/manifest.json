@@ -515,7 +515,7 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 8498,
+      "size_bytes": 9545,
       "summary": null,
       "platforms": null,
       "requires": null
@@ -526,7 +526,7 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 4899,
+      "size_bytes": 5142,
       "summary": null,
       "platforms": null,
       "requires": null

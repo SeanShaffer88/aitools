@@ -107,4 +107,11 @@ python3 harnesses/testing/test_junit_evidence.py
 python3 harnesses/writing/test_ste_draft.py
 for v in tutorials/core-utilities/*/verify.sh; do bash "$v"; done
 
-echo "=== ALL 10 CROSS-REPO SUITES PASSED ==="
+echo "=== [11/11] CI parity and transfer-recovery checks ==="
+cargo run --locked --release --manifest-path harnesses/profiling/blake3-memory/Cargo.toml -- --parity-only
+(
+  cd harnesses/testing/transfer-recovery
+  python3 -B -m unittest -v
+)
+
+echo "=== ALL 11 CROSS-REPO SUITES PASSED ==="
