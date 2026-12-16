@@ -57,3 +57,25 @@ folder. See --help for the optional image arguments. The digest must come
 from a source you already reviewed. An existing digest file alone does
 not prove the image bytes. The check cannot certify future disk space,
 writability, a running guest, or the behavior of any registered tool.
+
+
+## Check an update before activation
+
+Keep the active Toolbox unchanged while you prepare an update in a
+separate directory. Use the staged Python interpreter, catalog and pin
+file that the new launcher will use. For example, after you verify the
+staged files against the reviewed source:
+
+    PYTHON -B STAGED_TOOLS/toolbox-ready.py --lock STAGED_LOCK --config STAGED_CATALOG --work-dir WORK_DIR --text
+
+Replace each capitalized placeholder with its exact local path. The
+catalog and pin file must name the same installed files. The check
+rejects paths from the previous installation even if both copies have
+the same bytes. If it reports a mismatch, correct the staged pair and
+check it again. Do not change the active catalog to make the test pass.
+
+Then run Quick check through the staged launcher itself. The direct
+check above does not prove that the launcher selects that pair. Keep a
+copy of the previous launcher and its configuration before activation.
+Neither check changes an installation, starts a job, or approves a
+release.

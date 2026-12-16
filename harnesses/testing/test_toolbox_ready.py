@@ -77,6 +77,38 @@ class Ready(unittest.TestCase):
         self.assertIn("Required tool path is not pinned: gaterunner", report["issues"])
         self.assertIn("Registered tool file is missing: gaterunner", report["issues"])
 
+    def test_staged_pair_refuses_other_catalog_even_with_identical_tool_bytes(self):
+        old_lock, old_config = self.lock, self.config
+        stage = self.root / "candidate"
+        stage.mkdir()
+        new_tool = stage / self.entry.name
+        new_tool.write_bytes(self.entry.read_bytes())
+        self.assertEqual(pin(new_tool)["sha256"], pin(self.entry)["sha256"])
+        new_lock, new_config = stage / "lock.json", stage / "config.json"
+        lock = json.loads(old_lock.read_bytes())
+        lock["tools"]["sample"]["entry"] = pin(new_tool)
+        lock["child_pins"] = [pin(new_tool)]
+        catalog = {"schema": 1, "tools": {name: str(new_tool) for name in self.catalog}}
+        self.write_json(new_lock, lock)
+        self.write_json(new_config, catalog)
+        inputs = sorted(p for p in self.root.rglob("*") if p.is_file())
+        initial = [(p.read_bytes(), p.stat().st_mtime_ns) for p in inputs]
+        for selected_lock, selected_config, expected in (
+                (old_lock, old_config, 0), (new_lock, new_config, 0),
+                (new_lock, old_config, 1), (old_lock, new_config, 1)):
+            with self.subTest(lock=selected_lock, config=selected_config):
+                self.lock, self.config = selected_lock, selected_config
+                code, report = self.run_tool()
+                self.assertEqual(code, expected)
+                self.assertFalse(report["job_started"])
+                if expected:
+                    self.assertIn("Registered path differs from the pin: sample", report["issues"])
+                    self.assertIn("Required tool path is not pinned: gaterunner", report["issues"])
+                else:
+                    self.assertEqual(report["status"], "ready")
+        self.assertEqual(sorted(p for p in self.root.rglob("*") if p.is_file()), inputs)
+        self.assertEqual([(p.read_bytes(), p.stat().st_mtime_ns) for p in inputs], initial)
+
     def test_sandbox_header_compared_without_reading_image_bytes(self):
         image = self.root / "fixture.tar"
         image.write_bytes(b"fixture only")
