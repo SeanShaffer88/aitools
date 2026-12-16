@@ -56,6 +56,7 @@ This reports the lines where a patch would go. The default offset is zero.
 With a larger offset the old lines must match exactly at one place. The
 checker refuses a repeated match, an overlap, or a missing file. It also
 refuses binary patches, file creation or removal, and rename patches.
+It supports standard final-line markers from the local draft tool.
 It does not edit any files or run tests. Use it before you apply a proposal
 in a separate Git task area.
 

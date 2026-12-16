@@ -58,6 +58,27 @@ class PatchCheck(unittest.TestCase):
         self.assertEqual(self.run_check(PATCH.replace("sample","../sample"))[0],1)
         self.assertEqual(self.run_check(PATCH.replace("@@ -2 +2 @@\n-old","@@ -1,0 +2 @@"))[0],1)
 
+    def test_empty_tab_and_final_line_marker_in_local_draft(self):
+        original = b"first\r\nold\r\nlast\r\n"
+        self.target.write_bytes(original)
+        p = ("--- a/sample.txt\t\n+++ b/sample.txt\t\n@@ -3 +3 @@\n-last\n+replacement\n"
+             "\\ No newline at end of file\n")
+        rc, result = self.run_check(p)
+        self.assertEqual(rc, 0)
+        self.assertTrue(result["targets"][0]["hunks"][0]["new_no_final_newline"])
+        self.assertEqual(self.target.read_bytes(), original)
+        self.assertEqual(self.run_check(p.replace("-3 +3", "-2 +2").replace("-last", "-old"))[0], 1)
+
+    def test_original_missing_final_newline_requires_marker(self):
+        self.target.write_bytes(b"first\nold")
+        self.assertEqual(self.run_check()[0], 1)
+        p = ("--- a/sample.txt\n+++ b/sample.txt\n@@ -2 +2 @@\n-old\n"
+             "\\ No newline at end of file\n+new\n")
+        rc, result = self.run_check(p)
+        self.assertEqual(rc, 0)
+        self.assertTrue(result["targets"][0]["hunks"][0]["old_no_final_newline"])
+        self.assertEqual(self.target.read_bytes(), b"first\nold")
+
     def test_offsets_refer_to_original_lines_after_insertion(self):
         p = "--- a/sample.txt\n+++ b/sample.txt\n@@ -1 +1,2 @@\n first\n+extra\n@@ -2 +3 @@\n-old\n+new\n"
         rc, doc = self.run_check(p)

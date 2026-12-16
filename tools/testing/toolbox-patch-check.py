@@ -52,8 +52,10 @@ def parse(lines):
                 i += 1
         require(i + 1 < len(lines) and lines[i].startswith("--- a/")
                 and lines[i+1].startswith("+++ b/"), "Expected existing-file text patch headers")
-        path = lines[i][6:]
-        require(lines[i+1][6:] == path, "Rename or different files not supported")
+        # A trailing empty timestamp separator is used by the local draft tool.
+        path = lines[i][6:].removesuffix("\t")
+        require(lines[i+1][6:].removesuffix("\t") == path,
+                "Rename or different files not supported")
         safe(path)
         require(git_header is None or git_header == f"diff --git a/{path} b/{path}",
                 "Git patch headers do not match the target")
@@ -61,7 +63,9 @@ def parse(lines):
         seen.add(path.lower())
         i += 2
         hunks, old_end, new_end, delta = [], 0, 0, 0
+        marked_eof = False
         while i < len(lines) and lines[i].startswith("@@"):
+            require(not marked_eof, "A final-line marker must be in the last hunk")
             m = HEADER.fullmatch(lines[i])
             require(m and len(hunks) < 64, "Invalid hunk header or too many hunks")
             a, b, c, d = [int(v) if v is not None else 1 for v in m.groups()]
@@ -73,19 +77,37 @@ def parse(lines):
             old_end, new_end, delta = start+b, new_start+d, delta+d-b
             old, new = [], []
             changed = False
+            old_no_eol = new_no_eol = False
+            prior = None
+            eof_marker = r"\ No newline at end of file"
             i += 1
-            while len(old) < b or len(new) < d:
+            while len(old) < b or len(new) < d or (i < len(lines) and lines[i] == eof_marker):
+                if i < len(lines) and lines[i] == eof_marker:
+                    require(prior is not None, "A final-line marker needs a preceding line")
+                    if prior != "+":
+                        require(not old_no_eol, "Repeated final-line marker")
+                        old_no_eol = True
+                    if prior != "-":
+                        require(not new_no_eol, "Repeated final-line marker")
+                        new_no_eol = True
+                    prior = None
+                    i += 1
+                    continue
                 require(i < len(lines) and lines[i][:1] in (" ", "-", "+"), "Invalid hunk body")
                 mark, value = lines[i][0], lines[i][1:]
+                prior = mark
                 changed |= mark != " "
                 if mark != "+":
+                    require(not old_no_eol, "Old text continues after its final line")
                     old.append(value)
                 if mark != "-":
+                    require(not new_no_eol, "New text continues after its final line")
                     new.append(value)
                 require(len(old) <= b and len(new) <= d, "Hunk counts do not match")
                 i += 1
-            require(changed and old != new, "Hunk has no effective change")
-            hunks.append((start, old, new))
+            require(changed and (old != new or old_no_eol != new_no_eol), "Hunk has no effective change")
+            marked_eof = old_no_eol or new_no_eol
+            hunks.append((start, old, new, old_no_eol, new_no_eol))
         require(hunks, "No hunks found")
         out.append((path, hunks))
     require(out, "No patch found")
@@ -110,19 +132,25 @@ def check(root, patch, allow, offset):
             p = p / part
             regular(p, k < len(name.split("/"))-1)
         lines = read(p)
-        require(lines[-1] == "", "Target must end with a line break")
-        lines = lines[:-1]
+        target_eol = lines[-1] == ""
+        if target_eol:
+            lines = lines[:-1]
         end, matches, delta = 0, [], 0
-        for start, old, new in hunks:
+        for start, old, new, old_no_eol, new_no_eol in hunks:
             low, high = max(0,start-offset), min(len(lines)-len(old), start+offset)
-            found = [i for i in range(low, high+1) if lines[i:i+len(old)] == old]
+            def exact(i):
+                at_end = i + len(old) == len(lines)
+                return ((not new_no_eol or at_end) and old_no_eol == (at_end and not target_eol)
+                        and lines[i:i+len(old)] == old)
+            found = [i for i in range(low, high+1) if exact(i)]
             require(len(found) == 1, "Hunk has no match or more than one match")
             index = found[0]
             require(index >= end, "Matched hunks overlap or are out of order")
             end = index+len(old)
             matches.append({"old_line":start+1,"match_line":index+1,
                             "offset":index-start,"result_line":index+delta+1,
-                            "old_count":len(old),"new_count":len(new)})
+                            "old_count":len(old),"new_count":len(new),
+                            "old_no_final_newline":old_no_eol,"new_no_final_newline":new_no_eol})
             delta += len(new)-len(old)
         result.append({"file":name,"hunks":matches})
     return result
