@@ -382,7 +382,7 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 5090
+      "size_bytes": 5582
     },
     {
       "path": "tools/ci/run-all-checks.sh",
@@ -390,7 +390,7 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 3365
+      "size_bytes": 3589
     },
     {
       "path": "tools/ci/run-ci-locally.sh",
@@ -1110,7 +1110,7 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 32614
+      "size_bytes": 32855
     },
     {
       "path": "tools/testing/ctxslice_diagnostics.py",
@@ -1190,7 +1190,7 @@
       "kind": "python",
       "help": false,
       "dry_run": true,
-      "size_bytes": 7314
+      "size_bytes": 7293
     },
     {
       "path": "tools/testing/prep-cache.py",
@@ -1231,6 +1231,46 @@
       "help": false,
       "dry_run": false,
       "size_bytes": 6088
+    },
+    {
+      "path": "tools/testing/toolbox-isolated-run.py",
+      "category": "testing",
+      "kind": "python",
+      "help": false,
+      "dry_run": true,
+      "size_bytes": 6633
+    },
+    {
+      "path": "tools/testing/toolbox-model-draft.py",
+      "category": "testing",
+      "kind": "python",
+      "help": false,
+      "dry_run": true,
+      "size_bytes": 7035
+    },
+    {
+      "path": "tools/testing/toolbox-release-plan.py",
+      "category": "testing",
+      "kind": "python",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 11344
+    },
+    {
+      "path": "tools/testing/toolbox-repro.py",
+      "category": "testing",
+      "kind": "python",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 4673
+    },
+    {
+      "path": "tools/testing/toolbox_run_control.py",
+      "category": "testing",
+      "kind": "python",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 11465
     },
     {
       "path": "tools/userstyles/new-userstyle.sh",

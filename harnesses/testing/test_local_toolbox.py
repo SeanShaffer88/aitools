@@ -7,6 +7,7 @@ import io
 import json
 from pathlib import Path
 import tempfile
+import sys
 import unittest
 from unittest.mock import patch
 
@@ -14,7 +15,11 @@ from unittest.mock import patch
 SOURCE = Path(__file__).resolve().parents[2] / "tools/testing/local-toolbox.py"
 SPEC = importlib.util.spec_from_file_location("local_toolbox", SOURCE)
 APP = importlib.util.module_from_spec(SPEC)
-SPEC.loader.exec_module(APP)
+sys.path.insert(0, str(SOURCE.parent))
+try:
+    SPEC.loader.exec_module(APP)
+finally:
+    sys.path.pop(0)
 
 
 class ToolboxTests(unittest.TestCase):
