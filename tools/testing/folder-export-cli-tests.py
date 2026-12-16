@@ -134,6 +134,9 @@ class FolderDumpTests(unittest.TestCase):
         self.assertFalse(self.report.exists())
 
 if __name__ == "__main__":
+    if any(option in sys.argv[1:] for option in ("-h", "--help")):
+        print("Set FOLDER_DUMP_SCRIPT to a trusted target Python script before running tests.")
+        unittest.main()
     target = os.environ.get("FOLDER_DUMP_SCRIPT")
     if not target:
         sys.exit("Set FOLDER_DUMP_SCRIPT to a trusted target Python script.")
