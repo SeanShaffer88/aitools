@@ -457,7 +457,7 @@
         "update check",
         "SemVer"
       ],
-      "tool_count": 60
+      "tool_count": 61
     },
     {
       "id": "portableapps",
@@ -530,6 +530,9 @@
       },
       {
         "path": "docs/CHANGE-TO-CHECK.md"
+      },
+      {
+        "path": "docs/CHATGPT-QUICKSTART.md"
       },
       {
         "path": "docs/CTXSLICE.md"

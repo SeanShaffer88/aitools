@@ -29,6 +29,9 @@ start a background process, accept arbitrary commands, or publish releases.
 Inventory exit 1 means a registered file is missing. Invalid catalog, tool or
 gate input exits 2. Child check exit codes are passed through.
 
+If you are not sure which tool applies, use the
+[ChatGPT Toolbox quick start](CHATGPT-QUICKSTART.md).
+
 ## Project-agent handoff
 
 When a request needs a project check, hand off the smallest repeatable step:
