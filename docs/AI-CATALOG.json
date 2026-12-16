@@ -457,7 +457,7 @@
         "update check",
         "SemVer"
       ],
-      "tool_count": 28
+      "tool_count": 29
     },
     {
       "id": "portableapps",
@@ -545,6 +545,9 @@
       },
       {
         "path": "docs/LOCAL-HELPER-HANDOFF.md"
+      },
+      {
+        "path": "docs/LOCAL-TOOLBOX.md"
       },
       {
         "path": "docs/LOCALIZATION.md"
@@ -1433,6 +1436,9 @@
         "path": "harnesses/testing/test_local_helper_handoff.py"
       },
       {
+        "path": "harnesses/testing/test_local_toolbox.py"
+      },
+      {
         "path": "harnesses/testing/test_prep_cache.py"
       },
       {
@@ -1622,6 +1628,12 @@
       },
       {
         "path": "fixtures/testing/local-helper-handoff/run.json"
+      },
+      {
+        "path": "fixtures/testing/local-toolbox/catalog.example.json"
+      },
+      {
+        "path": "fixtures/testing/local-toolbox/gate.toml"
       },
       {
         "path": "fixtures/testing/prep-cache-synthetic.txt"

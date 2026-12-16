@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "tools": {
+    "gaterunner": "C:\\Tools\\GateRunner\\Scripts\\gaterunner.exe",
+    "dev-headroom": "C:\\Tools\\DevHeadroom\\DevHeadroom.Cli.exe",
+    "local-helper-handoff": "C:\\Work\\aitools\\tools\\testing\\local-helper-handoff.py"
+  }
+}

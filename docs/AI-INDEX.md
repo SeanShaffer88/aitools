@@ -57,3 +57,5 @@ or removing tools or resources.
 - `docs/AI-CATALOG.json`: domain routing plus exact resource paths and sizes.
 - `README.md`: human-readable quick start and repository map.
 - `templates/README.md` and `vendor/README.md`: focused resource indexes.
+
+Use the [Local Toolbox CLI](LOCAL-TOOLBOX.md) to find installed paths and preview reviewed local gates.
