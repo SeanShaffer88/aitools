@@ -382,7 +382,7 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 6326
+      "size_bytes": 6449
     },
     {
       "path": "tools/ci/run-all-checks.sh",
@@ -390,7 +390,7 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 3931
+      "size_bytes": 3987
     },
     {
       "path": "tools/ci/run-ci-locally.sh",
@@ -1231,6 +1231,14 @@
       "help": false,
       "dry_run": false,
       "size_bytes": 6088
+    },
+    {
+      "path": "tools/testing/toolbox-check-plan.py",
+      "category": "testing",
+      "kind": "python",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 3356
     },
     {
       "path": "tools/testing/toolbox-draft-review.py",
