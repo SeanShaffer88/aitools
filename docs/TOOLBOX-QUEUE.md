@@ -14,10 +14,19 @@ checks. It cannot request proposals or arbitrary commands.
 
     python -B tools/testing/toolbox-queue.py queue.json --root <project> --state-dir <private-folder>
 
-Review the stage order, inputs, and plan hash. Add --execute and
---approve-sha256 with that exact hash to run the approved queue.
+Add `--show-checks` to the preview to list each stage's check types and
+file paths relative to the project. For example, a stage can show
+`{"kind":"python-parse","file":"sample.py"}`. The list does not show
+file contents or text that a check looks for. To review those details,
+read the worker manifests in the project. Keep the preview private if
+the file names are private.
+
+Review the stage order, inputs, and plan hash. Remove `--show-checks`,
+then add --execute and --approve-sha256 with the exact hash.
 The approval covers the graph, expiry, project, tool and worker hashes,
-and current input bytes. A changed or expired plan does not start a job.
+and current input bytes. The display option does not change the plan
+hash, the default preview, or the result of a run. A changed or expired
+plan does not start a job.
 
 Use --cache-dir with a separate private folder to reuse matching
 deterministic passes. A changed input invalidates the queue approval.

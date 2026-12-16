@@ -76,7 +76,10 @@ def worker_args(root, row, cache):
     require(len(approved[3]["jobs"]) == arg.workers
             and all(job["kind"] in W.PURE for job in approved[3]["jobs"]),
             "worker manifest changed during review")
-    return arg, approved[-1]
+    # Describe the exact validated request that supplied the approval hash.
+    checks = [{"kind": job["kind"], "file": job["options"]["file"]}
+              for job in approved[3]["jobs"]]
+    return arg, approved[-1], checks
 
 
 def prepare(args):
@@ -97,6 +100,10 @@ def prepare(args):
     plan["plan_sha256"] = W.sha(W.canonical({**plan, "root": str(root), "state": str(state),
                                             "cache": str(cache) if cache else None,
                                             "runner": W.sha(W.read_file(ENTRY, 131072))}))
+    if args.show_checks:
+        # Presentation only. Neither approval nor receipts include these fields.
+        for row in graph:
+            row["checks"] = work[row["id"]][2]
     return plan, state, work, expiry
 
 
@@ -181,7 +188,7 @@ def execute(plan, state, work, expiry):
     try:
         for row in plan["stages"]:
             name = row["id"]
-            arg, approved = work[name]
+            arg, approved, _ = work[name]
             item = {"id": name, "status": "not_run", "cached_checks": 0, "elapsed_ms": 0}
             row_start = time.monotonic()
             if datetime.now(timezone.utc) >= expiry:
@@ -201,7 +208,7 @@ def execute(plan, state, work, expiry):
             seen[name] = item["status"]
             rows.append(item)
         stale = False
-        for arg, prefix in work.values():
+        for arg, prefix, _ in work.values():
             try:
                 stale |= W.prepare(arg)[-1] != prefix
             except (OSError, ValueError):
@@ -223,19 +230,29 @@ def main():
     p.add_argument("--inspect-lease", action="store_true")
     p.add_argument("--state-dir", type=Path, required=True)
     p.add_argument("--cache-dir", type=Path)
+    p.add_argument("--show-checks", action="store_true",
+                   help="include check types and relative file names in a preview only")
     p.add_argument("--execute", action="store_true")
     p.add_argument("--approve-sha256")
     args = p.parse_args()
     try:
         if args.inspect_lease:
             require(args.manifest is None and args.root is None and args.cache_dir is None
-                    and not args.execute and args.approve_sha256 is None,
+                    and not args.execute and not args.show_checks and args.approve_sha256 is None,
                     "lease inspection accepts only --state-dir")
             print(json.dumps(inspect_lease(args.state_dir), sort_keys=True))
             return 0
         require(args.manifest is not None and args.root is not None,
                 "a manifest and --root are required for queue planning")
-        plan, state, work, expiry = prepare(args)
+        require(not args.show_checks or (not args.execute and args.approve_sha256 is None),
+                "--show-checks is valid only for preview without approval")
+        try:
+            plan, state, work, expiry = prepare(args)
+        except (OSError, ValueError, RecursionError, TypeError):
+            if args.show_checks:
+                # An OS error can contain an absolute path. Do not emit it.
+                raise ValueError("could not validate queue preview inputs") from None
+            raise
         if args.execute:
             require(args.approve_sha256 == plan["plan_sha256"], "approved queue plan does not match")
             result = execute(plan, state, work, expiry)

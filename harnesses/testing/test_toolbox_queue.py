@@ -1,3 +1,4 @@
+import importlib.util
 import json
 import os
 from datetime import datetime, timedelta, timezone
@@ -6,7 +7,9 @@ import subprocess
 import sys
 import tempfile
 import time
+from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 
 TOOL = Path(__file__).resolve().parents[2] / "tools/testing/toolbox-queue.py"
 
@@ -64,6 +67,102 @@ class Queue(unittest.TestCase):
         self.assertEqual(self.source.read_bytes(), original)
         self.assertEqual(len(list(self.state.glob("queue-*.json"))), 2)
         self.assertFalse((self.state / "queue.running").exists())
+
+    def test_review_lists_only_validated_types_and_relative_files(self):
+        marker = "SYNTHETIC_OPTION_NOT_FOR_OUTPUT"
+        self.manifest("text.json", "text-check",
+                      {"file": "sample.py", "kind": "absent", "text": marker})
+        original = self.source.read_bytes(), self.source.stat().st_mtime_ns
+        self.assertNotIn(marker, self.source.read_text())
+        rc, plain = self.call()
+        self.assertEqual(rc, 0)
+        rc, review = self.call("--show-checks")
+        self.assertEqual(rc, 0)
+        self.assertEqual(plain["schema"], 1)
+        self.assertTrue(all(set(row) == {"id", "needs", "worker_plan", "estimate_seconds"}
+                            for row in plain["stages"]))
+        self.assertEqual([row.pop("checks") for row in review["stages"]], [
+            [{"kind": "python-parse", "file": "sample.py"}],
+            [{"kind": "text-check", "file": "sample.py"}],
+        ])
+        self.assertEqual(review, plain)
+        self.assertEqual(list(self.state.iterdir()), [])
+        self.assertEqual(list(self.cache.iterdir()), [])
+        self.assertEqual(self.call("--show-checks", "--approve-sha256", review["plan_sha256"])[0], 2)
+        self.assertEqual(self.call("--inspect-lease", "--show-checks")[0], 2)
+        execute = ("--execute", "--approve-sha256", review["plan_sha256"])
+        self.assertEqual(self.call(*execute, "--show-checks")[0], 2)
+        self.assertEqual(list(self.state.iterdir()), [])
+        self.assertEqual(list(self.cache.iterdir()), [])
+        rc, result = self.call(*execute)
+        self.assertEqual((rc, result["status"], result["plan_sha256"]),
+                         (0, "passed", review["plan_sha256"]))
+        self.assertEqual((self.source.read_bytes(), self.source.stat().st_mtime_ns), original)
+        self.assertTrue(all("checks" not in row for row in result["stages"]))
+
+    def test_review_approval_refuses_source_or_manifest_change_before_writes(self):
+        rc, review = self.call("--show-checks")
+        self.assertEqual(rc, 0)
+        approval = ("--execute", "--approve-sha256", review["plan_sha256"])
+        original = self.source.read_bytes()
+        self.source.write_text("answer = 43\n")
+        self.assertEqual(self.call(*approval)[0], 2)
+        self.source.write_bytes(original)
+        # Identical displayed checks, different literal text in the approval.
+        self.manifest("text.json", "text-check",
+                      {"file": "sample.py", "kind": "once", "text": "answer"})
+        rc, changed = self.call("--show-checks")
+        self.assertEqual(rc, 0)
+        self.assertEqual([row["checks"] for row in review["stages"]],
+                         [row["checks"] for row in changed["stages"]])
+        self.assertNotEqual(review["plan_sha256"], changed["plan_sha256"])
+        self.assertEqual(self.call(*approval)[0], 2)
+        self.assertEqual(list(self.state.iterdir()), [])
+        self.assertEqual(list(self.cache.iterdir()), [])
+
+    def test_review_refuses_linked_or_missing_inputs_without_paths(self):
+        alias = self.root / "linked.py"
+        os.link(self.source, alias)
+        def assert_refused():
+            rc, result = self.call("--show-checks")
+            self.assertEqual((rc, result["status"]), (2, "refused"))
+            self.assertEqual(result["error"], "could not validate queue preview inputs")
+            self.assertNotIn("stages", result)
+
+        assert_refused()
+        alias.unlink()
+        self.source.rename(self.root / "replacement.txt")
+        assert_refused()
+        self.assertEqual(list(self.state.iterdir()), [])
+        self.assertEqual(list(self.cache.iterdir()), [])
+
+    def test_review_does_not_use_the_initial_manifest_read(self):
+        # Change one manifest after its preliminary count check. The display
+        # must describe the same later request that W.prepare hashes.
+        spec = importlib.util.spec_from_file_location("queue_preview_fixture", TOOL)
+        module = importlib.util.module_from_spec(spec)
+        with patch.object(sys, "path", [str(TOOL.parent), *sys.path]):
+            spec.loader.exec_module(module)
+        args = SimpleNamespace(root=self.root, state_dir=self.state, cache_dir=self.cache,
+                               manifest=self.queue, show_checks=True)
+        load_request = module.W.load_request
+        changed = False
+
+        def replace_after_read(path):
+            nonlocal changed
+            req = load_request(path)
+            if path.name == "text.json" and not changed:
+                self.manifest("text.json", "python-parse", {"file": "sample.py"})
+                changed = True
+            return req
+
+        with patch.object(module.W, "load_request", side_effect=replace_after_read):
+            plan, *_ = module.prepare(args)
+        self.assertTrue(changed)
+        self.assertEqual(plan["stages"][1]["checks"], [{"kind": "python-parse", "file": "sample.py"}])
+        self.assertEqual(self.call("--show-checks"), (0, plan))
+        self.assertEqual(list(self.state.iterdir()), [])
+        self.assertEqual(list(self.cache.iterdir()), [])
 
     def test_failed_stage_stops_dependent_and_leaves_files(self):
         self.source.write_text("answer =\n")
