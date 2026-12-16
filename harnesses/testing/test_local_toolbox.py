@@ -1,0 +1,101 @@
+"""Test the Toolbox with synthetic local paths and no real child programs."""
+
+import contextlib
+import hashlib
+import importlib.util
+import io
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+
+SOURCE = Path(__file__).resolve().parents[2] / "tools/testing/local-toolbox.py"
+SPEC = importlib.util.spec_from_file_location("local_toolbox", SOURCE)
+APP = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(APP)
+
+
+class ToolboxTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory(prefix="toolbox synthetic ")
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.program = self.root / "fake runner.exe"
+        self.program.touch()
+        self.catalog = self.root / "catalog.json"
+        self.write_catalog({"gaterunner": str(self.program)})
+        self.gate = self.root / "test gate.toml"
+        self.gate.write_bytes(b"name = 'synthetic'\n")
+        self.digest = hashlib.sha256(self.gate.read_bytes()).hexdigest()
+
+    def write_catalog(self, tools):
+        self.catalog.write_text(json.dumps({"schema": 1, "tools": tools}), encoding="utf-8")
+
+    def execute(self, *args):
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            status = APP.main(["--config", str(self.catalog), *map(str, args)])
+        return status, out.getvalue(), err.getvalue()
+
+    def test_inventory_does_not_launch_programs(self):
+        self.write_catalog({"gaterunner": str(self.program), "other": str(self.root / "missing")})
+        with patch.object(APP, "call") as child:
+            status, out, _ = self.execute("status")
+        self.assertEqual(status, 1)
+        self.assertEqual([row["present"] for row in json.loads(out)["tools"]], [True, False])
+        child.assert_not_called()
+
+    def test_relative_program_is_rejected(self):
+        self.write_catalog({"gaterunner": "../some.exe"})
+        status, _, err = self.execute("status")
+        self.assertEqual(status, 2)
+        self.assertIn("absolute path required", err)
+
+    def test_gate_preview_and_spaces(self):
+        with patch.object(APP, "call", return_value=0) as child:
+            status, _, err = self.execute("gate", self.gate)
+        self.assertEqual(status, 0)
+        self.assertIn(self.digest, err)
+        child.assert_called_once_with([self.program, "run", self.gate.resolve(), "--json", "--dry-run"],
+                                      cwd=self.root.resolve())
+
+    def test_changed_gate_is_not_executed(self):
+        self.gate.write_bytes(b"name = 'altered'\n")
+        with patch.object(APP, "call") as child:
+            status, _, err = self.execute("gate", self.gate, "--approve-sha256", self.digest)
+        self.assertEqual(status, 2)
+        self.assertIn("nothing ran", err)
+        child.assert_not_called()
+
+    def test_reviewed_gate_propagates_child_failure(self):
+        with patch.object(APP, "call", return_value=1) as child:
+            status, _, _ = self.execute("gate", self.gate, "--approve-sha256", self.digest)
+        self.assertEqual(status, 1)
+        child.assert_called_once_with([self.program, "run", self.gate.resolve(), "--json"],
+                                      cwd=self.root.resolve())
+
+    def test_shell_wrapper_is_not_executed(self):
+        wrapper = self.root / "not-a-program.cmd"
+        wrapper.touch()
+        self.write_catalog({"gaterunner": str(wrapper)})
+        with patch.object(APP, "call") as child:
+            status, _, err = self.execute("gate", self.gate)
+        self.assertEqual(status, 2)
+        self.assertIn("not a shell wrapper", err)
+        child.assert_not_called()
+
+    def test_handoff_default_is_plan(self):
+        request = self.root / "request.json"
+        request.touch()
+        self.write_catalog({"local-helper-handoff": str(self.program)})
+        with patch.object(APP, "call", return_value=0) as child:
+            self.assertEqual(self.execute("handoff", request)[0], 0)
+            self.assertEqual(self.execute("handoff", request, "--run")[0], 0)
+        self.assertNotIn("--run", child.call_args_list[0].args[0])
+        self.assertEqual(child.call_args_list[1].args[0][-1], "--run")
+
+
+if __name__ == "__main__":
+    unittest.main()

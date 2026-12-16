@@ -1,0 +1,7 @@
+[gate]
+name = "toolbox-synthetic"
+
+[[step]]
+name = "confirm-python"
+command = ["python", "-c", "print('toolbox synthetic check')"]
+timeout_sec = 10

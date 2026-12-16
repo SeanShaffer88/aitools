@@ -382,7 +382,7 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 4380
+      "size_bytes": 4498
     },
     {
       "path": "tools/ci/run-all-checks.sh",
@@ -390,7 +390,7 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 3057
+      "size_bytes": 3108
     },
     {
       "path": "tools/ci/run-ci-locally.sh",
@@ -1142,7 +1142,15 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 6267
+      "size_bytes": 6266
+    },
+    {
+      "path": "tools/testing/local-toolbox.py",
+      "category": "testing",
+      "kind": "python",
+      "help": false,
+      "dry_run": true,
+      "size_bytes": 4995
     },
     {
       "path": "tools/testing/prep-cache.py",

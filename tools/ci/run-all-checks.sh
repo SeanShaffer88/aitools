@@ -67,6 +67,7 @@ python3 harnesses/testing/test_bench_preflight.py
 python3 harnesses/testing/test_change_to_check.py
 python3 harnesses/testing/test_tool_dispatcher.py
 python3 harnesses/testing/test_local_helper_handoff.py
+python3 -B harnesses/testing/test_local_toolbox.py
 python3 harnesses/testing/test_failure_brief.py
 python3 harnesses/testing/test_prep_cache.py
 python3 harnesses/testing/test_junit_evidence.py
