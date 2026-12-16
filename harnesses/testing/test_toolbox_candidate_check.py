@@ -30,8 +30,8 @@ class Candidate(unittest.TestCase):
                             *options], capture_output=True, timeout=10)
         return p.returncode, json.loads(p.stdout)
 
-    def approve(self):
-        rc, result = self.call()
+    def approve(self, *options):
+        rc, result = self.call(*options)
         self.assertEqual((rc, result["status"]), (0, "planned"))
         return "--approve-sha256", result["approval_sha256"]
 
@@ -92,6 +92,87 @@ class Candidate(unittest.TestCase):
         check[-1] = str(self.job / "src/candidate.py")
         self.assertEqual(subprocess.run(check, capture_output=True, timeout=10).returncode, 0)
         self.assertEqual(self.file.read_bytes(), b"value = 0\r\n")
+
+
+    def setup_behavior(self, value=42):
+        self.file.write_bytes(b"import sys\nsys.stdout.buffer.write(b'41\\n')\n")
+        self.patch.write_bytes((
+            "--- a/sample.py\n+++ b/sample.py\n@@ -2 +2 @@\n"
+            "-sys.stdout.buffer.write(b'41\\n')\n"
+            f"+sys.stdout.buffer.write(b'{value}\\n')\n").encode())
+        self.expected = self.root / "expected.json"
+        self.expected.write_text(json.dumps("42\n"), encoding="utf-8")
+        return ("--expect-stdout", str(self.expected))
+
+    def run_probe(self, modes):
+        job = json.loads((self.job / "job.json").read_bytes())
+        steps = {step["name"]: step for step in job["steps"]}
+        for name, rc in modes:
+            step = steps[name]
+            p = subprocess.run([sys.executable, *step["arguments"]],
+                               cwd=self.job / "src", capture_output=True, timeout=12)
+            self.assertEqual(p.returncode, rc, p.stderr.decode("utf-8", "replace"))
+            yield json.loads(p.stdout)
+
+    def test_behavior_stages_hashes_and_checks_original_and_candidate(self):
+        flags = self.setup_behavior()
+        original = self.file.read_bytes()
+        approval = self.approve(*flags)
+        self.assertFalse(self.job.exists())
+        rc, report = self.call(*flags, *approval)
+        self.assertEqual((rc, report["code_executed"], report["runs_reviewed_code_in_guest"]),
+                         (0, False, True))
+        for key, name in (("original", "baseline.py"), ("proposed", "candidate.py"),
+                          ("probe", "probe.py"), ("expected_stdout", "expected.bin")):
+            self.assertEqual(report[key + "_sha256"],
+                             hashlib.sha256((self.job / "src" / name).read_bytes()).hexdigest())
+        results = list(self.run_probe([("baseline-differs", 0), ("candidate-matches", 0)]))
+        self.assertEqual([r["matched_expected"] for r in results], [False, True])
+        self.assertEqual(self.file.read_bytes(), original)
+
+    def test_valid_syntax_does_not_make_wrong_output_pass(self):
+        flags = self.setup_behavior(43)
+        self.assertEqual(self.call(*flags, *self.approve(*flags))[0], 0)
+        [result] = self.run_probe([("candidate-matches", 1)])
+        self.assertEqual(result["status"], "mismatch")
+        self.assertNotIn("stdout", result)
+
+    def test_stale_expected_output_and_already_correct_baseline(self):
+        flags = self.setup_behavior()
+        approval = self.approve(*flags)
+        self.expected.write_text(json.dumps("41\n"), encoding="utf-8")
+        self.assertEqual(self.call(*flags, *approval)[0], 1)
+        self.assertFalse(self.job.exists())
+        self.assertEqual(self.call(*flags, *self.approve(*flags))[0], 0)
+        [result] = self.run_probe([("baseline-differs", 1)])
+        self.assertTrue(result["matched_expected"])
+
+    def test_malformed_expected_or_tampered_candidate_fails(self):
+        flags = self.setup_behavior()
+        for invalid in ("{}", '""', '"' + "x" * 4097 + '"'):
+            self.expected.write_text(invalid, encoding="utf-8")
+            self.assertEqual(self.call(*flags)[0], 1)
+        self.assertFalse(self.job.exists())
+        self.expected.write_text(json.dumps("42\n"), encoding="utf-8")
+        self.assertEqual(self.call(*flags, *self.approve(*flags))[0], 0)
+        (self.job / "src/candidate.py").write_text("raise SystemExit(23)\n", encoding="utf-8")
+        [result] = self.run_probe([("candidate-matches", 2)])
+        self.assertEqual(result["status"], "input_mismatch")
+
+
+    def test_stderr_and_oversize_do_not_count_as_a_match(self):
+        opts = self.setup_behavior()
+        good = self.patch.read_bytes()
+        for label, replacement in (
+                ("stderr", b"sys.stderr.write('warning'); sys.stdout.buffer.write(b'42\\n')"),
+                ("large", b"sys.stdout.buffer.write(b'x' * 4097)")):
+            with self.subTest(label=label):
+                self.job = self.root / label
+                self.patch.write_bytes(good.replace(b"+sys.stdout.buffer.write(b'42\\n')",
+                                                    b"+" + replacement))
+                self.assertEqual(self.call(*opts, *self.approve(*opts))[0], 0)
+                [result] = self.run_probe([("candidate-matches", 2)])
+                self.assertEqual(result, {"status": "invalid_program_result", "exit_code": 0})
 
 
 if __name__ == "__main__":
