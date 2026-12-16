@@ -3,6 +3,8 @@
   "tools": {
     "gaterunner": "C:\\Tools\\GateRunner\\Scripts\\gaterunner.exe",
     "dev-headroom": "C:\\Tools\\DevHeadroom\\DevHeadroom.Cli.exe",
-    "local-helper-handoff": "C:\\Work\\aitools\\tools\\testing\\local-helper-handoff.py"
+    "local-helper-handoff": "C:\\Work\\aitools\\tools\\testing\\local-helper-handoff.py",
+    "publishpilot": "C:\\Tools\\PublishPilot\\publishpilot.py",
+    "portableprofiles": "C:\\Tools\\PortableProfiles\\portableprofiles\\__main__.py"
   }
 }

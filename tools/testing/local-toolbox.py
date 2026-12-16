@@ -67,6 +67,41 @@ def gate_command(args, tools, parser):
     return call(command, cwd=gate.parent)
 
 
+def publish_check(args, tools):
+    root = args.root.resolve(strict=True)
+    if not root.is_dir() or not 1 <= len(args.files) <= 64:
+        raise ValueError("expected a directory and 1 to 64 explicitly selected files")
+    names = []
+    for item in args.files:
+        path = (root / item).resolve(strict=True)
+        if not path.is_file():
+            raise ValueError("publishing preflight requires regular files")
+        try:
+            names.append(path.relative_to(root).as_posix())
+        except ValueError:
+            raise ValueError("publishing preflight files must be inside the root") from None
+    child = tool_path(tools, "publishpilot")
+    return call([sys.executable, "-E", "-B", child, "check", "--root", root,
+                 "--json", "--", *names], cwd=root)
+
+
+def portable_check(args, tools):
+    profile = args.profile.resolve(strict=True)
+    if not profile.is_file() or profile.suffix.lower() not in {".ini", ".json"}:
+        raise ValueError("expected a PortableProfiles .ini or .json file")
+    root = args.root.resolve(strict=True) if args.root is not None else profile.parent
+    if not root.is_dir():
+        raise ValueError("portable package root must be a directory")
+    package_entry = tool_path(tools, "portableprofiles")
+    if package_entry.name != "__main__.py" or package_entry.parent.name != "portableprofiles":
+        raise ValueError("portableprofiles must point to its installed module entry")
+    command = [sys.executable, "-E", "-B", "-m", "portableprofiles", "check",
+               profile, "--root", root, "--format", "json"]
+    if args.strict:
+        command.append("--strict")
+    return call(command, cwd=package_entry.parent.parent)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, required=True, help="trusted local tool catalog")
@@ -82,6 +117,13 @@ def main(argv=None):
     handoff = sub.add_parser("handoff", help="plan or run a bounded evidence adapter")
     handoff.add_argument("request", type=Path)
     handoff.add_argument("--run", action="store_true")
+    pub = sub.add_parser("publish-check", help="run PublishPilot offline preflight")
+    pub.add_argument("--root", type=Path, required=True)
+    pub.add_argument("files", nargs="+", type=Path)
+    portable = sub.add_parser("portable-check", help="check a portable launcher profile")
+    portable.add_argument("profile", type=Path)
+    portable.add_argument("--root", type=Path)
+    portable.add_argument("--strict", action="store_true")
     args = parser.parse_args(argv)
     try:
         tools = load_tools(args.config)
@@ -98,6 +140,10 @@ def main(argv=None):
         if args.action == "headroom":
             flags = ["status"] if args.profile == "status" else ["preflight", args.profile]
             return call([tool_path(tools, "dev-headroom", program=True), *flags, "--json"])
+        if args.action == "publish-check":
+            return publish_check(args, tools)
+        if args.action == "portable-check":
+            return portable_check(args, tools)
         if args.action == "handoff":
             child = tool_path(tools, "local-helper-handoff")
             command = [sys.executable, "-B", child, args.request.resolve(strict=True)]

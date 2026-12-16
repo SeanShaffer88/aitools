@@ -97,5 +97,38 @@ class ToolboxTests(unittest.TestCase):
         self.assertEqual(child.call_args_list[1].args[0][-1], "--run")
 
 
+    def test_publish_check_uses_fixed_offline_flags(self):
+        self.write_catalog({"publishpilot": str(self.program)})
+        selected = self.root / "-draft file.txt"
+        selected.touch()
+        with patch.object(APP, "call", return_value=0) as child:
+            self.assertEqual(self.execute("publish-check", "--root", self.root, "--", selected.name)[0], 0)
+        child.assert_called_once_with([APP.sys.executable, "-E", "-B", self.program, "check", "--root",
+                                       self.root.resolve(), "--json", "--", selected.name],
+                                      cwd=self.root.resolve())
+
+    def test_publish_check_refuses_files_outside_root(self):
+        self.write_catalog({"publishpilot": str(self.program)})
+        folder = self.root / "release"
+        folder.mkdir()
+        with patch.object(APP, "call") as child:
+            self.assertEqual(self.execute("publish-check", "--root", folder, self.program)[0], 2)
+        child.assert_not_called()
+
+    def test_portable_check_only_calls_known_module_validation(self):
+        package = self.root / "portableprofiles"
+        package.mkdir()
+        entry = package / "__main__.py"
+        entry.touch()
+        profile = self.root / "example.json"
+        profile.touch()
+        self.write_catalog({"portableprofiles": str(entry)})
+        with patch.object(APP, "call", return_value=1) as child:
+            self.assertEqual(self.execute("portable-check", profile, "--strict")[0], 1)
+        child.assert_called_once_with([APP.sys.executable, "-E", "-B", "-m", "portableprofiles", "check",
+                                       profile.resolve(), "--root", self.root.resolve(),
+                                       "--format", "json", "--strict"], cwd=self.root)
+
+
 if __name__ == "__main__":
     unittest.main()
