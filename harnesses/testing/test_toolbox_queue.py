@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 
 TOOL = Path(__file__).resolve().parents[2] / "tools/testing/toolbox-queue.py"
@@ -120,6 +121,99 @@ class Queue(unittest.TestCase):
             before = lease.read_bytes(), lease.stat().st_mtime_ns
             self.assertEqual(self.inspect()["owner"], expected)
             self.assertEqual((lease.read_bytes(), lease.stat().st_mtime_ns), before)
+
+    def test_interrupted_owner_preserves_evidence_and_requires_fresh_review(self):
+        approved = self.approve()
+        marker = self.state.parent / "before-second-stage"
+        lease = self.state / "queue.running"
+        original = self.source.read_bytes(), self.source.stat().st_mtime_ns
+        # Pause only at the boundary between two real read-only checks. Exit
+        # the fixture without finally blocks, not by crashing the host or Python.
+        fixture = """
+import importlib.util
+import os
+from pathlib import Path
+import sys
+
+tool, marker, *args = sys.argv[1:]
+sys.path.insert(0, str(Path(tool).parent))
+spec = importlib.util.spec_from_file_location("queue_restart_fixture", tool)
+queue = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(queue)
+run = queue.W.main
+
+def pause_before_second_stage(params):
+    if Path(params[0]).name == "text.json":
+        Path(marker).touch(exist_ok=False)
+        os._exit(73 if sys.stdin.buffer.read(1) == b"x" else 74)
+    return run(params)
+
+queue.W.main = pause_before_second_stage
+sys.argv = [tool, *args]
+sys.exit(queue.main())
+"""
+        with subprocess.Popen(
+            [sys.executable, "-B", "-c", fixture, str(TOOL), str(marker), str(self.queue),
+             "--root", str(self.root), "--state-dir", str(self.state),
+             "--cache-dir", str(self.cache), *approved],
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        ) as child:
+            try:
+                deadline = time.monotonic() + 10
+                while not marker.exists() and child.poll() is None and time.monotonic() < deadline:
+                    time.sleep(0.025)
+                self.assertTrue(marker.exists(), "fixture did not reach the interruption boundary")
+                prior = lease.read_bytes(), lease.stat().st_mtime_ns
+                record = json.loads(prior[0])
+                self.assertEqual(record["pid"], child.pid)
+                live = "matching_local_process_observed" if sys.platform == "win32" else "unknown"
+                self.assertEqual(self.inspect()["owner"], live)
+                rc, blocked = self.call(*approved)
+                self.assertEqual((rc, blocked["status"]), (2, "refused"))
+                self.assertIn("busy or needs review", blocked["error"])
+                self.assertEqual((lease.read_bytes(), lease.stat().st_mtime_ns), prior)
+                _, stderr = child.communicate(input=b"x", timeout=10)
+                self.assertEqual(child.returncode, 73, stderr)
+            finally:
+                if child.poll() is None:
+                    child.kill()
+                    child.communicate(timeout=10)
+
+        stopped = "not_observed" if sys.platform == "win32" else "unknown"
+        self.assertEqual(self.inspect()["owner"], stopped)
+        rc, blocked = self.call(*approved)
+        self.assertEqual((rc, blocked["status"]), (2, "refused"))
+        self.assertIn("busy or needs review", blocked["error"])
+        self.assertEqual(list(self.state.iterdir()), [lease])
+        self.assertEqual((lease.read_bytes(), lease.stat().st_mtime_ns), prior)
+
+        # Use a new state only after the test has reaped its own child.
+        # The old approval cannot authorize this new state directory.
+        old_state = self.state
+        self.state = old_state.with_name("new-state")
+        self.state.mkdir()
+        self.assertEqual(self.call(*approved)[0], 2)
+        self.assertEqual(list(self.state.iterdir()), [])
+        renewed = self.approve()
+        self.assertNotEqual(renewed, approved)
+        rc, result = self.call(*renewed)
+        self.assertEqual((rc, result["status"]), (0, "passed"))
+        self.assertEqual([row["cached_checks"] for row in result["stages"]], [1, 0])
+        receipt = self.state / result["receipt"]
+        self.assertEqual(json.loads(receipt.read_bytes()), {k: v for k, v in result.items()
+                                                            if k != "receipt"})
+        self.assertEqual(list(self.state.iterdir()), [receipt])
+        self.assertEqual((self.source.read_bytes(), self.source.stat().st_mtime_ns), original)
+        receipt_before = receipt.read_bytes(), receipt.stat().st_mtime_ns
+        self.source.write_text("answer = 41\n")
+        rc, stale = self.call(*renewed)
+        self.assertEqual((rc, stale["status"]), (2, "refused"))
+        self.assertIn("approved queue plan does not match", stale["error"])
+        self.assertEqual(list(self.state.iterdir()), [receipt])
+        self.assertEqual((receipt.read_bytes(), receipt.stat().st_mtime_ns), receipt_before)
+        self.assertEqual(list(old_state.iterdir()), [lease])
+        self.assertEqual((lease.read_bytes(), lease.stat().st_mtime_ns), prior)
+
 
     def test_cycle_expiry_and_proposal_refuse(self):
         self.graph[1]["needs"] = ["check-print"]
