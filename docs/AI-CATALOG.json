@@ -457,7 +457,7 @@
         "update check",
         "SemVer"
       ],
-      "tool_count": 47
+      "tool_count": 48
     },
     {
       "id": "portableapps",
@@ -596,6 +596,9 @@
       },
       {
         "path": "docs/TOOL-DISPATCHER.md"
+      },
+      {
+        "path": "docs/TOOLBOX-CANDIDATE-CHECK.md"
       },
       {
         "path": "docs/TOOLBOX-CHECK-PLAN.md"
@@ -1481,6 +1484,9 @@
         "path": "harnesses/testing/test_tool_dispatcher.py"
       },
       {
+        "path": "harnesses/testing/test_toolbox_candidate_check.py"
+      },
+      {
         "path": "harnesses/testing/test_toolbox_check_plan.py"
       },
       {
@@ -1718,6 +1724,15 @@
       },
       {
         "path": "fixtures/testing/tool-dispatcher.json"
+      },
+      {
+        "path": "fixtures/testing/toolbox-candidate-check/bad.diff"
+      },
+      {
+        "path": "fixtures/testing/toolbox-candidate-check/example.py"
+      },
+      {
+        "path": "fixtures/testing/toolbox-candidate-check/good.diff"
       },
       {
         "path": "fixtures/testing/toolbox-check-plan/starter.json"

@@ -76,3 +76,4 @@ Use [local draft review](TOOLBOX-DRAFT-REVIEW.md) to plan one local AI draft and
 Use [the Toolbox check planner](TOOLBOX-CHECK-PLAN.md) to select checks from saved Git changes without starting tests.
 
 Use [PortableProof and the sandbox test fixture](TOOLBOX-PORTABLE-PROOF.md) to record portable file changes and check the Linux build boundary.
+Use [candidate syntax staging](TOOLBOX-CANDIDATE-CHECK.md) to prepare one reviewed Python change for a sandbox check.

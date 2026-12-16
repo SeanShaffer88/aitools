@@ -21,7 +21,7 @@ def regular(p, directory=False):
             "Links and special files are not supported")
     require(directory or s.st_nlink == 1, "Hard links are not supported")
 
-def read(p):
+def read(p, raw=False):
     regular(p)
     with p.open("rb") as file:
         blob = file.read(CAP + 1)
@@ -29,7 +29,8 @@ def read(p):
     text = blob.decode("utf-8")
     require(not text.startswith("\ufeff") and "\r" not in text.replace("\r\n", ""),
             "Input must use UTF-8 without BOM and LF or CRLF")
-    return text.replace("\r\n", "\n").split("\n")
+    lines = text.replace("\r\n", "\n").split("\n")
+    return (lines, blob) if raw else lines
 
 def safe(name):
     chunks = name.split("/")
@@ -113,7 +114,7 @@ def parse(lines):
     require(out, "No patch found")
     return out
 
-def check(root, patch, allow, offset):
+def check(root, patch, allow, offset, candidate=None):
     require(0 <= offset <= 20, "Maximum offset must be 0 to 20")
     for path in allow:
         safe(path)
@@ -123,7 +124,10 @@ def check(root, patch, allow, offset):
     require(".." not in root.parts, "Use a normalized root path")
     for p in reversed([root, *root.parents]):
         regular(p, True)
-    targets = parse(read(patch))
+    patch_lines, patch_bytes = read(patch, raw=True)
+    targets = parse(patch_lines)
+    if candidate is not None:
+        require(len(targets) == 1, "Candidate needs one exact target")
     require(all(path in allow for path, _ in targets), "Patch target is not allowed")
     result = []
     for name, hunks in targets:
@@ -131,7 +135,9 @@ def check(root, patch, allow, offset):
         for k, part in enumerate(safe(name)):
             p = p / part
             regular(p, k < len(name.split("/"))-1)
-        lines = read(p)
+        lines, original = read(p, raw=True)
+        output_lines = [] if candidate is not None else None
+        output_eol = None
         target_eol = lines[-1] == ""
         if target_eol:
             lines = lines[:-1]
@@ -146,12 +152,28 @@ def check(root, patch, allow, offset):
             require(len(found) == 1, "Hunk has no match or more than one match")
             index = found[0]
             require(index >= end, "Matched hunks overlap or are out of order")
+            require(candidate is None or index == start, "Candidate hunk must match its exact line")
+            if output_lines is not None:
+                output_lines.extend(lines[end:index])
+                output_lines.extend(new)
+                if index + len(old) == len(lines):
+                    output_eol = not new_no_eol
             end = index+len(old)
             matches.append({"old_line":start+1,"match_line":index+1,
                             "offset":index-start,"result_line":index+delta+1,
                             "old_count":len(old),"new_count":len(new),
                             "old_no_final_newline":old_no_eol,"new_no_final_newline":new_no_eol})
             delta += len(new)-len(old)
+        if output_lines is not None:
+            require(b"\n" not in original.replace(b"\r\n", b"") or b"\r\n" not in original,
+                    "Candidate input must use a single line ending style")
+            output_lines.extend(lines[end:])
+            newline = "\r\n" if b"\r\n" in original else "\n"
+            proposed = (newline.join(output_lines) +
+                        (newline if output_lines and (target_eol if output_eol is None else output_eol)
+                         else "")).encode("utf-8")
+            require(len(proposed) <= CAP, "Candidate exceeds text limits")
+            candidate.update(original=original, patch=patch_bytes, proposed=proposed)
         result.append({"file":name,"hunks":matches})
     return result
 
