@@ -3,6 +3,9 @@
 Use this file to route a task to the right local resources. It is a curated map;
 the generated JSON catalog and tool manifest are the authoritative inventories.
 
+For a Toolbox task in ChatGPT, use the
+[quick start and tool chooser](CHATGPT-QUICKSTART.md).
+
 ## Fast discovery
 
 1. Read `AGENTS.md` for constraints and the required read order.
