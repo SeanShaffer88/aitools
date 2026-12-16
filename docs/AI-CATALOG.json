@@ -461,7 +461,7 @@
         "update check",
         "SemVer"
       ],
-      "tool_count": 62
+      "tool_count": 63
     },
     {
       "id": "portableapps",
@@ -636,6 +636,9 @@
       },
       {
         "path": "docs/TOOLBOX-DRAFT-REVIEW.md"
+      },
+      {
+        "path": "docs/TOOLBOX-FIND.md"
       },
       {
         "path": "docs/TOOLBOX-FIXTURE-PROVENANCE.md"
@@ -1648,6 +1651,9 @@
       },
       {
         "path": "harnesses/testing/test_toolbox_draft_review.py"
+      },
+      {
+        "path": "harnesses/testing/test_toolbox_find.py"
       },
       {
         "path": "harnesses/testing/test_toolbox_fixture_provenance.py"

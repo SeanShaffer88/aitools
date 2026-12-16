@@ -27,6 +27,12 @@ The full check takes longer. Neither check starts or imports WSL. If the
 quick check finds a changed tool, review the change. Do not replace the
 approved digest just to make the check pass.
 
+Use the menu item **List Toolbox commands** or run `Toolbox.cmd --commands`
+to list the configured routes. From PowerShell, use `commands` for JSON
+or `commands --text` for a readable list. Use [find](TOOLBOX-FIND.md) to
+search source tools, including tools that are not installed. Neither
+command is a readiness check.
+
 ## Rehearse without a release
 
 Copy the files from the [daily sample](../fixtures/testing/toolbox-daily-rehearsal)

@@ -515,7 +515,7 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 8190,
+      "size_bytes": 8307,
       "summary": null,
       "platforms": null,
       "requires": null
@@ -526,7 +526,7 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 4790,
+      "size_bytes": 4840,
       "summary": null,
       "platforms": null,
       "requires": null
@@ -1850,6 +1850,23 @@
       ]
     },
     {
+      "path": "tools/testing/toolbox-find.py",
+      "category": "testing",
+      "kind": "python",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 5765,
+      "summary": "Find Toolbox source tools by name and purpose without running them",
+      "platforms": [
+        "windows",
+        "linux"
+      ],
+      "requires": [
+        "python>=3.11",
+        "generated compact tool catalog"
+      ]
+    },
+    {
       "path": "tools/testing/toolbox-fixture-provenance.py",
       "category": "testing",
       "kind": "python",
@@ -2127,9 +2144,9 @@
       "path": "tools/testing/toolbox_run_control.py",
       "category": "testing",
       "kind": "python",
-      "help": false,
+      "help": true,
       "dry_run": false,
-      "size_bytes": 12233,
+      "size_bytes": 13533,
       "summary": "Check tool pins and record local runs",
       "platforms": [
         "windows"

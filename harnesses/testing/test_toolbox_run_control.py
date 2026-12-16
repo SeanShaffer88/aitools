@@ -1,6 +1,7 @@
 """Black-box checks for pinned invocations and the local prompt audit."""
 import hashlib
 import json
+import runpy
 from pathlib import Path
 import subprocess
 import sys
@@ -9,6 +10,7 @@ import unittest
 
 TOOLS = Path(__file__).resolve().parents[2] / "tools/testing"
 CONTROL = TOOLS / "toolbox_run_control.py"
+VERSION = runpy.run_path(str(CONTROL))["VERSION"]
 
 
 def pin(p):
@@ -43,7 +45,7 @@ class ControlTests(unittest.TestCase):
 
     def write_lock(self):
         self.lock.write_text(json.dumps({
-            "schema": 1, "version": "0.13.0", "python": pin(Path(sys.executable).resolve()),
+            "schema": 1, "version": VERSION, "python": pin(Path(sys.executable).resolve()),
             "tools": {
                 "example": {"kind": "python", "entry": pin(self.script), "requires": [],
                             "uses_prompt_audit": False},
@@ -59,6 +61,26 @@ class ControlTests(unittest.TestCase):
     def records(self, name):
         return [json.loads(p.read_text(encoding="utf-8")) for p in self.audit.glob("run-*/" + name)]
 
+    def test_commands_are_private_and_do_not_run(self):
+        proc = subprocess.run([sys.executable, "-B", str(CONTROL), "commands",
+                               "--lock", str(self.lock)], capture_output=True, text=True, timeout=15)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        result = json.loads(proc.stdout)
+        self.assertEqual(result["pinned"], ["example", "local-draft"])
+        self.assertIn("status", result["base"])
+        self.assertFalse(result["verified_readiness"])
+        self.assertNotIn(str(self.root), proc.stdout)
+        self.assertEqual(list(self.audit.iterdir()), [])
+
+    def test_commands_refuse_an_invalid_registered_name(self):
+        cfg = json.loads(self.lock.read_text(encoding="utf-8"))
+        cfg["tools"]["../bad"] = cfg["tools"]["example"]
+        self.lock.write_text(json.dumps(cfg), encoding="utf-8")
+        proc = subprocess.run([sys.executable, "-B", str(CONTROL), "commands",
+                               "--lock", str(self.lock)], capture_output=True, text=True, timeout=15)
+        self.assertEqual(proc.returncode, 2, proc.stderr)
+        self.assertIn("invalid registered", proc.stderr)
+        self.assertFalse(proc.stdout)
     def test_pin_and_private_audit(self):
         result = self.call("example", "not-for-audit-plaintext")
         self.assertEqual(result.returncode, 0, result.stderr)

@@ -90,6 +90,7 @@ python3 -B harnesses/testing/test_toolbox_ready.py
 python3 -B harnesses/testing/test_toolbox_queue.py
 python3 -B harnesses/catalog/test_tool_metadata.py
 python3 -B harnesses/testing/test_toolbox_fixture_provenance.py
+python3 -B harnesses/testing/test_toolbox_find.py
 python3 -B harnesses/testing/test_toolbox_secret_env.py
 python3 -B harnesses/testing/test_toolbox_metrics.py
 python3 -B harnesses/testing/test_toolbox_plugins.py
