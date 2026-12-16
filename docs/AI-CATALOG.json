@@ -457,7 +457,7 @@
         "update check",
         "SemVer"
       ],
-      "tool_count": 44
+      "tool_count": 45
     },
     {
       "id": "portableapps",
@@ -596,6 +596,9 @@
       },
       {
         "path": "docs/TOOL-DISPATCHER.md"
+      },
+      {
+        "path": "docs/TOOLBOX-DRAFT-REVIEW.md"
       },
       {
         "path": "docs/TOOLBOX-GIT-TASK.md"
@@ -1470,6 +1473,9 @@
       },
       {
         "path": "harnesses/testing/test_tool_dispatcher.py"
+      },
+      {
+        "path": "harnesses/testing/test_toolbox_draft_review.py"
       },
       {
         "path": "harnesses/testing/test_toolbox_git_task.py"
