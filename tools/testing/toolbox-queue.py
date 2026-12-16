@@ -6,6 +6,7 @@ import importlib.util
 import io
 import json
 import os
+import re
 from pathlib import Path
 import sys
 import time
@@ -99,13 +100,81 @@ def prepare(args):
     return plan, state, work, expiry
 
 
+def windows_process(pid):
+    """Observe one process handle; never use a separate PID lookup for its start time."""
+    if sys.platform != "win32":
+        return "unavailable", None
+    import ctypes
+    from ctypes import wintypes as wt
+    k = ctypes.WinDLL("kernel32", use_last_error=True)
+    k.OpenProcess.argtypes = (wt.DWORD, wt.BOOL, wt.DWORD)
+    k.OpenProcess.restype = wt.HANDLE
+    k.GetProcessTimes.argtypes = (wt.HANDLE,) + (ctypes.POINTER(wt.FILETIME),) * 4
+    k.GetProcessTimes.restype = wt.BOOL
+    k.WaitForSingleObject.argtypes = (wt.HANDLE, wt.DWORD)
+    k.WaitForSingleObject.restype = wt.DWORD
+    k.CloseHandle.argtypes = (wt.HANDLE,)
+    k.CloseHandle.restype = wt.BOOL
+    handle = k.OpenProcess(0x1000 | 0x100000, False, pid)  # query limited + synchronize
+    if not handle:
+        return ("not_observed" if ctypes.get_last_error() == 87 else "unavailable"), None
+    try:
+        times = [wt.FILETIME() for _ in range(4)]
+        if not k.GetProcessTimes(handle, *(ctypes.byref(v) for v in times)):
+            return "unavailable", None
+        start = (times[0].dwHighDateTime << 32) | times[0].dwLowDateTime
+        wait = k.WaitForSingleObject(handle, 0)
+        return {0: "exited", 258: "running"}.get(wait, "unavailable"), start
+    finally:
+        k.CloseHandle(handle)
+
+
+def inspect_lease(state):
+    state = real_path(state, directory=True)
+    lease = state / "queue.running"
+    out = {"schema": 1, "status": "leave_in_place", "lease_modified": False,
+           "recovery": "No automatic removal. Use a new private state directory for unrelated work."}
+    try:
+        lease.lstat()
+    except FileNotFoundError:
+        return {**out, "status": "not_observed", "reason": "no lease at time of inspection"}
+    try:
+        data = W.read_file(real_path(lease), 2048, one_link=True)
+        if re.fullmatch(rb"queue-[a-f0-9]{32}\.json\r?\n", data):
+            return {**out, "owner": "unknown", "reason": "legacy lease has no process identity"}
+        item = W.json_load(data)
+        require(type(item) is dict and set(item) == {"schema", "receipt", "pid", "windows_start"}
+                and type(item["schema"]) is int and item["schema"] == 2
+                and type(item["receipt"]) is str
+                and re.fullmatch(r"queue-[a-f0-9]{32}\.json", item["receipt"])
+                and type(item["pid"]) is int and 0 < item["pid"] < 2**32
+                and (item["windows_start"] is None or
+                     type(item["windows_start"]) is int and 0 < item["windows_start"] < 2**64),
+                "unsupported lease format")
+    except (OSError, ValueError, TypeError, RecursionError):
+        return {**out, "owner": "unknown", "reason": "lease could not be read or was changed"}
+    if item["windows_start"] is None:
+        return {**out, "owner": "unknown", "reason": "lease has no Windows process start identity"}
+    status, start = windows_process(item["pid"])
+    if status == "running" and start == item["windows_start"]:
+        return {**out, "owner": "matching_local_process_observed"}
+    if status == "running" and start != item["windows_start"]:
+        return {**out, "owner": "not_observed", "reason": "current PID has a different start time"}
+    if status in ("exited", "not_observed"):
+        return {**out, "owner": "not_observed", "reason": "matching running process not found"}
+    return {**out, "owner": "unknown", "reason": "process identity could not be confirmed"}
+
+
 def execute(plan, state, work, expiry):
     # One approved queue at a time in a private state directory. Never clear
     # an existing lease: it might be another run or require recovery.
     lease = state / "queue.running"
     receipt = "queue-" + uuid.uuid4().hex + ".json"
     with lease.open("x", encoding="ascii") as slot:
-        slot.write(receipt + "\n")
+        _, started = windows_process(os.getpid())
+        json.dump({"schema": 2, "receipt": receipt, "pid": os.getpid(), "windows_start": started},
+                  slot, sort_keys=True)
+        slot.write("\n")
     elapsed = time.monotonic()
     seen = {}
     rows = []
@@ -149,14 +218,23 @@ def execute(plan, state, work, expiry):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("manifest", type=Path)
-    p.add_argument("--root", type=Path, required=True)
+    p.add_argument("manifest", type=Path, nargs="?")
+    p.add_argument("--root", type=Path)
+    p.add_argument("--inspect-lease", action="store_true")
     p.add_argument("--state-dir", type=Path, required=True)
     p.add_argument("--cache-dir", type=Path)
     p.add_argument("--execute", action="store_true")
     p.add_argument("--approve-sha256")
     args = p.parse_args()
     try:
+        if args.inspect_lease:
+            require(args.manifest is None and args.root is None and args.cache_dir is None
+                    and not args.execute and args.approve_sha256 is None,
+                    "lease inspection accepts only --state-dir")
+            print(json.dumps(inspect_lease(args.state_dir), sort_keys=True))
+            return 0
+        require(args.manifest is not None and args.root is not None,
+                "a manifest and --root are required for queue planning")
         plan, state, work, expiry = prepare(args)
         if args.execute:
             require(args.approve_sha256 == plan["plan_sha256"], "approved queue plan does not match")

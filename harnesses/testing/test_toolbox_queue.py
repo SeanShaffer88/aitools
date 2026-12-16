@@ -1,4 +1,5 @@
 import json
+import os
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import subprocess
@@ -79,6 +80,46 @@ class Queue(unittest.TestCase):
         (self.state / "queue.running").write_text("another owner")
         self.assertEqual(self.call(*fresh)[0], 2)
         self.assertFalse(list(self.state.glob("queue-*.json")))
+
+    def inspect(self):
+        p = subprocess.run([sys.executable, "-B", str(TOOL), "--inspect-lease",
+                            "--state-dir", str(self.state)], capture_output=True, timeout=10)
+        self.assertEqual(p.returncode, 0, p.stderr)
+        result = json.loads(p.stdout)
+        self.assertFalse(result["lease_modified"])
+        return result
+
+    def test_inspect_absent_legacy_invalid_and_no_execution(self):
+        lease = self.state / "queue.running"
+        self.assertEqual(self.inspect()["status"], "not_observed")
+        for contents, reason in (("queue-" + "a"*32 + ".json\n", "legacy"),
+                                 ("{broken\n", "could not be read")):
+            lease.write_text(contents, encoding="ascii")
+            before = lease.read_bytes(), lease.stat().st_mtime_ns
+            result = self.inspect()
+            self.assertEqual(result["owner"], "unknown")
+            self.assertIn(reason, result["reason"])
+            self.assertEqual((lease.read_bytes(), lease.stat().st_mtime_ns), before)
+        self.assertEqual(self.call("--inspect-lease", "--execute")[0], 2)
+        self.assertEqual(list(self.state.iterdir()), [lease])
+
+    @unittest.skipUnless(sys.platform == "win32", "native Windows process identity")
+    def test_native_running_pid_and_different_start_identity(self):
+        code = ("import importlib.util,sys;sys.path.insert(0,sys.argv[2]);"
+                "s=importlib.util.spec_from_file_location('queue_tool',sys.argv[1]);"
+                "m=importlib.util.module_from_spec(s);s.loader.exec_module(m);"
+                "print(m.windows_process(int(sys.argv[3]))[1])")
+        pid = os.getpid()
+        stamp = int(subprocess.check_output([sys.executable, "-B", "-c", code,
+                                             str(TOOL), str(TOOL.parent), str(pid)], timeout=10))
+        lease = self.state / "queue.running"
+        for start, expected in ((stamp, "matching_local_process_observed"),
+                                (stamp + 1, "not_observed")):
+            lease.write_text(json.dumps({"schema": 2, "receipt": "queue-"+"a"*32+".json",
+                                         "pid": pid, "windows_start": start}))
+            before = lease.read_bytes(), lease.stat().st_mtime_ns
+            self.assertEqual(self.inspect()["owner"], expected)
+            self.assertEqual((lease.read_bytes(), lease.stat().st_mtime_ns), before)
 
     def test_cycle_expiry_and_proposal_refuse(self):
         self.graph[1]["needs"] = ["check-print"]
