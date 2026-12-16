@@ -80,9 +80,9 @@ try {
  Push-Location -LiteralPath $review
  try {
   # This directory is not a checkout. Never run this command against the source.
-  git apply --check -- $patch
+  git -c core.autocrlf=false -c core.eol=lf apply --check -- $patch
   if($LASTEXITCODE){throw 'Patch does not fit the synthetic copy.'}
-  git apply -- $patch
+  git -c core.autocrlf=false -c core.eol=lf apply -- $patch
   if($LASTEXITCODE){throw 'Patch did not apply to the synthetic copy.'}
  } finally {Pop-Location}
  $replacement=$original.Replace('    return 41','    return 42')
