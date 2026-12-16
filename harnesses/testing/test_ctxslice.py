@@ -96,6 +96,14 @@ class ContextSliceTests(unittest.TestCase):
         self.assertIn("value + 9000", edited.decode())
         self.run_cli("diff", "--working", wanted=2)
 
+    def test_packet_does_not_repeat_a_declaration_already_in_error_window(self):
+        output = self.run_cli("packet", "--goal", "run_job", "--files", "src/core.py",
+                              "--err", self.root / "src/duplicate.log").stdout
+        report = json.loads(output)
+        declarations = [row for row in report["slices"] if "def run_job" in row["code"]]
+        self.assertEqual(len(declarations), 1)
+
+
     def test_packet_budget_counts_whole_payload_and_cleans_crop(self):
         self.make("big.py", "def target():\n" + ("    value = 'long but synthetic text'\n" * 220))
         for fmt in ("json", "md"):

@@ -1110,7 +1110,7 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 32596
+      "size_bytes": 32614
     },
     {
       "path": "tools/testing/ctxslice_diagnostics.py",

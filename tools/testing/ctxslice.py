@@ -191,8 +191,8 @@ class Packet:
         if first < 1 or first > len(lines):
             return
         last = min(last, len(lines))
-        key = (name, first, last)
-        if any((s["file"], s["start_line"], s["end_line"]) == key for s in self.slices):
+        if any(s["file"] == name and "code" in s and
+               s["start_line"] <= first <= last <= s["end_line"] for s in self.slices):
             return
         if len(self.slices) >= 96:
             self.omitted["slices"] += 1
