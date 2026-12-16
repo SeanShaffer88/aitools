@@ -1286,7 +1286,7 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 6123
+      "size_bytes": 6124
     },
     {
       "path": "tools/testing/toolbox-release-plan.py",

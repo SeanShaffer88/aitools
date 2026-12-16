@@ -49,7 +49,7 @@ def report_path(path, root=None):
     parent = real_path(path.parent, directory=True)
     if root is not None and (parent == root or root in parent.parents):
         raise ValueError("Save the report outside the sample folder")
-    if (any(c in path.name for c in '\/:*?"<>|')
+    if (any(c in path.name for c in r'\/:*?"<>|')
             or re.match(r"(?i)^(con|prn|aux|nul|com[1-9¹²³]|lpt[1-9¹²³])(?:\.|$)", path.name)):
         raise ValueError("The report name is not a normal file name")
     target = parent / path.name
