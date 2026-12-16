@@ -4,6 +4,16 @@ For installation and daily use, read the
 [Toolbox guide](TOOLBOX-DAILY.md). This file records changes that affect
 how an agent selects a command or interprets a result.
 
+## Toolbox 0.14.1, December 16, 2026
+
+- Use the [synthetic local AI acceptance check](TOOLBOX-LOCAL-AI-ACCEPTANCE.md)
+  to test a draft and a sandbox run without applying the draft to the
+  original. The default only describes the test.
+- Local drafts preserve the original terminal line break by default.
+- Try the [read-only MCP pilot](TOOLBOX-MCP-PILOT.md) with a compatible
+  local client. It can list or describe a few tools. It cannot run a
+  Toolbox command or read project files. No client is connected automatically.
+
 ## Toolbox 0.14.0, December 16, 2026
 
 - Use `commands` or `--help` on the Windows launcher to list the routes

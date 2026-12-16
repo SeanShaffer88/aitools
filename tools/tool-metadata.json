@@ -211,6 +211,17 @@
       "python>=3.11"
     ]
   },
+  "tools/testing/toolbox-mcp-discovery.py": {
+    "summary": "List or describe a fixed set of Toolbox tools over local MCP stdio",
+    "platforms": [
+      "windows",
+      "linux"
+    ],
+    "requires": [
+      "python>=3.11",
+      "compatible local MCP stdio client"
+    ]
+  },
   "tools/testing/toolbox-metrics.py": {
     "summary": "Summarize reviewed local outcomes",
     "platforms": [

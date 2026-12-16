@@ -55,6 +55,9 @@ try {
        'Change only the numeric literal in the return statement from 41 to 42. Preserve every other line.')
  $plan=& $Launcher draft-review @draftArgs | ConvertFrom-Json
  if($LASTEXITCODE -or $plan.plan_sha256 -cnotmatch '^[a-f0-9]{64}$'){throw 'No usable draft plan.'}
+ & $Launcher draft-review @draftArgs --run --approve-sha256 ('0'*64) 2>(Join-Path $Scratch 'stale-approval.stderr') | Out-Null
+ if($LASTEXITCODE -ne 2){throw 'An incorrect draft approval was not refused.'}
+ Confirm-Source
  $draft=& $Launcher draft-review @draftArgs --run --approve-sha256 $plan.plan_sha256 | ConvertFrom-Json
  if($LASTEXITCODE -or $draft.status -ne 'review_only' -or $draft.model_attempted -ne $true -or $draft.patch_applied -ne $false){throw 'No verified local draft.'}
  Confirm-Source
@@ -62,7 +65,12 @@ try {
  Copy-Item -LiteralPath $draft.patch -Destination $patch
  $patchText=Get-Content -LiteralPath $patch
  $headers=@($patchText|Where-Object {$_ -match '^(---|\+\+\+) '})
- if(($headers -join "`n") -cne "--- a/sample.py`n+++ b/sample.py"){throw 'Patch does not target only sample.py.'}
+ $normalizedHeaders=@($headers | ForEach-Object { $_ -replace '	$', '' })
+ if(($normalizedHeaders -join "`n") -cne "--- a/sample.py`n+++ b/sample.py"){throw 'Patch does not target only sample.py.'}
+ $hunks=@($patchText|Where-Object {$_ -match '^@@ '})
+ if($hunks.Count -ne 1 -or @($patchText|Where-Object {$_ -notmatch '^(?:@@ |[ +-]|\\ No newline at end of file$)'}).Count){
+  throw 'Only one ordinary text hunk is permitted.'
+ }
  $edits=@($patchText|Where-Object {$_ -match '^[+-]' -and $_ -notmatch '^(---|\+\+\+) '})
  if(($edits -join "`n") -cne "-    return 41`n+    return 42"){throw 'Patch does not contain exactly the approved literal change.'}
  # Validate exact replacement text independently in a disposable copy.

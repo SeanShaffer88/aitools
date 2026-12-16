@@ -1,7 +1,7 @@
 # Try local Toolbox discovery
 
 This opt-in pilot exposes two read-only lookups to a compatible local MCP client.
-It is not installed by Toolbox and has no listener, credentials, or project access.
+It is not started or connected by Toolbox. It has no listener, credentials, or project access.
 The server uses only metadata in its source. It does not run any Toolbox command.
 
 Configure a trusted local client's stdio launch with your Python executable and
@@ -16,5 +16,9 @@ An oversized or unfinished line closes the connection. No resources, prompts,
 HTTP transport, or other protocol versions are implemented.
 
 Run `python -B harnesses/testing/test_toolbox_mcp_discovery.py` to verify a fresh
-process with synthetic messages. This is wire-protocol evidence only. It does
-not establish compatibility with ChatGPT or a named desktop client.
+process with synthetic messages. This is wire-protocol evidence only. It does not establish compatibility with ChatGPT.
+
+The [MCP Python SDK](https://pypi.org/project/mcp/1.26.0/) also passed a local
+client check on Windows. It negotiated 2025-11-25 over stdio, listed both
+read-only tools, and returned the expected ctxslice description. It did
+not use ChatGPT, HTTP, or any project files.
