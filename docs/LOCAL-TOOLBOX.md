@@ -70,3 +70,5 @@ Use [Toolbox run controls](TOOLBOX-RUN-CONTROLS.md) for dry runs, checked propos
 Use [Git task work areas](TOOLBOX-GIT-TASK.md) to preview and start a separate local task and prepare review notes.
 
 Use [separate Toolbox workers](TOOLBOX-WORKERS.md) to run small checks, reuse approved results, and review text patches without editing the project.
+
+Use [local draft review](TOOLBOX-DRAFT-REVIEW.md) to plan one local AI draft and check it in a clean Git work area without applying the patch.
