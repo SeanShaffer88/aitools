@@ -1,0 +1,7 @@
+{"job":"trial-1","seq":1,"schema":1,"event":"plan","source":"source","targets":["a","b"],"sha256":"b0522a25d2776b7df0028ca8d0c1c39d380c1ed78434f437b82060168febad00"}
+{"job":"trial-1","seq":2,"event":"verified","target":"a","sha256":"b0522a25d2776b7df0028ca8d0c1c39d380c1ed78434f437b82060168febad00"}
+{"job":"trial-1","seq":3,"event":"verified","target":"b","sha256":"b0522a25d2776b7df0028ca8d0c1c39d380c1ed78434f437b82060168febad00"}
+{"job":"trial-1","seq":4,"event":"recheck","source":"source","targets":["a","b"],"sha256":"b0522a25d2776b7df0028ca8d0c1c39d380c1ed78434f437b82060168febad00"}
+{"job":"trial-1","seq":5,"event":"intent"}
+{"job":"trial-1","seq":6,"event":"acknowledgement"}
+{"job":"trial-1","seq":7,"event":"observation","source_absent":true,"targets":["a","b"],"sha256":"b0522a25d2776b7df0028ca8d0c1c39d380c1ed78434f437b82060168febad00"}

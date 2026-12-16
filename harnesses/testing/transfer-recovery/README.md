@@ -70,3 +70,28 @@ The fixtures describe the expected states. A separate test must inject
 faults and check the app's reported status. Snapshots cannot prove the
 order of writes, crash durability, or filesystem metadata. Run
 `python -m unittest -v` to check the fixture itself.
+
+
+## Synthetic Move receipt replay
+
+Use Python 3.10 or later. Run from this folder:
+
+~~~powershell
+python move_receipt_replay.py move-receipt-example.jsonl
+python -m unittest -v
+~~~
+
+The sample uses fictitious object identities and a placeholder digest. The
+validator reads one bounded JSON Lines file only. It checks sequence and
+job identity, verifies that all planned targets have matching records,
+requires a recheck immediately before intent, and separates acceptance of
+an API call from observed source absence. Each line must end in a newline.
+The sequence is the only clock. Rechecks use the plan's target order.
+
+Exit 0 means the synthetic record sequence is complete. Exit 1 means a
+well-formed prefix still needs evidence. Exit 2 means the input is invalid.
+No result authorizes removal, retry, or cleanup. This tool does not read
+or hash any source or destination, establish actual file identity, detect
+every kind of record corruption, prove durability, or test an operating
+system's behavior. The separate Move fixture can check expected file
+contents, but neither tool replaces fault injection on a real candidate.
