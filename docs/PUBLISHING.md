@@ -12,6 +12,30 @@ bash tools/publishing/gen-changelog.sh --since v1.0.0
 bash tools/publishing/verify-release-bundle.sh --dir ./dist
 ```
 
+## Release this repository
+
+This is separate from packaging an application built with the toolbox. Prepare a
+SemVer tag on the reviewed `main` commit; the `aitools CI` workflow runs both
+platform suites on each `v*` tag, using a clean checkout of that exact commit.
+Wait for both Linux and Windows jobs to pass before publishing the GitHub
+release. The GitHub-generated source archives then identify the tested tag,
+not a moving branch. This repository release has no attached application
+installers.
+
+For example, after choosing and reviewing the next version:
+
+```bash
+git status --short
+git tag -a v2.7.0 -m "aitools v2.7.0"
+git push origin v2.7.0
+# Wait for both tag-triggered aitools CI jobs to pass.
+gh release create v2.7.0 --title "aitools v2.7.0" --notes-file docs/RELEASE-NOTES-v2.7.0.md
+```
+
+Use the release-specific notes file for the chosen version. If a tag check
+fails, do not publish the release. Fix the issue on a new commit and use a new
+candidate/version tag; never move or reuse a tag.
+
 ## Check for a stable update
 
 Run this check on demand from a **Check for updates** action, local AI tool,

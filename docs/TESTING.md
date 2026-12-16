@@ -23,12 +23,15 @@ On Windows, run `pwsh -NoProfile -File tools/ci/run-all-checks.ps1`. GitHub Acti
 invokes these same platform-specific runners through `.github/workflows/ci.yml`;
 the workflow provisions Python and declares no extra test gates of its own.
 
-The Linux runner requires Cargo/Rust for the synthetic BLAKE3 parity check; its
-first build may fetch the locked crates. The Windows runner additionally runs
-Windows-only FreezeLab, copy-safety, and NTFS rename checks. A Linux host cannot
-substitute for those platform checks. The suites cover Bash syntax, manifests,
-WoW, Windows x64, Godot/Android, PortableApps, Web, SQLite/services, CLI/TUI,
-core utilities, and CI parity/recovery checks. They do not replace
+Before any test starts, each runner invokes `tools/ci/check-prerequisites.py`
+to report missing or outdated requirements together. See the [suite-specific
+version table](PREREQUISITES.md#6-repository-cross-repo-suite). The Linux
+runner needs Cargo/Rust for synthetic BLAKE3 parity; its first build may fetch
+the locked crates. The Windows runner additionally runs Windows-only FreezeLab,
+copy-safety, and NTFS rename checks. A Linux host cannot substitute for those
+platform checks. The suites cover Bash syntax, manifests, WoW, Windows x64,
+Godot/Android, PortableApps, Web, SQLite/services, CLI/TUI, core utilities,
+release helpers, and CI parity/recovery checks. They do not replace
 project-specific end-to-end testing in the actual target environment.
 
 ## Test bench readiness

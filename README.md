@@ -29,6 +29,7 @@ At project kickoff or when you resume work, start with the
 | Check required results in an existing report | [JUnit evidence checker](docs/JUNIT-EVIDENCE.md) |
 | Run the steps in a reviewed `gate.toml` | [GateRunner 0.1.3 on PyPI](https://pypi.org/project/gaterunner/0.1.3/) |
 | Find the first diagnostic in a failed GateRunner step | [Failure Brief](docs/FAILURE-BRIEF.md) |
+| Review helper platforms, requirements, write boundaries, and test evidence | [Build/release tool review](docs/BUILD-RELEASE-TOOL-REVIEW.md) |
 | Reuse a prepared synthetic fixture index | [Prep Cache](docs/PREP-CACHE.md) |
 | Test touch ownership and save handling in a Godot fixture | [Android interruption replay](docs/ANDROID-INTERRUPTION-REPLAY.md) |
 

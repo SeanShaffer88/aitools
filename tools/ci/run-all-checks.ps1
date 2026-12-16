@@ -3,6 +3,14 @@ param()
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $py = if (Get-Command python -ErrorAction SilentlyContinue) { 'python' } else { 'python3' }
+if (-not (Get-Command $py -ErrorAction SilentlyContinue)) {
+    Write-Error 'MISSING: Python >= 3.12 (python or python3) is required to run the prerequisite check and suite.'
+    exit 1
+}
+& $py (Join-Path $root 'tools\ci\check-prerequisites.py') --platform windows
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+& $py -B (Join-Path $root 'harnesses\testing\test_ci_prerequisites.py')
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 Write-Host '=== [1/10] PowerShell AST syntax check ==='
 $psFiles = Get-ChildItem -Path (Join-Path $root 'tools'), (Join-Path $root 'templates') -Recurse -Filter '*.ps1'
@@ -27,6 +35,7 @@ Write-Host '=== [3/10] Windows 11 x64 kits, GUI & installers ==='
 Write-Host '=== [4/10] Godot 4, Android JNI & PortableApps ==='
 & $py (Join-Path $root 'harnesses\godot\validate_godot_project.py') (Join-Path $root 'templates\godot\shaders'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py (Join-Path $root 'harnesses\android\validate_android_jni.py') (Join-Path $root 'templates\android-kotlin-cpp\game-audio-physics'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+& $py -B (Join-Path $root 'harnesses\godot\test_export_dry_run.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py (Join-Path $root 'harnesses\portableapps\smoke_test.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 Write-Host '=== [5/10] Web starters & CI workflows ==='

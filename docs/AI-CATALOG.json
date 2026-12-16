@@ -236,7 +236,7 @@
         "Postgres",
         "Redis"
       ],
-      "tool_count": 15
+      "tool_count": 16
     },
     {
       "id": "embedded-databases",
@@ -536,6 +536,9 @@
         "path": "docs/ANDROID-INTERRUPTION-REPLAY.md"
       },
       {
+        "path": "docs/BUILD-RELEASE-TOOL-REVIEW.md"
+      },
+      {
         "path": "docs/CHANGE-TO-CHECK.md"
       },
       {
@@ -588,6 +591,9 @@
       },
       {
         "path": "docs/PYTHON.md"
+      },
+      {
+        "path": "docs/RELEASE-NOTES-v2.7.0.md"
       },
       {
         "path": "docs/RELEASING.md"
@@ -1548,6 +1554,9 @@
         "path": "harnesses/database/validate_db_and_services.py"
       },
       {
+        "path": "harnesses/godot/test_export_dry_run.py"
+      },
+      {
         "path": "harnesses/godot/validate_godot_project.py"
       },
       {
@@ -1606,6 +1615,9 @@
       },
       {
         "path": "harnesses/testing/test_change_to_check.py"
+      },
+      {
+        "path": "harnesses/testing/test_ci_prerequisites.py"
       },
       {
         "path": "harnesses/testing/test_ctxroute.py"

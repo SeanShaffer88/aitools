@@ -29,11 +29,7 @@ PRESETS_CFG="$PROJECT/export_presets.cfg"
 if [[ ! -f "$PRESETS_CFG" ]]; then echo "No export_presets.cfg in $PROJECT" >&2; exit 2; fi
 
 PROJECT="$(cd "$PROJECT" && pwd)"
-mkdir -p "$OUT_ROOT"
 if [[ "$MODE" == "Debug" ]]; then FLAG=--export-debug; else FLAG=--export-release; fi
-
-echo "Importing project resources..."
-"$GODOT" --headless --path "$PROJECT" --import
 
 mapfile -t PRESETS < <(awk -F'"' '
   /^\[preset\.[0-9]+\]/ { in_preset = 1; name = ""; platform = "" }
@@ -43,6 +39,11 @@ mapfile -t PRESETS < <(awk -F'"' '
 
 if [[ ${#PRESETS[@]} -eq 0 ]]; then echo "No presets found in $PRESETS_CFG" >&2; exit 1; fi
 
+if [[ $DRY_RUN -eq 0 ]]; then
+  mkdir -p "$OUT_ROOT"
+  echo "Importing project resources..."
+  "$GODOT" --headless --path "$PROJECT" --import
+fi
 FAILED=0
 for entry in "${PRESETS[@]}"; do
   name="${entry%%$'\t'*}"

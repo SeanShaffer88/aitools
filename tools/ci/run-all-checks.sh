@@ -14,6 +14,13 @@ done
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$ROOT"
 
+if ! command -v python3 >/dev/null 2>&1; then
+  echo "[MISSING] Python >= 3.12 (python3) is required to run the prerequisite check and suite." >&2
+  exit 1
+fi
+python3 tools/ci/check-prerequisites.py --platform linux
+python3 -B harnesses/testing/test_ci_prerequisites.py
+
 echo "=== [1/10] Bash syntax check ==="
 while IFS= read -r f; do
   bash -n "$f"
@@ -36,9 +43,16 @@ python3 harnesses/windows/check_app_data_fixture.py
 for v in tutorials/windows/*/verify.sh; do bash "$v"; done
 
 echo "=== [5/10] Godot 4 & Android Kotlin/C++ ==="
+python3 -B harnesses/godot/test_export_dry_run.py
 bash tutorials/godot-android/01-godot4-gdscript-and-shaders/verify.sh
 bash tutorials/godot-android/02-android-kotlin-jni-bridge/verify.sh
-if [[ $SKIP_CPP -eq 0 ]] && command -v g++ >/dev/null 2>&1; then
+GXX_MAJOR=0
+if command -v g++ >/dev/null 2>&1; then
+  GXX_VERSION="$(g++ -dumpfullversion -dumpversion 2>/dev/null || true)"
+  GXX_MAJOR="${GXX_VERSION%%.*}"
+  [[ "$GXX_MAJOR" =~ ^[0-9]+$ ]] || GXX_MAJOR=0
+fi
+if [[ $SKIP_CPP -eq 0 && $GXX_MAJOR -ge 10 ]]; then
   bash tutorials/godot-android/03-shaders-and-audio-physics/verify.sh
 else
   python3 harnesses/godot/validate_godot_project.py templates/godot/shaders

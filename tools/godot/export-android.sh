@@ -29,7 +29,6 @@ done
 command -v "$GODOT" >/dev/null 2>&1 || { echo "Godot binary '$GODOT' not found; set GODOT_BIN or install Godot 4.x" >&2; exit 1; }
 if [[ ! -f "$PROJECT/project.godot" ]]; then echo "No project.godot in $PROJECT" >&2; exit 2; fi
 
-mkdir -p "$(dirname "$OUTPUT")"
 PROJECT="$(cd "$PROJECT" && pwd)"
 
 if [[ "$MODE" == "Debug" ]]; then FLAG=--export-debug; else FLAG=--export-release; fi
@@ -40,6 +39,7 @@ if [[ $DRY_RUN -eq 1 ]]; then
   exit 0
 fi
 
+mkdir -p "$(dirname "$OUTPUT")"
 echo "Importing project resources..."
 "$GODOT" --headless --path "$PROJECT" --import
 echo "Exporting preset '$PRESET' ($MODE)..."

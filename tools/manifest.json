@@ -477,6 +477,22 @@
       "requires": null
     },
     {
+      "path": "tools/ci/check-prerequisites.py",
+      "category": "ci",
+      "kind": "python",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 5745,
+      "summary": "Report missing or outdated repository runner requirements",
+      "platforms": [
+        "linux",
+        "windows"
+      ],
+      "requires": [
+        "python>=3.12"
+      ]
+    },
+    {
       "path": "tools/ci/check-scripts.sh",
       "category": "ci",
       "kind": "bash",
@@ -494,9 +510,14 @@
       "help": true,
       "dry_run": true,
       "size_bytes": 903,
-      "summary": null,
-      "platforms": null,
-      "requires": null
+      "summary": "Copy a reviewed release workflow template into a project",
+      "platforms": [
+        "windows"
+      ],
+      "requires": [
+        "PowerShell>=7.0",
+        "writable project checkout"
+      ]
     },
     {
       "path": "tools/ci/new-release-workflow.sh",
@@ -505,9 +526,14 @@
       "help": true,
       "dry_run": true,
       "size_bytes": 984,
-      "summary": null,
-      "platforms": null,
-      "requires": null
+      "summary": "Copy a reviewed release workflow template into a project",
+      "platforms": [
+        "linux"
+      ],
+      "requires": [
+        "bash>=3.2",
+        "writable project checkout"
+      ]
     },
     {
       "path": "tools/ci/run-all-checks.ps1",
@@ -515,10 +541,17 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 9545,
-      "summary": null,
-      "platforms": null,
-      "requires": null
+      "size_bytes": 10095,
+      "summary": "Run the Windows cross-repository validation suite",
+      "platforms": [
+        "windows"
+      ],
+      "requires": [
+        "PowerShell>=7.0",
+        "python>=3.12",
+        "git>=2.0",
+        "Rust toolchain with Cargo"
+      ]
     },
     {
       "path": "tools/ci/run-all-checks.sh",
@@ -526,10 +559,17 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 5142,
-      "summary": null,
-      "platforms": null,
-      "requires": null
+      "size_bytes": 5659,
+      "summary": "Run the Linux cross-repository validation suite",
+      "platforms": [
+        "linux"
+      ],
+      "requires": [
+        "bash>=3.2",
+        "python>=3.12",
+        "git>=2.0",
+        "Rust toolchain with Cargo"
+      ]
     },
     {
       "path": "tools/ci/run-ci-locally.sh",
@@ -780,9 +820,14 @@
       "help": true,
       "dry_run": true,
       "size_bytes": 1761,
-      "summary": null,
-      "platforms": null,
-      "requires": null
+      "summary": "Update Android version fields in a named Godot export preset",
+      "platforms": [
+        "windows"
+      ],
+      "requires": [
+        "PowerShell>=7.0",
+        "Godot project export_presets.cfg"
+      ]
     },
     {
       "path": "tools/godot/bump-version.sh",
@@ -791,9 +836,15 @@
       "help": true,
       "dry_run": true,
       "size_bytes": 1989,
-      "summary": null,
-      "platforms": null,
-      "requires": null
+      "summary": "Update Android version fields in a named Godot export preset",
+      "platforms": [
+        "linux"
+      ],
+      "requires": [
+        "bash>=3.2",
+        "python>=3.8",
+        "Godot project export_presets.cfg"
+      ]
     },
     {
       "path": "tools/godot/export-all-presets.sh",
@@ -801,10 +852,17 @@
       "kind": "bash",
       "help": true,
       "dry_run": true,
-      "size_bytes": 2172,
-      "summary": null,
-      "platforms": null,
-      "requires": null
+      "size_bytes": 2210,
+      "summary": "Import a Godot project and export all configured presets",
+      "platforms": [
+        "linux"
+      ],
+      "requires": [
+        "bash>=4.0",
+        "Godot 4.x",
+        "project export_presets.cfg",
+        "matching export templates"
+      ]
     },
     {
       "path": "tools/godot/export-android.ps1",
@@ -812,10 +870,17 @@
       "kind": "powershell",
       "help": true,
       "dry_run": true,
-      "size_bytes": 2145,
-      "summary": null,
-      "platforms": null,
-      "requires": null
+      "size_bytes": 2149,
+      "summary": "Import a Godot project and export one Android preset",
+      "platforms": [
+        "windows"
+      ],
+      "requires": [
+        "PowerShell>=7.0",
+        "Godot 4.x",
+        "matching export templates",
+        "Android SDK/JDK for project"
+      ]
     },
     {
       "path": "tools/godot/export-android.sh",
@@ -824,9 +889,16 @@
       "help": true,
       "dry_run": true,
       "size_bytes": 1911,
-      "summary": null,
-      "platforms": null,
-      "requires": null
+      "summary": "Import a Godot project and export one Android preset",
+      "platforms": [
+        "linux"
+      ],
+      "requires": [
+        "bash>=3.2",
+        "Godot 4.x",
+        "matching export templates",
+        "Android SDK/JDK for project"
+      ]
     },
     {
       "path": "tools/godot/export-desktop.sh",
@@ -1209,9 +1281,15 @@
       "help": true,
       "dry_run": false,
       "size_bytes": 7144,
-      "summary": null,
-      "platforms": null,
-      "requires": null
+      "summary": "Compare an installed version with one stable GitHub release",
+      "platforms": [
+        "linux",
+        "windows"
+      ],
+      "requires": [
+        "python>=3.12",
+        "public GitHub read access for online mode"
+      ]
     },
     {
       "path": "tools/publishing/gen-changelog.ps1",
@@ -1220,9 +1298,15 @@
       "help": false,
       "dry_run": false,
       "size_bytes": 290,
-      "summary": null,
-      "platforms": null,
-      "requires": null
+      "summary": "Print commit subjects since a tag or ref",
+      "platforms": [
+        "windows"
+      ],
+      "requires": [
+        "PowerShell>=7.0",
+        "git>=2.0",
+        "tag or ref"
+      ]
     },
     {
       "path": "tools/publishing/gen-changelog.sh",
@@ -1231,9 +1315,15 @@
       "help": true,
       "dry_run": false,
       "size_bytes": 504,
-      "summary": null,
-      "platforms": null,
-      "requires": null
+      "summary": "Print commit subjects since a tag or ref",
+      "platforms": [
+        "linux"
+      ],
+      "requires": [
+        "bash>=3.2",
+        "git>=2.0",
+        "tag or ref"
+      ]
     },
     {
       "path": "tools/publishing/itch-upload.sh",
@@ -1275,9 +1365,16 @@
       "help": true,
       "dry_run": false,
       "size_bytes": 3771,
-      "summary": null,
-      "platforms": null,
-      "requires": null
+      "summary": "Download and verify the exact assets of a GitHub release",
+      "platforms": [
+        "linux"
+      ],
+      "requires": [
+        "bash>=3.2",
+        "python>=3.8",
+        "GitHub CLI (gh)",
+        "network access"
+      ]
     },
     {
       "path": "tools/publishing/verify-release-bundle.ps1",
@@ -1286,9 +1383,14 @@
       "help": false,
       "dry_run": false,
       "size_bytes": 629,
-      "summary": null,
-      "platforms": null,
-      "requires": null
+      "summary": "Verify ZIP SHA-256 sidecars",
+      "platforms": [
+        "windows"
+      ],
+      "requires": [
+        "PowerShell>=7.0",
+        "ZIP files with .sha256 sidecars"
+      ]
     },
     {
       "path": "tools/publishing/verify-release-bundle.sh",
@@ -1297,9 +1399,15 @@
       "help": true,
       "dry_run": false,
       "size_bytes": 1368,
-      "summary": null,
-      "platforms": null,
-      "requires": null
+      "summary": "Verify ZIP SHA-256 sidecars and reject likely secret files",
+      "platforms": [
+        "linux"
+      ],
+      "requires": [
+        "bash>=3.2",
+        "python>=3.8",
+        "ZIP files with .sha256 sidecars"
+      ]
     },
     {
       "path": "tools/python/freeze-requirements.sh",
@@ -2689,9 +2797,14 @@
       "help": true,
       "dry_run": true,
       "size_bytes": 984,
-      "summary": null,
-      "platforms": null,
-      "requires": null
+      "summary": "Create a Windows x64 ZIP and SHA-256 sidecar",
+      "platforms": [
+        "windows"
+      ],
+      "requires": [
+        "PowerShell>=7.0",
+        "source directory"
+      ]
     },
     {
       "path": "tools/windows/package-win-x64.sh",
@@ -2700,9 +2813,15 @@
       "help": true,
       "dry_run": true,
       "size_bytes": 1542,
-      "summary": null,
-      "platforms": null,
-      "requires": null
+      "summary": "Create a Windows x64 ZIP and SHA-256 sidecar",
+      "platforms": [
+        "linux"
+      ],
+      "requires": [
+        "bash>=3.2",
+        "python>=3.8",
+        "source directory"
+      ]
     },
     {
       "path": "tools/windows/pe-imports.py",
