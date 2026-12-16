@@ -42,6 +42,10 @@ access, provide only the last column and ask for a plan or review.
 status](TOOLBOX-PLAN-STATUS.md) is a guide to the features, not a test.
 **Workers** handle one job list. **Queue** orders lists. [Run
 controls](TOOLBOX-RUN-CONTROLS.md) check a proposed change, not a queue.
+For another tool, search the [compact catalog](AI-CATALOG.min.json). A null
+platform or requirement means not reviewed or unknown. It is not an approval
+to run the tool. Check the linked guide first.
+
 For more choices and the reasons to keep them separate, see
 [tool selection](TOOL-SELECTION.md). Follow the [Agent Guide](AGENT_GUIDE.md) and use the
 [tool manifest](../tools/manifest.json) to confirm exact script paths.

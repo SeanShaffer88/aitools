@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import stat
 from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -10,6 +11,8 @@ INVENTORY = ROOT / "fixtures/testing/toolbox-fixture-provenance.json"
 
 
 def inspect(root, inventory, names):
+    if not 1 <= len(names) <= 64:
+        raise ValueError("Select 1 to 64 fixture paths.")
     results = []
     for name in names:
         rel = PurePosixPath(name)
@@ -21,11 +24,18 @@ def inspect(root, inventory, names):
             results.append({"path": name, "provenance": "unclassified"})
             continue
         path = root.joinpath(*rel.parts)
-        if any(parent.is_symlink() or getattr(parent, "is_junction", lambda: False)()
-               for parent in (path, *path.parents) if parent != root):
-            results.append({"path": name, "provenance": "not-verified"})
-            continue
         try:
+            current = root
+            for index, part in enumerate(rel.parts):
+                current = current / part
+                info = current.lstat()
+                mode = info.st_mode
+                # Detect junctions even on Python 3.11, where is_junction is absent.
+                attributes = getattr(info, "st_file_attributes", 0)
+                linked = stat.S_ISLNK(mode) or bool(attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT)
+                ordinary = stat.S_ISREG(mode) if index == len(rel.parts) - 1 else stat.S_ISDIR(mode)
+                if linked or not ordinary:
+                    raise OSError("Fixture path is not an ordinary file under ordinary directories.")
             with path.open("rb") as stream:
                 data = stream.read(1024 * 1024 + 1)
             verified = len(data) <= 1024 * 1024 and hashlib.sha256(data).hexdigest() in expected

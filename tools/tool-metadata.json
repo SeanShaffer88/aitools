@@ -1,12 +1,24 @@
 {
-  "tools/testing/ctxslice.py": {
-    "summary": "Extract bounded context from code and saved logs",
+  "tools/testing/change-to-check.py": {
+    "summary": "Suggest checks from a saved Git change list",
     "platforms": [
-      "windows"
+      "windows",
+      "linux"
     ],
     "requires": [
-      "python>=3.11",
-      "git (optional for Git modes)"
+      "python",
+      "reviewed recipe and NUL-delimited Git diff"
+    ]
+  },
+  "tools/testing/check-junit-evidence.py": {
+    "summary": "Check named test cases in a saved JUnit report",
+    "platforms": [
+      "windows",
+      "linux"
+    ],
+    "requires": [
+      "python",
+      "UTF-8 report and required case list"
     ]
   },
   "tools/testing/ctxroute.py": {
@@ -18,6 +30,16 @@
       "python>=3.11"
     ]
   },
+  "tools/testing/ctxslice.py": {
+    "summary": "Extract bounded context from code and saved logs",
+    "platforms": [
+      "windows"
+    ],
+    "requires": [
+      "python>=3.11",
+      "git (optional for Git modes)"
+    ]
+  },
   "tools/testing/ctxslice_ledger.py": {
     "summary": "Summarize local context usage",
     "platforms": [
@@ -27,6 +49,39 @@
       "python>=3.11"
     ]
   },
+  "tools/testing/failure-brief.py": {
+    "summary": "Find a useful diagnostic in a saved GateRunner failure",
+    "platforms": [
+      "windows",
+      "linux"
+    ],
+    "requires": [
+      "python>=3.10",
+      "GateRunner JSON and matching progress log"
+    ]
+  },
+  "tools/testing/folder-export-cli-tests.py": {
+    "summary": "Check a trusted folder exporter on synthetic files",
+    "platforms": [
+      "windows"
+    ],
+    "requires": [
+      "python",
+      "pwsh (Windows junction check)",
+      "compatible folder exporter"
+    ]
+  },
+  "tools/testing/local-helper-handoff.py": {
+    "summary": "Preview or run one approved offline evidence check",
+    "platforms": [
+      "windows",
+      "linux"
+    ],
+    "requires": [
+      "python>=3.11",
+      "trusted request JSON"
+    ]
+  },
   "tools/testing/local-toolbox.py": {
     "summary": "Find registered tools and preview reviewed local gates",
     "platforms": [
@@ -34,6 +89,28 @@
     ],
     "requires": [
       "python>=3.11"
+    ]
+  },
+  "tools/testing/test-bench-preflight.py": {
+    "summary": "Check host resources and fresh facts for a named test bench",
+    "platforms": [
+      "windows",
+      "linux"
+    ],
+    "requires": [
+      "python",
+      "recent local facts for the selected bench"
+    ]
+  },
+  "tools/testing/tool-dispatcher.py": {
+    "summary": "Select one reviewed recipe without executing it",
+    "platforms": [
+      "windows",
+      "linux"
+    ],
+    "requires": [
+      "python",
+      "reviewed recipe catalog"
     ]
   },
   "tools/testing/toolbox-audit-retention.py": {
@@ -91,6 +168,17 @@
     "requires": [
       "python>=3.11",
       "git"
+    ]
+  },
+  "tools/testing/toolbox-fixture-provenance.py": {
+    "summary": "Verify exact bytes of reviewed synthetic fixture inputs",
+    "platforms": [
+      "windows",
+      "linux"
+    ],
+    "requires": [
+      "python>=3.11",
+      "checked-in fixture inventory"
     ]
   },
   "tools/testing/toolbox-git-task.py": {
@@ -220,6 +308,16 @@
       "python>=3.11"
     ]
   },
+  "tools/testing/toolbox-windows-caps.ps1": {
+    "summary": "Limit resources for one reviewed Windows program",
+    "platforms": [
+      "windows"
+    ],
+    "requires": [
+      "pwsh>=7.4",
+      "Windows x64"
+    ]
+  },
   "tools/testing/toolbox-worker-receipt.py": {
     "summary": "Verify a worker receipt",
     "platforms": [
@@ -256,25 +354,25 @@
       "python>=3.11"
     ]
   },
-  "tools/testing/toolbox-windows-caps.ps1": {
-    "summary": "Limit resources for one reviewed Windows program",
+  "tools/windows/check-win-toolchain.ps1": {
+    "summary": "Report which Windows development commands are available",
     "platforms": [
       "windows"
     ],
     "requires": [
-      "pwsh>=7.4",
-      "Windows x64"
+      "PowerShell",
+      "Windows x64 workbench"
     ]
   },
-  "tools/testing/folder-export-cli-tests.py": {
-    "summary": "Check a trusted folder exporter on synthetic files",
+  "tools/windows/list-installed-software.ps1": {
+    "summary": "List Windows software with an optional MSI registry read",
     "platforms": [
       "windows"
     ],
     "requires": [
-      "python",
-      "pwsh (Windows junction check)",
-      "compatible folder exporter"
+      "PowerShell",
+      "Windows x64 workbench",
+      "winget"
     ]
   }
 }

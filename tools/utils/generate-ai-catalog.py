@@ -153,6 +153,7 @@ ENTRY_POINTS = [
     {"path": "docs/AI-INDEX.md", "use": "Curated domain map and discovery instructions."},
     {"path": "docs/AI-CATALOG.json", "use": "Generated machine-readable inventory of repository-visible resource paths and domains."},
     {"path": "docs/AGENT_GUIDE.md", "use": "Tool discovery, invocation safety and conventions."},
+    {"path": "docs/AI-CATALOG.min.json", "use": "Compact generated tool and requirement lookup."},
     {"path": "tools/manifest.json", "use": "Authoritative generated index of every runnable tool."},
     {"path": "templates/README.md", "use": "Template directory index."},
     {"path": "vendor/README.md", "use": "Vendored packages and license locations."},

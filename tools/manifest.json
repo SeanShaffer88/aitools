@@ -515,7 +515,7 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 7941,
+      "size_bytes": 8190,
       "summary": null,
       "platforms": null,
       "requires": null
@@ -526,7 +526,7 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 4675,
+      "size_bytes": 4790,
       "summary": null,
       "platforms": null,
       "requires": null
@@ -1484,9 +1484,15 @@
       "help": false,
       "dry_run": false,
       "size_bytes": 3875,
-      "summary": null,
-      "platforms": null,
-      "requires": null
+      "summary": "Suggest checks from a saved Git change list",
+      "platforms": [
+        "windows",
+        "linux"
+      ],
+      "requires": [
+        "python",
+        "reviewed recipe and NUL-delimited Git diff"
+      ]
     },
     {
       "path": "tools/testing/check-junit-evidence.py",
@@ -1495,9 +1501,15 @@
       "help": true,
       "dry_run": false,
       "size_bytes": 3896,
-      "summary": null,
-      "platforms": null,
-      "requires": null
+      "summary": "Check named test cases in a saved JUnit report",
+      "platforms": [
+        "windows",
+        "linux"
+      ],
+      "requires": [
+        "python",
+        "UTF-8 report and required case list"
+      ]
     },
     {
       "path": "tools/testing/ctxroute.py",
@@ -1574,9 +1586,15 @@
       "help": true,
       "dry_run": false,
       "size_bytes": 8866,
-      "summary": null,
-      "platforms": null,
-      "requires": null
+      "summary": "Find a useful diagnostic in a saved GateRunner failure",
+      "platforms": [
+        "windows",
+        "linux"
+      ],
+      "requires": [
+        "python>=3.10",
+        "GateRunner JSON and matching progress log"
+      ]
     },
     {
       "path": "tools/testing/folder-export-cli-tests.py",
@@ -1646,9 +1664,15 @@
       "help": false,
       "dry_run": false,
       "size_bytes": 6266,
-      "summary": null,
-      "platforms": null,
-      "requires": null
+      "summary": "Preview or run one approved offline evidence check",
+      "platforms": [
+        "windows",
+        "linux"
+      ],
+      "requires": [
+        "python>=3.11",
+        "trusted request JSON"
+      ]
     },
     {
       "path": "tools/testing/local-toolbox.py",
@@ -1705,9 +1729,15 @@
       "help": false,
       "dry_run": false,
       "size_bytes": 5015,
-      "summary": null,
-      "platforms": null,
-      "requires": null
+      "summary": "Check host resources and fresh facts for a named test bench",
+      "platforms": [
+        "windows",
+        "linux"
+      ],
+      "requires": [
+        "python",
+        "recent local facts for the selected bench"
+      ]
     },
     {
       "path": "tools/testing/tool-dispatcher.py",
@@ -1716,9 +1746,15 @@
       "help": false,
       "dry_run": false,
       "size_bytes": 6088,
-      "summary": null,
-      "platforms": null,
-      "requires": null
+      "summary": "Select one reviewed recipe without executing it",
+      "platforms": [
+        "windows",
+        "linux"
+      ],
+      "requires": [
+        "python",
+        "reviewed recipe catalog"
+      ]
     },
     {
       "path": "tools/testing/toolbox-audit-retention.py",
@@ -1811,6 +1847,23 @@
       "requires": [
         "python>=3.11",
         "git"
+      ]
+    },
+    {
+      "path": "tools/testing/toolbox-fixture-provenance.py",
+      "category": "testing",
+      "kind": "python",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 3108,
+      "summary": "Verify exact bytes of reviewed synthetic fixture inputs",
+      "platforms": [
+        "windows",
+        "linux"
+      ],
+      "requires": [
+        "python>=3.11",
+        "checked-in fixture inventory"
       ]
     },
     {
@@ -2216,7 +2269,7 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 11588,
+      "size_bytes": 11687,
       "summary": null,
       "platforms": null,
       "requires": null
@@ -2437,9 +2490,14 @@
       "help": true,
       "dry_run": false,
       "size_bytes": 540,
-      "summary": null,
-      "platforms": null,
-      "requires": null
+      "summary": "Report which Windows development commands are available",
+      "platforms": [
+        "windows"
+      ],
+      "requires": [
+        "PowerShell",
+        "Windows x64 workbench"
+      ]
     },
     {
       "path": "tools/windows/check-win-toolchain.sh",
@@ -2481,9 +2539,15 @@
       "help": true,
       "dry_run": false,
       "size_bytes": 1425,
-      "summary": null,
-      "platforms": null,
-      "requires": null
+      "summary": "List Windows software with an optional MSI registry read",
+      "platforms": [
+        "windows"
+      ],
+      "requires": [
+        "PowerShell",
+        "Windows x64 workbench",
+        "winget"
+      ]
     },
     {
       "path": "tools/windows/new-win-gui.ps1",

@@ -12,6 +12,9 @@ PortableApps, asset processing, localization, testing, and release tooling.
 This is a toolbox, not a reference article library. The separate DevTools
 library holds reference material. See [the resource policy](docs/RESOURCES.md).
 
+Use the [ChatGPT Toolbox quick start](docs/CHATGPT-QUICKSTART.md) to choose
+a tool, or search the [compact tool catalog](docs/AI-CATALOG.min.json).
+
 ### Pick a validation helper
 
 At project kickoff or when you resume work, start with the

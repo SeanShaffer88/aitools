@@ -25,7 +25,9 @@ Use [tool selection](TOOL-SELECTION.md) to choose a command and the
 
 The DevTools local MCP remains the read-only route for its project setup
 and reference catalog. No new open command or file tool is added to that
-server. Use the pinned Toolbox command line for execution.
+server. Use the pinned Toolbox command line for execution. The
+[MCP design](TOOLBOX-MCP-DESIGN.md) covers a possible read-only lookup
+interface. It does not install or enable a server.
 
 The scope limits are part of the design. A planned release is not a
 publication. A passing syntax check is not a complete build. A reviewed
