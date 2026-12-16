@@ -66,6 +66,10 @@ Write-Host '=== [9/9] Original libraries, update checks & AI catalog ==='
 & $py -B (Join-Path $root 'harnesses\testing\test_toolbox_portable_proof.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py -B (Join-Path $root 'harnesses\testing\test_toolbox_candidate_check.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py -B (Join-Path $root 'harnesses\testing\test_toolbox_ready.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+& $py -B (Join-Path $root 'harnesses\testing\test_toolbox_queue.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+& $py -B (Join-Path $root 'harnesses\testing\test_toolbox_secret_env.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+& $py -B (Join-Path $root 'harnesses\testing\test_toolbox_metrics.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+& $py -B (Join-Path $root 'harnesses\testing\test_toolbox_plugins.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py -B (Join-Path $root 'harnesses\testing\test_ctxslice.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py -B (Join-Path $root 'harnesses\testing\test_ctxslice_diagnostics.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py -B (Join-Path $root 'harnesses\testing\test_ctxslice_symbols.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

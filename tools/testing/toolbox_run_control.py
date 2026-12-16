@@ -15,12 +15,28 @@ import tempfile
 import time
 import uuid
 
-VERSION = "0.10.0"
+VERSION = "0.11.0"
 HEX = re.compile(r"[0-9a-f]{64}\Z")
 NAME = re.compile(r"[a-z][a-z0-9-]{0,47}\Z")
 CONTEXT = "TOOLBOX_INVOCATION_AUDIT"
 LOCK_CONTEXT = "TOOLBOX_PIN_FILE"
 FILE_LIMIT = 512 * 1024 * 1024
+
+
+STANDARD = frozenset("""
+SYSTEMROOT WINDIR SYSTEMDRIVE PATH PATHEXT COMSPEC PROGRAMFILES PROGRAMFILES(X86)
+PROGRAMW6432 PROGRAMDATA PUBLIC USERPROFILE LOCALAPPDATA APPDATA HOMEDRIVE HOMEPATH
+USERNAME USER TEMP TMP TMPDIR HOME LANG LC_ALL LC_CTYPE TZ PROCESSOR_ARCHITECTURE
+NUMBER_OF_PROCESSORS JAVA_HOME ANDROID_HOME ANDROID_SDK_ROOT DOTNET_ROOT
+CMAKE_PREFIX_PATH CARGO_HOME RUSTUP_HOME VIRTUAL_ENV VCPKG_ROOT
+""".split())
+
+
+def clean_environment(parent=None):
+    """Copy ordinary OS and build settings only. No credential lookup."""
+    parent = os.environ if parent is None else parent
+    return {key: value for key, value in parent.items()
+            if key.upper() in STANDARD and type(value) is str and "\0" not in value}
 
 
 def timestamp():
@@ -98,7 +114,7 @@ def verify_tool(cfg, name):
     spec = cfg["tools"].get(name)
     if (not NAME.fullmatch(name) or type(spec) is not dict
             or set(spec) != {"kind", "entry", "requires", "uses_prompt_audit"}
-            or spec["kind"] not in {"python", "native"} or type(spec["requires"]) is not list
+            or spec["kind"] not in {"python", "native", "pwsh"} or type(spec["requires"]) is not list
             or len(spec["requires"]) > 24 or type(spec["uses_prompt_audit"]) is not bool):
         raise ValueError("unknown or invalid Toolbox tool")
     python = check_pin(cfg["python"])
@@ -113,6 +129,11 @@ def verify_tool(cfg, name):
     if spec["kind"] == "native" and ((os.name == "nt" and ext == ".exe")
                                      or (os.name != "nt" and ext not in {".bat", ".cmd", ".sh"})):
         return [str(entry)], spec["uses_prompt_audit"]
+    if spec["kind"] == "pwsh" and os.name == "nt" and ext == ".ps1" and spec["requires"]:
+        shell = check_pin(spec["requires"][0])
+        if shell.name.lower() != "pwsh.exe":
+            raise ValueError("PowerShell tool lacks a pinned interpreter")
+        return [str(shell), "-NoLogo", "-NoProfile", "-NonInteractive", "-File", str(entry)], spec["uses_prompt_audit"]
     raise ValueError("tool entry type does not match the lock")
 
 
@@ -211,16 +232,10 @@ def run(args):
     try:
         cfg = decode_lock(args.lock)
         command, prompt_audit = verify_tool(cfg, args.tool)
-        env = dict(os.environ)
+        env = clean_environment()
         if prompt_audit:
-            keep = {"SYSTEMROOT", "WINDIR", "SYSTEMDRIVE", "PATH", "PATHEXT", "COMSPEC",
-                    "LOCALAPPDATA", "APPDATA", "TEMP", "TMP", "USERPROFILE", "USERNAME",
-                    "PROCESSOR_ARCHITECTURE", "NUMBER_OF_PROCESSORS"}
-            env = {key: value for key, value in env.items() if key.upper() in keep}
             # The dedicated helper fails closed if it cannot save an audit record.
             env["TOOLBOX_REQUIRE_PROMPT_AUDIT"] = "1"
-        else:
-            env.pop("TOOLBOX_REQUIRE_PROMPT_AUDIT", None)
         env.update(TOOLBOX_INVOCATION_AUDIT=str(job), TOOLBOX_PIN_FILE=str(args.lock))
         state = "started"
         # Only these built-in workers have a no-child-process contract.

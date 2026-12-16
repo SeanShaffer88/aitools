@@ -382,7 +382,7 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 6822
+      "size_bytes": 7303
     },
     {
       "path": "tools/ci/run-all-checks.sh",
@@ -390,7 +390,7 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 4159
+      "size_bytes": 4372
     },
     {
       "path": "tools/ci/run-ci-locally.sh",
@@ -1273,6 +1273,14 @@
       "size_bytes": 6633
     },
     {
+      "path": "tools/testing/toolbox-metrics.py",
+      "category": "testing",
+      "kind": "python",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 4922
+    },
+    {
       "path": "tools/testing/toolbox-model-draft.py",
       "category": "testing",
       "kind": "python",
@@ -1289,12 +1297,28 @@
       "size_bytes": 9418
     },
     {
+      "path": "tools/testing/toolbox-plugins.py",
+      "category": "testing",
+      "kind": "python",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 8374
+    },
+    {
       "path": "tools/testing/toolbox-portable-proof.py",
       "category": "testing",
       "kind": "python",
       "help": false,
       "dry_run": false,
       "size_bytes": 6124
+    },
+    {
+      "path": "tools/testing/toolbox-queue.py",
+      "category": "testing",
+      "kind": "python",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 8420
     },
     {
       "path": "tools/testing/toolbox-ready.py",
@@ -1329,6 +1353,14 @@
       "size_bytes": 2692
     },
     {
+      "path": "tools/testing/toolbox-windows-caps.ps1",
+      "category": "testing",
+      "kind": "powershell",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 4338
+    },
+    {
       "path": "tools/testing/toolbox-worker-receipt.py",
       "category": "testing",
       "kind": "python",
@@ -1350,7 +1382,15 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 11517
+      "size_bytes": 12233
+    },
+    {
+      "path": "tools/testing/toolbox_secret_env.py",
+      "category": "testing",
+      "kind": "python",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 4420
     },
     {
       "path": "tools/testing/toolbox_worker_builtin.py",
