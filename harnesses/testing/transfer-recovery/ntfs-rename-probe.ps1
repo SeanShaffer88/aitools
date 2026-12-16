@@ -21,7 +21,7 @@ public static class SyntheticNtfsRename {
        byte[] record=new byte[24];
        if(f.IsInvalid || !GetFileInformationByHandleEx(f,18,record,24))
            throw new InvalidOperationException("Cannot query the scratch file identity");
-       return Convert.ToHexString(record);
+       return BitConverter.ToString(record).Replace("-","");
     }
  }
  public static int TryNoReplace(string source, string parent) {
