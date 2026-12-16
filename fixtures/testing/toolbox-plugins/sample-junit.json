@@ -1,0 +1,1 @@
+{"schema":1,"id":"sample-junit","adapter":"junit-evidence","inputs":{"report":"report.xml","required":"required.txt"}}
