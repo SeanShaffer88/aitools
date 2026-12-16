@@ -29,3 +29,10 @@ replace project-specific end-to-end testing in the actual target environment.
 ## Test bench readiness
 
 Run [Test Bench Preflight](TEST-BENCH-PREFLIGHT.md) before a long VM or emulator test. It does not replace a native test.
+
+## Read back guest speech without opening a microphone
+
+For a short synthetic WAV recording, use the [Windows speech readback
+harness](../harnesses/windows/speech-readback/README.md). It provides a
+local transcript and confidence for inspection. A transcript is not by
+itself a screen-reader pass or proof of the recording source.

@@ -1472,6 +1472,12 @@
         "path": "harnesses/windows/freezelab_fixture.py"
       },
       {
+        "path": "harnesses/windows/speech-readback/README.md"
+      },
+      {
+        "path": "harnesses/windows/speech-readback/SpeechReadback.cs"
+      },
+      {
         "path": "harnesses/windows/validate_win_gui.py"
       },
       {
