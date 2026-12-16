@@ -30,3 +30,24 @@ its lease, verify that it is no longer running before removing that
 lease. The receipt contains only check results and times. The original
 files stay unchanged. The queue does not create scheduled tasks or
 decide which new job to approve.
+
+## Inspect an existing lease
+
+Run `python -B tools/testing/toolbox-queue.py --inspect-lease --state-dir STATE`
+with the absolute path to the private state directory. The command does not
+run a queue or remove, rename, or change a lease.
+
+For a new Windows lease, the tool compares the saved process ID and exact
+Windows process creation time with one open process handle. A different
+creation time means the current process does not match the recorded owner.
+A missing process, a partial write, an older lease without an identity, a
+denied process query, or a result from a different machine cannot establish
+that it is safe to remove the lease. Results are observations, not removal
+permissions. Treat the reported match as local to this private state directory;
+do not inspect copied state as if it were live.
+
+If you cannot establish exclusive access outside the tool, leave the lease
+in place. For unrelated new work, use a separate private state directory.
+Do not start a second copy of the same task in another directory while the
+original might still be active. Review the previous work and its receipts
+before you schedule the task again.

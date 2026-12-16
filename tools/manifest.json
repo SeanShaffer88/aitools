@@ -382,7 +382,7 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 7303
+      "size_bytes": 7686
     },
     {
       "path": "tools/ci/run-all-checks.sh",
@@ -390,7 +390,7 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 4372
+      "size_bytes": 4554
     },
     {
       "path": "tools/ci/run-ci-locally.sh",
@@ -1233,12 +1233,28 @@
       "size_bytes": 6088
     },
     {
+      "path": "tools/testing/toolbox-audit-retention.py",
+      "category": "testing",
+      "kind": "python",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 5953
+    },
+    {
       "path": "tools/testing/toolbox-candidate-check.py",
       "category": "testing",
       "kind": "python",
       "help": false,
       "dry_run": false,
       "size_bytes": 6181
+    },
+    {
+      "path": "tools/testing/toolbox-candidate-run.py",
+      "category": "testing",
+      "kind": "python",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 12694
     },
     {
       "path": "tools/testing/toolbox-check-plan.py",
@@ -1313,12 +1329,20 @@
       "size_bytes": 6124
     },
     {
+      "path": "tools/testing/toolbox-project-adoption.py",
+      "category": "testing",
+      "kind": "python",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 4929
+    },
+    {
       "path": "tools/testing/toolbox-queue.py",
       "category": "testing",
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 8420
+      "size_bytes": 12624
     },
     {
       "path": "tools/testing/toolbox-ready.py",

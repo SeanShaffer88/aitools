@@ -457,7 +457,7 @@
         "update check",
         "SemVer"
       ],
-      "tool_count": 55
+      "tool_count": 58
     },
     {
       "id": "portableapps",
@@ -598,7 +598,13 @@
         "path": "docs/TOOL-DISPATCHER.md"
       },
       {
+        "path": "docs/TOOLBOX-AUDIT-RETENTION.md"
+      },
+      {
         "path": "docs/TOOLBOX-CANDIDATE-CHECK.md"
+      },
+      {
+        "path": "docs/TOOLBOX-CANDIDATE-RUN.md"
       },
       {
         "path": "docs/TOOLBOX-CHECK-PLAN.md"
@@ -625,7 +631,13 @@
         "path": "docs/TOOLBOX-PORTABLE-PROOF.md"
       },
       {
+        "path": "docs/TOOLBOX-PROJECT-ADOPTION.md"
+      },
+      {
         "path": "docs/TOOLBOX-QUEUE.md"
+      },
+      {
+        "path": "docs/TOOLBOX-ROADMAP.md"
       },
       {
         "path": "docs/TOOLBOX-RUN-CONTROLS.md"
@@ -1505,7 +1517,13 @@
         "path": "harnesses/testing/test_tool_dispatcher.py"
       },
       {
+        "path": "harnesses/testing/test_toolbox_audit_retention.py"
+      },
+      {
         "path": "harnesses/testing/test_toolbox_candidate_check.py"
+      },
+      {
+        "path": "harnesses/testing/test_toolbox_candidate_run.py"
       },
       {
         "path": "harnesses/testing/test_toolbox_check_plan.py"
@@ -1530,6 +1548,9 @@
       },
       {
         "path": "harnesses/testing/test_toolbox_portable_proof.py"
+      },
+      {
+        "path": "harnesses/testing/test_toolbox_project_adoption.py"
       },
       {
         "path": "harnesses/testing/test_toolbox_queue.py"

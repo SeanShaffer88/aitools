@@ -28,3 +28,5 @@ The scope limits are part of the design. A planned release is not a
 publication. A passing syntax check is not a complete build. A reviewed
 success receipt is not an automatically measured fix. Separate project
 tests, credentials, and release authorization still apply.
+
+See the [current roadmap](TOOLBOX-ROADMAP.md) and the [verified sandbox handoff](TOOLBOX-CANDIDATE-RUN.md) for the next work.
