@@ -382,7 +382,7 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 4498
+      "size_bytes": 5090
     },
     {
       "path": "tools/ci/run-all-checks.sh",
@@ -390,7 +390,7 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 3108
+      "size_bytes": 3365
     },
     {
       "path": "tools/ci/run-ci-locally.sh",
@@ -1097,6 +1097,46 @@
       "size_bytes": 3896
     },
     {
+      "path": "tools/testing/ctxroute.py",
+      "category": "testing",
+      "kind": "python",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 6640
+    },
+    {
+      "path": "tools/testing/ctxslice.py",
+      "category": "testing",
+      "kind": "python",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 32614
+    },
+    {
+      "path": "tools/testing/ctxslice_diagnostics.py",
+      "category": "testing",
+      "kind": "python",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 3956
+    },
+    {
+      "path": "tools/testing/ctxslice_ledger.py",
+      "category": "testing",
+      "kind": "python",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 5650
+    },
+    {
+      "path": "tools/testing/ctxslice_symbols.py",
+      "category": "testing",
+      "kind": "python",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 7391
+    },
+    {
       "path": "tools/testing/failure-brief.py",
       "category": "testing",
       "kind": "python",
@@ -1150,7 +1190,7 @@
       "kind": "python",
       "help": false,
       "dry_run": true,
-      "size_bytes": 4995
+      "size_bytes": 7314
     },
     {
       "path": "tools/testing/prep-cache.py",
