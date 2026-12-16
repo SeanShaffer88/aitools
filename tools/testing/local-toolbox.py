@@ -8,6 +8,9 @@ import re
 import subprocess
 import sys
 
+sys.dont_write_bytecode = True
+from toolbox_run_control import audited_child
+
 
 def small_file(path, limit):
     with path.open("rb") as stream:
@@ -46,8 +49,7 @@ def tool_path(tools, name, *, program=False):
 
 
 def call(argv, *, cwd=None):
-    return subprocess.run([str(arg) for arg in argv], cwd=cwd,
-                          stdin=subprocess.DEVNULL, check=False).returncode
+    return audited_child(argv, cwd=cwd)
 
 
 def gate_command(args, tools, parser):

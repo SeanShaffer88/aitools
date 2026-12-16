@@ -457,7 +457,7 @@
         "update check",
         "SemVer"
       ],
-      "tool_count": 34
+      "tool_count": 39
     },
     {
       "id": "portableapps",
@@ -596,6 +596,9 @@
       },
       {
         "path": "docs/TOOL-DISPATCHER.md"
+      },
+      {
+        "path": "docs/TOOLBOX-RUN-CONTROLS.md"
       },
       {
         "path": "docs/TROUBLESHOOTING.md"
@@ -1463,6 +1466,18 @@
         "path": "harnesses/testing/test_tool_dispatcher.py"
       },
       {
+        "path": "harnesses/testing/test_toolbox_isolated_run.py"
+      },
+      {
+        "path": "harnesses/testing/test_toolbox_release_plan.py"
+      },
+      {
+        "path": "harnesses/testing/test_toolbox_repro.py"
+      },
+      {
+        "path": "harnesses/testing/test_toolbox_run_control.py"
+      },
+      {
         "path": "harnesses/testing/transfer-recovery/README.md"
       },
       {
@@ -1664,6 +1679,21 @@
       },
       {
         "path": "fixtures/testing/tool-dispatcher.json"
+      },
+      {
+        "path": "fixtures/testing/toolbox-run-controls/bad.py.fixture"
+      },
+      {
+        "path": "fixtures/testing/toolbox-run-controls/change.json"
+      },
+      {
+        "path": "fixtures/testing/toolbox-run-controls/example.txt"
+      },
+      {
+        "path": "fixtures/testing/toolbox-run-controls/notes.txt"
+      },
+      {
+        "path": "fixtures/testing/toolbox-run-controls/release.json"
       },
       {
         "path": "fixtures/windows/cli-contracts/sample_contract.json"

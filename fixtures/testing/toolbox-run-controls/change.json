@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "allow": [
+    "example.txt",
+    "notes.txt"
+  ],
+  "jobs": [
+    {
+      "id": "fix-label",
+      "replacements": [
+        {
+          "file": "example.txt",
+          "old": "Queued",
+          "new": "Ready"
+        }
+      ],
+      "checks": [
+        {
+          "file": "example.txt",
+          "kind": "once",
+          "text": "Ready"
+        }
+      ]
+    },
+    {
+      "id": "fix-note",
+      "replacements": [
+        {
+          "file": "notes.txt",
+          "old": "Needs check",
+          "new": "Check complete"
+        }
+      ],
+      "checks": [
+        {
+          "file": "notes.txt",
+          "kind": "once",
+          "text": "Check complete"
+        }
+      ]
+    }
+  ]
+}

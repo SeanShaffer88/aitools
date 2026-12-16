@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "stages": [
+    {
+      "id": "build",
+      "kind": "build",
+      "deps": [],
+      "duration_sec": 45
+    },
+    {
+      "id": "test",
+      "kind": "test",
+      "deps": [
+        "build"
+      ],
+      "duration_sec": 20
+    },
+    {
+      "id": "package",
+      "kind": "package",
+      "deps": [
+        "test"
+      ],
+      "duration_sec": 15
+    },
+    {
+      "id": "verify",
+      "kind": "verify",
+      "deps": [
+        "package"
+      ],
+      "duration_sec": 10
+    },
+    {
+      "id": "manual",
+      "kind": "manual",
+      "deps": [
+        "verify"
+      ],
+      "duration_sec": 60
+    },
+    {
+      "id": "sign",
+      "kind": "sign",
+      "deps": [
+        "manual"
+      ],
+      "duration_sec": 5
+    },
+    {
+      "id": "publish",
+      "kind": "publish",
+      "deps": [
+        "sign"
+      ],
+      "duration_sec": 15
+    }
+  ]
+}

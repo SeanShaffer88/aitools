@@ -22,6 +22,7 @@ sys.dont_write_bytecode = True
 from ctxslice_diagnostics import parse_diagnostics
 from ctxslice_ledger import record
 from ctxslice_symbols import index_source
+from toolbox_run_control import audited_external
 
 VERSION = "1.0.0"
 SCAN = 64
@@ -103,29 +104,31 @@ def git(root, argv, limit):
         env.pop(var, None)
     args = [exe, "--no-pager", "--literal-pathspecs", "-c", "core.fsmonitor=false",
             "-C", str(root), *argv]
-    with subprocess.Popen(args, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-                          stderr=subprocess.DEVNULL, env=env) as proc:
-        rows = []
-        reader = threading.Thread(target=lambda: rows.append(proc.stdout.read(limit + 1)),
-                                  daemon=True)
-        reader.start()
-        reader.join(12)
-        if reader.is_alive():
-            proc.kill()
-            reader.join(2)
-            fail("Git inspection timed out")
-        data = rows[0] if rows else b""
-        if len(data) > limit:
-            proc.kill()
-            fail(f"Git output exceeds {limit} bytes; select fewer paths")
-        try:
-            rc = proc.wait(timeout=2)
-        except subprocess.TimeoutExpired:
-            proc.kill()
-            fail("Git inspection did not finish")
-        if rc:
-            fail(f"Git inspection failed (exit {rc})")
-        return data
+    with audited_external(args) as event:
+        with subprocess.Popen(args, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                              stderr=subprocess.DEVNULL, env=env) as proc:
+            rows = []
+            reader = threading.Thread(target=lambda: rows.append(proc.stdout.read(limit + 1)),
+                                      daemon=True)
+            reader.start()
+            reader.join(12)
+            if reader.is_alive():
+                proc.kill()
+                reader.join(2)
+                fail("Git inspection timed out")
+            data = rows[0] if rows else b""
+            if len(data) > limit:
+                proc.kill()
+                fail(f"Git output exceeds {limit} bytes; select fewer paths")
+            try:
+                rc = proc.wait(timeout=2)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+                fail("Git inspection did not finish")
+            event.update(status="finished", exit_code=rc)
+            if rc:
+                fail(f"Git inspection failed (exit {rc})")
+            return data
 
 
 class Packet:
