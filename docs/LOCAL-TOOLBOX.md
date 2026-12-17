@@ -68,6 +68,8 @@ Run the synthetic offline tests:
 
 Before forwarding code or logs to a model, use [ctxslice](CTXSLICE.md) to build a bounded packet. Use ctxroute to plan which tier should handle it. The planner sends nothing.
 
+Use the [local code map and portable skills](TOOLBOX-CODE-MAP.md) to check callers, select only the necessary context, and keep required project checks.
+
 Use [Toolbox run controls](TOOLBOX-RUN-CONTROLS.md) for dry runs, checked proposals, tool pins, and local audit records.
 
 Use [Git task work areas](TOOLBOX-GIT-TASK.md) to preview and start a separate local task and prepare review notes.

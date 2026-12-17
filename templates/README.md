@@ -31,6 +31,8 @@ lists every resource path under `templates/`.
 | `prompts/rust-file-split-policy.md` | Recreated policy for splitting large Rust files (original) |
 | `prompts/dotfiles-coach-prompt.md` | Recreated privacy-first shell-history coaching prompt (original) |
 | `prompts/staged-windows-release-proof.md` | Record proof for the exact staged Windows Setup |
+| `prompts/smallest-complete-change/SKILL.md` | Reuse existing behavior and keep required checks |
+| `prompts/toolbox-project-checks/SKILL.md` | Plan and verify project checks without publishing |
 
 After copying a preset into `export_presets.cfg`, renumber the `[preset.N]`
 sections so they stay sequential.

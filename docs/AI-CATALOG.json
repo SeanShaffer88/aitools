@@ -638,6 +638,9 @@
         "path": "docs/TOOLBOX-CHECK-PLAN.md"
       },
       {
+        "path": "docs/TOOLBOX-CODE-MAP.md"
+      },
+      {
         "path": "docs/TOOLBOX-DAILY.md"
       },
       {
@@ -1117,7 +1120,13 @@
         "path": "templates/prompts/rust-file-split-policy.md"
       },
       {
+        "path": "templates/prompts/smallest-complete-change/SKILL.md"
+      },
+      {
         "path": "templates/prompts/staged-windows-release-proof.md"
+      },
+      {
+        "path": "templates/prompts/toolbox-project-checks/SKILL.md"
       },
       {
         "path": "templates/python/pyproject.toml"
@@ -1765,6 +1774,9 @@
       },
       {
         "path": "harnesses/testing/transfer-recovery/transfer_recovery_fixture.py"
+      },
+      {
+        "path": "harnesses/testing/verify_toolbox_code_map.py"
       },
       {
         "path": "harnesses/userstyles/validate_userstyle.py"

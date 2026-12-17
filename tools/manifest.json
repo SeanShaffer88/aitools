@@ -1625,7 +1625,7 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 6640,
+      "size_bytes": 8124,
       "summary": "Recommend a model tier without running it",
       "platforms": [
         "windows"
