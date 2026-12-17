@@ -18,7 +18,26 @@ class ToolCatalogTests(unittest.TestCase):
         self.assertEqual(expected, manifest["tools"])
         self.assertEqual(GENERATOR["compact_catalog"](expected), compact)
         self.assertIn("windows", next(tool for tool in expected if tool["path"] == TOOL)["platforms"])
-        self.assertTrue(any(tool["platforms"] is None and tool["requires"] is None for tool in expected))
+        missing = [
+            tool["path"] for tool in expected
+            if any(tool[field] is None for field in ("summary", "platforms", "requires"))
+        ]
+        self.assertEqual([], missing, "Review the source and add catalog metadata for each new tool.")
+
+    def test_lookup_preserves_unknowns_in_a_synthetic_row(self):
+        # A consumer may receive an older catalog. Do not guess its requirements.
+        row = {"path": TOOL, "category": "testing", "summary": None, "platforms": None, "requires": None}
+        compact = GENERATOR["compact_catalog"]([row])
+        self.assertIn("unknown", compact["note"])
+        self.assertEqual([[TOOL, "testing", None, None, None]], compact["tools"])
+
+    def test_special_routes_have_their_limits(self):
+        tools = {tool["path"]: tool for tool in GENERATOR["scan"]()}
+        self.assertEqual(["linux"], tools["tools/windows/build-win-x64.sh"]["platforms"])
+        self.assertEqual(["windows"], tools["tools/windows/build-win-x64.ps1"]["platforms"])
+        self.assertIn("not a standalone command", tools["tools/testing/ctxslice_symbols.py"]["summary"])
+        self.assertIn("Deprecated", tools["tools/portableapps/paf-pack.sh"]["summary"])
+        self.assertIn("7z", tools["tools/portableapps/paf-pack.sh"]["requires"])
 
     def test_metadata_rejects_invented_paths_platforms_and_duplicates(self):
         with tempfile.TemporaryDirectory() as tmp:

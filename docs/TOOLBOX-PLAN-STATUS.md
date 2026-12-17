@@ -50,7 +50,7 @@ Use this table to distinguish a delivered feature from an untested use of it.
 | Approved parallel work | Run named checks with bounded workers. Use separate Git work areas for proposed changes. | A worker does not get general shell, release, or cleanup authority. Windows resource limits are not a file-access sandbox. |
 | Safe changes and releases | Discard failed changes in a separate test area. Prepare pull request notes and preview release steps. | Do not reset the original checkout, push a branch, open a pull request, or publish from the automatic queue. |
 | Synthetic evidence | Verify every tracked testing input in the [reviewed fixture scope](TOOLBOX-FIXTURE-PROVENANCE.md). | Identify output separately. Do not label a live report synthetic or change an evidence file. |
-| Catalog | Review prerequisites for core commands. Publish unreviewed values as unknown. | A catalog entry is not proof that a program is installed or that a device is ready. |
+| Catalog | All 250 source entries have reviewed platform and requirement notes. Both CI runners check for missing metadata. | Source review does not prove that a tool is installed, that every option runs, or that a device is ready. |
 | Local starters | Keep Godot, browser testing, Blender, mock services, and local model work separate from release checks. | Do not install an editor, download another model, or add a vector database just to fill a list. Use a project requirement and an acceptance check. |
 
 The implementation limits apply even when a tool reports success. Keep required
