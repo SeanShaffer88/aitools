@@ -25,10 +25,10 @@ if (-not (Test-Path (Join-Path $project 'project.godot'))) {
 }
 
 $outFull = [System.IO.Path]::GetFullPath((Join-Path (Get-Location).Path $Output))
-New-Item -ItemType Directory -Path (Split-Path -Parent $outFull) -Force | Out-Null
 $exportFlag = if ($Mode -eq 'Debug') { '--export-debug' } else { '--export-release' }
 
 if ($PSCmdlet.ShouldProcess($project, "import + $exportFlag '$Preset' -> $outFull")) {
+    New-Item -ItemType Directory -Path (Split-Path -Parent $outFull) -Force | Out-Null
     Write-Host "Importing project resources..."
     & $Godot --headless --path $project --import
     if ($LASTEXITCODE -ne 0) { throw "Godot import failed (exit $LASTEXITCODE)" }

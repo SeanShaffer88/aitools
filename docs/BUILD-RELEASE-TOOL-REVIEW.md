@@ -1,0 +1,37 @@
+# Build and release tool review
+
+There is no per-tool invocation telemetry in this repository, so “most-used”
+means the helpers most directly named by the README, CI, or publishing guides.
+The authoritative machine-readable platform and prerequisite fields are in
+[`tools/manifest.json`](../tools/manifest.json); this review adds each helper's
+write boundary and the limits of its test evidence. A test that validates a
+fixture does not certify a project's build or authorize publication.
+
+## Core repository and release helpers
+
+| Helper | Supported execution platform | Required tools / inputs | Files it can change or read | What the tests prove (and do not prove) |
+| --- | --- | --- | --- | --- |
+| `tools/ci/run-all-checks.sh` | Linux | Bash 3.2+, Python 3.12+, Git 2.0+, Rust/Cargo; g++ 10+ is optional for native C++20 smoke coverage | Runs repository fixtures and tutorials. Expected writes are temporary scratch, ignored Python bytecode, and Cargo's ignored `harnesses/profiling/blake3-memory/target/`; checked-in source files should remain unchanged. | Full Linux CI exercises the runner, prerequisite report, catalog, fixtures, tutorials, BLAKE3 digest parity, and transfer-recovery suite. It does not build every example with its upstream SDK or publish an artifact. |
+| `tools/ci/run-all-checks.ps1` | Windows 11 x64 | PowerShell 7+, Python 3.12+, Git 2.0+, Rust/Cargo | Same intent as the Linux runner; additionally creates temporary Windows copy/rename and UI-dispatcher fixtures. Cargo build output is ignored under the BLAKE3 harness. | Windows CI exercises PowerShell parsing, cross-repo fixtures, FreezeLab, copy safety, BLAKE3 parity, transfer recovery, and NTFS rename behavior. It does not replace an end-user device or project-release test. |
+| `tools/ci/check-prerequisites.py` | Linux and Windows 11 x64 | Python 3.12+; checks Git 2.0+, Bash 3.2+ on Linux, PowerShell 7+ on Windows, and Cargo/Rust. g++ 10+ is optional on Linux. | Read-only; invokes version commands and prints results. | Its offline unit tests check version parsing, old/missing tools, platform-specific requirements, and optional compiler reporting. It proves the report logic, not that a compiler can build an arbitrary project. |
+| `tools/ci/new-release-workflow.sh` / `.ps1` | Linux / Windows 11 x64 | Bash 3.2+ or PowerShell 7+; writable destination checkout | Copies a selected template to `.github/workflows/<workflow>.yml`; an existing destination can be overwritten. Bash offers `--dry-run`; PowerShell supports `-WhatIf`. | The Web workflow tutorial exercises the Bash copier against a synthetic checkout and checks each template copy. The PowerShell wrapper has no dedicated test, and neither path executes a hosted workflow. |
+| `tools/publishing/gen-changelog.sh` / `.ps1` | Linux / Windows 11 x64 | Bash 3.2+ or PowerShell 7+; Git 2.0+; a tag/ref (otherwise the latest reachable tag is used) | Reads commit subjects and writes to stdout; it does not edit a changelog file. | No dedicated automated test was found. Review the selected range and output before using it as release notes; it does not assess change significance. |
+| `tools/windows/package-win-x64.sh` / `.ps1` | Linux / Windows 11 x64 | Bash/Python or PowerShell 7+; source directory and output directory | Writes `<name>-<version>-win11-x64.zip` and `.sha256` in the requested output directory. A same-named ZIP can be replaced. Use `--dry-run` or `-WhatIf` first. | The core utilities tutorial packages synthetic files and verifies the resulting sidecar. This proves packaging/hash handling for the fixture, not that the contents install or run on Windows. |
+| `tools/publishing/verify-release-bundle.sh` / `.ps1` | Linux / Windows 11 x64 | Bash + Python 3.8+, or PowerShell 7+; ZIP files and matching `.sha256` sidecars | Reads the selected ZIPs and sidecars; neither variant edits them. | The tutorial proves the Bash checker accepts the synthetic matching ZIP and rejects likely secret-file suffixes. The PowerShell checker verifies hashes but does not scan ZIP entries for secret files. Neither proves provenance or authenticity of a signer. |
+| `tools/publishing/verify-release-assets.sh` | Linux | Bash 3.2+, Python 3.8+, GitHub CLI (`gh`), and network access or public-release access | Downloads assets into a fresh temporary directory; `--keep DIR` retains the downloaded files there. Successful default runs remove the temp directory; failures may leave it for diagnosis. | No dedicated automated harness was found. Source review shows exact asset-set and SHA256SUMS checks; it does not verify signatures or establish that the release is safe to install. |
+| `tools/publishing/check-update.py` | Linux and Windows 11 x64 | Python 3.12+; public GitHub read access for `--repo`, or one local release JSON file for offline mode | Read-only. Online mode makes one public release-metadata request; offline mode reads the specified JSON file. It never downloads an update. | `harnesses/publishing/test_update_check.py` covers SemVer, offline comparison, invalid/unavailable responses, and request restrictions. It proves comparison/error handling, not that an update asset is authentic or installable. |
+| `tools/godot/bump-version.sh` / `.ps1` | Linux / Windows 11 x64 | Bash + Python, or PowerShell 7+; project `export_presets.cfg` | Edits `version/name` and/or `version/code` in the selected preset block. Use `--dry-run` or `-WhatIf`; inspect the resulting diff. | No dedicated version-bump test was found. Godot project validation does not prove that a store will accept a version code or that the exported app runs. |
+| `tools/godot/export-all-presets.sh` | Linux | Bash 4.0+ (`mapfile`), Godot 4.x, project `export_presets.cfg`, matching export templates | Imports project resources and writes each preset under the requested output root (default `build/exports`), plus Godot import/cache files. `--dry-run` now avoids both import and output-directory creation. | `harnesses/godot/test_export_dry_run.py` verifies the dry-run neither invokes Godot nor creates output directories. Repository validators do not perform real exports or device tests. |
+| `tools/godot/export-android.sh` / `.ps1` | Linux / Windows 11 x64 | Bash or PowerShell 7+, Godot 4.x, matching export templates, and project-configured Android SDK/JDK requirements | Imports project resources and writes the requested APK (default `build/android/game.apk`) plus Godot import/cache files under the project. `--dry-run` / `-WhatIf` avoids output-directory creation and the export. | The export dry-run harness checks the Bash route on Linux and PowerShell route on Windows. Repository tests validate Godot artifacts and Kotlin/C++ JNI contracts, not a real Android export or device test. A target project must use its own export and device checks. |
+
+## Reading the catalog fields
+
+- A listed platform is a reviewed invocation route, not a claim that every
+  version of that operating system is supported.
+- “Required” tools are those needed for the documented command. Fixture-only
+  checks may use fewer tools than the real build or release task.
+- Read each helper's `--help` / `Get-Help` and dry-run the target before a
+  mutating invocation. Resolve the exact destination and review the diff.
+- The repository CI runs on clean hosted checkouts. It checks the repository's
+  fixtures; project-specific builds still need to run in the project's clean
+  checkout and exact target environment.

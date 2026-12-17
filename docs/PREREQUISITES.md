@@ -17,10 +17,9 @@ Administrator); it winget-installs most of the rows below automatically.
 | Tool | Why | Windows (winget id) | macOS / Linux |
 | --- | --- | --- | --- |
 | Windows 11 x64 + App Installer | `winget` package manager | built in | n/a |
-| PowerShell 7 (`pwsh`) | runs every `.ps1` tool | `Microsoft.PowerShell` | `brew install powershell` / distro package |
-| Git | version control, CI | `Git.Git` | `brew install git` / `apt install git` |
-| Python 3.12 | helper scripts, tooling | `Python.Python.3.12` | `brew install python@3.12` / `apt install python3` |
-| Rust toolchain (Cargo) | full repository CI parity checks | `Rustlang.Rustup` | `rustup` from rustup.rs; `cargo` may fetch the locked BLAKE3 harness dependencies on first build |
+| PowerShell 7 (`pwsh`) | Windows tools and CI runner | `Microsoft.PowerShell` | `brew install powershell` / distro package |
+| Git 2.0+ | catalog validation, changelog generation, CI | `Git.Git` | `brew install git` / `apt install git` |
+| Python 3.12+ | helper scripts, tooling, repository checks | `Python.Python.3.12` | `brew install python@3.12` / `apt install python3` |
 | Node.js LTS | JS-based asset/CI helpers | `OpenJS.NodeJS.LTS` | `brew install node` / `apt install nodejs npm` |
 | CMake | native (NDK) builds | `CMake.CMake` | `brew install cmake` / `apt install cmake` |
 | LLVM/Clang | symbolizing, alternative toolchains | `LLVM.LLVM` | `brew install llvm` / `apt install llvm clang` |
@@ -58,6 +57,20 @@ Administrator); it winget-installs most of the rows below automatically.
 - A GitHub repository with Actions enabled (see `tools/ci/workflows/godot-android-ci.yml`).
 - Locally: any Linux/macOS machine or WSL with bash, `curl`, `unzip`, and the
   Godot headless binary — `tools/ci/run-ci-locally.sh` ties it together.
+
+## 6. Repository cross-repo suite
+
+The suite runners run `tools/ci/check-prerequisites.py` before any tests. The
+checker reports all missing or outdated requirements together and exits before
+the suite starts. The required versions are:
+
+| Runner | Required | Optional / fallback |
+| --- | --- | --- |
+| Linux (`bash tools/ci/run-all-checks.sh`) | Bash 3.2+, Python 3.12+, Git 2.0+, Cargo and rustc (Rust edition 2021; no minimum version is pinned) | g++ 10+ enables native C++20 smoke checks; without it, static validators run |
+| Windows (`pwsh -NoProfile -File tools/ci/run-all-checks.ps1`) | PowerShell 7+, Python 3.12+, Git 2.0+, Cargo and rustc (Rust edition 2021; no minimum version is pinned) | None |
+
+Cargo may download the locked BLAKE3 harness dependencies on its first build.
+The CI runners use the same preflight and validation scripts.
 
 ## Verify your setup
 

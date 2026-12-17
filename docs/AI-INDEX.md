@@ -30,7 +30,7 @@ For a Toolbox task in ChatGPT, use the
 | Draft English prose with project-approved replacements | [STE drafting](STE-DRAFTING.md) | `tools/writing/ste-draft.py`, `harnesses/writing/` |
 | Localization | `docs/LOCALIZATION.md` | `tools/localization/`, `templates/localization/`, `fixtures/localization/` |
 | Save files | `docs/SAVE-GAMES.md` | `tools/save-game/`, `templates/save/`, `fixtures/save/` |
-| Tests, benchmarks and releases | `docs/TESTING.md`, `docs/PROFILING.md`, `docs/PUBLISHING.md` | `tools/testing/`, `tools/profiling/`, `tools/publishing/`, `harnesses/` |
+| Tests, benchmarks and releases | `docs/TESTING.md`, `docs/PROFILING.md`, `docs/PUBLISHING.md`, [build/release tool review](BUILD-RELEASE-TOOL-REVIEW.md) | `tools/testing/`, `tools/profiling/`, `tools/publishing/`, `harnesses/` |
 | Check for a stable app update, without downloading it | [Publishing: update checks](PUBLISHING.md#check-for-a-stable-update) | `tools/publishing/check-update.py`, `fixtures/publishing/` |
 | Assets | `docs/WORKFLOWS.md` | `tools/asset-pipeline/` |
 | Userstyles | `docs/WEB-USERSTYLES.md` | `tools/userstyles/`, `templates/userstyle/`, `harnesses/userstyles/` |

@@ -1,4 +1,181 @@
 {
+  "tools/ci/check-prerequisites.py": {
+    "summary": "Report missing or outdated repository runner requirements",
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "requires": [
+      "python>=3.12"
+    ]
+  },
+  "tools/ci/new-release-workflow.ps1": {
+    "summary": "Copy a reviewed release workflow template into a project",
+    "platforms": [
+      "windows"
+    ],
+    "requires": [
+      "PowerShell>=7.0",
+      "writable project checkout"
+    ]
+  },
+  "tools/ci/new-release-workflow.sh": {
+    "summary": "Copy a reviewed release workflow template into a project",
+    "platforms": [
+      "linux"
+    ],
+    "requires": [
+      "bash>=3.2",
+      "writable project checkout"
+    ]
+  },
+  "tools/ci/run-all-checks.ps1": {
+    "summary": "Run the Windows cross-repository validation suite",
+    "platforms": [
+      "windows"
+    ],
+    "requires": [
+      "PowerShell>=7.0",
+      "python>=3.12",
+      "git>=2.0",
+      "Rust toolchain with Cargo"
+    ]
+  },
+  "tools/ci/run-all-checks.sh": {
+    "summary": "Run the Linux cross-repository validation suite",
+    "platforms": [
+      "linux"
+    ],
+    "requires": [
+      "bash>=3.2",
+      "python>=3.12",
+      "git>=2.0",
+      "Rust toolchain with Cargo"
+    ]
+  },
+  "tools/godot/bump-version.ps1": {
+    "summary": "Update Android version fields in a named Godot export preset",
+    "platforms": [
+      "windows"
+    ],
+    "requires": [
+      "PowerShell>=7.0",
+      "Godot project export_presets.cfg"
+    ]
+  },
+  "tools/godot/bump-version.sh": {
+    "summary": "Update Android version fields in a named Godot export preset",
+    "platforms": [
+      "linux"
+    ],
+    "requires": [
+      "bash>=3.2",
+      "python>=3.8",
+      "Godot project export_presets.cfg"
+    ]
+  },
+  "tools/godot/export-all-presets.sh": {
+    "summary": "Import a Godot project and export all configured presets",
+    "platforms": [
+      "linux"
+    ],
+    "requires": [
+      "bash>=4.0",
+      "Godot 4.x",
+      "project export_presets.cfg",
+      "matching export templates"
+    ]
+  },
+  "tools/godot/export-android.ps1": {
+    "summary": "Import a Godot project and export one Android preset",
+    "platforms": [
+      "windows"
+    ],
+    "requires": [
+      "PowerShell>=7.0",
+      "Godot 4.x",
+      "matching export templates",
+      "Android SDK/JDK for project"
+    ]
+  },
+  "tools/godot/export-android.sh": {
+    "summary": "Import a Godot project and export one Android preset",
+    "platforms": [
+      "linux"
+    ],
+    "requires": [
+      "bash>=3.2",
+      "Godot 4.x",
+      "matching export templates",
+      "Android SDK/JDK for project"
+    ]
+  },
+  "tools/publishing/check-update.py": {
+    "summary": "Compare an installed version with one stable GitHub release",
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "requires": [
+      "python>=3.12",
+      "public GitHub read access for online mode"
+    ]
+  },
+  "tools/publishing/gen-changelog.ps1": {
+    "summary": "Print commit subjects since a tag or ref",
+    "platforms": [
+      "windows"
+    ],
+    "requires": [
+      "PowerShell>=7.0",
+      "git>=2.0",
+      "tag or ref"
+    ]
+  },
+  "tools/publishing/gen-changelog.sh": {
+    "summary": "Print commit subjects since a tag or ref",
+    "platforms": [
+      "linux"
+    ],
+    "requires": [
+      "bash>=3.2",
+      "git>=2.0",
+      "tag or ref"
+    ]
+  },
+  "tools/publishing/verify-release-assets.sh": {
+    "summary": "Download and verify the exact assets of a GitHub release",
+    "platforms": [
+      "linux"
+    ],
+    "requires": [
+      "bash>=3.2",
+      "python>=3.8",
+      "GitHub CLI (gh)",
+      "network access"
+    ]
+  },
+  "tools/publishing/verify-release-bundle.ps1": {
+    "summary": "Verify ZIP SHA-256 sidecars",
+    "platforms": [
+      "windows"
+    ],
+    "requires": [
+      "PowerShell>=7.0",
+      "ZIP files with .sha256 sidecars"
+    ]
+  },
+  "tools/publishing/verify-release-bundle.sh": {
+    "summary": "Verify ZIP SHA-256 sidecars and reject likely secret files",
+    "platforms": [
+      "linux"
+    ],
+    "requires": [
+      "bash>=3.2",
+      "python>=3.8",
+      "ZIP files with .sha256 sidecars"
+    ]
+  },
   "tools/testing/change-to-check.py": {
     "summary": "Suggest checks from a saved Git change list",
     "platforms": [
@@ -395,6 +572,27 @@
       "PowerShell",
       "Windows x64 workbench",
       "winget"
+    ]
+  },
+  "tools/windows/package-win-x64.ps1": {
+    "summary": "Create a Windows x64 ZIP and SHA-256 sidecar",
+    "platforms": [
+      "windows"
+    ],
+    "requires": [
+      "PowerShell>=7.0",
+      "source directory"
+    ]
+  },
+  "tools/windows/package-win-x64.sh": {
+    "summary": "Create a Windows x64 ZIP and SHA-256 sidecar",
+    "platforms": [
+      "linux"
+    ],
+    "requires": [
+      "bash>=3.2",
+      "python>=3.8",
+      "source directory"
     ]
   }
 }
