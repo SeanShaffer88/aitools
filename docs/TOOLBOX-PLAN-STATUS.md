@@ -45,7 +45,7 @@ Use this table to distinguish a delivered feature from an untested use of it.
 
 | Area | Delivered scope | Limit or separate work |
 | --- | --- | --- |
-| Windows resources | Use [the memory and build checks](LOCAL-TOOLBOX.md) before a large job. | The Toolbox does not increase RAM, change the page file, or infer usable VRAM. |
+| Windows resources | Use [the memory and build checks](LOCAL-TOOLBOX.md) before a large job. | GPU checks show reported capacity and current adapter use. The Toolbox does not change the page file or predict an app's GPU budget. |
 | ChatGPT and agents | Use the [quick start](CHATGPT-QUICKSTART.md) for files to provide, and the pinned CLI for approved checks on the workbench. | The opt-in MCP pilot is lookup only. Direct ChatGPT connection and command execution through MCP are not verified. |
 | Approved parallel work | Run named checks with bounded workers. Use separate Git work areas for proposed changes. | A worker does not get general shell, release, or cleanup authority. Windows resource limits are not a file-access sandbox. |
 | Safe changes and releases | Discard failed changes in a separate test area. Prepare pull request notes and preview release steps. | Do not reset the original checkout, push a branch, open a pull request, or publish from the automatic queue. |

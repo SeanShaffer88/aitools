@@ -2596,7 +2596,7 @@
       "kind": "python",
       "help": false,
       "dry_run": true,
-      "size_bytes": 11891,
+      "size_bytes": 21090,
       "summary": "Find registered tools and preview reviewed local gates",
       "platforms": [
         "windows"

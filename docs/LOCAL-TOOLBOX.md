@@ -91,6 +91,7 @@ See the [Toolbox plan status](TOOLBOX-PLAN-STATUS.md) for the queue, resource li
 
     & 'E:\DevTools\Toolbox.ps1' headroom memory --text
     & 'E:\DevTools\Toolbox.ps1' headroom memory --min-ram-mib 4096 --min-commit-mib 4096
+    & 'E:\DevTools\Toolbox.ps1' headroom gpu --text
 
 The first command shows available physical RAM and how much memory Windows can
 still commit before its current limit. These are different values. The second
@@ -99,10 +100,25 @@ for your own job. Do not add the two capacities together.
 
 Exit 0 means the sample was read and any supplied floors were met. Exit 1 means
 a floor was not met or the sample was unavailable. Exit 2 means invalid input.
-The normal Dev Headroom profiles and their output do not change. On other
-platforms this new check reports Unknown. It does not measure a GPU workload,
-so it reports VRAM as Unknown and does not predict whether a model will fit.
+The normal Dev Headroom profiles and their output do not change. The Windows
+memory command also shows the GPU snapshot. Its exit code still depends on RAM
+and commit only. Use the GPU-only command for a separate result: exit 0 means
+Windows reported dedicated use for each discovered hardware adapter; exit 1
+means some or all dedicated-use values are unknown.
+
+Each GPU row shows Windows-reported dedicated capacity, dedicated bytes in use,
+and shared bytes in use. The two use values cover the adapter, not one process.
+Do not add shared system memory to dedicated capacity or subtract use from
+capacity to predict what an app can allocate. App workload budget is unknown.
+A missing driver counter, unmatched adapter ID, or ambiguous linked adapter
+leaves that use value unknown. The check is for Windows 11 x64.
 
 The check does not reserve memory, start a VM or a model, stop apps, change
 the page file, or replace a workload's own resource check. It uses the
 [Windows system memory counters](https://learn.microsoft.com/en-us/windows/win32/api/psapi/ns-psapi-performance_information).
+
+
+GPU capacity comes from [DXGI adapter descriptions](https://learn.microsoft.com/en-us/windows/win32/api/dxgi/ns-dxgi-dxgi_adapter_desc1).
+Usage comes from the Windows GPU Adapter Memory counters via
+[PDH](https://learn.microsoft.com/en-us/windows/win32/api/pdh/nf-pdh-pdhgetformattedcounterarrayw).
+The command reads a single snapshot. The values can change immediately.
