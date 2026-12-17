@@ -1,5 +1,6 @@
 import importlib.util
 import hashlib
+import json
 import os
 import shutil
 from pathlib import Path
@@ -16,6 +17,20 @@ spec.loader.exec_module(module)
 
 
 class Provenance(unittest.TestCase):
+    def test_tracked_testing_fixtures_have_reviewed_bytes(self):
+        tracked = subprocess.check_output(
+            ["git", "ls-files", "-z", "--", "fixtures/testing/"],
+            cwd=module.ROOT, timeout=15
+        ).decode("utf-8").split("\0")
+        inventory_name = module.INVENTORY.relative_to(module.ROOT).as_posix()
+        names = sorted(set(filter(None, tracked)) - {inventory_name})
+        inventory = json.loads(module.INVENTORY.read_text(encoding="utf-8"))["sha256_options"]
+        self.assertEqual(names, sorted(inventory))
+        self.assertTrue(names)
+        for start in range(0, len(names), 64):
+            outcomes = module.inspect(module.ROOT, inventory, names[start:start + 64])
+            self.assertEqual([], [entry for entry in outcomes if entry["provenance"] != "synthetic"])
+
     def test_cli_positive_and_unknown(self):
         for name, status, marker in [
             ("toolbox-workers/sample.py", 0, "SYNTHETIC INPUTS ONLY"),

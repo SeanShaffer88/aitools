@@ -1,6 +1,94 @@
 {
   "schema": 1,
   "sha256_options": {
+    "fixtures/testing/android-interruption/project.godot": [
+      "18295a79a2382fd6d0e697904c7812e45e9dfce2039606cd61f14ba24398036b",
+      "531ee700e9e6e26f0d8113070670aa42acc2201982aade55e1cb942bee3c439a"
+    ],
+    "fixtures/testing/android-interruption/replay.gd": [
+      "1b20f56889b16383c3218621d9d2cfe277ee10134f37ad7f8d4d31f19ebc66d9",
+      "e2720e33c3b5912dcb45c99b0f98aeb336c2b87ae1f26d90fca682bbfd7fb998"
+    ],
+    "fixtures/testing/android-interruption/scenario.json": [
+      "74e00eaf8e66c87a3d588597cb874e0f13776a25c2b78d38b1979b333a243740",
+      "ffd558067956e43325dc32f1ed7187bbd3fc71f1c754bf8543a6017dcd1e36ea"
+    ],
+    "fixtures/testing/bench-running-not-responsive.json": [
+      "0140f05d114f4cf06bda17b7e7e700e902ae06fd8cdc43a4246487e05bccedae",
+      "d7804ea01d9fbd02d462bf9c738ad871032621c94546cae62592fc9dc49a4a87"
+    ],
+    "fixtures/testing/change-to-check.json": [
+      "4423c4e6605d4483d8d6f61c2c399459dcbe7dc5e8571ba60d080976be096cb0",
+      "9c7ec825146f0fcc91a9ed1adf2bf29663c1200b66a212f44b92775861df3c45"
+    ],
+    "fixtures/testing/ctxslice/build.txt": [
+      "02feb16a6d2cda3483031a26c64aef48434bd23baaf2c3c21376c45f3d52251b",
+      "207344c99263f839019406ab7190d5648799471fca01dc568374c630ec2c9422"
+    ],
+    "fixtures/testing/ctxslice/runner.rs": [
+      "5df656a2470e268f0fdd8794f150f80c2e43d2c12452d6f7ad624425c9dc44da",
+      "8aa5a712edd2b9387373dc076b81f128407d31ee93e1cc5a4fffbc2178c52f88"
+    ],
+    "fixtures/testing/failure-brief-progress.txt": [
+      "2b186c315dceef47b8a5c60a74db034961f3703d68ade7e360cedf162c99f82b",
+      "fdcc1d9eb44d367fb487ea1d410fa450704f44b0f0030224306984601b263ac8"
+    ],
+    "fixtures/testing/failure-brief-run.json": [
+      "1575ec24d5730ace65a620e9e9ec0ec5af2caf47e98b0ccb3eae44ebb581c7a7",
+      "7f5cf134a3be7330658abccadc7aa3e110203e1623efee3a1d01e078376de2d7"
+    ],
+    "fixtures/testing/junit-pass.xml": [
+      "4de5f5452bedcecf57c562d43405de5b03876b915219dc1a2008dafa90e5dc36",
+      "ad87a7fb6e3285cca57357543af8d230fb05bc198ff2a9f7c668c3475a7c0d9a"
+    ],
+    "fixtures/testing/junit-required.json": [
+      "30c29627a372af2c75b1fa88f39151004b3376be50441d6491bf0a5deb32f2cc",
+      "d47eabc603097d3f6fe094d6f0bcec4e0918cedb2677cac3345a0527a8611882"
+    ],
+    "fixtures/testing/local-helper-handoff/gate-failure.json": [
+      "4dfdfcddf81fbe19aeebdb10a18358f915ea64b87f8b668e0e85f666c25b1494",
+      "d0e764bc50b88f1637e42fd8448a1a83b824ec757fcf9ce3d165dc9111c80c2e"
+    ],
+    "fixtures/testing/local-helper-handoff/junit.json": [
+      "c4df8247b788650b23e38462ac014557c7412718496313199bca0475f803ecd8",
+      "eb992de2a0153421bddc12af036ec4107ff9c8cdfe91d54f95fd34f745705a94"
+    ],
+    "fixtures/testing/local-helper-handoff/progress.txt": [
+      "2b186c315dceef47b8a5c60a74db034961f3703d68ade7e360cedf162c99f82b",
+      "fdcc1d9eb44d367fb487ea1d410fa450704f44b0f0030224306984601b263ac8"
+    ],
+    "fixtures/testing/local-helper-handoff/recipes.json": [
+      "3440678753cbf7bc4c0c7c9268db032b7b88b9219463f86b04fb468fffc47187",
+      "424ee787a0bc22113a36b256371e01b19ba9d43cf6e996d874be1188397e6add"
+    ],
+    "fixtures/testing/local-helper-handoff/report.xml": [
+      "4de5f5452bedcecf57c562d43405de5b03876b915219dc1a2008dafa90e5dc36",
+      "ad87a7fb6e3285cca57357543af8d230fb05bc198ff2a9f7c668c3475a7c0d9a"
+    ],
+    "fixtures/testing/local-helper-handoff/required.json": [
+      "30c29627a372af2c75b1fa88f39151004b3376be50441d6491bf0a5deb32f2cc",
+      "d47eabc603097d3f6fe094d6f0bcec4e0918cedb2677cac3345a0527a8611882"
+    ],
+    "fixtures/testing/local-helper-handoff/run.json": [
+      "1575ec24d5730ace65a620e9e9ec0ec5af2caf47e98b0ccb3eae44ebb581c7a7",
+      "7f5cf134a3be7330658abccadc7aa3e110203e1623efee3a1d01e078376de2d7"
+    ],
+    "fixtures/testing/local-toolbox/catalog.example.json": [
+      "ab313e493b968aec4b3957713b522018424bb98ce74a3234b2d0ec4bdf1b4582",
+      "f05e1ab53ea85086e89d8eab1cfc3e4606158052a55b2378808f36db87be3401"
+    ],
+    "fixtures/testing/local-toolbox/gate.toml": [
+      "e406c94b55361b8d59b669f94bc277deb792328db011c81b94ee3d5f7002b83f",
+      "f3ded4441244e783282a02bdcf16b6eca5cc84a5bf7010987848c58e04ad1a96"
+    ],
+    "fixtures/testing/prep-cache-synthetic.txt": [
+      "a899c97aef14fb54a86a760b063f015c3a3c5e74cb3375e40ff8760133f37e0b",
+      "eeae0a2ca9dc5215f40a69bf7073c78964a25c849afab4512f131b7540220333"
+    ],
+    "fixtures/testing/tool-dispatcher.json": [
+      "5ed0cd043fd7cf403b7ac6cc7d6b1da967dc41683b4e66174a2385d9d7605693",
+      "9b88c6c83681bc3efa96edb6d7a2aa3342ef02c872971282e955bbf863858fc2"
+    ],
     "fixtures/testing/toolbox-candidate-behavior/expected.json": [
       "4cb5e71f3fd0c3b0813b5acf5c838c919f41b1aebace8052b2b9cfbf4b454ad8",
       "ba67d858e93660a6ce846fe4550ca8c319213bd195cb642a4083e122ea51a733"

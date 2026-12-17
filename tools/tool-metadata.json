@@ -110,6 +110,27 @@
       "Android SDK/JDK for project"
     ]
   },
+  "tools/portableapps/paf-validate.ps1": {
+    "summary": "Deprecated Format 3.8 checks only; use DevTools Format 3.9 for new packages",
+    "platforms": [
+      "windows"
+    ],
+    "requires": [
+      "PowerShell>=7.0",
+      "existing Format 3.8 package tree"
+    ]
+  },
+  "tools/portableapps/paf-validate.sh": {
+    "summary": "Deprecated Format 3.8 checks only; use DevTools Format 3.9 for new packages",
+    "platforms": [
+      "linux"
+    ],
+    "requires": [
+      "bash>=3.2",
+      "python3",
+      "existing Format 3.8 package tree"
+    ]
+  },
   "tools/publishing/check-update.py": {
     "summary": "Compare an installed version with one stable GitHub release",
     "platforms": [
@@ -174,6 +195,18 @@
       "bash>=3.2",
       "python>=3.8",
       "ZIP files with .sha256 sidecars"
+    ]
+  },
+  "tools/testing/android-interruption-replay.py": {
+    "summary": "Replay synthetic input interruptions in a trusted Godot fixture",
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "requires": [
+      "python>=3.12",
+      "Godot 4.x",
+      "trusted Godot fixture"
     ]
   },
   "tools/testing/change-to-check.py": {
@@ -266,6 +299,17 @@
     ],
     "requires": [
       "python>=3.11"
+    ]
+  },
+  "tools/testing/prep-cache.py": {
+    "summary": "Cache a bounded index of explicitly selected synthetic fixture records",
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "requires": [
+      "python>=3.12",
+      "writable synthetic scratch directory"
     ]
   },
   "tools/testing/test-bench-preflight.py": {
@@ -593,6 +637,26 @@
       "bash>=3.2",
       "python>=3.8",
       "source directory"
+    ]
+  },
+  "tools/wow/lint-wow-lua.ps1": {
+    "summary": "Check addon Lua with luacheck, or use the more limited TOC and deprecated API check",
+    "platforms": [
+      "windows"
+    ],
+    "requires": [
+      "PowerShell>=7.0",
+      "luacheck or python3"
+    ]
+  },
+  "tools/wow/lint-wow-lua.sh": {
+    "summary": "Check addon Lua with luacheck, or use the more limited TOC and deprecated API check",
+    "platforms": [
+      "linux"
+    ],
+    "requires": [
+      "bash>=3.2",
+      "luacheck or python3"
     ]
   }
 }
