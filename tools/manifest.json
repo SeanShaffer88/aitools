@@ -2854,15 +2854,16 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 5653,
-      "summary": "List or describe a fixed set of Toolbox tools over local MCP stdio",
+      "size_bytes": 9419,
+      "summary": "List reviewed tools, with an optional pinned Windows Quick check over local stdio",
       "platforms": [
         "windows",
         "linux"
       ],
       "requires": [
         "python>=3.11",
-        "compatible local MCP stdio client"
+        "local MCP client",
+        "optional Quick check: pinned PowerShell and Toolbox (Windows)"
       ]
     },
     {

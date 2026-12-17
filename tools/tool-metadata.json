@@ -1845,14 +1845,15 @@
     ]
   },
   "tools/testing/toolbox-mcp-discovery.py": {
-    "summary": "List or describe a fixed set of Toolbox tools over local MCP stdio",
+    "summary": "List reviewed tools, with an optional pinned Windows Quick check over local stdio",
     "platforms": [
       "windows",
       "linux"
     ],
     "requires": [
       "python>=3.11",
-      "compatible local MCP stdio client"
+      "local MCP client",
+      "optional Quick check: pinned PowerShell and Toolbox (Windows)"
     ]
   },
   "tools/testing/toolbox-metrics.py": {
