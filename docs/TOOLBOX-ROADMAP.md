@@ -39,7 +39,8 @@ cleanup, project publication, or removal of any project release check.
 
 ## Planned: code maps, skills, and model routing
 
-These four items are planned. They are not installed or verified.
+These four items have a source implementation. See the verification
+results below for the checks and their limits.
 
 1. **Local code map ([Graphify](https://github.com/Graphify-Labs/graphify)).**
    Try the existing tool on one approved repository in a separate work area
@@ -67,3 +68,12 @@ These four items are planned. They are not installed or verified.
    version in preview mode. Any later cloud route needs an approved
    provider, project data rules, a cost limit, and no silent fallback.
    This does not change the model in an active ChatGPT conversation.
+
+### Verification of the four additions
+
+| Item | Evidence | Limit |
+| --- | --- | --- |
+| [Local code map](TOOLBOX-CODE-MAP.md) | The Windows pilot checked the definition, its direct caller, a missing name, the bounded context slice, and the saved Git check plan. The two input files did not change. | The map missed an indirect test. The independent planner kept the required release check. This does not prove full call coverage. |
+| [Smallest complete change](../templates/prompts/smallest-complete-change/SKILL.md) | A local model reused the existing helper in a synthetic launch task. Valid, out-of-range, and malformed inputs behaved as expected. | The response did not follow the requested single-line format. No model output was applied to a project. |
+| [Portable skill files](TOOLBOX-CODE-MAP.md#use-a-portable-skill) | The format validator accepted both files. The Skills CLI found both in a list-only check. | No global installation. This does not prove compatibility with every client. |
+| [Local-first routing](CTXSLICE.md) | Seven tests checked script, local model, reviewed cloud, no route, and packet validation. The preview sent nothing and did not modify the packet. | No provider is configured by the preview. No model is called or changed. |

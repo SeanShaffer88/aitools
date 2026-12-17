@@ -87,6 +87,20 @@ Review even a local candidate before applying it in a disposable worktree
 and using suitable project checks. Provider usage and actual model quality
 are outside the router's verification.
 
+Use `--preview-route` for a route name. Add `--ollama-available` only when
+you know that the local model is available. Add `--cloud-reviewed` only
+when a provider, project data rules, and a cost limit already have approval.
+These options are declarations for the preview. They are not permissions.
+
+```
+python -B tools/testing/ctxroute.py --packet packet.json --intent summarize --preview-route --ollama-available
+```
+
+The preview reports `script`, `ollama`, `approved_cloud`, or `none`.
+A missing local model does not cause a cloud fallback. An incomplete
+packet cannot get a cloud recommendation. The exit codes and the output
+without `--preview-route` stay the same. No request is sent.
+
 ## Tests
 
 Run `python -B harnesses/testing/test_ctxslice.py`, with companion

@@ -1,8 +1,8 @@
 """Plan a route for a ctxslice packet without running or transferring anything."""
 import argparse
 import json
-from pathlib import Path
 import stat
+from pathlib import Path
 
 MAX_PACKET = 48000
 MODES = ("diff", "symbol", "errors", "packet")
@@ -122,6 +122,24 @@ def plan(doc, files, size, intent, hops):
     return result, 10 if tier == 3 else 0
 
 
+def route_preview(doc, result, ollama_available, cloud_reviewed):
+    """Explain a recommendation; flags are declarations, not permissions."""
+    tier, reason = result["tier"], result["reason"]
+    if tier == 0:
+        route = "script"
+    elif tier in (1, 2):
+        route = "ollama" if ollama_available else "none"
+        if route == "none":
+            reason = "ollama_not_available_no_cloud_fallback"
+    elif doc["truncated"] or any(doc.get("omitted", {}).values()):
+        route, reason = "none", "rebuild_incomplete_packet"
+    elif cloud_reviewed:
+        route = "approved_cloud"
+    else:
+        route, reason = "none", "cloud_not_reviewed"
+    return {"route": route, "reason": reason, "execution_allowed": False}
+
+
 class Parser(argparse.ArgumentParser):
     def error(self, message):
         raise ValueError("invalid arguments")
@@ -132,11 +150,22 @@ def main(argv=None):
     parser.add_argument("--packet", required=True, type=Path)
     parser.add_argument("--intent", required=True, choices=(*LIGHT, *CODING, "architect", "deterministic"))
     parser.add_argument("--hops", choices=range(3), type=int, default=1)
+    parser.add_argument("--preview-route", action="store_true",
+                        help="include a route recommendation without running anything")
+    parser.add_argument("--ollama-available", action="store_true",
+                        help="declare that Ollama is available for this preview")
+    parser.add_argument("--cloud-reviewed", action="store_true",
+                        help="declare that a cloud provider and data policy were reviewed")
     parser.add_argument("--format", choices=("json",), default="json")
     try:
         args = parser.parse_args(argv)
         doc, files, size = read_packet(args.packet)
         result, code = plan(doc, files, size, args.intent, args.hops)
+        if args.preview_route:
+            result["route_preview"] = route_preview(
+                doc, result, args.ollama_available, args.cloud_reviewed)
+        elif args.ollama_available or args.cloud_reviewed:
+            raise ValueError("route availability requires --preview-route")
     except (OSError, ValueError, RecursionError) as exc:
         message = "could not read packet" if isinstance(exc, OSError) else "invalid packet or arguments"
         result, code = {"schema": 1, "error": message, "action": "none", "sent": False}, 2

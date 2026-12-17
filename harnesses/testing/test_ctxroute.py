@@ -2,10 +2,10 @@
 import contextlib
 import io
 import json
-from pathlib import Path
 import sys
 import tempfile
 import unittest
+from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools" / "testing"))
 import ctxroute
@@ -62,6 +62,33 @@ class RouteTests(unittest.TestCase):
         self.doc["slices"].append({**self.doc["slices"][0], "file": "src/other.rs"})
         self.write()
         self.assertEqual(self.run_route("refactor")[0], 10)
+
+    def test_preview_routes_never_execute_and_old_output_is_unchanged(self):
+        self.write()
+        for intent, flags, route in (
+            ("deterministic", (), "script"),
+            ("summarize", ("--ollama-available",), "ollama"),
+            ("test", ("--ollama-available",), "ollama"),
+            ("test", ("--cloud-reviewed",), "none"),
+            ("architect", ("--ollama-available",), "none"),
+            ("architect", ("--cloud-reviewed",), "approved_cloud"),
+        ):
+            with self.subTest(intent=intent, flags=flags):
+                status, result = self.run_route(intent, "--preview-route", *flags)
+                self.assertIn(status, (0, 10))
+                self.assertEqual(result["route_preview"]["route"], route)
+                self.assertFalse(result["route_preview"]["execution_allowed"])
+                self.assertFalse(result["sent"])
+                self.assertFalse(result["writes"])
+        self.assertNotIn("route_preview", self.run_route("summarize")[1])
+        self.assertEqual(self.run_route("summarize", "--ollama-available")[0], 2)
+
+    def test_incomplete_packet_cannot_get_cloud_preview(self):
+        self.doc["truncated"] = True
+        self.write()
+        _, result = self.run_route("architect", "--preview-route", "--cloud-reviewed")
+        self.assertEqual(result["route_preview"]["reason"], "rebuild_incomplete_packet")
+        self.assertEqual(result["route_preview"]["route"], "none")
 
     def test_budget_measured_on_actual_packet(self):
         self.doc["slices"][0]["code"] = "🍎" * 1600
