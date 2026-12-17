@@ -1,7 +1,8 @@
 # Label synthetic Toolbox fixtures and reports
 
 Use the [reviewed inventory](../fixtures/testing/toolbox-fixture-provenance.json)
-for the listed first-party Toolbox examples. Entries bind specific synthetic
+for all checked-in test inputs under `fixtures/testing/`. The inventory
+itself is not an input. Both CI runners check coverage and exact bytes. Entries bind specific synthetic
 inputs to their checked-in bytes. Text entries accept the two Git checkout
 line-ending variants. Unlisted, missing, linked or changed inputs do not pass.
 
@@ -22,5 +23,6 @@ as the first line only if you verified that the run used synthetic inputs
 and no live project data. Keep the original result unchanged. For JSON,
 binary files, or signed evidence, save a separate label beside the output.
 Do not prepend text to the original, change a schema, or edit vendored files.
-This check verifies fixture bytes, not harness execution, output provenance,
+This scope does not include other fixture trees, third-party files, or
+reports created at runtime. This check verifies fixture bytes, not harness execution, output provenance,
 or the absence of secrets. It does not certify any other fixture or report.

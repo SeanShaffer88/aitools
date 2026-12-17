@@ -1204,9 +1204,14 @@
       "help": true,
       "dry_run": false,
       "size_bytes": 2095,
-      "summary": null,
-      "platforms": null,
-      "requires": null
+      "summary": "Deprecated Format 3.8 checks only; use DevTools Format 3.9 for new packages",
+      "platforms": [
+        "windows"
+      ],
+      "requires": [
+        "PowerShell>=7.0",
+        "existing Format 3.8 package tree"
+      ]
     },
     {
       "path": "tools/portableapps/paf-validate.sh",
@@ -1215,9 +1220,15 @@
       "help": true,
       "dry_run": false,
       "size_bytes": 997,
-      "summary": null,
-      "platforms": null,
-      "requires": null
+      "summary": "Deprecated Format 3.8 checks only; use DevTools Format 3.9 for new packages",
+      "platforms": [
+        "linux"
+      ],
+      "requires": [
+        "bash>=3.2",
+        "python3",
+        "existing Format 3.8 package tree"
+      ]
     },
     {
       "path": "tools/profiling/bench-cmd.ps1",
@@ -1581,9 +1592,16 @@
       "help": false,
       "dry_run": false,
       "size_bytes": 1830,
-      "summary": null,
-      "platforms": null,
-      "requires": null
+      "summary": "Replay synthetic input interruptions in a trusted Godot fixture",
+      "platforms": [
+        "linux",
+        "windows"
+      ],
+      "requires": [
+        "python>=3.12",
+        "Godot 4.x",
+        "trusted Godot fixture"
+      ]
     },
     {
       "path": "tools/testing/change-to-check.py",
@@ -1804,9 +1822,15 @@
       "help": false,
       "dry_run": false,
       "size_bytes": 7085,
-      "summary": null,
-      "platforms": null,
-      "requires": null
+      "summary": "Cache a bounded index of explicitly selected synthetic fixture records",
+      "platforms": [
+        "linux",
+        "windows"
+      ],
+      "requires": [
+        "python>=3.12",
+        "writable synthetic scratch directory"
+      ]
     },
     {
       "path": "tools/testing/run-gdunit.sh",
@@ -2962,9 +2986,14 @@
       "help": true,
       "dry_run": false,
       "size_bytes": 619,
-      "summary": null,
-      "platforms": null,
-      "requires": null
+      "summary": "Check addon Lua with luacheck, or use the more limited TOC and deprecated API check",
+      "platforms": [
+        "windows"
+      ],
+      "requires": [
+        "PowerShell>=7.0",
+        "luacheck or python3"
+      ]
     },
     {
       "path": "tools/wow/lint-wow-lua.sh",
@@ -2973,9 +3002,14 @@
       "help": true,
       "dry_run": false,
       "size_bytes": 776,
-      "summary": null,
-      "platforms": null,
-      "requires": null
+      "summary": "Check addon Lua with luacheck, or use the more limited TOC and deprecated API check",
+      "platforms": [
+        "linux"
+      ],
+      "requires": [
+        "bash>=3.2",
+        "luacheck or python3"
+      ]
     },
     {
       "path": "tools/wow/new-wow-addon.ps1",

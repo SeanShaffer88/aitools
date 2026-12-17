@@ -37,7 +37,7 @@ projects and production credentials unchanged.
 This closes the eight phases above. It does not authorize automatic
 cleanup, project publication, or removal of any project release check.
 
-## Planned: code maps, skills, and model routing
+## Delivered: code maps, skills, and model routing
 
 These four items have a source implementation. See the verification
 results below for the checks and their limits.

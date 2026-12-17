@@ -37,3 +37,21 @@ tests, credentials, and release authorization still apply.
 See the [current roadmap](TOOLBOX-ROADMAP.md) and the [verified sandbox handoff](TOOLBOX-CANDIDATE-RUN.md) for the next work.
 
 Check [saved release evidence](TOOLBOX-RELEASE-EVIDENCE.md) and [worker cache records](TOOLBOX-CACHE-INSPECT.md) before reusing either.
+
+
+## Close-out checks
+
+Use this table to distinguish a delivered feature from an untested use of it.
+
+| Area | Delivered scope | Limit or separate work |
+| --- | --- | --- |
+| Windows resources | Use [the memory and build checks](LOCAL-TOOLBOX.md) before a large job. | The Toolbox does not increase RAM, change the page file, or infer usable VRAM. |
+| ChatGPT and agents | Use the [quick start](CHATGPT-QUICKSTART.md) for files to provide, and the pinned CLI for approved checks on the workbench. | The opt-in MCP pilot is lookup only. Direct ChatGPT connection and command execution through MCP are not verified. |
+| Approved parallel work | Run named checks with bounded workers. Use separate Git work areas for proposed changes. | A worker does not get general shell, release, or cleanup authority. Windows resource limits are not a file-access sandbox. |
+| Safe changes and releases | Discard failed changes in a separate test area. Prepare pull request notes and preview release steps. | Do not reset the original checkout, push a branch, open a pull request, or publish from the automatic queue. |
+| Synthetic evidence | Verify every tracked testing input in the [reviewed fixture scope](TOOLBOX-FIXTURE-PROVENANCE.md). | Identify output separately. Do not label a live report synthetic or change an evidence file. |
+| Catalog | Review prerequisites for core commands. Publish unreviewed values as unknown. | A catalog entry is not proof that a program is installed or that a device is ready. |
+| Local starters | Keep Godot, browser testing, Blender, mock services, and local model work separate from release checks. | Do not install an editor, download another model, or add a vector database just to fill a list. Use a project requirement and an acceptance check. |
+
+The implementation limits apply even when a tool reports success. Keep required
+project tests open until the applicable check passes against the exact files.
