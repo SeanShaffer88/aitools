@@ -76,6 +76,42 @@ class ContextSliceTests(unittest.TestCase):
         rust = json.loads(self.run_cli("symbol", "--file", "src/types.rs", "--name", "run").stdout)
         self.assertIn("Ticket", {v["name"] for v in rust["symbols"]})
 
+    def test_committed_symbol_does_not_mix_index_or_worktree_bytes(self):
+        self.setup_git("src")
+        revision = self.git("rev-parse", "HEAD").stdout.decode().strip()
+        self.make("src/core.py", "def run_job(value):\n    return 'staged marker'\n")
+        self.git("add", "src/core.py")
+        self.make("src/core.py", "def run_job(value):\n    return 'working marker'\n")
+        flags = ("--file", "src/core.py", "--name", "run_job", "--revision", revision)
+        raw = self.run_cli("symbol", *flags).stdout
+        self.assertEqual((json.loads(raw)["revision"], json.loads(raw)["snapshot"]),
+                         (revision, "commit"))
+        self.assertIn(b"return helper(value)", raw)
+        self.assertNotIn(b"staged marker", raw)
+        self.assertNotIn(b"working marker", raw)
+        self.assertIn(b"Source revision:", self.run_cli("symbol", *flags, "--format", "md").stdout)
+        self.run_cli("symbol", *flags, "--hops", 1, wanted=2)
+        self.run_cli("symbol", "--file", "src/core.py", "--name", "run_job",
+                     "--revision", revision[:8], wanted=2)
+        self.make("src/late.py", "def run_job():\n    return 9\n")
+        self.run_cli("symbol", "--file", "src/late.py", "--name", "run_job",
+                     "--revision", revision, wanted=2)
+
+    def test_committed_symbol_refuses_git_link_and_sensitive_file(self):
+        self.make(".env.py", "def run_job():\n    return 9\n")
+        self.setup_git("src", ".env.py")
+        blob = self.git("rev-parse", "HEAD:src/core.py").stdout.decode().strip()
+        # Store Python-looking bytes as a link without needing OS symlink permission.
+        self.git("update-index", "--add", "--cacheinfo", f"120000,{blob},src/link.py")
+        self.git("commit", "-qm", "synthetic link entry")
+        commit = self.git("rev-parse", "HEAD").stdout.decode().strip()
+        for path in ("src/link.py", ".env.py", "src"):
+            with self.subTest(path=path):
+                self.run_cli("symbol", "--file", path, "--name", "run_job",
+                             "--revision", commit, wanted=2)
+        self.run_cli("symbol", "--file", "src/core.py", "--name", "run_job",
+                     "--revision", blob, wanted=2)
+
     def test_diff_stage_snapshot_and_direct_callers(self):
         self.make("target/generated.py", "a = 1\n")
         self.setup_git("src", "target")

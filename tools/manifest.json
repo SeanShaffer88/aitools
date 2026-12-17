@@ -1640,7 +1640,7 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 32855,
+      "size_bytes": 34780,
       "summary": "Extract bounded context from code and saved logs",
       "platforms": [
         "windows"
