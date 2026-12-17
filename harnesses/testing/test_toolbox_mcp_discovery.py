@@ -1,6 +1,9 @@
 """Black-box checks of the synthetic local MCP discovery process."""
 import json
 from pathlib import Path
+import hashlib
+import runpy
+from unittest.mock import Mock
 import subprocess
 import sys
 import tempfile
@@ -54,6 +57,33 @@ class Discovery(unittest.TestCase):
                                   message("resources/read", 5, uri="file:///private"))
         self.assertEqual(code, 0)
         self.assertEqual([row["error"]["code"] for row in rows[1:]], [-32602, -32602, -32602, -32601])
+
+    def test_quick_check_is_not_a_default_tool(self):
+        code, rows = self.session(message("tools/call", 2, name="toolbox_quick_check", arguments={}))
+        self.assertEqual(code, 0)
+        self.assertEqual(rows[-1]["error"]["code"], -32602)
+
+    def test_optional_call_refuses_arguments(self):
+        module = runpy.run_path(str(TOOL))
+        check = Mock(return_value="ready")
+        for args in ({"path": "private"}, {"command": "echo"}, {"args": []}, []):
+            with self.assertRaises(ValueError):
+                module["call"]({"name": "toolbox_quick_check", "arguments": args}, check)
+        check.assert_not_called()
+        result = module["call"]({"name": "toolbox_quick_check", "arguments": {}}, check)
+        self.assertEqual(json.loads(result["content"][0]["text"])["status"], "ready")
+        check.assert_called_once_with()
+
+    def test_pin_uses_exact_bytes_and_absolute_path(self):
+        module = runpy.run_path(str(TOOL))
+        with tempfile.TemporaryDirectory() as path:
+            target = Path(path) / "input"
+            target.write_bytes(b"synthetic")
+            digest = hashlib.sha256(b"synthetic").hexdigest()
+            self.assertTrue(module["matches_pin"](target, digest))
+            self.assertFalse(module["matches_pin"](Path("input"), digest))
+            target.write_bytes(b"changed")
+            self.assertFalse(module["matches_pin"](target, digest))
 
     def test_bad_frames(self):
         self.assertEqual(self.run_tool(b"x" * 4097 + b"\n"), (2, []))

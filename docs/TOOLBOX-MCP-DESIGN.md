@@ -68,3 +68,6 @@ on this interface.
 
 Record the exact client, platform, source revision, and tested limits.
 Do not enable a connection until the selected client and its access are reviewed.
+
+The separate [Windows Quick check pilot](TOOLBOX-MCP-PILOT.md#test-the-fixed-windows-quick-check)
+is an explicit local-client option. It does not change this discovery-only default.
