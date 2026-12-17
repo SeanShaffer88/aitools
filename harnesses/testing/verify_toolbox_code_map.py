@@ -71,9 +71,12 @@ def verify(graphify, work_root):
         require(f"{FILES[0]}:{call_line}" in callers and "main()" in callers,
                 "caller did not match source")
 
+        head = run("git", "rev-parse", "HEAD").strip()
         packet = json.loads(run(sys.executable, "-B", str(ROOT / "tools/testing/ctxslice.py"),
                                "symbol", "--root", str(src), "--file", FILES[0],
-                               "--name", "read_packet", "--hops", "0", "--budget", "3500"))
+                               "--name", "read_packet", "--revision", head, "--budget", "3500"))
+        require(packet["revision"] == head and packet["snapshot"] == "commit",
+                "ctxslice did not bind the packet to the graph's saved source")
         require(any(row["file"] == FILES[0] and row["start_line"] <= def_line <= row["end_line"]
                     for row in packet["slices"]), "ctxslice did not cover the verified definition")
         plan = json.loads(run(sys.executable, "-B", str(ROOT / "tools/testing/toolbox-check-plan.py"),

@@ -3,7 +3,7 @@
 Use **ctxslice** to extract small, local context packets from staged Git
 changes, Python or Rust declarations, and saved build logs. It does not call
 a model, run a build command, or modify the worktree. Python 3.11+ is enough;
-Git is used only for diff and optional tracked-neighbor discovery.
+Git is used for diff, saved source, and optional tracked-neighbor discovery.
 
 ## Run the synthetic example
 
@@ -26,6 +26,11 @@ lines. The packet groups the repeats and includes only bounded source spans.
   Python uses its AST. Rust uses lexical declaration boundaries. Direct
   references and possible callers are candidate matches, not compiler
   name resolution.
+  Add `--revision <full-commit-id>` to read the named file from a saved
+  local commit. This mode uses `--hops 0`. It does not read the Git index
+  or worktree file, use a filter, or fetch a missing object. The output
+  records the commit ID and `snapshot: commit`. Git links, directories,
+  missing objects, and names that are not full commit IDs are refused.
 - **errors:** `errors --root <worktree> --log build.txt --budget 3000`.
   Run a reviewed GateRunner gate or the repository's native check separately.
   Save its output and give the saved log to ctxslice. There is no shell or

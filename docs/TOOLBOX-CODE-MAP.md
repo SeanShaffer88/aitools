@@ -34,8 +34,10 @@ checks that the temporary source is unchanged after the lookups.
    Use `graphify def` and `graphify callers` with
    `--graph <output-folder>/graphify-out/graph.json`.
 3. Confirm the path and line in the same source revision. Use that file
-   and symbol with [ctxslice](CTXSLICE.md) to get a bounded packet. Rebuild
-   the map after a change. Do not blindly run commands from the output.
+   and symbol with [ctxslice](CTXSLICE.md) to get a bounded packet. Pass
+   `symbol --revision <full-commit-id>` when the map came from saved source.
+   This reads the commit, not current edits. Rebuild the map after a change.
+   Do not run commands found in the output.
 4. Use [check-plan](TOOLBOX-CHECK-PLAN.md) on the saved Git change and
    project recipe. In the pilot, it selected the source check and kept
    the required release check even though Graphify did not find an

@@ -24,7 +24,7 @@ from ctxslice_ledger import record
 from ctxslice_symbols import index_source
 from toolbox_run_control import audited_external
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 SCAN = 64
 MAX_FILE = 128 * 1024
 MAX_LOG = 4 * 1024 * 1024
@@ -160,6 +160,18 @@ class Packet:
         except (OSError, ValueError):
             return None
 
+    def committed_source(self, name):
+        entry = git(self.root, ["ls-tree", "--full-tree", "-z", self.revision, "--", name], 8192)
+        header, sep, path = entry.partition(b"\t")
+        fields = header.split()
+        if (not sep or path != name.encode("utf-8") + b"\x00" or len(fields) != 3
+                or fields[0] not in (b"100644", b"100755") or fields[1] != b"blob"):
+            fail("commit path must name one regular file")
+        oid = fields[2].decode("ascii")
+        if not full_git_id(oid):
+            fail("Git did not return a full blob ID")
+        return git(self.root, ["cat-file", "blob", oid], MAX_FILE)
+
     def source(self, name, *, explicit=False, required=False):
         try:
             name = relative_name(name)
@@ -170,6 +182,8 @@ class Packet:
                 return self.sources[name]
             if self.snapshot == "index":
                 data = git(self.root, ["show", "--no-ext-diff", "--no-textconv", ":" + name], MAX_FILE)
+            elif self.snapshot == "commit":
+                data = self.committed_source(name)
             else:
                 target = (self.root / name).resolve(strict=True)
                 resolved = target.relative_to(self.root).as_posix()
@@ -384,6 +398,15 @@ class Packet:
             self.neighbors(seeds, tracked_paths(self.root), self.args.hops, callers=True)
 
     def symbol(self):
+        if self.args.revision is not None:
+            if self.args.hops or not full_git_id(self.args.revision):
+                fail("commit symbol mode requires a full commit ID and --hops 0")
+            ensure_git_root(self.root)
+            oid = utf8(git(self.root, ["rev-parse", "--verify", "--end-of-options",
+                                       self.args.revision + "^{commit}"], 256), "commit ID").strip()
+            if oid != self.args.revision:
+                fail("revision must be the exact commit ID, not a tag object")
+            self.revision, self.snapshot = oid, "commit"
         name = relative_name(self.args.file)
         source = self.source(name, explicit=True, required=True)
         matches = [d for d in source[1] if d["name"] == self.args.name]
@@ -430,10 +453,19 @@ class Packet:
                     self.add_span(name, source, 1, self.args.pad + 1, "opening lines of selected file")
 
 
+def full_git_id(value):
+    return re.fullmatch(r"(?:[0-9a-f]{40}|[0-9a-f]{64})", value) is not None
+
+
 def ensure_git_root(root):
     value = utf8(git(root, ["rev-parse", "--show-toplevel"], 8192), "Git root").strip()
-    if Path(value).resolve() != root:
-        fail("--root must be the Git worktree root for diff mode")
+    # Git can spell an 8.3 Windows path differently from Python.
+    try:
+        same_root = Path(value).samefile(root)
+    except OSError:
+        same_root = False
+    if not same_root:
+        fail("--root must be the top folder of the Git worktree")
 
 
 def git_paths(root, argv):
@@ -464,7 +496,8 @@ def render(doc, form):
             if doc.get("goal"):
                 rows.extend(["", "Goal:", "    " + doc["goal"]])
             if doc.get("revision"):
-                rows.append(f"Base revision: {doc['revision']} ({doc['snapshot']})")
+                label = "Source revision" if doc["snapshot"] == "commit" else "Base revision"
+                rows.append(f"{label}: {doc['revision']} ({doc['snapshot']})")
             for issue in doc["diagnostics"]:
                 locus = ":".join(str(issue[x]) for x in ("file", "line", "column") if issue.get(x))
                 rows.extend(["", "Diagnostic:", f"    {locus} {issue['code'] or 'error'} x{issue['count']}",
@@ -687,7 +720,8 @@ def main(argv=None):
     symbol = sub.add_parser("symbol", parents=[opts], help="find one Python or Rust declaration")
     symbol.add_argument("--file", required=True)
     symbol.add_argument("--name", required=True)
-    symbol.add_argument("--hops", type=bounded(0, 2), default=1)
+    symbol.add_argument("--hops", type=bounded(0, 2), help="default 1; commit mode requires 0")
+    symbol.add_argument("--revision", help="full local Git commit ID; read only the named committed file")
     errors = sub.add_parser("errors", parents=[opts], help="read a saved UTF-8 build or test log")
     errors.add_argument("--log", required=True, type=Path)
     combined = sub.add_parser("packet", parents=[opts], help="combine a goal, selected files and a saved log")
@@ -706,6 +740,8 @@ def main(argv=None):
             fail("goal must be a single nonempty line of up to 400 UTF-8 bytes")
         if args.mode == "diff" and (len(args.file) > SCAN or len(args.base) > 256):
             fail("select at most 64 paths and one short Git base")
+        if args.mode == "symbol" and args.hops is None:
+            args.hops = 1 if args.revision is None else 0
         item = Packet(root, args)
         if args.mode == "errors":
             item.errors(args.log)
