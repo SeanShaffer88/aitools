@@ -44,6 +44,62 @@ class ToolboxTests(unittest.TestCase):
             status = APP.main(["--config", str(self.catalog), *map(str, args)])
         return status, out.getvalue(), err.getvalue()
 
+    def test_memory_page_counts_are_independent(self):
+        record = APP.PerformanceInformation()
+        record.page_size = 4096
+        record.physical_total = 256
+        record.physical_available = 64
+        record.commit_limit = 1024
+        record.commit_total = 512
+        result = APP.memory_values(record)
+        self.assertEqual(result["ram_available_bytes"], 262144)
+        self.assertEqual(result["commit_headroom_bytes"], 2097152)
+        record.commit_total = 1025
+        self.assertEqual(APP.memory_values(record)["commit_headroom_bytes"], 0)
+        record.physical_available = 257
+        self.assertIsNone(APP.memory_values(record))
+
+    def test_memory_advice_does_not_launch_programs(self):
+        readings = {"ram_available_bytes": 2048 * APP.MIB,
+                    "ram_total_bytes": 8192 * APP.MIB,
+                    "commit_used_bytes": 8192 * APP.MIB,
+                    "commit_limit_bytes": 16384 * APP.MIB,
+                    "commit_headroom_bytes": 8192 * APP.MIB}
+        with patch.object(APP, "read_windows_memory", return_value=readings), patch.object(APP, "call") as child:
+            code, out, _ = self.execute("headroom", "memory", "--min-ram-mib", 4096, "--min-commit-mib", 8192)
+            self.assertEqual(code, 1)
+            result = json.loads(out)
+            self.assertFalse(result["checks"]["ram"]["meets_floor"])
+            self.assertTrue(result["checks"]["commit"]["meets_floor"])
+            self.assertEqual(result["vram"]["status"], "unknown")
+            code, out, _ = self.execute("headroom", "memory", "--min-ram-mib", 2048, "--text")
+            self.assertEqual(code, 0)
+            self.assertIn("2,048 MiB", out)
+            self.assertIn("No memory is reserved", out)
+            child.assert_not_called()
+
+    def test_memory_missing_metrics_are_not_a_pass(self):
+        with patch.object(APP, "read_windows_memory", return_value=None), patch.object(APP, "call") as child:
+            code, out, _ = self.execute("headroom", "memory", "--min-commit-mib", 1)
+            self.assertEqual(code, 1)
+            self.assertIsNone(json.loads(out)["checks"]["commit"]["meets_floor"])
+            child.assert_not_called()
+
+    def test_existing_headroom_route_is_unchanged(self):
+        self.write_catalog({"dev-headroom": str(self.program)})
+        with patch.object(APP, "call", return_value=0) as child:
+            self.assertEqual(self.execute("headroom", "build")[0], 0)
+            child.assert_called_once_with([self.program, "preflight", "build", "--json"])
+
+    def test_bad_memory_flags_do_not_sample_or_launch(self):
+        with patch.object(APP, "read_windows_memory") as sample, patch.object(APP, "call") as child:
+            for args in [("memory", "--min-ram-mib", "0"), ("build", "--text")]:
+                with self.assertRaises(SystemExit) as error:
+                    self.execute("headroom", *args)
+                self.assertEqual(error.exception.code, 2)
+            sample.assert_not_called()
+            child.assert_not_called()
+
     def test_inventory_does_not_launch_programs(self):
         self.write_catalog({"gaterunner": str(self.program), "other": str(self.root / "missing")})
         with patch.object(APP, "call") as child:

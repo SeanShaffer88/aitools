@@ -1,6 +1,7 @@
 """Coordinate reviewed local checks without a shell or implicit execution."""
 
 import argparse
+import ctypes
 import hashlib
 import json
 from pathlib import Path
@@ -104,6 +105,98 @@ def portable_check(args, tools):
     return call(command, cwd=package_entry.parent.parent)
 
 
+MIB = 1024**2
+
+
+class PerformanceInformation(ctypes.Structure):
+    _fields_ = [("cb", ctypes.c_uint32)] + [
+        (field, ctypes.c_size_t) for field in (
+            "commit_total", "commit_limit", "commit_peak", "physical_total",
+            "physical_available", "system_cache", "kernel_total", "kernel_paged",
+            "kernel_nonpaged", "page_size",
+        )
+    ] + [(field, ctypes.c_uint32) for field in (
+        "handle_count", "process_count", "thread_count",
+    )]
+
+
+def memory_values(record):
+    if (not record.page_size or not record.physical_total or not record.commit_limit
+            or record.physical_available > record.physical_total):
+        return None
+    page = record.page_size
+    return {
+        "ram_available_bytes": record.physical_available * page,
+        "ram_total_bytes": record.physical_total * page,
+        "commit_used_bytes": record.commit_total * page,
+        "commit_limit_bytes": record.commit_limit * page,
+        "commit_headroom_bytes": max(0, record.commit_limit - record.commit_total) * page,
+    }
+
+
+def read_windows_memory():
+    if sys.platform != "win32":
+        return None
+    # Read system-wide page counts from the system DLL, not a per-process
+    # page-file counter. Restrict DLL lookup to System32.
+    try:
+        get_info = ctypes.WinDLL("kernel32.dll", winmode=0x800).K32GetPerformanceInfo
+        get_info.argtypes = (ctypes.POINTER(PerformanceInformation), ctypes.c_uint32)
+        get_info.restype = ctypes.c_int
+        record = PerformanceInformation()
+        record.cb = ctypes.sizeof(record)
+        if get_info(ctypes.byref(record), record.cb):
+            return memory_values(record)
+    except (OSError, AttributeError):
+        pass
+    return None
+
+
+def memory_headroom(args):
+    sample = read_windows_memory()
+    checks = {}
+    for key, value, minimum in (
+        ("ram", "ram_available_bytes", args.min_ram_mib),
+        ("commit", "commit_headroom_bytes", args.min_commit_mib),
+    ):
+        if minimum is not None:
+            checks[key] = {
+                "minimum_mib": minimum,
+                "meets_floor": None if sample is None else sample[value] >= minimum * MIB,
+            }
+    if sample is None:
+        recommendation = "No Windows memory sample is available. Do not assume the job fits."
+    elif any(not c["meets_floor"] for c in checks.values()):
+        recommendation = "Wait for a heavy job to finish, run fewer workers, or use a smaller local model."
+    else:
+        recommendation = "This is a snapshot only. Recheck before a heavy job. No memory is reserved."
+    result = {
+        "schema": 1,
+        "source": "windows-get-performance-info" if sample is not None else None,
+        "memory": sample,
+        "vram": {"status": "unknown", "reason": "No GPU workload was measured."},
+        "checks": checks,
+        "recommendation": recommendation,
+    }
+    if args.text:
+        if sample is None:
+            print("Windows memory: Unknown.")
+        else:
+            print(f"RAM: {sample['ram_available_bytes'] // MIB:,} MiB available of "
+                  f"{sample['ram_total_bytes'] // MIB:,} MiB.")
+            print(f"Windows commit: {sample['commit_headroom_bytes'] // MIB:,} MiB left "
+                  f"before the current limit.")
+        print("VRAM: Unknown. No GPU workload was measured.")
+        for key, check in checks.items():
+            label = "Unknown" if check["meets_floor"] is None else (
+                "Meets floor" if check["meets_floor"] else "Below floor")
+            print(f"{key.upper()}: {label} ({check['minimum_mib']:,} MiB requested).")
+        print(recommendation)
+    else:
+        print(json.dumps(result, sort_keys=True))
+    return 0 if sample is not None and all(c["meets_floor"] for c in checks.values()) else 1
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, required=True, help="trusted local tool catalog")
@@ -115,7 +208,10 @@ def main(argv=None):
     gate.add_argument("gate", type=Path)
     gate.add_argument("--approve-sha256")
     headroom = sub.add_parser("headroom", help="run Dev Headroom status or a named preflight")
-    headroom.add_argument("profile", choices=("status", "build", "vm", "android", "docker"))
+    headroom.add_argument("profile", choices=("status", "build", "vm", "android", "docker", "memory"))
+    headroom.add_argument("--min-ram-mib", type=int, help="physical RAM floor for memory only")
+    headroom.add_argument("--min-commit-mib", type=int, help="Windows commit floor for memory only")
+    headroom.add_argument("--text", action="store_true", help="readable output for memory only")
     handoff = sub.add_parser("handoff", help="plan or run a bounded evidence adapter")
     handoff.add_argument("request", type=Path)
     handoff.add_argument("--run", action="store_true")
@@ -140,6 +236,13 @@ def main(argv=None):
         if args.action == "gate":
             return gate_command(args, tools, parser)
         if args.action == "headroom":
+            floors = (args.min_ram_mib, args.min_commit_mib)
+            if args.profile == "memory":
+                if any(value is not None and not 1 <= value <= 1048576 for value in floors):
+                    parser.error("memory floors must be between 1 and 1048576 MiB")
+                return memory_headroom(args)
+            if args.text or any(value is not None for value in floors):
+                parser.error("memory floors and --text are only for headroom memory")
             flags = ["status"] if args.profile == "status" else ["preflight", args.profile]
             return call([tool_path(tools, "dev-headroom", program=True), *flags, "--json"])
         if args.action == "publish-check":

@@ -86,3 +86,23 @@ Use [candidate syntax staging](TOOLBOX-CANDIDATE-CHECK.md) to prepare one review
 Use the [daily start guide](TOOLBOX-DAILY.md) for the ready check, build resources, and a sample with no publication.
 
 See the [Toolbox plan status](TOOLBOX-PLAN-STATUS.md) for the queue, resource limits, recipes, credential rules, and metrics.
+
+## Check Windows memory before a heavy job
+
+    & 'E:\DevTools\Toolbox.ps1' headroom memory --text
+    & 'E:\DevTools\Toolbox.ps1' headroom memory --min-ram-mib 4096 --min-commit-mib 4096
+
+The first command shows available physical RAM and how much memory Windows can
+still commit before its current limit. These are different values. The second
+command emits JSON and compares each value to an example floor. Choose floors
+for your own job. Do not add the two capacities together.
+
+Exit 0 means the sample was read and any supplied floors were met. Exit 1 means
+a floor was not met or the sample was unavailable. Exit 2 means invalid input.
+The normal Dev Headroom profiles and their output do not change. On other
+platforms this new check reports Unknown. It does not measure a GPU workload,
+so it reports VRAM as Unknown and does not predict whether a model will fit.
+
+The check does not reserve memory, start a VM or a model, stop apps, change
+the page file, or replace a workload's own resource check. It uses the
+[Windows system memory counters](https://learn.microsoft.com/en-us/windows/win32/api/psapi/ns-psapi-performance_information).
