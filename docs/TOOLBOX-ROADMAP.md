@@ -36,3 +36,34 @@ projects and production credentials unchanged.
 
 This closes the eight phases above. It does not authorize automatic
 cleanup, project publication, or removal of any project release check.
+
+## Planned: code maps, skills, and model routing
+
+These four items are planned. They are not installed or verified.
+
+1. **Local code map ([Graphify](https://github.com/Graphify-Labs/graphify)).**
+   Try the existing tool on one approved repository in a separate work area
+   before building a new index. Connect useful results to `ctxslice` and the
+   test planner. A pilot must show where a function is defined, what calls
+   it, and which checks it suggests. Verify the results against known source
+   lines and Git changes. Mark unknown links as unknown. Do not omit
+   required tests. Keep the first pass offline and read-only.
+2. **Smallest complete change ([Ponytail](https://github.com/DietrichGebert/ponytail)).**
+   Check existing tools and code before adding a new dependency or helper.
+   Use the smallest change that meets the full request. Keep validation,
+   error handling, security, accessibility, and required tests. Use a
+   sample task to verify that the skill recommends reuse and does not
+   remove a required check.
+3. **Portable skill files ([Agent Skills](https://github.com/agentskills/agentskills)).**
+   Use the standard `SKILL.md` format for repeatable build, test, and release
+   steps. Test a sample skill in a compatible client. Document what each
+   client supports. Review outside skills before enabling them. A skill
+   file must not grant permission, run an installer, or publish a release.
+4. **Local-first routing ([OmniRoute](https://github.com/cheaper-inference/OmniRoute/wiki/user-guide)).**
+   Extend `ctxroute` to explain its recommendation: use a script for a
+   repeatable task, Ollama for a small task that needs a model, or an
+   approved cloud model when more judgment is necessary. Test all three
+   decisions and the case where no route is available. Keep the first
+   version in preview mode. Any later cloud route needs an approved
+   provider, project data rules, a cost limit, and no silent fallback.
+   This does not change the model in an active ChatGPT conversation.
