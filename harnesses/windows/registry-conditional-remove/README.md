@@ -21,3 +21,7 @@ Observed on one Windows 11 x64 host using winreg 0.52: the non-concurrent cases 
 ## Outcome in AppWrap
 
 [AppWrap 1.15.2](https://github.com/SeanShaffer88/AppWrap/releases/tag/v1.15.2) preserves inherited sign-in entries and warns after applicable removals. The probe showed the tested transaction could erase a concurrent replacement. It is not an entry-cleanup tool and does not rule out every ownership check.
+
+## AppWrap 1.15.3 qualification
+
+[AppWrap 1.15.3](https://github.com/SeanShaffer88/AppWrap/releases/tag/v1.15.3) leaves inherited sign-in settings alone. It warns rather than deleting a value whose ownership it cannot prove. This scratch-key harness did not qualify an installer or its rollback. Use the release and [migration PR](https://github.com/SeanShaffer88/AppWrap/pull/127) for the separate Windows installer evidence.
