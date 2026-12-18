@@ -32,3 +32,7 @@ Use the OCR smoke check with Pillow and an existing local TrueType font:
 ```
 
 The harness generates two scans of known English text, uses the pinned local Tesseract route to read them, then checks that duplicate output names and existing files are refused. It compares input hashes. It does not use existing documents, install Tesseract, or check other languages or scan quality.
+
+## OcrBatch 1.0.1 release
+
+[Version 1.0.1](https://github.com/SeanShaffer88/OcrBatch/releases/tag/v1.0.1) publishes the overwrite protection and batch-name check. The tag matches the tested source tree. [Tagged Windows and Linux tests](https://github.com/SeanShaffer88/OcrBatch/actions/runs/50323586791) and the [release build](https://github.com/SeanShaffer88/OcrBatch/actions/runs/50323586857) passed. The exact release wheel passed real English OCR on Windows with generated scans. The active Toolbox route passed the same single-scan, batch and overwrite checks. Public assets matched the staged hashes. The test did not cover other OCR languages.
