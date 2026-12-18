@@ -1,0 +1,8 @@
+[package]
+name = "registry-conditional-remove-proof"
+version = "0.1.0"
+edition = "2021"
+[dependencies]
+winreg = { version = "0.52", features = ["transactions"] }
+
+[workspace]
