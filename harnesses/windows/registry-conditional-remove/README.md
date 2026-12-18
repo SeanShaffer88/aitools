@@ -17,3 +17,7 @@ The tool takes no path or value arguments. It uses a uniquely named scratch key 
 The synthetic values test missing, changed, wrong-type, and exact matches; one unrelated value must remain. In the final case an ordinary handle writes a new value after a transacted handle has read the old value. The tool fails if the stale transaction commits and removes that new value.
 
 Observed on one Windows 11 x64 host using winreg 0.52: the non-concurrent cases passed, but the interleaved write succeeded and the transaction removed it. The final command returned exit 1 and scratch-key readback found zero leftovers. This is a negative test of one ordering. A pass cannot prove safety for other interleavings, Windows builds, or registry views. Do not use this test as authorization to remove a preexisting value.
+
+## Outcome in AppWrap
+
+[AppWrap 1.15.2](https://github.com/SeanShaffer88/AppWrap/releases/tag/v1.15.2) preserves inherited sign-in entries and warns after applicable removals. The probe showed the tested transaction could erase a concurrent replacement. It is not an entry-cleanup tool and does not rule out every ownership check.
