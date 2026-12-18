@@ -1659,6 +1659,9 @@
         "path": "harnesses/testing/golden_diff.py"
       },
       {
+        "path": "harnesses/testing/svgforge_export_smoke.py"
+      },
+      {
         "path": "harnesses/testing/test_android_interruption_replay.py"
       },
       {

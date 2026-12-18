@@ -36,3 +36,14 @@ The harness generates two scans of known English text, uses the pinned local Tes
 ## OcrBatch 1.0.1 release
 
 [Version 1.0.1](https://github.com/SeanShaffer88/OcrBatch/releases/tag/v1.0.1) publishes the overwrite protection and batch-name check. The tag matches the tested source tree. [Tagged Windows and Linux tests](https://github.com/SeanShaffer88/OcrBatch/actions/runs/50323586791) and the [release build](https://github.com/SeanShaffer88/OcrBatch/actions/runs/50323586857) passed. The exact release wheel passed real English OCR on Windows with generated scans. The active Toolbox route passed the same single-scan, batch and overwrite checks. Public assets matched the staged hashes. The test did not cover other OCR languages.
+
+## SvgForge PNG and PDF route
+
+Run this export check with Python 3.10+, Pillow, Poppler's pdftoppm on PATH, and a configured SvgForge export runtime:
+
+    python harnesses/testing/svgforge_export_smoke.py -- svgforge
+    python harnesses/testing/svgforge_export_smoke.py -- pwsh -NoProfile -File <Toolbox.ps1> svgforge
+
+The script creates synthetic files in a temporary folder. It checks dimensions, a solid color and a transparent pixel in the PNG. It checks the PDF file structure and renders the page with Poppler at 96 DPI to check dimensions and colors. It also checks source overwrite protection and basic SVG creation. It does not validate every pixel, every font, PDF/A, accessibility, or untrusted SVG input.
+
+On Windows 11 x64, the active Toolbox launcher passed these checks with SvgForge 1.0.1, CairoSVG 2.9.1 and Cairo 1.18.6. The local renderer is scoped to the SvgForge command. Toolbox verified 37 tool pins and 24 child pins. The OcrBatch English OCR route and source-preservation checks passed after the change.
