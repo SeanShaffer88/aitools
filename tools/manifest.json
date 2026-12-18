@@ -2674,6 +2674,17 @@
       ]
     },
     {
+      "path": "tools/testing/test-ctxdrop-mcp-bundle.py",
+      "category": "testing",
+      "kind": "python",
+      "help": true,
+      "dry_run": true,
+      "size_bytes": 6488,
+      "summary": null,
+      "platforms": null,
+      "requires": null
+    },
+    {
       "path": "tools/testing/tool-dispatcher.py",
       "category": "testing",
       "kind": "python",
