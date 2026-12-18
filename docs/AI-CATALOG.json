@@ -720,6 +720,24 @@
       },
       {
         "path": "docs/WOW-ADDONS.md"
+      },
+      {
+        "path": "docs/appwrap-batch-2026-12-17.md"
+      },
+      {
+        "path": "docs/copycrate-batch-2026-12-17.md"
+      },
+      {
+        "path": "docs/devtools-39-2026-12-17.md"
+      },
+      {
+        "path": "docs/hydrasnake-batch-2026-12-17.md"
+      },
+      {
+        "path": "docs/snipit-141-2026-12-17.md"
+      },
+      {
+        "path": "docs/wow-addon-fixes-2026-12-17.md"
       }
     ],
     "templates": [
