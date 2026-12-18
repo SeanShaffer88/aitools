@@ -695,6 +695,9 @@
         "path": "docs/TOOLBOX-SECRETS.md"
       },
       {
+        "path": "docs/TOOLBOX-UTILITY-SMOKE.md"
+      },
+      {
         "path": "docs/TOOLBOX-WINDOWS-CAPS.md"
       },
       {
@@ -720,6 +723,45 @@
       },
       {
         "path": "docs/WOW-ADDONS.md"
+      },
+      {
+        "path": "docs/appwrap-batch-2026-12-17.md"
+      },
+      {
+        "path": "docs/copycrate-batch-2026-12-17.md"
+      },
+      {
+        "path": "docs/devtools-39-2026-12-17.md"
+      },
+      {
+        "path": "docs/droidforge-2026-12-18.md"
+      },
+      {
+        "path": "docs/gitbench-2026-12-18.md"
+      },
+      {
+        "path": "docs/hydrasnake-batch-2026-12-17.md"
+      },
+      {
+        "path": "docs/ocrbatch-2026-12-18.md"
+      },
+      {
+        "path": "docs/pixbatch-2026-12-17.md"
+      },
+      {
+        "path": "docs/reportforge-2026-12-17.md"
+      },
+      {
+        "path": "docs/snipit-141-2026-12-17.md"
+      },
+      {
+        "path": "docs/svgforge-2026-12-17.md"
+      },
+      {
+        "path": "docs/wavescrub-2026-12-17.md"
+      },
+      {
+        "path": "docs/wow-addon-fixes-2026-12-17.md"
       }
     ],
     "templates": [
@@ -1611,10 +1653,25 @@
         "path": "harnesses/save-game/save_validator.py"
       },
       {
+        "path": "harnesses/testing/Measure-NativeListStartup.ps1"
+      },
+      {
         "path": "harnesses/testing/fuzz_json.py"
       },
       {
         "path": "harnesses/testing/golden_diff.py"
+      },
+      {
+        "path": "harnesses/testing/msi-inventory-fixture/README.md"
+      },
+      {
+        "path": "harnesses/testing/msi-inventory-fixture/fixture.txt"
+      },
+      {
+        "path": "harnesses/testing/msi-inventory-fixture/fixture.wxs"
+      },
+      {
+        "path": "harnesses/testing/svgforge_export_smoke.py"
       },
       {
         "path": "harnesses/testing/test_android_interruption_replay.py"
@@ -1747,6 +1804,21 @@
       },
       {
         "path": "harnesses/testing/test_toolbox_workers.py"
+      },
+      {
+        "path": "harnesses/testing/toolbox_dev_routes_smoke.py"
+      },
+      {
+        "path": "harnesses/testing/toolbox_docklite_read_only_smoke.py"
+      },
+      {
+        "path": "harnesses/testing/toolbox_modelshed_read_only_smoke.py"
+      },
+      {
+        "path": "harnesses/testing/toolbox_ocr_route_smoke.py"
+      },
+      {
+        "path": "harnesses/testing/toolbox_utility_smoke.py"
       },
       {
         "path": "harnesses/testing/transfer-recovery/README.md"
