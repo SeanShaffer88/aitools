@@ -743,6 +743,9 @@
         "path": "docs/hydrasnake-batch-2026-12-17.md"
       },
       {
+        "path": "docs/ocrbatch-2026-12-18.md"
+      },
+      {
         "path": "docs/pixbatch-2026-12-17.md"
       },
       {
@@ -1789,6 +1792,9 @@
       },
       {
         "path": "harnesses/testing/toolbox_dev_routes_smoke.py"
+      },
+      {
+        "path": "harnesses/testing/toolbox_ocr_route_smoke.py"
       },
       {
         "path": "harnesses/testing/toolbox_utility_smoke.py"

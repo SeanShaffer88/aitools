@@ -21,3 +21,14 @@ Use `harnesses/testing/toolbox_dev_routes_smoke.py` with the staged or active la
 ```
 
 This creates a disposable Git repo and reads its status. It then creates an Android project-shaped fixture, checks that DroidForge detects the locally configured ADB, and calls a stub Gradle wrapper. The DroidForge diagnostic can contact the local ADB server, but this harness does not print device identifiers, install an app, or run a real Android build. Run it only where the intended ADB is available. No existing project is used.
+
+## OCR route
+
+Use the OCR smoke check with Pillow and an existing local TrueType font:
+
+```powershell
+& $candidatePython -I harnesses/testing/toolbox_ocr_route_smoke.py `
+  --launcher $stagedToolboxLauncher --pwsh $approvedPowerShell --font $approvedFont
+```
+
+The harness generates two scans of known English text, uses the pinned local Tesseract route to read them, then checks that duplicate output names and existing files are refused. It compares input hashes. It does not use existing documents, install Tesseract, or check other languages or scan quality.
