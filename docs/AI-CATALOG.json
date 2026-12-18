@@ -1653,6 +1653,9 @@
         "path": "harnesses/save-game/save_validator.py"
       },
       {
+        "path": "harnesses/testing/Measure-NativeListStartup.ps1"
+      },
+      {
         "path": "harnesses/testing/fuzz_json.py"
       },
       {
