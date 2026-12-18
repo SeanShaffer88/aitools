@@ -1659,6 +1659,15 @@
         "path": "harnesses/testing/golden_diff.py"
       },
       {
+        "path": "harnesses/testing/msi-inventory-fixture/README.md"
+      },
+      {
+        "path": "harnesses/testing/msi-inventory-fixture/fixture.txt"
+      },
+      {
+        "path": "harnesses/testing/msi-inventory-fixture/fixture.wxs"
+      },
+      {
         "path": "harnesses/testing/svgforge_export_smoke.py"
       },
       {
