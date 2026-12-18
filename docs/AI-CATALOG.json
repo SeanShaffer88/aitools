@@ -1797,6 +1797,9 @@
         "path": "harnesses/testing/toolbox_dev_routes_smoke.py"
       },
       {
+        "path": "harnesses/testing/toolbox_docklite_read_only_smoke.py"
+      },
+      {
         "path": "harnesses/testing/toolbox_ocr_route_smoke.py"
       },
       {

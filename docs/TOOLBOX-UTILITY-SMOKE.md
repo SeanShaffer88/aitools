@@ -47,3 +47,11 @@ Run this export check with Python 3.10+, Pillow, Poppler's pdftoppm on PATH, and
 The script creates synthetic files in a temporary folder. It checks dimensions, a solid color and a transparent pixel in the PNG. It checks the PDF file structure and renders the page with Poppler at 96 DPI to check dimensions and colors. It also checks source overwrite protection and basic SVG creation. It does not validate every pixel, every font, PDF/A, accessibility, or untrusted SVG input.
 
 On Windows 11 x64, the active Toolbox launcher passed these checks with SvgForge 1.0.1, CairoSVG 2.9.1 and Cairo 1.18.6. The local renderer is scoped to the SvgForge command. Toolbox verified 37 tool pins and 24 child pins. The OcrBatch English OCR route and source-preservation checks passed after the change.
+
+## DockLite route
+
+On Windows with the local Docker Desktop Linux engine running, pass absolute paths:
+
+    python harnesses/testing/toolbox_docklite_read_only_smoke.py --launcher <Toolbox.ps1> --pwsh <pwsh.exe> --docker <docker.exe>
+
+The fixture compares status and inventory using read-only commands, does not print inventory, and checks that the Toolbox launcher refuses unsupported commands before dispatch. It creates no containers or images and does not exercise logs, builds, or container lifecycle operations. Results can differ if another process changes the inventory during the test.
