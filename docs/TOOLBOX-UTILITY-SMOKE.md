@@ -55,3 +55,11 @@ On Windows with the local Docker Desktop Linux engine running, pass absolute pat
     python harnesses/testing/toolbox_docklite_read_only_smoke.py --launcher <Toolbox.ps1> --pwsh <pwsh.exe> --docker <docker.exe>
 
 The fixture compares status and inventory using read-only commands, does not print inventory, and checks that the Toolbox launcher refuses unsupported commands before dispatch. It creates no containers or images and does not exercise logs, builds, or container lifecycle operations. Results can differ if another process changes the inventory during the test.
+
+## ModelShed route
+
+On Windows, with Ollama already running locally, pass absolute paths:
+
+    python harnesses/testing/toolbox_modelshed_read_only_smoke.py --launcher <Toolbox.ps1> --pwsh <pwsh.exe>
+
+The check compares version, inventory names and IDs against the loopback Ollama service, without printing model names. It verifies that the model inventory did not change and that the Toolbox launcher rejects commands other than info and list. It does not download, load, run, import, or delete models. A user change to the inventory during the check can cause a mismatch.
