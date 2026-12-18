@@ -10,3 +10,14 @@ Use this on Windows 11 x64 after staging the four core 1.0.1 wheels in an isolat
 Use absolute paths to the intended Python and Toolbox launcher. The test uses generated inputs in a disposable directory: an image, a blank SVG, a WAV tone, and a Markdown template with JSON data. It compares direct output to Toolbox output, checks dimensions or values, and verifies that input bytes did not change. It expects the optional SVG export to report that Cairo is unavailable and leave no output. It invokes the commands through the real launcher, which uses its usual local audit log.
 
 This harness does not install packages, change launcher files, verify downloaded dependencies, or prove all formats. It covers only the named fixtures and the selected launcher/runtime. Do not run it with a launcher that has not been reviewed.
+
+## Development routes
+
+Use `harnesses/testing/toolbox_dev_routes_smoke.py` with the staged or active launcher, the approved PowerShell executable, and an absolute path to the approved Git executable:
+
+```powershell
+& $candidatePython -I harnesses/testing/toolbox_dev_routes_smoke.py `
+  --launcher $stagedToolboxLauncher --pwsh $approvedPowerShell --git $approvedGit
+```
+
+This creates a disposable Git repo and reads its status. It then creates an Android project-shaped fixture, checks that DroidForge detects the locally configured ADB, and calls a stub Gradle wrapper. The DroidForge diagnostic can contact the local ADB server, but this harness does not print device identifiers, install an app, or run a real Android build. Run it only where the intended ADB is available. No existing project is used.

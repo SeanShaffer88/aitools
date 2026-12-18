@@ -1788,6 +1788,9 @@
         "path": "harnesses/testing/test_toolbox_workers.py"
       },
       {
+        "path": "harnesses/testing/toolbox_dev_routes_smoke.py"
+      },
+      {
         "path": "harnesses/testing/toolbox_utility_smoke.py"
       },
       {
