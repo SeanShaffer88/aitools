@@ -82,3 +82,5 @@ actual application data, registry, permissions or installed applications.
 
 A pass verifies the synthetic case only. It does not replace a live app,
 installer, permissions, recovery or migration check.
+
+See also [CtxDrop CLI and MCP plan proof](CTXDROP-MCP-PLAN-PROOF.md) for exact-bundle preview and synthetic conversion checks.

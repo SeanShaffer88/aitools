@@ -1703,7 +1703,7 @@
     ]
   },
   "tools/testing/run-gdunit.sh": {
-    "summary": "Run a trusted Godot project\u2019s GdUnit tests headlessly",
+    "summary": "Run a trusted Godot project’s GdUnit tests headlessly",
     "platforms": [
       "linux"
     ],
@@ -2774,6 +2774,17 @@
       "python>=3.12",
       "text draft",
       "project-approved substitution rules"
+    ]
+  },
+  "tools/windows/verify-ctxdrop-mcp-plan.py": {
+    "summary": "Prove first-launch CLI and stdio MCP previews and a keep-both conversion in a hash-pinned CtxDrop bundle",
+    "platforms": [
+      "windows"
+    ],
+    "requires": [
+      "Python>=3.11",
+      "trusted CtxDrop MCP bundle with bundle and executable SHA-256 receipts",
+      "existing scratch directory"
     ]
   }
 }

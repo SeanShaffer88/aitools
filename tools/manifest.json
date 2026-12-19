@@ -4058,6 +4058,23 @@
       ]
     },
     {
+      "path": "tools/windows/verify-ctxdrop-mcp-plan.py",
+      "category": "windows",
+      "kind": "python",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 7428,
+      "summary": "Prove first-launch CLI and stdio MCP previews and a keep-both conversion in a hash-pinned CtxDrop bundle",
+      "platforms": [
+        "windows"
+      ],
+      "requires": [
+        "Python>=3.11",
+        "trusted CtxDrop MCP bundle with bundle and executable SHA-256 receipts",
+        "existing scratch directory"
+      ]
+    },
+    {
       "path": "tools/wow/compile-check-lua51.py",
       "category": "wow",
       "kind": "python",
