@@ -1,5 +1,7 @@
 # TrayPad 1.0.1 — close-out note (2026-12-19)
 
+> Superseded for startup: the exact v1.0.1 ZIP still crashes before opening. See [the 1.0.2 qualification](traypad-1.0.2-2026-12-19.md) for the tested 1.0.2 fix.
+
 Fix release. The 1.0.0 exe did not open on the user's PC, and it
 had no icon.
 
