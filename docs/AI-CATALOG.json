@@ -461,7 +461,7 @@
         "update check",
         "SemVer"
       ],
-      "tool_count": 64
+      "tool_count": 65
     },
     {
       "id": "portableapps",
@@ -552,6 +552,9 @@
       },
       {
         "path": "docs/CTXSLICE.md"
+      },
+      {
+        "path": "docs/DESKTOP-WRAPPER-SMOKE.md"
       },
       {
         "path": "docs/ENGINES.md"
@@ -774,6 +777,9 @@
       },
       {
         "path": "docs/pixbatch-2026-12-17.md"
+      },
+      {
+        "path": "docs/ready-pr-merges-2026-12-19.md"
       },
       {
         "path": "docs/reportforge-2026-12-17.md"
@@ -1977,6 +1983,21 @@
       },
       {
         "path": "fixtures/testing/ctxslice/runner.rs"
+      },
+      {
+        "path": "fixtures/testing/desktop-wrapper-smoke/Dockerfile"
+      },
+      {
+        "path": "fixtures/testing/desktop-wrapper-smoke/android/app/build.gradle"
+      },
+      {
+        "path": "fixtures/testing/desktop-wrapper-smoke/android/app/src/main/AndroidManifest.xml"
+      },
+      {
+        "path": "fixtures/testing/desktop-wrapper-smoke/android/app/src/main/java/org/example/qualification/MainActivity.java"
+      },
+      {
+        "path": "fixtures/testing/desktop-wrapper-smoke/android/settings.gradle"
       },
       {
         "path": "fixtures/testing/failure-brief-progress.txt"

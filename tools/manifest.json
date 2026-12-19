@@ -2466,6 +2466,22 @@
       ]
     },
     {
+      "path": "tools/testing/desktop-wrapper-smoke.py",
+      "category": "testing",
+      "kind": "python",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 6906,
+      "summary": "Check Docker, Ollama, or Android CLI wrappers through a local runtime and synthetic inputs.",
+      "platforms": [
+        "windows"
+      ],
+      "requires": [
+        "python",
+        "selected local runtime"
+      ]
+    },
+    {
       "path": "tools/testing/failure-brief.py",
       "category": "testing",
       "kind": "python",
