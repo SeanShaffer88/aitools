@@ -19,6 +19,11 @@ analysis; deep integrations that require custom binaries are listed in
 Keep repeatable reports and thresholds in the target project's CI. Do not treat
 a single noisy run as a reliable performance regression signal.
 
+## Native list startup on Windows
+
+Use the [native list startup observer](NATIVE-LIST-STARTUP.md) to compare
+trusted Win32 test executables with the same visible synthetic list.
+
 ## File copy on Windows
 
 Use the [Windows copy benchmark](WINDOWS-COPY-BENCH.md) to time stock
