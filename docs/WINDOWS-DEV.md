@@ -84,3 +84,38 @@ A pass verifies the synthetic case only. It does not replace a live app,
 installer, permissions, recovery or migration check.
 
 See also [CtxDrop CLI and MCP plan proof](CTXDROP-MCP-PLAN-PROOF.md) for exact-bundle preview and synthetic conversion checks.
+
+## Native Win32 smoke tests on an off-screen desktop
+
+Run the [off-screen Win32 harness](../harnesses/windows/offscreen_win32.py) with
+64-bit Python 3.11 or newer on Windows 11 x64. It creates a private desktop for
+known test children without switching the user's visible desktop or using
+global input. The self-test launches two
+[synthetic dialog fixtures](../harnesses/windows/offscreen_win32_fixture.py),
+closes one, stops the other, and verifies that the runner returned to its
+original desktop.
+
+    python harnesses/windows/offscreen_win32.py --self-test
+
+For a project-specific smoke test, import the helper from the harness
+directory and pass the exact absolute path of a **trusted test build**,
+synthetic arguments, and an explicit scratch working directory:
+
+    from offscreen_win32 import TestDesktop
+
+    with TestDesktop() as desktop:
+        child = desktop.start(test_exe, synthetic_document, cwd=scratch)
+        desktop.window(child, "MyAppWindowClass")
+        desktop.message(child, "MyAppWindowClass", 0x0010)  # WM_CLOSE
+        assert desktop.wait(child) == 0
+
+Use the helper from a fresh Python process or a thread with no windows or
+hooks. Find windows only through the owned test process. In tests that need
+state recovery, isolate the app's settings, Recent Documents, and output
+paths separately and use only synthetic inputs.
+
+This proves that owned Win32 processes and top-level windows can be exercised
+without taking desktop focus. It does not isolate files, registry, network,
+clipboard, or child services. It does not prove DPI, focus across desktop
+applications, assistive technology, Explorer integration, visual layout, or
+power-loss behavior. Do not substitute it for those release checks.
