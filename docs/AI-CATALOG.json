@@ -1884,6 +1884,12 @@
         "path": "harnesses/windows/freezelab_fixture.py"
       },
       {
+        "path": "harnesses/windows/offscreen_win32.py"
+      },
+      {
+        "path": "harnesses/windows/offscreen_win32_fixture.py"
+      },
+      {
         "path": "harnesses/windows/speech-readback/README.md"
       },
       {
