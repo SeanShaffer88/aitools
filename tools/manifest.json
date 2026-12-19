@@ -2471,7 +2471,7 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 6906,
+      "size_bytes": 6904,
       "summary": "Check Docker, Ollama, or Android CLI wrappers through a local runtime and synthetic inputs.",
       "platforms": [
         "windows"
