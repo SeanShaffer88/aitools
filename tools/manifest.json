@@ -3870,6 +3870,22 @@
       ]
     },
     {
+      "path": "tools/windows/ntfs-cross-volume-fixture.py",
+      "category": "windows",
+      "kind": "python",
+      "help": false,
+      "dry_run": true,
+      "size_bytes": 10820,
+      "summary": "Prepare and compare a bounded synthetic NTFS move fixture without moving or deleting any files.",
+      "platforms": [
+        "windows"
+      ],
+      "requires": [
+        "Python 3.12+",
+        "Two fixed local NTFS volumes"
+      ]
+    },
+    {
       "path": "tools/windows/open-in-vscode.ps1",
       "category": "windows",
       "kind": "powershell",

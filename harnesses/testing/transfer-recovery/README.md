@@ -72,6 +72,10 @@ order of writes, crash durability, or filesystem metadata. Run
 `python -m unittest -v` to check the fixture itself.
 
 
+For a separate check of named streams, UTC write time and file identity on
+actual second-volume NTFS fixtures, use the
+[NTFS cross-volume fixture](../../../docs/NTFS-CROSS-VOLUME-FIXTURE.md).
+
 ## Synthetic Move receipt replay
 
 Use Python 3.10 or later. Run from this folder:
