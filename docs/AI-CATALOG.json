@@ -725,6 +725,9 @@
         "path": "docs/WOW-ADDONS.md"
       },
       {
+        "path": "docs/agentbench-1.0.0-2026-12-19.md"
+      },
+      {
         "path": "docs/appwrap-batch-2026-12-17.md"
       },
       {
@@ -750,6 +753,9 @@
       },
       {
         "path": "docs/droidforge-2026-12-18.md"
+      },
+      {
+        "path": "docs/forgebox-1.0.0-2026-12-19.md"
       },
       {
         "path": "docs/gitbench-2026-12-18.md"
