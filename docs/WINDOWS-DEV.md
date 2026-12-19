@@ -11,6 +11,7 @@ build targets are supported.
 - **Installers:** MSIX, WiX v4 MSI, NSIS, Inno Setup in `templates/windows-installers/`.
 - **Background work:** .NET Windows Service, Rust tray starter, Task Scheduler in `templates/windows-services/`.
 - **Tools:** `tools/windows/`; find exact commands in `tools/manifest.json`.
+- **Cross-volume file tests:** [NTFS fixture helper](NTFS-CROSS-VOLUME-FIXTURE.md).
 - **Harnesses:** `harnesses/windows/validate_win_kits.py`, `validate_win_gui.py`, `validate_win_installers.py`.
 
 Scaffold a GUI app with `tools/windows/new-win-gui.ps1 -Framework <winui3|avalonia|tauri|wpf> -Dir <path>`.

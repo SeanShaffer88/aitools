@@ -2796,5 +2796,15 @@
       "trusted CtxDrop MCP bundle with bundle and executable SHA-256 receipts",
       "existing scratch directory"
     ]
+  },
+  "tools/windows/ntfs-cross-volume-fixture.py": {
+    "summary": "Prepare and compare a bounded synthetic NTFS move fixture without moving or deleting any files.",
+    "platforms": [
+      "windows"
+    ],
+    "requires": [
+      "Python 3.12+",
+      "Two fixed local NTFS volumes"
+    ]
   }
 }

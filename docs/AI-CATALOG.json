@@ -111,7 +111,7 @@
         "service",
         "tray"
       ],
-      "tool_count": 30
+      "tool_count": 31
     },
     {
       "id": "godot-android-game-development",
@@ -579,6 +579,9 @@
       },
       {
         "path": "docs/LOCALIZATION.md"
+      },
+      {
+        "path": "docs/NTFS-CROSS-VOLUME-FIXTURE.md"
       },
       {
         "path": "docs/PORTABLEAPPS.md"
