@@ -1558,6 +1558,16 @@
       "python>=3.11"
     ]
   },
+  "tools/testing/desktop-wrapper-smoke.py": {
+    "summary": "Check Docker, Ollama, or Android CLI wrappers through a local runtime and synthetic inputs.",
+    "platforms": [
+      "windows"
+    ],
+    "requires": [
+      "python",
+      "selected local runtime"
+    ]
+  },
   "tools/testing/ctxslice.py": {
     "summary": "Extract bounded context from code and saved logs",
     "platforms": [

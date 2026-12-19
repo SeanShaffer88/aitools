@@ -29,6 +29,26 @@
       "5df656a2470e268f0fdd8794f150f80c2e43d2c12452d6f7ad624425c9dc44da",
       "8aa5a712edd2b9387373dc076b81f128407d31ee93e1cc5a4fffbc2178c52f88"
     ],
+    "fixtures/testing/desktop-wrapper-smoke/Dockerfile": [
+      "bdf78e07e473cde944e747feb8faf74c1951b417e4c5b17aff5cc66117c99083",
+      "49b7e6675c1f1906f5772dc64272f2e79785937ed5996fc847ebc3aec4d901de"
+    ],
+    "fixtures/testing/desktop-wrapper-smoke/android/app/build.gradle": [
+      "0c6f828ad742223f8d255521b79dc28946b6ba44f0257b29ed1cb7d8697c0acb",
+      "6b59ef7e62fb875b3b817c521ae1d7b4e656fb6cf38d0c0a2aee22a0df6c8d22"
+    ],
+    "fixtures/testing/desktop-wrapper-smoke/android/app/src/main/AndroidManifest.xml": [
+      "d13e5625a17ed75839d6927b4c36a67fb5382eb3aa5720ccac3ead717e07f2c8",
+      "5dab28f4dacd384b9892d6ff9448f32d6d965704cd6e7e4fb2b69e73078d2170"
+    ],
+    "fixtures/testing/desktop-wrapper-smoke/android/app/src/main/java/org/example/qualification/MainActivity.java": [
+      "6b50dfe0908f3a08658887392a20e0bacafad4f365213463399638e896e0872c",
+      "9d6cfe9b792791aae684278d0eaf2ac23bc76e5138b58afcc8dfe0bf8285e52b"
+    ],
+    "fixtures/testing/desktop-wrapper-smoke/android/settings.gradle": [
+      "bdba5b63943b9aaa126006bdf0d93dd6d5a051b191655798a4302d0f97be6bd4",
+      "78a72007967441aada411abf888af1ad4d1970f8d910a65aa1783779e031fb45"
+    ],
     "fixtures/testing/failure-brief-progress.txt": [
       "2b186c315dceef47b8a5c60a74db034961f3703d68ade7e360cedf162c99f82b",
       "fdcc1d9eb44d367fb487ea1d410fa450704f44b0f0030224306984601b263ac8"
