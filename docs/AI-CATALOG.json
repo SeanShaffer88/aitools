@@ -111,7 +111,7 @@
         "service",
         "tray"
       ],
-      "tool_count": 29
+      "tool_count": 30
     },
     {
       "id": "godot-android-game-development",
@@ -548,6 +548,9 @@
         "path": "docs/CHATGPT-QUICKSTART.md"
       },
       {
+        "path": "docs/CTXDROP-MCP-PLAN-PROOF.md"
+      },
+      {
         "path": "docs/CTXSLICE.md"
       },
       {
@@ -720,6 +723,66 @@
       },
       {
         "path": "docs/WOW-ADDONS.md"
+      },
+      {
+        "path": "docs/appwrap-batch-2026-12-17.md"
+      },
+      {
+        "path": "docs/copycrate-batch-2026-12-17.md"
+      },
+      {
+        "path": "docs/damagetips-1.6.9-2026-12-18.md"
+      },
+      {
+        "path": "docs/debloatforge-1.0.0-2026-12-19.md"
+      },
+      {
+        "path": "docs/debloatforge-1.1.0-2026-12-19.md"
+      },
+      {
+        "path": "docs/devtools-39-2026-12-17.md"
+      },
+      {
+        "path": "docs/diskmount-2026-12-18.md"
+      },
+      {
+        "path": "docs/docklite-2026-12-18.md"
+      },
+      {
+        "path": "docs/droidforge-2026-12-18.md"
+      },
+      {
+        "path": "docs/gitbench-2026-12-18.md"
+      },
+      {
+        "path": "docs/hydrasnake-batch-2026-12-17.md"
+      },
+      {
+        "path": "docs/makeforge-2026-12-18.md"
+      },
+      {
+        "path": "docs/modelshed-2026-12-18.md"
+      },
+      {
+        "path": "docs/ocrbatch-2026-12-18.md"
+      },
+      {
+        "path": "docs/pixbatch-2026-12-17.md"
+      },
+      {
+        "path": "docs/reportforge-2026-12-17.md"
+      },
+      {
+        "path": "docs/snipit-141-2026-12-17.md"
+      },
+      {
+        "path": "docs/svgforge-2026-12-17.md"
+      },
+      {
+        "path": "docs/wavescrub-2026-12-17.md"
+      },
+      {
+        "path": "docs/wow-addon-fixes-2026-12-17.md"
       }
     ],
     "templates": [
