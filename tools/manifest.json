@@ -3717,6 +3717,17 @@
       ]
     },
     {
+      "path": "tools/windows/examples/win32-list-sort-demo.ps1",
+      "category": "windows",
+      "kind": "powershell",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 1472,
+      "summary": null,
+      "platforms": null,
+      "requires": null
+    },
+    {
       "path": "tools/windows/list-installed-software.ps1",
       "category": "windows",
       "kind": "powershell",
@@ -3732,6 +3743,17 @@
         "Windows x64 workbench",
         "winget"
       ]
+    },
+    {
+      "path": "tools/windows/measure-list-sort-paint.ps1",
+      "category": "windows",
+      "kind": "powershell",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 7015,
+      "summary": null,
+      "platforms": null,
+      "requires": null
     },
     {
       "path": "tools/windows/new-win-gui.ps1",
