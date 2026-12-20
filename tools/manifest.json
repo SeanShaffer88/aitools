@@ -3723,9 +3723,14 @@
       "help": false,
       "dry_run": false,
       "size_bytes": 1472,
-      "summary": null,
-      "platforms": null,
-      "requires": null
+      "summary": "Open a synthetic sortable 1,000-row Windows Forms list without importing any user data.",
+      "platforms": [
+        "windows"
+      ],
+      "requires": [
+        "Windows PowerShell 5.1",
+        "disposable interactive desktop"
+      ]
     },
     {
       "path": "tools/windows/list-installed-software.ps1",
@@ -3751,9 +3756,15 @@
       "help": false,
       "dry_run": false,
       "size_bytes": 7015,
-      "summary": null,
-      "platforms": null,
-      "requires": null
+      "summary": "Measure native list header clicks to a stable visible first-row reversal, reporting p50 and p95.",
+      "platforms": [
+        "windows"
+      ],
+      "requires": [
+        "Windows PowerShell 5.1",
+        "disposable interactive desktop",
+        "foreground test app with a native report list"
+      ]
     },
     {
       "path": "tools/windows/new-win-gui.ps1",

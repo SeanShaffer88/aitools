@@ -2806,5 +2806,26 @@
       "Python 3.12+",
       "Two fixed local NTFS volumes"
     ]
+  },
+  "tools/windows/measure-list-sort-paint.ps1": {
+    "summary": "Measure native list header clicks to a stable visible first-row reversal, reporting p50 and p95.",
+    "platforms": [
+      "windows"
+    ],
+    "requires": [
+      "Windows PowerShell 5.1",
+      "disposable interactive desktop",
+      "foreground test app with a native report list"
+    ]
+  },
+  "tools/windows/examples/win32-list-sort-demo.ps1": {
+    "summary": "Open a synthetic sortable 1,000-row Windows Forms list without importing any user data.",
+    "platforms": [
+      "windows"
+    ],
+    "requires": [
+      "Windows PowerShell 5.1",
+      "disposable interactive desktop"
+    ]
   }
 }
