@@ -1,0 +1,2 @@
+# Preserve the exact optical-qualified PowerShell fixture bytes.
+Native-Smoke.ps1 -text whitespace=cr-at-eol,-blank-at-eof

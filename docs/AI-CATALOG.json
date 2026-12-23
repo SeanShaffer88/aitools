@@ -1896,10 +1896,58 @@
         "path": "harnesses/windows/freezelab_fixture.py"
       },
       {
+        "path": "harnesses/windows/native-control-accessibility/NativeControlAccessibility.cs"
+      },
+      {
+        "path": "harnesses/windows/native-control-accessibility/README.md"
+      },
+      {
         "path": "harnesses/windows/offscreen_win32.py"
       },
       {
         "path": "harnesses/windows/offscreen_win32_fixture.py"
+      },
+      {
+        "path": "harnesses/windows/qualification/.gitattributes"
+      },
+      {
+        "path": "harnesses/windows/qualification/LICENSE"
+      },
+      {
+        "path": "harnesses/windows/qualification/Native-Smoke.ps1"
+      },
+      {
+        "path": "harnesses/windows/qualification/README.md"
+      },
+      {
+        "path": "harnesses/windows/qualification/example.py"
+      },
+      {
+        "path": "harnesses/windows/qualification/observers/.gitattributes"
+      },
+      {
+        "path": "harnesses/windows/qualification/observers/New-SyntheticRenderFixture.ps1"
+      },
+      {
+        "path": "harnesses/windows/qualification/observers/README.md"
+      },
+      {
+        "path": "harnesses/windows/qualification/observers/Run-ConsoleObserverControl.ps1"
+      },
+      {
+        "path": "harnesses/windows/qualification/observers/Test-Source.ps1"
+      },
+      {
+        "path": "harnesses/windows/qualification/observers/Watch-FirstVisibleRender.ps1"
+      },
+      {
+        "path": "harnesses/windows/qualification/observers/Watch-InstallerConsoles.ps1"
+      },
+      {
+        "path": "harnesses/windows/qualification/qualification.py"
+      },
+      {
+        "path": "harnesses/windows/qualification/test_qualification.py"
       },
       {
         "path": "harnesses/windows/speech-readback/README.md"
