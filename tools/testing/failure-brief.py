@@ -265,7 +265,15 @@ def finding_pointer(row, kind, index):
 
 
 def gate_view(path, kind, supplied_exit, expected_sha, revision):
-    raw = ordinary_report(path)
+    return gate_view_bytes(ordinary_report(path), kind, supplied_exit, expected_sha, revision)
+
+
+def gate_view_bytes(raw, kind, supplied_exit, expected_sha, revision):
+    """Validate a saved report already read by a reviewed bounded local caller."""
+    if (not isinstance(raw, bytes) or not 1 <= len(raw) <= MAX_GATE_REPORT
+            or kind not in GATE_KINDS or type(supplied_exit) is not int
+            or supplied_exit not in (0, 1, 2)):
+        raise Invalid("invalid saved gate report input")
     digest = hashlib.sha256(raw).hexdigest()
     if digest != expected_sha:
         raise Invalid("report SHA-256 does not match the supplied identity")

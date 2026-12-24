@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib.util
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -415,24 +416,99 @@ def context_packet(raw, scope, paths, selected_text, added_by_path, report):
     return packet
 
 
-def gates_packet(reader, evidence_root, descriptors, scope, selection_sha, report):
+def load_gate_view():
+    # V1 does not need the new dependency. V2 consumes the same already
+    # bounded bytes and envelope validator as Failure Brief, never a subprocess.
+    path = HERE / "failure-brief.py"
+    try:
+        spec = importlib.util.spec_from_file_location("_handoff_gate_view", path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        if not callable(getattr(module, "gate_view_bytes", None)):
+            raise ImportError()
+        return module
+    except (OSError, ImportError, SyntaxError, AttributeError):
+        raise GateError("TOOL_DEPENDENCY", "Reviewed saved-gate validator is unavailable.") from None
+
+
+def reviewed_execution(execution):
+    object_schema(execution, "owner instance kind definition_sha256 environment_sha256 "
+                  "input_sha256 subject_sha256 original_exit stdout stderr")
+    require(all(isinstance(execution[key], str) and IDENT.fullmatch(execution[key])
+                for key in ("owner", "instance"))
+            and execution["kind"] in ("softgate", "gamegate", "opsforge")
+            and all(is_sha(execution[key]) for key in ("definition_sha256", "environment_sha256",
+                                                        "input_sha256", "subject_sha256"))
+            and type(execution["original_exit"]) is int and execution["original_exit"] in (0, 1, 2),
+            ".", "Invalid reviewed known-gate execution identity.")
+    for key in ("stdout", "stderr"):
+        object_schema(execution[key], "path sha256")
+        allowed_path(execution[key]["path"])
+        require(is_sha(execution[key]["sha256"]), ".", "Invalid reviewed stream digest.")
+    require(execution["stdout"]["path"].casefold() != execution["stderr"]["path"].casefold(),
+            ".", "Raw stdout and stderr must be distinct files.")
+    return execution
+
+
+def checked_execution(reader, evidence_root, expected, receipt, result, report, view):
+    reviewed_execution(receipt["execution"])
+    if expected != receipt["execution"]:
+        report.add("GATE_EXECUTION_MISMATCH", result["receipt"]["path"],
+                   "Reported owner, identity, exit or stream descriptor differs from reviewed request.")
+        return
+    result["execution"] = dict(expected)
+    stdout, out = reader.pinned(evidence_root, expected["stdout"], ARTIFACT_LIMIT, report, "Raw gate stdout")
+    _, err = reader.pinned(evidence_root, expected["stderr"], ARTIFACT_LIMIT, report, "Raw gate stderr")
+    result["execution"]["stdout"] = out
+    result["execution"]["stderr"] = err
+    if stdout is None or err["state"] != "bytes-match":
+        return
+    try:
+        bounded = json.loads(view.gate_view_bytes(stdout, expected["kind"], expected["original_exit"],
+                                                   expected["stdout"]["sha256"], receipt["head"]))
+    except view.Invalid:
+        report.add("GATE_REPORT_INVALID", out["path"],
+                   "Raw gate report does not validate against its reviewed original exit.")
+        return
+    status = {0: "pass", 1: "fail", 2: "error"}[expected["original_exit"]]
+    if receipt["status"] != status:
+        report.add("GATE_EXIT_MISMATCH", out["path"],
+                   "Reported gate status differs from the reviewed original exit.")
+    result["execution"]["reported_findings"] = bounded["findings_total"]
+    result["execution"]["report_state"] = "validated-envelope"
+    if expected["original_exit"] != 0:
+        report.add("GATE_NOT_PASS", out["path"], "Reviewed original gate exit is nonzero.")
+
+
+def gates_packet(reader, evidence_root, descriptors, scope, selection_sha, report, version=1):
     bounded_list(descriptors, MAX_GATES, 1)
-    output, ids = [], set()
+    output, ids, executions = [], set(), set()
+    view = load_gate_view() if version == 2 else None
     for entry in descriptors:
-        object_schema(entry, "id receipt")
+        object_schema(entry, "id receipt execution" if version == 2 else "id receipt")
         name = entry["id"]
         require(isinstance(name, str) and IDENT.fullmatch(name) and name not in ids,
                 ".", "Invalid or repeated gate identifier.")
         ids.add(name)
+        expected = None
+        if version == 2:
+            expected = reviewed_execution(entry["execution"])
+            identity = (scope["head"], scope["tree"], selection_sha, expected["kind"],
+                        expected["definition_sha256"], expected["environment_sha256"],
+                        expected["input_sha256"], expected["subject_sha256"], expected["instance"])
+            require(identity not in executions, ".", "Repeated reviewed execution identity.")
+            executions.add(identity)
         raw, proof = reader.pinned(evidence_root, entry["receipt"], REQUEST_LIMIT, report, "Gate receipt")
         result = {"id": name, "receipt": proof, "reported_status": "unknown", "artifacts": [],
                   "interpretation": "caller-reported; byte matching does not authenticate execution"}
         if raw is not None:
             receipt = decode_json(raw)
-            object_schema(receipt, "schema id head tree selection_sha256 status artifacts")
-            require(type(receipt["schema"]) is int and receipt["schema"] == 1 and receipt["id"] == name
+            object_schema(receipt, "schema id head tree selection_sha256 status artifacts execution"
+                          if version == 2 else "schema id head tree selection_sha256 status artifacts")
+            require(type(receipt["schema"]) is int and receipt["schema"] == version and receipt["id"] == name
                     and is_oid(receipt["head"]) and is_oid(receipt["tree"]) and is_sha(receipt["selection_sha256"])
-                    and receipt["status"] in ("pass", "fail", "skipped", "unknown"),
+                    and receipt["status"] in (("pass", "fail", "error") if version == 2
+                                               else ("pass", "fail", "skipped", "unknown")),
                     ".", "Invalid reviewed gate receipt schema.")
             result["reported_status"] = receipt["status"]
             if (receipt["head"], receipt["tree"], receipt["selection_sha256"]) != (scope["head"], scope["tree"], selection_sha):
@@ -449,6 +525,12 @@ def gates_packet(reader, evidence_root, descriptors, scope, selection_sha, repor
                 _, matched = reader.pinned(evidence_root, item, ARTIFACT_LIMIT, report, "Gate artifact")
                 result["artifacts"].append(matched)
             result["artifacts"].sort(key=lambda r: r["path"])
+            if version == 2:
+                if not any(row["state"] == "bytes-match" and row.get("sha256") == expected["subject_sha256"]
+                           for row in result["artifacts"]):
+                    report.add("GATE_SUBJECT_MISMATCH", proof["path"],
+                               "No matched gate artifact binds the reviewed execution subject.")
+                checked_execution(reader, evidence_root, expected, receipt, result, report, view)
         output.append(result)
     return sorted(output, key=lambda r: r["id"])
 
@@ -462,7 +544,12 @@ def build(args, report):
     req_raw = reader.get(evidence, args.request, REQUEST_LIMIT)
     req = decode_json(req_raw)
     object_schema(req, "schema source state diff context rules gates blockers next_task")
-    require(type(req["schema"]) is int and req["schema"] == 1, ".", "Unsupported handoff request version.")
+    require(type(req["schema"]) is int and req["schema"] in (1, 2), ".", "Unsupported handoff request version.")
+    if req["schema"] == 2:
+        require(is_sha(args.request_sha256) and digest(req_raw) == args.request_sha256,
+                ".", "Version 2 requires matching caller-reviewed request SHA-256.")
+    elif args.request_sha256 is not None:
+        require(False, ".", "Reviewed request SHA is only supported for version 2.")
     scope = scope_data(req["source"])
     paths = {r["path"] for r in scope["selected"]}
     bounded_list(req["blockers"], 16)
@@ -496,7 +583,7 @@ def build(args, report):
     context_raw, context = reader.pinned(evidence, req["context"], CONTEXT_LIMIT, report, "Selected ctxslice diff")
     context["packet"] = context_packet(context_raw, scope, paths, selected_text, added_by_path, report)
     rules = rules_packet(reader, target, req["rules"], paths, report)
-    gates = gates_packet(reader, evidence, req["gates"], scope, source["selection_sha256"], report)
+    gates = gates_packet(reader, evidence, req["gates"], scope, source["selection_sha256"], report, req["schema"])
     # Reobserve exact small source selection after reading evidence, not the
     # whole worktree. A concurrent malicious writer is outside this model.
     if (git.oid("HEAD^{commit}"), git.oid("HEAD^{tree}")) != (source["observed"]["head"], source["observed"]["tree"]):
@@ -512,7 +599,7 @@ def build(args, report):
         if (actual, index_sha, mode, sha) != (row["index_oid"], row["index_sha256"], row["mode"], row["working_sha256"]):
             report.add("SELECTION_CHANGED", name, "Selected source changed during packet assembly.")
     report.counts.update(selected=len(paths), rules=len(rules), gates=len(gates), blockers=len(req["blockers"]))
-    report.data.update(schema=1, request_sha256=digest(req_raw), source=source, saved_state=state,
+    report.data.update(schema=req["schema"], request_sha256=digest(req_raw), source=source, saved_state=state,
                        diff=diff, context=context, rules=rules, gates=gates,
                        blockers=req["blockers"], next_task=req["next_task"],
                        limits=["No full working-tree, remote, ignored-file, or submodule inspection.",
@@ -529,6 +616,7 @@ def main(argv=None):
     parser.add_argument("--root", required=True, help="local Git checkout root")
     parser.add_argument("--evidence-root", required=True, help="separate local reviewed input folder")
     parser.add_argument("--request", required=True, help="relative versioned request JSON")
+    parser.add_argument("--request-sha256", help="required caller-reviewed exact request SHA-256 for schema 2")
     report = Report()
     try:
         args = [v for v in argv if v != "--json"]
