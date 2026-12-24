@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "caseId": "browser",
+  "context": {
+    "surface": "Wizard",
+    "renderEngine": "Browser",
+    "coordinateSpace": "css-px",
+    "dpi": 96,
+    "scale": 2,
+    "theme": "Light",
+    "locale": "en-US",
+    "viewport": [
+      0,
+      0,
+      430,
+      322
+    ]
+  },
+  "complete": true,
+  "nodes": [
+    {
+      "id": "Options",
+      "rect": [
+        12.5,
+        12,
+        405,
+        248
+      ]
+    },
+    {
+      "id": "Apply",
+      "rect": [
+        325.5,
+        276,
+        92,
+        34
+      ],
+      "hitTarget": "Apply",
+      "visible": true,
+      "focused": false
+    }
+  ]
+}

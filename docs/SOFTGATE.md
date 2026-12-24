@@ -16,6 +16,7 @@ From the repository root with Python 3.12 or newer:
 python -I -B tools/testing/softgate.py check-surface --root fixtures/testing/softgate --policy surface-policy.json --json
 python -I -B tools/testing/softgate.py check-hygiene --root fixtures/testing/softgate --policy hygiene-policy.json --json
 python -I -B tools/testing/softgate.py check-artifacts --root fixtures/testing/softgate --policy artifact-policy.json --json
+python -I -B tools/testing/softgate.py check-layout --root fixtures/testing/softgate --policy layout-policy.json --json
 python -I -B harnesses/testing/test_softgate.py
 ```
 
@@ -253,3 +254,90 @@ repeatability, hardlinks, symlinks where supported, Windows junctions, and
 POSIX FIFOs. Platform skips are recorded rather than counted as passes.
 This is a reusable preflight only, not a substitute for the required
 project-native tests, release checks or independent security review.
+
+## check-layout (reported rectangle assertions)
+
+Run the existing SoftGate CLI on a deliberately selected, already collected
+layout snapshot, not an application:
+
+    python -I -B tools/testing/softgate.py check-layout --root fixtures/testing/softgate --policy layout-policy.json --json
+
+The supplied three synthetic cases represent a Windows physical-pixel
+negative-origin client, a fractional CSS-pixel browser viewport, and a Godot
+viewport HUD. They are invented data, not captures from an actual installation,
+browser or game. The example checks 21 explicit rules; overlapping decoration
+is intentionally outside the relevant rule pairs.
+
+The policy has exactly schema:1 and cases, a nonempty array of at most 16
+case records. Each case has id, snapshot (portable relative JSON filename
+under the selected root), context and rules. IDs are literal case-sensitive
+ASCII identifiers (letters initially, letters/digits/underscore/hyphen after,
+1-64 characters); snapshot paths must be unique, even ignoring case.
+Each snapshot has exactly schema:1, caseId, context, complete (boolean), and
+nodes (up to 1,000 records). Each node has id and rect and may optionally
+report visible, enabled, focused (boolean) or hitTarget (literal ID or null).
+Do not include labels, paths, screenshots, text/value contents, or native
+process identifiers. Rectangles are [x, y, width, height], finite numeric
+values, absolute origins at most 1,000,000 units and nonnegative extents at
+most 1,000,000 units. Booleans are not numbers. Negative viewport origins and
+fractional coordinates are supported. Viewport extents must be positive.
+
+Context has exactly surface, renderEngine, coordinateSpace, dpi, scale,
+theme, locale and viewport. Use explicit stable identifiers for surface,
+renderEngine, theme and locale; coordinateSpace is physical-px, css-px or
+godot-viewport-px. DPI is a finite value in [1,1000], scale in [0.1,10];
+these are reported values, not independent display measurements. The
+viewport is the declared client/work/viewport rectangle for this case,
+not necessarily the whole screen. Use the same coordinate system throughout
+each case. For game viewport data record the selected nominal or observed
+DPI/scale explicitly in the source fixture evidence; no implicit platform
+conversion is applied here. All context fields must match exactly (numeric
+equality); do not normalize, compare or convert between different spaces,
+scales, themes, locales, rendering engines or sizes. Case coverage is
+explicit, not exhaustive: complete=true is the producer's assertion that
+the selected scoped layout data is complete. Incomplete, ambiguous and
+context-mismatched reports fail the selected case; they cannot support a pass.
+
+Each case has 1-128 exact rules with unique id and kind. All distances are
+finite, nonnegative (except signed anchor offset); values in the same bounded
+units as the case. The reserved target @viewport is allowed only for contains
+within or anchor target. Other targets are literal reported node IDs.
+
+| Rule kind | Additional required fields | Verification |
+| --- | --- | --- |
+| contains | child, within, tolerance | Positive child and parent rectangles; all edges inside the selected parent or viewport, with explicit outward tolerance |
+| min_size | node, width, height | Width and height meet positive declared minimums |
+| nonoverlap | first, second, gap | Positive rectangles separated by at least gap along either axis; edge touching passes at gap 0 |
+| order | first, second, axis (x or y), gap | Positive first rectangle ends at least gap before second begins on the selected axis |
+| anchor | node, edge, target, targetEdge, offset, tolerance | Corresponding-axis edge difference matches signed offset within tolerance; supported left/right/top/bottom/center_x/center_y |
+| state | node, property (visible/enabled/focused), expected | Explicit reported boolean matches; absent fact is not false |
+| hit | node, target | Explicit reported hitTarget matches a node ID; absent fact is not a negative hit, explicit null is a negative hit |
+
+Only the declared pairs, targets and rules are checked; there is no global
+overlap sweep. For example, drawing text over a background intentionally
+overlaps it; do not assert nonoverlap unless the controls ought to be separated.
+Missing targets and missing reported state/hit facts fail, even if other
+assertions pass. Invalid field types, unexpected fields, unsafe paths,
+duplicates in policy declarations, oversized input and I/O failure are error 2.
+Duplicate reported node IDs are an ambiguous observation (finding 1).
+The existing machine envelope and exit codes remain unchanged. Layout counts
+include cases, complete_cases, rules, checked, passed and findings. Incomplete
+context/coverage cases and missing facts/targets are not counted as checked.
+Findings identify only reviewed policy path and bounded declared case/rule IDs,
+not actual rectangle values, arbitrary observation text or raw images. Only
+a local quiescent tree is supported; existing 2 MiB per JSON limit applies
+(16 selected snapshots maximum), no GUI, native API, screenshot decoder,
+subprocess, game engine or application is invoked.
+
+This is a **reported geometry assertion**, not pixel/image comparison, native
+clipping or rendering proof, contrast/text legibility, keyboard traversal,
+MSAA/UIA provider verification, or proof of actual hit-testing. A reported
+visible/focused/hit value can be false or stale; the checker cannot verify its
+provenance. Keep the source fixture/candidate and context evidence separately,
+inspect actual screenshots and record actual native click/focus/scroll/scale
+results for relevant project checks. Reuse the workbench's existing
+Compare-UiSnapshot/Test-WindowsUi, the Windows qualification lab's scoped
+observers, the product's AppWrap layout harness, or Godot visual regression
+and accessibility tools as applicable. Those existing tools are not duplicated.
+Use this selected rule check for a targeted layout regression when appropriate;
+it does not waive any required full project/release gate.

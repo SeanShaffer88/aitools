@@ -2236,6 +2236,18 @@
         "path": "fixtures/testing/softgate/hygiene-policy.json"
       },
       {
+        "path": "fixtures/testing/softgate/layout-browser.json"
+      },
+      {
+        "path": "fixtures/testing/softgate/layout-godot.json"
+      },
+      {
+        "path": "fixtures/testing/softgate/layout-policy.json"
+      },
+      {
+        "path": "fixtures/testing/softgate/layout-windows.json"
+      },
+      {
         "path": "fixtures/testing/softgate/src/demo.py"
       },
       {

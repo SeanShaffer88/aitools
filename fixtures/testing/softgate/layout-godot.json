@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "caseId": "godot",
+  "context": {
+    "surface": "Hud",
+    "renderEngine": "Godot4",
+    "coordinateSpace": "godot-viewport-px",
+    "dpi": 96,
+    "scale": 1,
+    "theme": "Dark",
+    "locale": "en-US",
+    "viewport": [
+      0,
+      0,
+      1280,
+      720
+    ]
+  },
+  "complete": true,
+  "nodes": [
+    {
+      "id": "Hud",
+      "rect": [
+        0,
+        0,
+        1280,
+        720
+      ]
+    },
+    {
+      "id": "Health",
+      "rect": [
+        20,
+        18,
+        180,
+        32
+      ]
+    },
+    {
+      "id": "Action",
+      "rect": [
+        1160,
+        615,
+        100,
+        80
+      ],
+      "visible": true
+    },
+    {
+      "id": "Info",
+      "rect": [
+        340,
+        18,
+        600,
+        32
+      ]
+    }
+  ]
+}

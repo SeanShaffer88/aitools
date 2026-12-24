@@ -181,6 +181,22 @@
       "51dc6bb89651459aa0ce7ba87e3bd53cd39125f0b17465899615e5e642adcf55",
       "fbe4cb441fbc5e40033935b7c218753101968ad9780c8271d9e3c21fb4827bbe"
     ],
+    "fixtures/testing/softgate/layout-browser.json": [
+      "7b4b0264d037b8b5dba09c0410606736270ace93029872c9c98d50ff1b2fea57",
+      "c47ebefa8e418da952b5312f99f57116b6e6794adfe44331b9812f735ded1de3"
+    ],
+    "fixtures/testing/softgate/layout-godot.json": [
+      "a99015f8ad1e78505fe5eed2b62796e4694cd28aa20cb4f1b1a11ffe2556336e",
+      "0eaa21c84f3f9ee7d4235c8f7eb0e5829a89e3d04376a6bc1dd597c822bdbefb"
+    ],
+    "fixtures/testing/softgate/layout-policy.json": [
+      "e01451d9e92a80de57eb1fe54d53e04f89ea3c2703921f19652bc49c5d556f01",
+      "9d9f1eafa8ee020bed81eeec7829db91afe54adaf918ac516d60dbcc7048a33f"
+    ],
+    "fixtures/testing/softgate/layout-windows.json": [
+      "e8a489a84a3eedd06521e1a12be6ddc91043b6e5316d2aca8f715033733c2524",
+      "853f7c8c9d8fd015a15d1e146858b0dcf5ce2ed9a7cf61bd74e4e67ad5c39b2d"
+    ],
     "fixtures/testing/softgate/src/demo.py": [
       "630c0de68d4230324acefa0c71ca5c9939a72edb75b3f2f576066c27337c0be5",
       "a439eaf15f1d721f90f0486d8df6e2cf69678699a8f655f18837e8d22ac53bfa"
