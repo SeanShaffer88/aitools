@@ -1620,7 +1620,7 @@
     ]
   },
   "tools/testing/failure-brief.py": {
-    "summary": "Find a useful diagnostic in a saved GateRunner failure",
+    "summary": "Extract bounded pointers from saved gate reports or a GateRunner failure",
     "platforms": [
       "windows",
       "linux"

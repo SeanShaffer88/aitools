@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Summarize an explicit GateRunner v1 JSON result and its saved progress log."""
+"""Summarize saved GateRunner evidence or a supported gate finding envelope."""
 import argparse
+import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import stat
@@ -12,6 +14,25 @@ MAX_RESULT = 256 * 1024
 MAX_LOG = 4 * 1024 * 1024
 MAX_LINE = 16 * 1024
 MAX_EXCERPT = 240
+MAX_GATE_REPORT = 16 * 1024 * 1024
+MAX_GATE_FINDINGS = 10000
+MAX_GATE_SHOWN = 20
+MAX_GATE_VIEW = 8192
+GATE_KINDS = ("softgate", "gamegate", "opsforge")
+GATE_LIMIT = ("Saved report and caller-supplied exit/revision; not execution proof or gate verdict. "
+              "Findings total counts reported rows only, not exhaustive on exit 2 or an evaluation cap. "
+              "Findings omitted from this view still count; review the original private report.")
+# Fixed generic counter names from the supported gates. Never emit arbitrary
+# keys or fixture-specific seed values; other counters stay in the raw report.
+GATE_COUNTERS = {
+    "gamegate": frozenset("findings files nodes external_refs artifacts verified actors rounds actions living".split()),
+    "softgate": frozenset("findings sources declaration_exports symbols added removed changed updated "
+                         "python_sources literal_only_sources rules mapped_tests tests_present listed "
+                         "required present verified cases complete_cases checked passed".split()),
+    "opsforge": frozenset("findings files hunks added deleted affected_tests reference_files reverse_matches "
+                         "rules original_items evaluations reduced_items accepted_reductions entries "
+                         "appended unchanged matches returned".split()),
+}
 LIMIT = "Redaction is best effort. Review before sharing. Not a gate verdict."
 START = re.compile(r"^\[step (\d+)/(\d+) [-\u2014] [^]\n]{1,80}\] ")
 ERROR = re.compile(
@@ -149,16 +170,205 @@ def excerpt(value):
     return value
 
 
+
+def ordinary_report(path):
+    """Read one explicitly named local file without following aliases."""
+    if str(path).startswith(("\\", "//")) or ".." in path.parts:
+        raise Invalid("report must be a regular local file")
+    target = path.absolute()
+    if any(":" in part for part in target.parts[1:]):
+        raise Invalid("report path contains a stream alias")
+
+    def inspect(candidate, directory=False):
+        info = candidate.lstat()
+        if (stat.S_ISLNK(info.st_mode) or
+                getattr(info, "st_file_attributes", 0) & 0x400):
+            raise Invalid("report path contains an alias")
+        if directory:
+            if not stat.S_ISDIR(info.st_mode):
+                raise Invalid("report parent is not a directory")
+        elif not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+            raise Invalid("report must be a regular single-link local file")
+        return info
+
+    def identity(info):
+        return (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns,
+                info.st_nlink, info.st_mode)
+
+    try:
+        for parent in reversed(target.parents):
+            inspect(parent, True)
+        before = inspect(target)
+        if not 1 <= before.st_size <= MAX_GATE_REPORT:
+            raise Invalid("report is empty or exceeds its byte limit")
+        with target.open("rb") as stream:
+            if identity(os.fstat(stream.fileno())) != identity(before):
+                raise Invalid("report changed before reading")
+            raw = stream.read(MAX_GATE_REPORT + 1)
+            if identity(os.fstat(stream.fileno())) != identity(before):
+                raise Invalid("report changed during reading")
+        if (len(raw) != before.st_size or
+                identity(inspect(target)) != identity(before)):
+            raise Invalid("report changed during reading")
+        for parent in reversed(target.parents):
+            inspect(parent, True)
+    except OSError:
+        raise Invalid("cannot read report") from None
+    return raw
+
+
+def gate_text(value, maximum, nullable=False):
+    if value is None and nullable:
+        return True
+    return (isinstance(value, str) and 1 <= len(value) <= maximum
+            and all(c.isprintable() for c in value))
+
+
+def finding_pointer(row, kind, index):
+    # The exact index is the primary pointer, even if location is not displayed.
+    # No reported message, arbitrary data, private absolute path or symbol/node
+    # text is copied. A safe, bounded portable relative path is convenience only.
+    if kind == "softgate":
+        keys = {"code", "path", "symbol", "message"}
+        location = "path"
+        label = row.get("symbol")
+    elif kind == "gamegate":
+        keys = {"code", "file", "line", "node", "message"}
+        location = "file"
+        label = row.get("node")
+    else:
+        keys = {"code", "path", "line", "rule", "message"}
+        location = "path"
+        label = row.get("rule")
+    if (set(row) != keys or not gate_text(row["message"], 8192)
+            or not gate_text(row[location], 1024)
+            or not gate_text(label, 1024, nullable=True)
+            or not isinstance(row["code"], str)
+            or not re.fullmatch(r"[A-Z][A-Z0-9_]{0,63}", row["code"])):
+        raise Invalid("malformed finding row")
+    line = row.get("line")
+    if line is not None and (type(line) is not int or not 1 <= line <= 10**10):
+        raise Invalid("malformed finding line")
+    path = row[location]
+    # Safe root-relative paths may still identify local files. Keep view local
+    # and review before sharing; omit all nonportable or potentially sensitive
+    # path values, without guessing a replacement or losing the exact index.
+    show_path = (len(path) <= 180 and (path == "." or all(
+        re.fullmatch(r"[A-Za-z0-9_. -]{1,80}", part)
+        and part not in (".", "..") and not part.endswith((" ", "."))
+        and not part.startswith(".") for part in path.split("/")))
+        and not SECRET.search(path)
+        and not any(part.casefold() in {"private", "secrets", "credentials", "logs"}
+                    for part in path.split("/")))
+    return {"index": index, "code": row["code"], "path": path if show_path else None,
+            "line": line, "location_omitted": not show_path or label is not None}
+
+
+def gate_view(path, kind, supplied_exit, expected_sha, revision):
+    raw = ordinary_report(path)
+    digest = hashlib.sha256(raw).hexdigest()
+    if digest != expected_sha:
+        raise Invalid("report SHA-256 does not match the supplied identity")
+    try:
+        text = raw.decode("utf-8-sig")
+        data = json.loads(text, object_pairs_hook=unique_object,
+                          parse_constant=invalid_constant)
+    except (UnicodeError, ValueError, RecursionError):
+        raise Invalid("invalid gate JSON") from None
+    if not isinstance(data, dict):
+        raise Invalid("expected one gate report object")
+    common = {"counts", "findings"}
+    if kind == "gamegate":
+        required = common | {"status"}
+        extras = {"outcome"}
+        statuses = {0: "pass", 1: "fail", 2: "error"}
+        consistent = data.get("status") == statuses[supplied_exit]
+    elif kind == "softgate":
+        required = common | {"ok"}
+        extras = set()
+        consistent = data.get("ok") is (supplied_exit == 0)
+    else:
+        required = common | {"ok"}
+        extras = {"changes", "affected_tests", "references", "repro", "minimality", "entries"}
+        consistent = data.get("ok") is (supplied_exit == 0)
+    if not required <= set(data) <= required | extras or not consistent:
+        raise Invalid("report shape or status does not match supplied gate exit")
+    counts, findings = data["counts"], data["findings"]
+    if (not isinstance(counts, dict) or not 1 <= len(counts) <= 64
+            or any(not re.fullmatch(r"[a-z][a-z0-9_]{0,63}", k)
+                   or type(v) is not int or not 0 <= v <= 10**15 for k, v in counts.items())
+            or not isinstance(findings, list)
+            or len(findings) > (1024 if kind == "opsforge" else MAX_GATE_FINDINGS)
+            or counts.get("findings") != len(findings)
+            or (supplied_exit == 0) != (len(findings) == 0)
+            or (supplied_exit == 0 and len(counts) < 2)):
+        raise Invalid("finding counts or report completeness do not match")
+    # Only the known envelope/rows are interpreted. Optional payloads stay
+    # exclusively in the original report; no arbitrary content is copied.
+    for key in set(data) & extras:
+        want = str if key == "minimality" else dict if key in ("outcome", "repro") else list
+        if not isinstance(data[key], want):
+            raise Invalid("malformed optional gate payload")
+    selected = []
+    for index, row in enumerate(findings):
+        if not isinstance(row, dict):
+            raise Invalid("malformed finding row")
+        pointer = finding_pointer(row, kind, index)
+        if index < MAX_GATE_SHOWN:
+            selected.append(pointer)
+    shown_counts = {key: counts[key] for key in sorted(counts) if key in GATE_COUNTERS[kind]}
+    view = {"version": 1, "kind": kind, "revision": revision.lower(),
+            "report_sha256": digest, "reported_gate_exit": supplied_exit,
+            "reported_evaluation_complete": supplied_exit != 2,
+            "reported_counts": shown_counts,
+            "reported_counts_omitted": len(counts) - len(shown_counts),
+            "findings_total": len(findings), "shown": len(selected),
+            "omitted": len(findings) - len(selected), "findings": selected,
+            "limits": GATE_LIMIT}
+    def serialize():
+        return json.dumps(view, ensure_ascii=True, separators=(",", ":")).encode("ascii") + b"\n"
+    result = serialize()
+    while len(result) > MAX_GATE_VIEW and selected:
+        selected.pop()
+        view["shown"] = len(selected)
+        view["omitted"] = len(findings) - len(selected)
+        result = serialize()
+    if len(result) > MAX_GATE_VIEW:
+        raise Invalid("gate view exceeds output allowance")
+    return result
+
+
 def main(argv=None):
     parser = Parser(description=__doc__, allow_abbrev=False)
-    parser.add_argument("--run", required=True, type=Path, help="GateRunner v1 JSON result file")
-    parser.add_argument("--log", required=True, type=Path, help="UTF-8 saved GateRunner progress file")
+    parser.add_argument("--run", type=Path, help="GateRunner v1 JSON result file")
+    parser.add_argument("--report", type=Path, help="already saved complete gate JSON (new view mode)")
+    parser.add_argument("--report-kind", choices=GATE_KINDS)
+    parser.add_argument("--report-sha256", help="trusted SHA-256 of the exact saved report bytes")
+    parser.add_argument("--gate-exit", type=int, choices=(0, 1, 2), help="actual separately saved gate exit")
+    parser.add_argument("--log", type=Path, help="UTF-8 saved GateRunner progress file")
     parser.add_argument("--revision", required=True, help="full Git SHA supplied from trusted build evidence")
     parser.add_argument("--step", help="exact failed step name (required when multiple steps failed)")
     parser.add_argument("--format", choices=("json", "text"), default="text")
     arg = parser.parse_args(argv)
     if not re.fullmatch(r"[a-fA-F0-9]{40}", arg.revision) or set(arg.revision) == {"0"}:
         parser.error("invalid revision")
+    report_mode = any(x is not None for x in (arg.report, arg.report_kind, arg.report_sha256, arg.gate_exit))
+    if report_mode:
+        if (arg.run is not None or arg.log is not None or arg.step is not None
+                or arg.report is None or arg.report_kind is None or arg.gate_exit is None
+                or arg.report_sha256 is None or not re.fullmatch(r"[a-fA-F0-9]{64}", arg.report_sha256)
+                or arg.format != "json"):
+            parser.error("invalid saved gate report mode")
+        try:
+            raw = gate_view(arg.report, arg.report_kind, arg.gate_exit,
+                            arg.report_sha256.lower(), arg.revision)
+        except Invalid as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 1
+        sys.stdout.buffer.write(raw)
+        return 0
+    if arg.run is None or arg.log is None:
+        parser.error("run and log are required")
     try:
         steps = read_run(arg.run)
         failed = [step for step in steps if step["result"] in ("FAIL", "TIMEOUT")]

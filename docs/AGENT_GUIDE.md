@@ -11,11 +11,12 @@ For a short tool chooser and the files to provide, start with the
 
 1. Read `AGENTS.md` for constraints and required first steps.
 2. Search `docs/AI-INDEX.md` for task routing.
-3. Search [the compact tool catalog](AI-CATALOG.min.json) for a runnable tool.
-   Use `docs/AI-CATALOG.json` when you need templates, examples, or other files.
-4. Search `tools/manifest.json` for runnable scripts by category and language.
-5. Read the domain guide and inspect a matching template, harness, fixture, and
-   tutorial when available.
+3. Search [the compact tool catalog](AI-CATALOG.min.json) for a runnable tool;
+   use the full catalog only for other resource types. Read selected records,
+   not the whole generated files.
+4. Search `tools/manifest.json` for the selected script entry and actual flags.
+5. Read the applicable ancestor AGENTS.md, domain guide and selected source once
+   before edits. Refresh when scope or identity changes.
 
 The resource catalog lists files under docs, templates, harnesses, fixtures,
 tutorials, and vendor. The tool manifest is authoritative for tools. Regenerate
@@ -35,8 +36,8 @@ the generated files after content changes with `generate-manifest.py` and `gener
 
 Find the exact path in `tools/manifest.json`; do not invent a name or flag.
 Read PowerShell `Get-Help` or Bash `--help` first. Dry-run a mutation with
-`-WhatIf` or `--dry-run` when supported. Pass explicit paths. Check exit codes:
-`0` success, `1` runtime failure, `2` usage error. PowerShell is the primary
+`-WhatIf` or `--dry-run` when supported. Pass explicit paths. Check the selected tool's documented exit codes;
+a summary or a skipped/manual check cannot pass a required gate. PowerShell is the primary
 Windows interface; Bash is used in CI and supported cross-platform tasks.
 
 ## Untrusted inputs

@@ -1,0 +1,22 @@
+# Scoped instructions
+
+Read the [root instructions](../../../AGENTS.md) as well. Examples below are from the repository root.
+
+## Installer/portable lifecycle intake (read-only)
+
+```powershell
+python -B harnesses/windows/qualification/test_lifecycle.py --example
+python -I -B harnesses/windows/qualification/qualification.py <absolute-local-evidence> --plan-sha256 <sha> --lifecycle-policy lifecycle-policy.json --lifecycle-policy-sha256 <sha> --lifecycle-observations lifecycle-observations.json --lifecycle-observations-sha256 <sha> --json
+```
+
+Read [the contract](LIFECYCLE.md). Exit 0
+matching scoped reported evidence, 1 incomplete/mismatch, 2 unsafe/malformed
+or I/O. The example is inert data only; no native installer is run. Keep
+native case execution and release decisions in the reviewed product workflow.
+
+The [fixed synthetic recorder source](fixed-lifecycle/README.md) has a compiler-only source check:
+
+`python -B harnesses/windows/qualification/fixed-lifecycle/test_fixed_lifecycle_source.py`
+
+Never invoke the native recorder or fixture on the host; native execution
+requires separately approved guest, account, package and policy evidence.
