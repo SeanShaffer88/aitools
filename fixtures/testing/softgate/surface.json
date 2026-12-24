@@ -1,0 +1,61 @@
+{
+  "entries": [
+    {
+      "kind": "class",
+      "path": "src/demo.py",
+      "signatures": [
+        "[]"
+      ],
+      "symbol": "Widget"
+    },
+    {
+      "kind": "cli_flag",
+      "path": "src/demo.py",
+      "signatures": [
+        "[]"
+      ],
+      "symbol": "parser:--accent"
+    },
+    {
+      "kind": "cli_flag",
+      "path": "src/demo.py",
+      "signatures": [
+        "[]"
+      ],
+      "symbol": "parser:-a"
+    },
+    {
+      "kind": "function",
+      "path": "src/demo.py",
+      "signatures": [
+        "[[\"pos_only\",\"label\",true],[\"kw_only\",\"accent\",false]]"
+      ],
+      "symbol": "paint"
+    },
+    {
+      "kind": "function",
+      "path": "src/demo.py",
+      "signatures": [
+        "[[\"pos_or_kw\",\"parser\",true]]"
+      ],
+      "symbol": "parser_example"
+    },
+    {
+      "kind": "method",
+      "path": "src/demo.py",
+      "signatures": [
+        "[[\"pos_or_kw\",\"self\",true],[\"pos_or_kw\",\"label\",true],[\"kw_only\",\"compact\",false]]"
+      ],
+      "symbol": "Widget.show"
+    },
+    {
+      "kind": "declared_symbol",
+      "path": "src/lib.rs",
+      "signatures": [
+        "dad2edf777419b9d8c4b0f4c30011a33caa5fc22c02c33000a9e08216944ac22"
+      ],
+      "symbol": "fixture.count"
+    }
+  ],
+  "schema": 1
+}

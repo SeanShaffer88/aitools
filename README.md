@@ -33,6 +33,7 @@ At project kickoff or when you resume work, start with the
 | Intake reviewed Windows qualification evidence | [Windows qualification lab](harnesses/windows/qualification/README.md) |
 | Reuse a prepared synthetic fixture index | [Prep Cache](docs/PREP-CACHE.md) |
 | Check textual scenes, synthetic fantasy combat or artifact integrity | [Gamegate](docs/GAMEGATE.md) |
+| Compare a software surface snapshot, inspect hygiene, or check artifact layout | [SoftGate](docs/SOFTGATE.md) |
 | Test touch ownership and save handling in a Godot fixture | [Android interruption replay](docs/ANDROID-INTERRUPTION-REPLAY.md) |
 
 Read the helper's prerequisites and limits. In the project handoff, record the

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "sources": [
+    "src/demo.py",
+    "src/lib.rs"
+  ],
+  "forbidden": [
+    {
+      "id": "PLACEHOLDER",
+      "literal": "FORBIDDEN_MARKER"
+    }
+  ],
+  "deny_network": true,
+  "deny_io": true,
+  "tests": [
+    {
+      "source": "src/demo.py",
+      "test": "tests/demo_test.py"
+    },
+    {
+      "source": "src/lib.rs",
+      "test": "tests/lib_test.rs"
+    }
+  ]
+}

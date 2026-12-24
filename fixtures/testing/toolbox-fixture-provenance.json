@@ -105,6 +105,49 @@
       "a899c97aef14fb54a86a760b063f015c3a3c5e74cb3375e40ff8760133f37e0b",
       "eeae0a2ca9dc5215f40a69bf7073c78964a25c849afab4512f131b7540220333"
     ],
+    "fixtures/testing/softgate/artifact-manifest.json": [
+      "31d660ddac5d65cb893606f4715ff316d8d0740a60ccf8e52e455739b4b0a148",
+      "485937746e4dadd580af0ddb9f4328a8b414008a9d6541b8e9834d76bdc9de37"
+    ],
+    "fixtures/testing/softgate/artifact-policy.json": [
+      "58916018c5257e26d7439e15b8d66bc5034b4f8c4e1f3ce9c73938c9b695d93d",
+      "94c97e74243602f0e745ce9060366554db1c8cf3268d55ece078c6d086f26a84"
+    ],
+    "fixtures/testing/softgate/declared-api.json": [
+      "af08db58c08235c61264c18d74c9a97c1e5ebe9c987ed25bb0dda7129cafdfcb",
+      "cd629f04dc7cc57114ca260b524c8a059a9075fe86665e7811765287d449c419"
+    ],
+    "fixtures/testing/softgate/hygiene-policy.json": [
+      "51dc6bb89651459aa0ce7ba87e3bd53cd39125f0b17465899615e5e642adcf55",
+      "fbe4cb441fbc5e40033935b7c218753101968ad9780c8271d9e3c21fb4827bbe"
+    ],
+    "fixtures/testing/softgate/src/demo.py": [
+      "630c0de68d4230324acefa0c71ca5c9939a72edb75b3f2f576066c27337c0be5",
+      "a439eaf15f1d721f90f0486d8df6e2cf69678699a8f655f18837e8d22ac53bfa"
+    ],
+    "fixtures/testing/softgate/src/lib.rs": [
+      "71cc0f72e97f6d5ab3db20915c76190ac28f90eb48824c674e298e2d7baddba1",
+      "7edb86406d040a58c34b652d62d01652784546d25c9abc9d46a8907b5e9136be"
+    ],
+    "fixtures/testing/softgate/staged/sample.txt": [
+      "617809e226b19ee3518d469f4779ef3682034fd41469c7653509f09596e47392"
+    ],
+    "fixtures/testing/softgate/surface-policy.json": [
+      "c6d77d5c5dffc95811342325107094421e966977f911085577a96b69b6b62971",
+      "d7ab8d2641747488264acabbb76f7717dc5cb2c5d99bab2dbb53097a02948139"
+    ],
+    "fixtures/testing/softgate/surface.json": [
+      "40348a6d075c804feea3ebedcb6b075c15d3c07d10054610a2dff730323d41e0",
+      "c19ca3a7170f5fbf46c8713a5a3b02dec47b3705cdee3d9a06a239a6a1ab8431"
+    ],
+    "fixtures/testing/softgate/tests/demo_test.py": [
+      "1aec9f3a0e50506e981b03dc8f48a2025c5f288096a807519ab9a0a378ac6f3c",
+      "42927e4bb623ed9db1d412b82677381fd16efef87959c7013a121654bd5c1f2e"
+    ],
+    "fixtures/testing/softgate/tests/lib_test.rs": [
+      "72216c6c92502aca345079dcf7ab831867c18210a0d530612880f5da381281e9",
+      "7e1621861ba10dbc379611930f6acd72742364d911b40223e0b78fac644d192c"
+    ],
     "fixtures/testing/tool-dispatcher.json": [
       "5ed0cd043fd7cf403b7ac6cc7d6b1da967dc41683b4e66174a2385d9d7605693",
       "9b88c6c83681bc3efa96edb6d7a2aa3342ef02c872971282e955bbf863858fc2"

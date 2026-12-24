@@ -9,6 +9,8 @@
 - [Failure Brief](FAILURE-BRIEF.md) points to the first recognized error in a
   saved GateRunner run without executing the log or marking the gate passed.
 - [Prep Cache](PREP-CACHE.md) reuses a synthetic fixture index, not a test result.
+- [SoftGate](SOFTGATE.md) checks explicit local API/CLI snapshots, source hygiene,
+  test-file presence, and artifact manifests without running target code.
 - Domain-specific harnesses live in `harnesses/`; runnable examples are in `tutorials/`.
 
 ## Test this repository

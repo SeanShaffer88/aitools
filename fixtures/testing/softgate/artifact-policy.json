@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "artifact_dir": "staged",
+  "manifest": "artifact-manifest.json",
+  "required": [
+    "sample.txt"
+  ],
+  "allow_unlisted": false
+}
