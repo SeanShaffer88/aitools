@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "variables": {
+    "DemoDB": {
+      "scope": "account",
+      "versionKey": "schemaVersion",
+      "version": 2,
+      "defaults": {
+        "schemaVersion": 2,
+        "enabled": true
+      },
+      "fieldTypes": {
+        "schemaVersion": "integer",
+        "enabled": "boolean"
+      }
+    },
+    "DemoCharacter": {
+      "scope": "character",
+      "versionKey": "version",
+      "version": 1,
+      "defaults": {
+        "version": 1
+      },
+      "fieldTypes": {
+        "version": "integer"
+      }
+    }
+  }
+}

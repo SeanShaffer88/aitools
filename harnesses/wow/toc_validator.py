@@ -5,6 +5,11 @@ import json
 import os
 import re
 import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from toc_audit import (audit_main, ref_path, text_regular, local_root, checked,
+                       GateError, UnsafePath, MAX_TOC, MAX_SOURCE, MAX_LOADS, MAX_TOTAL)
 
 VALID_INTERFACE_RE = re.compile(r"^\d{5,6}(\s*,\s*\d{5,6})*$")
 DEPRECATED_PATTERNS = [
@@ -21,13 +26,16 @@ def validate_toc(toc_path: str, strict_deprecated: bool = False) -> dict:
     files = []
     seen_files = set()
 
-    if not os.path.isfile(toc_path):
+    try:
+        addon_dir = local_root(os.path.dirname(os.path.abspath(toc_path)))
+        toc_name = os.path.basename(toc_path)
+        lines = text_regular(addon_dir, toc_name, MAX_TOC, strict=False).splitlines()
+    except FileNotFoundError:
         return {"toc": toc_path, "ok": False, "errors": [f"TOC not found: {toc_path}"], "warnings": [], "meta": {}, "files": []}
+    except (OSError, UnsafePath, GateError, ValueError):
+        return {"toc": toc_path, "ok": False, "errors": ["Unsafe or unreadable TOC refused."], "warnings": [], "meta": {}, "files": []}
 
-    addon_dir = os.path.dirname(os.path.abspath(toc_path))
-    with open(toc_path, encoding="utf-8", errors="replace") as f:
-        lines = f.readlines()
-
+    safe_files = []
     for idx, raw in enumerate(lines, 1):
         line = raw.strip()
         if not line:
@@ -42,14 +50,22 @@ def validate_toc(toc_path: str, strict_deprecated: bool = False) -> dict:
         elif line.startswith("#"):
             continue
         else:
+            if len(files) >= MAX_LOADS:
+                errors.append("TOC load entry limit exceeded.")
+                break
             norm = line.replace("\\", "/")
             if norm in seen_files:
                 warnings.append(f"Line {idx}: duplicate file entry '{norm}'")
             seen_files.add(norm)
             files.append(norm)
-            full = os.path.join(addon_dir, norm)
-            if not os.path.isfile(full):
+            try:
+                safe = ref_path("", norm)
+                checked(addon_dir, safe)
+                safe_files.append((norm, safe))
+            except FileNotFoundError:
                 errors.append(f"Line {idx}: referenced file missing: {norm}")
+            except (OSError, UnsafePath, GateError, ValueError):
+                errors.append(f"Line {idx}: unsafe or unreadable file reference refused")
 
     if "Interface" not in meta:
         errors.append("Missing required ## Interface tag")
@@ -62,14 +78,19 @@ def validate_toc(toc_path: str, strict_deprecated: bool = False) -> dict:
     if not files:
         warnings.append("TOC lists no .lua or .xml files")
 
-    for rel in files:
+    source_bytes = 0
+    for rel, safe in safe_files:
         if not rel.endswith(".lua"):
             continue
-        full = os.path.join(addon_dir, rel)
-        if not os.path.isfile(full):
+        try:
+            src = text_regular(addon_dir, safe, MAX_SOURCE, strict=False)
+            source_bytes += len(src.encode("utf-8"))
+            if source_bytes > MAX_TOTAL:
+                errors.append("Lua source read budget exceeded.")
+                break
+        except (OSError, UnsafePath, GateError, ValueError):
+            errors.append("Unsafe or unreadable Lua input refused.")
             continue
-        with open(full, encoding="utf-8", errors="replace") as lf:
-            src = lf.read()
         for pat, msg in DEPRECATED_PATTERNS:
             if pat.search(src):
                 if strict_deprecated:
@@ -88,7 +109,9 @@ def validate_toc(toc_path: str, strict_deprecated: bool = False) -> dict:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Validate WoW .toc files and referenced Lua/XML files.")
+    if "--audit" in sys.argv[1:]:
+        return audit_main([arg for arg in sys.argv[1:] if arg != "--audit"])
+    ap = argparse.ArgumentParser(description="Validate WoW .toc files and referenced Lua/XML files. Use --audit --help for the bounded profile audit.")
     ap.add_argument("paths", nargs="+", help="Path(s) to .toc files or addon directories")
     ap.add_argument("--json", action="store_true", help="Output JSON report")
     ap.add_argument("--strict-deprecated", action="store_true", help="Treat deprecated API usage as errors")
@@ -96,12 +119,21 @@ def main() -> int:
 
     tocs = []
     for p in args.paths:
-        if os.path.isdir(p):
-            for name in sorted(os.listdir(p)):
-                if name.endswith(".toc"):
-                    tocs.append(os.path.join(p, name))
-        else:
+        try:
+            directory = local_root(p)
+        except (OSError, UnsafePath, ValueError):
             tocs.append(p)
+            continue
+        # Only enumerate a verified ordinary local directory. Preserve sorted
+        # legacy TOC selection and fail closed rather than follow directory links.
+        names = []
+        for index, entry in enumerate(directory.iterdir()):
+            if index >= 10000:
+                print("Directory scan limit exceeded", file=sys.stderr)
+                return 2
+            if entry.name.endswith(".toc"):
+                names.append(entry.name)
+        tocs.extend(os.path.join(p, name) for name in sorted(names))
 
     if not tocs:
         print("No .toc files found", file=sys.stderr)

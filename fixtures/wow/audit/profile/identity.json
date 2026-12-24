@@ -1,0 +1,6 @@
+{
+  "source": "Synthetic fixture only; not a real client.",
+  "family": "synthetic",
+  "build": "fixture-1",
+  "interfaceVersion": 99999
+}

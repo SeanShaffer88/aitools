@@ -1,0 +1,5 @@
+## Interface: 99999, 100000
+## Title: Synthetic audit fixture
+## SavedVariables: DemoDB
+## SavedVariablesPerCharacter: DemoCharacter
+UI\Root.xml
