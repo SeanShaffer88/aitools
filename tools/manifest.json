@@ -820,7 +820,7 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 10338,
+      "size_bytes": 10451,
       "summary": "Run the Windows cross-repository validation suite",
       "platforms": [
         "windows"
@@ -838,7 +838,7 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 5768,
+      "size_bytes": 5814,
       "summary": "Run the Linux cross-repository validation suite",
       "platforms": [
         "linux"
@@ -2689,6 +2689,23 @@
       ]
     },
     {
+      "path": "tools/testing/softgate.py",
+      "category": "testing",
+      "kind": "python",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 31433,
+      "summary": "Verify explicit public surface snapshots, source hygiene and artifact layout/hashes",
+      "platforms": [
+        "windows",
+        "linux"
+      ],
+      "requires": [
+        "Python>=3.12",
+        "reviewed local Gamegate sibling"
+      ]
+    },
+    {
       "path": "tools/testing/test-bench-preflight.py",
       "category": "testing",
       "kind": "python",
@@ -3333,7 +3350,7 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 11702,
+      "size_bytes": 11728,
       "summary": "Regenerate the full source and resource catalog",
       "platforms": [
         "linux",

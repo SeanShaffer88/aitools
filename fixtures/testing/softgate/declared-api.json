@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "entries": [
+    {
+      "path": "src/lib.rs",
+      "kind": "symbol",
+      "symbol": "fixture.count",
+      "signature": "fn(value:u32)->u32"
+    }
+  ]
+}

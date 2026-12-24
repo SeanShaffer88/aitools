@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "artifacts": [
+    {
+      "path": "sample.txt",
+      "size": 27,
+      "sha256": "617809e226b19ee3518d469f4779ef3682034fd41469c7653509f09596e47392"
+    }
+  ]
+}

@@ -117,9 +117,9 @@ DOMAINS = [
         "tools": ["testing", "profiling", "publishing"],
         "templates": [],
         "harnesses": ["testing", "profiling", "publishing"],
-        "fixtures": ["publishing"],
+        "fixtures": ["publishing", "testing"],
         "tutorials": ["core-utilities"],
-        "docs": ["TESTING.md", "PROFILING.md", "PUBLISHING.md", "RELEASING.md"],
+        "docs": ["TESTING.md", "SOFTGATE.md", "PROFILING.md", "PUBLISHING.md", "RELEASING.md"],
         "search_terms": ["test", "golden", "snapshot", "fuzz", "benchmark", "p95", "memory", "changelog", "release", "checksum", "update check", "SemVer"],
     },
     {

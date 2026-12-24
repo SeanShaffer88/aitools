@@ -437,13 +437,15 @@
         "publishing"
       ],
       "fixtures": [
-        "publishing"
+        "publishing",
+        "testing"
       ],
       "tutorials": [
         "core-utilities"
       ],
       "docs": [
         "TESTING.md",
+        "SOFTGATE.md",
         "PROFILING.md",
         "PUBLISHING.md",
         "RELEASING.md"
@@ -462,7 +464,7 @@
         "update check",
         "SemVer"
       ],
-      "tool_count": 65
+      "tool_count": 66
     },
     {
       "id": "portableapps",
@@ -619,6 +621,9 @@
       },
       {
         "path": "docs/SECURITY.md"
+      },
+      {
+        "path": "docs/SOFTGATE.md"
       },
       {
         "path": "docs/STE-DRAFTING.md"
@@ -1753,6 +1758,9 @@
         "path": "harnesses/testing/test_prep_cache.py"
       },
       {
+        "path": "harnesses/testing/test_softgate.py"
+      },
+      {
         "path": "harnesses/testing/test_tool_dispatcher.py"
       },
       {
@@ -2134,6 +2142,39 @@
       },
       {
         "path": "fixtures/testing/prep-cache-synthetic.txt"
+      },
+      {
+        "path": "fixtures/testing/softgate/artifact-manifest.json"
+      },
+      {
+        "path": "fixtures/testing/softgate/artifact-policy.json"
+      },
+      {
+        "path": "fixtures/testing/softgate/declared-api.json"
+      },
+      {
+        "path": "fixtures/testing/softgate/hygiene-policy.json"
+      },
+      {
+        "path": "fixtures/testing/softgate/src/demo.py"
+      },
+      {
+        "path": "fixtures/testing/softgate/src/lib.rs"
+      },
+      {
+        "path": "fixtures/testing/softgate/staged/sample.txt"
+      },
+      {
+        "path": "fixtures/testing/softgate/surface-policy.json"
+      },
+      {
+        "path": "fixtures/testing/softgate/surface.json"
+      },
+      {
+        "path": "fixtures/testing/softgate/tests/demo_test.py"
+      },
+      {
+        "path": "fixtures/testing/softgate/tests/lib_test.rs"
       },
       {
         "path": "fixtures/testing/tool-dispatcher.json"

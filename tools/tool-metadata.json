@@ -1766,6 +1766,17 @@
       "reviewed recipe catalog"
     ]
   },
+  "tools/testing/softgate.py": {
+    "summary": "Verify explicit public surface snapshots, source hygiene and artifact layout/hashes",
+    "platforms": [
+      "windows",
+      "linux"
+    ],
+    "requires": [
+      "Python>=3.12",
+      "reviewed local Gamegate sibling"
+    ]
+  },
   "tools/testing/toolbox-audit-retention.py": {
     "summary": "Preview retention of local audit records",
     "platforms": [

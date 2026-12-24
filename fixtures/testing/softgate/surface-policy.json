@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "sources": [
+    "src/demo.py"
+  ],
+  "declarations": [
+    "declared-api.json"
+  ],
+  "snapshot": "surface.json"
+}
