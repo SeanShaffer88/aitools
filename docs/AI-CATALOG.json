@@ -447,6 +447,7 @@
         "TESTING.md",
         "SOFTGATE.md",
         "OPSFORGE.md",
+        "AGENT-HANDOFF.md",
         "PROFILING.md",
         "PUBLISHING.md",
         "RELEASING.md"
@@ -465,7 +466,7 @@
         "update check",
         "SemVer"
       ],
-      "tool_count": 67
+      "tool_count": 68
     },
     {
       "id": "portableapps",
@@ -527,6 +528,9 @@
   ],
   "file_inventory": {
     "docs": [
+      {
+        "path": "docs/AGENT-HANDOFF.md"
+      },
       {
         "path": "docs/AGENT_GUIDE.md"
       },
@@ -1720,6 +1724,9 @@
         "path": "harnesses/testing/golden_diff.py"
       },
       {
+        "path": "harnesses/testing/test_agent_handoff.py"
+      },
+      {
         "path": "harnesses/testing/test_android_interruption_replay.py"
       },
       {
@@ -2071,6 +2078,18 @@
       },
       {
         "path": "fixtures/save/save_v1.json"
+      },
+      {
+        "path": "fixtures/testing/agent-handoff/AGENTS.md"
+      },
+      {
+        "path": "fixtures/testing/agent-handoff/after.py"
+      },
+      {
+        "path": "fixtures/testing/agent-handoff/before.py"
+      },
+      {
+        "path": "fixtures/testing/agent-handoff/gate.txt"
       },
       {
         "path": "fixtures/testing/android-interruption/project.godot"

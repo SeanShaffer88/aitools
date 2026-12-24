@@ -1,5 +1,9 @@
 # Local Helper Handoff
 
+For composing a new agent onboarding packet from already reviewed evidence,
+use [Agent Handoff](AGENT-HANDOFF.md). This tool retains its original two
+allowlisted local evidence adapters.
+
 Use the existing [Tool Dispatcher](TOOL-DISPATCHER.md) to select a reviewed
 recipe. Handoff can run one of its two offline evidence checks. Send the job
 as JSON. The default is a plan; add `--run` to run the selected check.

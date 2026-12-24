@@ -13,6 +13,8 @@
   test-file presence, and artifact manifests without running target code.
 - [OpsForge](OPSFORGE.md) inspects pre-generated diffs, minimizes bounded data
   fixtures with built-in predicates, and appends/queries a local regression ledger.
+- [Agent Handoff](AGENT-HANDOFF.md) composes a local selected-source onboarding
+  packet from reviewed Git identity, rules, ctxslice and saved gate evidence.
 - Domain-specific harnesses live in `harnesses/`; runnable examples are in `tutorials/`.
 
 ## Test this repository

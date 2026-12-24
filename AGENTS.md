@@ -71,6 +71,18 @@ Supply a pre-generated textual Git diff; do not pass commands. Exit 0 pass,
 1 finding, 2 input/parse/I/O error. Append only to an explicit approved
 local ledger, not the checked-in example. No project gates are waived.
 
+## Agent Handoff (reviewed local packet)
+
+```powershell
+python -I -B tools/testing/agent-handoff.py --root <checkout> --evidence-root <separate-private-folder> --request request.json --json
+python -I -B harnesses/testing/test_agent_handoff.py --example
+```
+
+Read [the request contract](docs/AGENT-HANDOFF.md). Exit 0 means a matching
+selected packet, 1 incomplete/stale evidence, 2 malformed/unsafe/input error.
+Saved gate outcomes remain reported, not independently executed. Never share
+a packet without reviewing its text for private data. No project gate is waived.
+
 ## Keep the indexes current
 
 After changing tools or resources, regenerate both indexes:

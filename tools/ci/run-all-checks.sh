@@ -121,6 +121,7 @@ python3 harnesses/testing/test_prep_cache.py
 python3 harnesses/testing/test_junit_evidence.py
 python3 -B harnesses/testing/test_softgate.py
 python3 -B harnesses/testing/test_opsforge.py
+python3 -B harnesses/testing/test_agent_handoff.py
 
 python3 harnesses/writing/test_ste_draft.py
 for v in tutorials/core-utilities/*/verify.sh; do bash "$v"; done
