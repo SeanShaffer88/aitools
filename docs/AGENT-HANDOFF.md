@@ -256,6 +256,17 @@ actual identities):
       }
     }
 
+Run v2 only from the trusted, exact reviewed aitools tool checkout or a
+co-versioned deployment that pins both Agent Handoff and its sibling
+Failure Brief (plus the existing reviewed GameGate/SoftGate/OpsForge
+dependencies). It imports only the sibling in the reviewed tool directory,
+never a module from the selected untrusted project or evidence folder.
+V2 fails closed if the expected sibling validator is unavailable; V1
+does not require that sibling. Existing installed handoff/helper routes
+do not silently acquire v2 by upstream source publication. Any deployment
+must independently review and pin the exact dependency files and applicable
+contract/receipt; do not point an old installed route at unreviewed sources.
+
 The receipt has schema 2, the same source/id/selection/status/artifacts
 fields and the identical execution object. Its artifacts must include
 an actual matched ordinary file with the reviewed subject SHA. For a

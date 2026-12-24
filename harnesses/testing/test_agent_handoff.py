@@ -124,8 +124,8 @@ class HandoffTests(unittest.TestCase):
     def read_json(self, name):
         return json.loads((self.evidence / name).read_bytes())
 
-    def invoke(self, code=0, extra=(), machine=True, evidence=None):
-        cmd = [sys.executable, "-I", "-B", str(CLI), "--root", str(self.root),
+    def invoke(self, code=0, extra=(), machine=True, evidence=None, cli=CLI):
+        cmd = [sys.executable, "-I", "-B", str(cli), "--root", str(self.root),
                "--evidence-root", str(evidence or self.evidence), "--request", "request.json", *extra]
         if machine:
             cmd += ["--json"]
@@ -219,6 +219,26 @@ class HandoffTests(unittest.TestCase):
             self.assertEqual(gate["execution"]["stderr"]["state"], "bytes-match")
         self.invoke(2)  # Required reviewed request digest absent.
         self.invoke(2, extra=("--request-sha256", "f"*64))
+
+    def test_v2_requires_reviewed_sibling_no_target_import(self):
+        # Emulate the trusted tool install missing only the v2 validator.
+        # A fake same-named target module must never be imported.
+        tools = self.home / "trusted-tools"
+        testing, godot = tools / "testing", tools / "godot"
+        testing.mkdir(parents=True)
+        godot.mkdir()
+        for name in ("agent-handoff.py", "opsforge.py", "softgate.py"):
+            shutil.copyfile(ROOT / "tools/testing" / name, testing / name)
+        shutil.copyfile(ROOT / "tools/godot/gamegate.py", godot / "gamegate.py")
+        fake = self.root / "failure-brief.py"
+        fake.write_text("raise AssertionError('target must not execute')", encoding="utf-8")
+        cli = testing / "agent-handoff.py"
+        self.invoke(0, cli=cli)  # V1 still works without v2 sibling.
+        extra = self.save_v2([self.known_gate()])
+        value, _ = self.invoke(2, extra=extra, cli=cli)
+        self.assertIn("TOOL_DEPENDENCY", {row["code"] for row in value["findings"]})
+        self.assertNotIn("gates", value)
+        self.assertTrue(fake.exists())
 
     def test_v2_duplicate_and_distinct_execution_instances(self):
         first = self.known_gate()
