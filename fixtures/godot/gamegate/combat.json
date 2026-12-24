@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "max_rounds": 10,
+  "actors": [
+    {
+      "id": "azure",
+      "team": "A",
+      "hp": 10,
+      "power": 5,
+      "guard": 1,
+      "speed": 2
+    },
+    {
+      "id": "ember",
+      "team": "B",
+      "hp": 7,
+      "power": 4,
+      "guard": 0,
+      "speed": 1
+    }
+  ],
+  "expected": {
+    "winner": "A",
+    "rounds": 2,
+    "remaining_hp": {
+      "azure": 7,
+      "ember": 0
+    }
+  }
+}

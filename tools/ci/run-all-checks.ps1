@@ -37,6 +37,7 @@ Write-Host '=== [4/10] Godot 4, Android JNI & PortableApps ==='
 & $py (Join-Path $root 'harnesses\godot\validate_godot_project.py') (Join-Path $root 'templates\godot\shaders'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py (Join-Path $root 'harnesses\android\validate_android_jni.py') (Join-Path $root 'templates\android-kotlin-cpp\game-audio-physics'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py -B (Join-Path $root 'harnesses\godot\test_export_dry_run.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+& $py -B (Join-Path $root 'harnesses\godot\test_gamegate.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py (Join-Path $root 'harnesses\portableapps\smoke_test.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 Write-Host '=== [5/10] Web starters & CI workflows ==='

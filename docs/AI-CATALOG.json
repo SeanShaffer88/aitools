@@ -140,6 +140,7 @@
       ],
       "docs": [
         "ENGINES.md",
+        "GAMEGATE.md",
         "KOTLIN-CPP.md",
         "RELEASING.md",
         "WORKFLOWS.md",
@@ -160,7 +161,7 @@
         "APK",
         "AAB"
       ],
-      "tool_count": 40
+      "tool_count": 41
     },
     {
       "id": "world-of-warcraft-addons",
@@ -564,6 +565,9 @@
       },
       {
         "path": "docs/FOLDER-EXPORT-CLI-TESTS.md"
+      },
+      {
+        "path": "docs/GAMEGATE.md"
       },
       {
         "path": "docs/JUNIT-EVIDENCE.md"
@@ -1653,6 +1657,9 @@
         "path": "harnesses/godot/test_export_dry_run.py"
       },
       {
+        "path": "harnesses/godot/test_gamegate.py"
+      },
+      {
         "path": "harnesses/godot/validate_godot_project.py"
       },
       {
@@ -1992,6 +1999,21 @@
       },
       {
         "path": "fixtures/android/jni_signatures.json"
+      },
+      {
+        "path": "fixtures/godot/gamegate/combat.json"
+      },
+      {
+        "path": "fixtures/godot/gamegate/manifest.json"
+      },
+      {
+        "path": "fixtures/godot/gamegate/project/project.godot"
+      },
+      {
+        "path": "fixtures/godot/gamegate/project/room.tscn"
+      },
+      {
+        "path": "fixtures/godot/gamegate/sample.txt"
       },
       {
         "path": "fixtures/godot/input_map.json"

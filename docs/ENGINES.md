@@ -14,6 +14,9 @@ Kotlin/C++. Unreal and Unity are not supported. Windows builds target Windows
 - `harnesses/godot/` and `tutorials/godot-android/`: offline validation and runnable examples.
 - `vendor/godot-addons/`: permissively licensed addons; each package carries its license.
 
+- [Gamegate](GAMEGATE.md): non-interactive static scene lint, bounded synthetic
+  combat fixture, and artifact SHA-256 integrity checks. No Godot execution.
+
 ## Android Kotlin/C++
 
 - `templates/android-kotlin-cpp/`: standalone JNI starter and game audio/physics kit.

@@ -865,6 +865,16 @@
       "writable output"
     ]
   },
+  "tools/godot/gamegate.py": {
+    "summary": "Check Godot scenes, simulate a bounded numeric fixture, or verify local artifact hashes",
+    "platforms": [
+      "windows",
+      "linux"
+    ],
+    "requires": [
+      "Python>=3.12"
+    ]
+  },
   "tools/godot/lint-gdscript.sh": {
     "summary": "Check GDScript with available linters and a Godot import",
     "platforms": [

@@ -820,7 +820,7 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 10227,
+      "size_bytes": 10338,
       "summary": "Run the Windows cross-repository validation suite",
       "platforms": [
         "windows"
@@ -838,7 +838,7 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 5724,
+      "size_bytes": 5768,
       "summary": "Run the Linux cross-repository validation suite",
       "platforms": [
         "linux"
@@ -1339,6 +1339,22 @@
         "matching desktop export templates",
         "project export presets",
         "writable output"
+      ]
+    },
+    {
+      "path": "tools/godot/gamegate.py",
+      "category": "godot",
+      "kind": "python",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 24269,
+      "summary": "Check Godot scenes, simulate a bounded numeric fixture, or verify local artifact hashes",
+      "platforms": [
+        "windows",
+        "linux"
+      ],
+      "requires": [
+        "Python>=3.12"
       ]
     },
     {
@@ -3317,7 +3333,7 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 11687,
+      "size_bytes": 11702,
       "summary": "Regenerate the full source and resource catalog",
       "platforms": [
         "linux",
