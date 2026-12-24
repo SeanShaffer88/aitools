@@ -1,0 +1,16 @@
+diff --git a/src/demo.py b/src/demo.py
+index 1234567..abcdef0 100644
+--- a/src/demo.py
++++ b/src/demo.py
+@@ -1,2 +1,2 @@
+ def value():
+-    return 1
++    return 2
+diff --git a/tests/test_demo.py b/tests/test_demo.py
+index 1234567..abcdef0 100644
+--- a/tests/test_demo.py
++++ b/tests/test_demo.py
+@@ -1,2 +1,2 @@
+ # Synthetic test-presence example; not an executed product test.
+-EXPECTED = 1
++EXPECTED = 2

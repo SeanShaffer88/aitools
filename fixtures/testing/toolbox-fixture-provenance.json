@@ -101,6 +101,46 @@
       "e406c94b55361b8d59b669f94bc277deb792328db011c81b94ee3d5f7002b83f",
       "f3ded4441244e783282a02bdcf16b6eca5cc84a5bf7010987848c58e04ad1a96"
     ],
+    "fixtures/testing/opsforge/audit-policy.json": [
+      "3add14782eaad4bd88c1ca36556d08128ee04f1635e07ee543c98769883b9510",
+      "5539c280ad02ca74d26d65427f16ceeaa843cef8facbb890bdd51c3af6c4e8cd"
+    ],
+    "fixtures/testing/opsforge/changes.diff": [
+      "7652ac63c5359d2a563cf48a0b80f90e5be7552dd8973a0f7c6fe8251173fcea",
+      "c47e0463b028947436f886a909eb632fe32d77b6ff5964a59722e0f88b585d30"
+    ],
+    "fixtures/testing/opsforge/config/scene.tscn": [
+      "5403b3276a245b71965bc0057cf05be16ff767cf75dfb38c1030dba3572d6b7c",
+      "a4ffb91d2a73d09ee93cab1b9918eb2829af7861e87f800ebaf790e1e9e32d39"
+    ],
+    "fixtures/testing/opsforge/entry.json": [
+      "0da804670f26f3652ae1072da551cca2a8090515a073acc94b65d6c8afe27c00",
+      "3011fec80bf0e0947ecb28b0598d23dd23b6483433f9cbd4bb550269af33b9c4"
+    ],
+    "fixtures/testing/opsforge/impact-policy.json": [
+      "4e9b3847c0bff9617229ab4ea2ab90118647820757a8040f4f1aeba6ae6876f6",
+      "563318de71376ab7c1c09893a9d2adf401706848244af1981368f8a6b2f25bd4"
+    ],
+    "fixtures/testing/opsforge/ledger.json": [
+      "690c8a60832d645d25bb4d147c9f5dbf37f83f7c8a1605be6c798dcba92156f3",
+      "852306929cfd82363a49d6bc9b34c6f9898e554215b31d511200d237ac8dc53e"
+    ],
+    "fixtures/testing/opsforge/seed.json": [
+      "8b7e6b98a209458e02c1bbc8ac913c8a5ab3aba2b54a1fc4b5bcc25689eeaeba",
+      "a25d9e0fbd07dee89a41c64344d11610759d00826641de29221778aac1f25b1e"
+    ],
+    "fixtures/testing/opsforge/src/demo.py": [
+      "66c1f25def9d9ffab2d1f57dd46d35094e5c421880da6a4f5214fa39f2410994",
+      "d3fe37235936f63ebabd6ba2bb8d3cf67404555d856dc63b0611fe9b6231ec13"
+    ],
+    "fixtures/testing/opsforge/tests/test_demo.py": [
+      "8bc641dcd332bdd884b0c2905b1af0ea2ea45d6162e65d2c9c292ab9466f2ead",
+      "fadda47804ff66e5668188c69540802641d927e8d19e63014771eca502cd5208"
+    ],
+    "fixtures/testing/opsforge/trace.json": [
+      "b2aecb559faefdc1f7c13245a39351dbae3beb61466684d594c6a8ba8102977c",
+      "d4fc8654e50d96554140c50b5e91a4fd95f1e07f60e72cfe37834b17c9339111"
+    ],
     "fixtures/testing/prep-cache-synthetic.txt": [
       "a899c97aef14fb54a86a760b063f015c3a3c5e74cb3375e40ff8760133f37e0b",
       "eeae0a2ca9dc5215f40a69bf7073c78964a25c849afab4512f131b7540220333"

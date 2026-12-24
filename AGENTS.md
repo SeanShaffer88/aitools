@@ -57,6 +57,20 @@ Read [the policies and limits](docs/SOFTGATE.md) first. Exit 0 pass,
 1 policy failure, 2 input/parse/I/O error. Only add --update-snapshot
 to an explicitly reviewed surface update. No native project tests are waived.
 
+## OpsForge (explicit local inputs)
+
+| Check | Actual invocation (from repository root) |
+| --- | --- |
+| Change impact | python -I -B tools/testing/opsforge.py impact --root fixtures/testing/opsforge --diff changes.diff --policy impact-policy.json --json |
+| Audit a diff | python -I -B tools/testing/opsforge.py diff-audit --root fixtures/testing/opsforge --diff changes.diff --policy audit-policy.json --json |
+| Minimize synthetic repro | python -I -B tools/testing/opsforge.py minimize --root fixtures/testing/opsforge --fixture trace.json --json |
+| Query ledger | python -I -B tools/testing/opsforge.py ledger query --root fixtures/testing/opsforge --ledger ledger.json --json |
+
+See [the input contracts and append instructions](docs/OPSFORGE.md).
+Supply a pre-generated textual Git diff; do not pass commands. Exit 0 pass,
+1 finding, 2 input/parse/I/O error. Append only to an explicit approved
+local ledger, not the checked-in example. No project gates are waived.
+
 ## Keep the indexes current
 
 After changing tools or resources, regenerate both indexes:
