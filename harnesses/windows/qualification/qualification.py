@@ -238,6 +238,8 @@ def review_receipt_shape(root: Path, receipt: dict, row: dict) -> None:
         if row["observation"] == "pass":
             require(all(x["observation"] == "pass" for x in observations),
                     "Failed fixed smoke cannot support combined pass")
+    elif known.get("tool") in ("installer-portable-lifecycle", "installer-portable-lifecycle-review"):
+        raise ValueError("Lifecycle receipt requires the dedicated scoped lifecycle intake")
     elif (known.get("interpretation") ==
           "byte-verified declared observations; independent review required; no release verdict"
           or {"plan_sha256", "candidate", "environment", "observations", "interpretation"} <= set(known)):
@@ -310,6 +312,12 @@ def verify_observations(root: Path, plan: dict, observations_name: str, plan_sha
 
 
 def main():
+    # Opt-in lifecycle mode preserves legacy plan/observation output and exits.
+    if any(arg == "--json" or arg.startswith("--lifecycle-") for arg in sys.argv[1:]):
+        sys.dont_write_bytecode = True
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import lifecycle
+        return lifecycle.run(sys.argv[1:])
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path, help="Local fixed/optical evidence directory")
     parser.add_argument("--plan", default="plan.json")

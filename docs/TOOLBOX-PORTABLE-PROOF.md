@@ -23,6 +23,16 @@ other processes are not changing during the snapshot. The report cannot
 show a change made outside the selected paths or a change reversed
 between snapshots. It is not a complete test of portability.
 
+## Scoped installer and portable lifecycle comparison
+
+Use [the qualification lab's lifecycle mode](../harnesses/windows/qualification/LIFECYCLE.md)
+to compare reviewed before/installed/upgraded/uninstalled/portable-old and
+relocated observations, including exact package/payload identities, selected
+retention and process-chain evidence. PortableProof remains the folder/export
+snapshot and diff tool; the lifecycle intake reads saved normalized observations
+only, and does not launch, relocate, install, or scan a live registry.
+Neither establishes global zero residue or a release verdict.
+
 ## Synthetic proof
 
 The [sample app](../fixtures/testing/toolbox-portable-proof/sample-app.py)

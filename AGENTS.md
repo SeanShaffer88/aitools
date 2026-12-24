@@ -83,6 +83,18 @@ selected packet, 1 incomplete/stale evidence, 2 malformed/unsafe/input error.
 Saved gate outcomes remain reported, not independently executed. Never share
 a packet without reviewing its text for private data. No project gate is waived.
 
+## Installer/portable lifecycle intake (read-only)
+
+```powershell
+python -B harnesses/windows/qualification/test_lifecycle.py --example
+python -I -B harnesses/windows/qualification/qualification.py <absolute-local-evidence> --plan-sha256 <sha> --lifecycle-policy lifecycle-policy.json --lifecycle-policy-sha256 <sha> --lifecycle-observations lifecycle-observations.json --lifecycle-observations-sha256 <sha> --json
+```
+
+Read [the contract](harnesses/windows/qualification/LIFECYCLE.md). Exit 0
+matching scoped reported evidence, 1 incomplete/mismatch, 2 unsafe/malformed
+or I/O. The example is inert data only; no native installer is run. Keep
+native case execution and release decisions in the reviewed product workflow.
+
 ## Keep the indexes current
 
 After changing tools or resources, regenerate both indexes:

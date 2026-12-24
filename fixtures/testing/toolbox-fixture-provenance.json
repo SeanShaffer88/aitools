@@ -73,6 +73,10 @@
       "1575ec24d5730ace65a620e9e9ec0ec5af2caf47e98b0ccb3eae44ebb581c7a7",
       "7f5cf134a3be7330658abccadc7aa3e110203e1623efee3a1d01e078376de2d7"
     ],
+    "fixtures/testing/installer-lifecycle/synthetic-inputs.json": [
+      "17b2c280d886faf7b66754818e2598479403d0460fe95a7de26bb291613696fc",
+      "5f915700beee52ae11a9be1c185fc8da90eddfdb30d4dbe6f20d211c14b709a5"
+    ],
     "fixtures/testing/junit-pass.xml": [
       "4de5f5452bedcecf57c562d43405de5b03876b915219dc1a2008dafa90e5dc36",
       "ad87a7fb6e3285cca57357543af8d230fb05bc198ff2a9f7c668c3475a7c0d9a"
