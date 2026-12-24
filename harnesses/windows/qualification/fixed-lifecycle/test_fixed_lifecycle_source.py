@@ -161,11 +161,15 @@ class FixedLifecycleSource(unittest.TestCase):
             result=subprocess.run([str(output)],capture_output=True,text=True,timeout=30)
             self.assertEqual(result.returncode,0,result.stdout+result.stderr)
             rows=result.stdout.strip().splitlines()
-            self.assertEqual(rows[:3],["held-exit-code="+str(code)+"; termination-time verified; running wait refused" for code in (0,17,259)])
-            self.assertIn(rows[3],("legacy-observed-wait-succeeded=true","legacy-observed-wait-succeeded=false"))
-            self.assertIn(rows[4],("legacy-observed-exit-code-invalid-operation=true","legacy-observed-exit-code-invalid-operation=false"))
+            expected=[]
+            for code in (0,17,259):
+                expected.append(f"expected-exit={code}; held-exit={code}; direct-exit={code}")
+                expected.append(f"held-exit-code={code}; termination-time verified; running wait refused")
+            self.assertEqual(rows[:6],expected)
+            self.assertIn(rows[6],("legacy-observed-wait-succeeded=true","legacy-observed-wait-succeeded=false"))
+            self.assertIn(rows[7],("legacy-observed-exit-code-invalid-operation=true","legacy-observed-exit-code-invalid-operation=false"))
             print("\n".join(rows),flush=True)
-            self.assertEqual(rows[5:],["Held process identity: 3 synthetic child cases passed"])
+            self.assertEqual(rows[8:],["Held process identity: 3 synthetic child cases passed"])
             self.assertEqual(result.stderr,"")
 
     @unittest.skipUnless(os.name == "nt", "Windows compile/run inert data fixtures")
