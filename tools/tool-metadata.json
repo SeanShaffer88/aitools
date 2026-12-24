@@ -2852,7 +2852,7 @@
     ]
   },
   "tools/windows/measure-list-sort-paint.ps1": {
-    "summary": "Measure native list header clicks to a stable visible first-row reversal, reporting p50 and p95.",
+    "summary": "Measure visible list-sort latency with optional synthetic rank and QPC phase diagnostics.",
     "platforms": [
       "windows"
     ],

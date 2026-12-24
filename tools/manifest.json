@@ -820,7 +820,7 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 11213,
+      "size_bytes": 11537,
       "summary": "Run the Windows cross-repository validation suite",
       "platforms": [
         "windows"
@@ -3823,8 +3823,8 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 7015,
-      "summary": "Measure native list header clicks to a stable visible first-row reversal, reporting p50 and p95.",
+      "size_bytes": 15624,
+      "summary": "Measure visible list-sort latency with optional synthetic rank and QPC phase diagnostics.",
       "platforms": [
         "windows"
       ],
