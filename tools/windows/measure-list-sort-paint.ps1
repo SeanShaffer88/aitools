@@ -8,6 +8,10 @@ param(
  [Parameter(ParameterSetName='Measure')][ValidateRange(8,64)][int]$RegionHeight=15,
  [Parameter(ParameterSetName='Measure')][switch]$PhaseDiagnostics,
  [Parameter(ParameterSetName='Measure')][switch]$VerifySyntheticRanks,
+ [Parameter(ParameterSetName='Measure')][string]$ExpectedFixtureExecutable,
+ [Parameter(ParameterSetName='Measure')][ValidatePattern('^[A-Fa-f0-9]{64}$')][string]$ExpectedFixtureSha256,
+ [Parameter(ParameterSetName='Measure')][long]$ExpectedFixtureStartUtcTicks,
+ [Parameter(ParameterSetName='Measure')][ValidateRange(1,2147483647)][int]$ExpectedFixtureSessionId,
  [Parameter(ParameterSetName='Measure')][ValidateSet(0,100)][int]$IdleSamples=0,
  [Parameter(Mandatory,ParameterSetName='Measure')][switch]$UseDisposableDesktop,
  [Parameter(Mandatory,ParameterSetName='SelfTest')][switch]$SelfTest,
@@ -24,6 +28,10 @@ if($SelfTest){
  return
 }
 if(($VerifySyntheticRanks -or $IdleSamples) -and !$PhaseDiagnostics){throw 'Rank and idle checks require -PhaseDiagnostics.'}
+$pinNames=@('ExpectedFixtureExecutable','ExpectedFixtureSha256','ExpectedFixtureStartUtcTicks','ExpectedFixtureSessionId')
+$pinCount=@($pinNames | Where-Object {$PSBoundParameters.ContainsKey($_)}).Count
+if($VerifySyntheticRanks -and ($pinCount -ne 4 -or $ExpectedFixtureStartUtcTicks -le 0)){throw 'Rank checks require all four exact fixture identity pins.'}
+if(!$VerifySyntheticRanks -and $pinCount){throw 'Fixture identity pins require -VerifySyntheticRanks.'}
 if($VerifySyntheticRanks -and $ExpectedRows -gt 99999){throw 'Synthetic ranks fit five digits.'}
 if(!$InteropSelfTest -and ($PSVersionTable.PSEdition -ne 'Desktop' -or !$UseDisposableDesktop -or ![Environment]::UserInteractive)){throw 'Use Windows PowerShell 5.1 in a disposable interactive desktop.'}
 Add-Type -ReferencedAssemblies System.Drawing.dll @'
@@ -101,10 +109,43 @@ public static class ListSortPaintProbe {
    try{ParseRank(bad,1000);}catch(InvalidOperationException){rejected=true;}
    if(!rejected)throw new InvalidOperationException("Invalid rank accepted.");
   }
+  var samplePin=new FixturePin{Path=@"C:\fixture\control.exe",StartUtcTicks=12345,Session=2};
+  if(!MatchesIdentity(@"c:\FIXTURE\control.exe",12345,2,samplePin)||
+     MatchesIdentity(@"C:\fixture\different.exe",12345,2,samplePin)||
+     MatchesIdentity(samplePin.Path,12346,2,samplePin)||MatchesIdentity(samplePin.Path,12345,3,samplePin))
+   throw new InvalidOperationException("Fixture identity self-test.");
+  // Read-only identity API smoke check of this process, never a target list.
+  using(var self=Process.GetCurrentProcess()){
+   var actual=new FixturePin{Path=self.MainModule.FileName,StartUtcTicks=self.StartTime.ToUniversalTime().Ticks,Session=(uint)self.SessionId};
+   var handle=OpenProcess(0x1000,false,(uint)self.Id);
+   if(handle==IntPtr.Zero)throw new InvalidOperationException("Self identity handle failed.");
+   try{VerifyIdentity(handle,(uint)self.Id,actual);}
+   finally{CloseHandle(handle);}
+  }
   var item=BuildItem(0x123456789);
   if(item.Length!=88||BitConverter.ToInt64(item,24)!=0x123456789||BitConverter.ToInt32(item,32)!=128)throw new InvalidOperationException("LVITEMW x64 layout.");
  }
- private static int Rank(IntPtr list,int row,int expected,uint ownedPid){
+ [DllImport("kernel32.dll",CharSet=CharSet.Unicode,SetLastError=true)] private static extern bool QueryFullProcessImageName(IntPtr process,uint flags,StringBuilder name,ref uint size);
+ [DllImport("kernel32.dll",SetLastError=true)] private static extern bool GetProcessTimes(IntPtr process,out long creation,out long exit,out long kernel,out long user);
+ [DllImport("kernel32.dll",SetLastError=true)] private static extern bool GetExitCodeProcess(IntPtr process,out uint code);
+ [DllImport("kernel32.dll",SetLastError=true)] private static extern bool ProcessIdToSessionId(uint pid,out uint session);
+ public sealed class FixturePin {
+  public string Path; public long StartUtcTicks; public uint Session;
+ }
+ public static bool MatchesIdentity(string path,long start,uint session,FixturePin pin){
+  return pin!=null&&pin.StartUtcTicks==start&&pin.Session==session&&
+   String.Equals(path,pin.Path,StringComparison.OrdinalIgnoreCase);
+ }
+ private static void VerifyIdentity(IntPtr process,uint pid,FixturePin pin){
+  long creation,exit,kernel,user; uint session,code;
+  var path=new StringBuilder(32768);uint size=(uint)path.Capacity;
+  if(!GetExitCodeProcess(process,out code)||code!=259||!GetProcessTimes(process,out creation,out exit,out kernel,out user)||
+     !ProcessIdToSessionId(pid,out session)||
+     !QueryFullProcessImageName(process,0,path,ref size)||
+     !MatchesIdentity(path.ToString(),DateTime.FromFileTimeUtc(creation).Ticks,session,pin))
+   throw new InvalidOperationException("Synthetic fixture identity changed or is unavailable.");
+ }
+ private static int Rank(IntPtr list,int row,int expected,uint ownedPid,FixturePin pin){
   if(IntPtr.Size!=8)throw new InvalidOperationException("x64 observer required.");
   uint pid;GetWindowThreadProcessId(list,out pid);
   var name=new StringBuilder(256);GetClassName(list,name,name.Capacity);
@@ -114,6 +155,7 @@ public static class ListSortPaintProbe {
   IntPtr mem=IntPtr.Zero;
   bool safeToFree=true;
   try{
+   VerifyIdentity(process,pid,pin);
    ushort machine,nativeMachine;
    if(!IsWow64Process2(process,out machine,out nativeMachine)||machine!=0||nativeMachine!=0x8664)
     throw new InvalidOperationException("Native x64 target required.");
@@ -148,7 +190,14 @@ public static class ListSortPaintProbe {
  public sealed class IdlePhase {public long copy_begin_qpc,copy_end_qpc,hash_end_qpc;}
  public static Phase[] LastPhases {get;private set;}
  public static IdlePhase[] LastIdle {get;private set;}
- public static double[] Measure(IntPtr window,IntPtr list,int expected,int count,int width,int height,int idle,bool diagnostics,bool verifyRanks,uint ownedPid){
+ public static double[] Measure(IntPtr window,IntPtr list,int expected,int count,int width,int height,int idle,bool diagnostics,bool verifyRanks,uint ownedPid,FixturePin pin){
+  IntPtr identityHandle=IntPtr.Zero;
+  try{
+  if(verifyRanks){
+   identityHandle=OpenProcess(0x1000,false,ownedPid);
+   if(identityHandle==IntPtr.Zero)throw new InvalidOperationException("Cannot retain synthetic fixture identity.");
+   VerifyIdentity(identityHandle,ownedPid,pin);
+  }
   if(ReadMessage(list,4100)!=expected)throw new InvalidOperationException("Unexpected visible row count.");
   var header=new IntPtr(ReadMessage(list,4127));
   Rect h,l;
@@ -158,6 +207,12 @@ public static class ListSortPaintProbe {
   var rowPoint=new Point { X=h.L+3, Y=h.B+3 };
   var rowFar=new Point { X=rowPoint.X+width-1, Y=rowPoint.Y+height-1 };
   Action guard=delegate {
+   if(verifyRanks){
+    uint windowPid,listPid;
+    GetWindowThreadProcessId(window,out windowPid);GetWindowThreadProcessId(list,out listPid);
+    if(windowPid!=ownedPid||listPid!=ownedPid)throw new InvalidOperationException("Synthetic fixture HWND ownership changed.");
+    VerifyIdentity(identityHandle,ownedPid,pin);
+   }
    if(GetForegroundWindow()!=window||WindowFromPoint(click)!=header||
       WindowFromPoint(rowPoint)!=list||WindowFromPoint(rowFar)!=list)
     throw new InvalidOperationException("The target header or first-row region is not exposed in the foreground.");
@@ -186,7 +241,7 @@ public static class ListSortPaintProbe {
    // Strict stationary admission; no click until the region stays identical.
    uint a=frame(),bhash=0,before=a;
    for(int i=0;diagnostics&&i<3;i++){Thread.Sleep(150);guard();if(frame()!=a)throw new InvalidOperationException("Stationary row changed during admission.");}
-   if(verifyRanks&&(Rank(list,0,expected,ownedPid)!=1||Rank(list,expected-1,expected,ownedPid)!=expected))throw new InvalidOperationException("Initial synthetic ranks mismatch.");
+   if(verifyRanks&&(Rank(list,0,expected,ownedPid,pin)!=1||Rank(list,expected-1,expected,ownedPid,pin)!=expected))throw new InvalidOperationException("Initial synthetic ranks mismatch.");
    for(int i=0;i<idle;i++){
     guard();if(frame()!=a)throw new InvalidOperationException("Stationary row changed during idle capture.");
     idlePhases[i]=new IdlePhase{copy_begin_qpc=lastCopyBegin,copy_end_qpc=lastCopyEnd,hash_end_qpc=lastHashEnd};
@@ -218,7 +273,7 @@ public static class ListSortPaintProbe {
      throw new InvalidOperationException("Reversing the column sort did not restore the expected visible state.");
     if(diagnostics){phase.before_hash=before;phase.after_hash=wanted;}
     if(verifyRanks){
-     phase.first_rank=Rank(list,0,expected,ownedPid);phase.last_rank=Rank(list,expected-1,expected,ownedPid);
+     phase.first_rank=Rank(list,0,expected,ownedPid,pin);phase.last_rank=Rank(list,expected-1,expected,ownedPid,pin);
      if(phase.first_rank!=(i%2==0?expected:1)||phase.last_rank!=(i%2==0?1:expected))throw new InvalidOperationException("Native rank reversal mismatch.");
     }
     before=wanted;
@@ -226,16 +281,42 @@ public static class ListSortPaintProbe {
   }
   LastPhases=phases;LastIdle=idlePhases;
   return values;
+  }finally{if(identityHandle!=IntPtr.Zero)CloseHandle(identityHandle);}
  }
 }
 '@
-if($InteropSelfTest){[ListSortPaintProbe]::TestInterop();'PASS: rank parser and x64 LVITEMW layout (no screen or input access)';return}
-[void][ListSortPaintProbe]::SetProcessDpiAwarenessContext([IntPtr](-4))
+if($InteropSelfTest){[ListSortPaintProbe]::TestInterop();'PASS: rank parser, fixture identity and x64 LVITEMW layout (no screen or input access)';return}
 $p=Get-Process -Id $ProcessId
-$win=$p.MainWindowHandle
-$list=[ListSortPaintProbe]::FindList($win)
-if($win -eq [IntPtr]::Zero -or $list -eq [IntPtr]::Zero){throw 'Target has no direct native list.'}
-$times=[ListSortPaintProbe]::Measure($win,$list,$ExpectedRows,$Samples,$RegionWidth,$RegionHeight,$IdleSamples,[bool]$PhaseDiagnostics,[bool]$VerifySyntheticRanks,[uint32]$ProcessId)
+$fixtureStream=$null
+$pin=$null
+try{
+ if($VerifySyntheticRanks){
+  if($ExpectedFixtureExecutable -notmatch '^[A-Za-z]:[\\/]'){throw 'Synthetic fixture executable must be an absolute local path.'}
+  $expected=[IO.Path]::GetFullPath($ExpectedFixtureExecutable)
+  $actual=$p.MainModule.FileName
+  $pin=New-Object ListSortPaintProbe+FixturePin
+  $pin.Path=$expected
+  $pin.StartUtcTicks=$ExpectedFixtureStartUtcTicks
+  $pin.Session=[uint32]$ExpectedFixtureSessionId
+  if(!$actual -or ![ListSortPaintProbe]::MatchesIdentity($actual,$p.StartTime.ToUniversalTime().Ticks,[uint32]$p.SessionId,$pin) -or
+     $p.SessionId -ne [Diagnostics.Process]::GetCurrentProcess().SessionId){
+   throw 'Exact synthetic fixture process identity mismatch.'
+  }
+  $fixtureStream=[IO.File]::Open($actual,[IO.FileMode]::Open,[IO.FileAccess]::Read,[IO.FileShare]::Read)
+  $sha=[Security.Cryptography.SHA256]::Create()
+  try{$observed=[BitConverter]::ToString($sha.ComputeHash($fixtureStream)).Replace('-','')}
+  finally{$sha.Dispose()}
+  if($observed -ne $ExpectedFixtureSha256){throw 'Exact synthetic fixture executable hash mismatch.'}
+ }
+ [void][ListSortPaintProbe]::SetProcessDpiAwarenessContext([IntPtr](-4))
+ $win=$p.MainWindowHandle
+ $list=[ListSortPaintProbe]::FindList($win)
+ if($win -eq [IntPtr]::Zero -or $list -eq [IntPtr]::Zero){throw 'Target has no direct native list.'}
+ $times=[ListSortPaintProbe]::Measure($win,$list,$ExpectedRows,$Samples,$RegionWidth,$RegionHeight,$IdleSamples,[bool]$PhaseDiagnostics,[bool]$VerifySyntheticRanks,[uint32]$ProcessId,$pin)
+}finally{
+ if($fixtureStream){$fixtureStream.Dispose()}
+ $p.Dispose()
+}
 $p95=Percentile $times .95
 $result=[ordered]@{
  method='header click to first changed, stable painted row with alternating reversal';

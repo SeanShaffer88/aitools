@@ -820,7 +820,7 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 11537,
+      "size_bytes": 12054,
       "summary": "Run the Windows cross-repository validation suite",
       "platforms": [
         "windows"
@@ -3823,7 +3823,7 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 15624,
+      "size_bytes": 20906,
       "summary": "Measure visible list-sort latency with optional synthetic rank and QPC phase diagnostics.",
       "platforms": [
         "windows"

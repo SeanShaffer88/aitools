@@ -35,9 +35,11 @@ Run its non-GUI self-test first; it returns 0 on success. In Windows PowerShell
 
     (Start-Process .\control.exe -ArgumentList '--self-test' -Wait -PassThru).ExitCode
     $trace = Join-Path $env:TEMP ('native-sort-' + [guid]::NewGuid() + '.csv')
-    $control = Start-Process .\control.exe -PassThru -ArgumentList ('--use-disposable-desktop --fixture "' + $trace + '"')
+    $fixtureExe = (Resolve-Path .\control.exe).Path
+    $fixtureHash = (Get-FileHash -LiteralPath $fixtureExe -Algorithm SHA256).Hash
+    $control = Start-Process $fixtureExe -PassThru -ArgumentList ('--use-disposable-desktop --fixture "' + $trace + '"')
     Start-Sleep -Seconds 4
-    $report = .\tools\windows\measure-list-sort-paint.ps1 -ProcessId $control.Id -ExpectedRows 1000 -Samples 25 -RegionWidth 480 -RegionHeight 25 -UseDisposableDesktop -PhaseDiagnostics -VerifySyntheticRanks -IdleSamples 100
+    $report = .\tools\windows\measure-list-sort-paint.ps1 -ProcessId $control.Id -ExpectedRows 1000 -Samples 25 -RegionWidth 480 -RegionHeight 25 -UseDisposableDesktop -PhaseDiagnostics -VerifySyntheticRanks -IdleSamples 100 -ExpectedFixtureExecutable $fixtureExe -ExpectedFixtureSha256 $fixtureHash -ExpectedFixtureStartUtcTicks $control.StartTime.ToUniversalTime().Ticks -ExpectedFixtureSessionId $control.SessionId
     $report | ConvertTo-Json -Depth 5
 
 Ensure the control is actually foreground and the first row is visible. If not,
@@ -56,7 +58,14 @@ and synthetic_ranks_verified is false. With it, the initial and alternating
 first/last labels must be precisely "Synthetic sort probe " plus a five-digit
 rank; the observer uses bounded 512-byte LVITEMW scratch in the explicit
 native x64 target PID (not a managed list). Run only against a fabricated test
-fixture you own, never a real application dataset. A failed message may leave
+fixture you own, never a real application dataset. The caller must pin the
+exact executable absolute local path and SHA-256 before launch, then the
+returned process start UTC ticks and interactive session ID. The observer
+checks all identity pins and hashes the actual executable before input,
+retains a read-only file handle denying modification/deletion, retains a
+process identity handle, and rechecks HWND ownership/start/session/path before
+clicks and every scratch query. Missing/mismatched pins stop before any input
+or remote allocation. A failed message may leave
 one scratch allocation in the disposable target until it exits; stop the
 fixture rather than continue or retry. No target file or registry is touched.
 
@@ -84,5 +93,5 @@ The synthetic native control and original phase/rank technique were exercised
 with 25 real clicks in an isolated native Windows 11 VM. The public safety
 guards and CLI adaptation have compile/pure regression coverage; no new
 interactive native qualification of this adapted source is claimed. Run
--InteropSelfTest to compile the observer and check the rank parser and x64
+-InteropSelfTest to compile the observer and check the rank parser, exact identity matching and x64
 LVITEMW layout without invoking any desktop APIs.

@@ -40,6 +40,11 @@ foreach ($mode in @('-SelfTest','-InteropSelfTest')) {
     & powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File (Join-Path $root 'tools\windows\measure-list-sort-paint.ps1') $mode
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 }
+# Missing pins fail at argument validation before opening the nominated PID.
+$pinRefusal = & powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File (Join-Path $root 'tools\windows\measure-list-sort-paint.ps1') -ProcessId 1 -ExpectedRows 1000 -UseDisposableDesktop -PhaseDiagnostics -VerifySyntheticRanks 2>&1
+if ($LASTEXITCODE -ne 1 -or ($pinRefusal | Out-String) -notmatch 'all four exact fixture identity pins') {
+    throw 'Synthetic rank observer must refuse absent fixture pins before input.'
+}
 & $py -B (Join-Path $root 'harnesses\windows\qualification\fixed-lifecycle\test_fixed_lifecycle_source.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 Write-Host '=== [4/10] Godot 4, Android JNI & PortableApps ==='
