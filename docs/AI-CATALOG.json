@@ -1958,10 +1958,16 @@
         "path": "harnesses/windows/qualification/README.md"
       },
       {
+        "path": "harnesses/windows/qualification/WINDOW-BINDING.md"
+      },
+      {
         "path": "harnesses/windows/qualification/example.py"
       },
       {
         "path": "harnesses/windows/qualification/example_lifecycle.py"
+      },
+      {
+        "path": "harnesses/windows/qualification/example_window_binding.py"
       },
       {
         "path": "harnesses/windows/qualification/fixed-lifecycle/.gitattributes"
@@ -2052,6 +2058,12 @@
       },
       {
         "path": "harnesses/windows/qualification/test_qualification.py"
+      },
+      {
+        "path": "harnesses/windows/qualification/test_window_binding.py"
+      },
+      {
+        "path": "harnesses/windows/qualification/window_binding.py"
       },
       {
         "path": "harnesses/windows/speech-readback/README.md"

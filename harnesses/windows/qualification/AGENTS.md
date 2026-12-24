@@ -20,3 +20,14 @@ The [fixed synthetic recorder source](fixed-lifecycle/README.md) has a compiler-
 
 Never invoke the native recorder or fixture on the host; native execution
 requires separately approved guest, account, package and policy evidence.
+
+## Native startup and monitor-fit policy (synthetic only)
+
+```powershell
+python -B harnesses/windows/qualification/example_window_binding.py
+python -B harnesses/windows/qualification/test_window_binding.py
+```
+
+Read [the policy contract](WINDOW-BINDING.md). No native window is observed,
+resized or certified by these fixtures. Use the actual isolated native
+controller and independently verified process/window identity for real tests.
