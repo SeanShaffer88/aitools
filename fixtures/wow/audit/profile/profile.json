@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "family": "synthetic",
+  "build": "fixture-1",
+  "interfaceVersion": 99999,
+  "luaVersion": "5.1",
+  "identityEvidence": {
+    "kind": "synthetic",
+    "path": "identity.json",
+    "sha256": "974c7b15141660449436c2ce3b215d942104bee03359e74160d55d65a4633fd9"
+  },
+  "luaEvidence": {
+    "kind": "synthetic",
+    "path": "lua.json",
+    "sha256": "10c55a88d48b3810dd8c7a9b70ab6e86dc4d922b76f539cef49bd05b7c1e4da2"
+  }
+}

@@ -33,6 +33,7 @@ python3 harnesses/catalog/validate_ai_catalog.py
 
 echo "=== [3/10] WoW addon harnesses & walkthroughs ==="
 python3 harnesses/wow/smoke_test.py
+python3 -I -B harnesses/wow/test_toc_audit.py
 for v in tutorials/wow/*/verify.sh; do bash "$v"; done
 
 echo "=== [4/10] Windows 11 x64 kits, GUI, installers & zero-ARM64 ==="

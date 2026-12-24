@@ -1,0 +1,3 @@
+# Evidence hashes are over literal UTF-8 LF bytes on every platform.
+identity.json text eol=lf
+lua.json text eol=lf

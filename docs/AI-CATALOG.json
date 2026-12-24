@@ -2021,6 +2021,12 @@
         "path": "harnesses/wow/test_runner.lua"
       },
       {
+        "path": "harnesses/wow/test_toc_audit.py"
+      },
+      {
+        "path": "harnesses/wow/toc_audit.py"
+      },
+      {
         "path": "harnesses/wow/toc_validator.py"
       },
       {
@@ -2363,6 +2369,45 @@
       },
       {
         "path": "fixtures/wow/api-catalog/interface_versions.json"
+      },
+      {
+        "path": "fixtures/wow/audit/addon/AuditDemo.toc"
+      },
+      {
+        "path": "fixtures/wow/audit/addon/Core.lua"
+      },
+      {
+        "path": "fixtures/wow/audit/addon/Icon.tga"
+      },
+      {
+        "path": "fixtures/wow/audit/addon/Locales/enUS.lua"
+      },
+      {
+        "path": "fixtures/wow/audit/addon/Locales/frFR.lua"
+      },
+      {
+        "path": "fixtures/wow/audit/addon/Shared/More.xml"
+      },
+      {
+        "path": "fixtures/wow/audit/addon/UI/Root.xml"
+      },
+      {
+        "path": "fixtures/wow/audit/addon/Unused.tga"
+      },
+      {
+        "path": "fixtures/wow/audit/profile/.gitattributes"
+      },
+      {
+        "path": "fixtures/wow/audit/profile/identity.json"
+      },
+      {
+        "path": "fixtures/wow/audit/profile/lua.json"
+      },
+      {
+        "path": "fixtures/wow/audit/profile/profile.json"
+      },
+      {
+        "path": "fixtures/wow/audit/profile/schema.json"
       },
       {
         "path": "fixtures/wow/combatlog/sample_cleu_events.json"

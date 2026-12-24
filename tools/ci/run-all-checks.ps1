@@ -25,6 +25,7 @@ Write-Host "OK   $($psFiles.Count) PowerShell scripts parsed cleanly"
 
 Write-Host '=== [2/10] WoW smoke tests ==='
 & $py (Join-Path $root 'harnesses\wow\smoke_test.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+& $py -I -B (Join-Path $root 'harnesses\wow\test_toc_audit.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 Write-Host '=== [3/10] Windows 11 x64 kits, GUI & installers ==='
 & $py (Join-Path $root 'harnesses\windows\validate_win_kits.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
