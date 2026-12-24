@@ -75,8 +75,12 @@ metadata separately. Its observed hash is not its expected hash.
 - Both cases observe actual predecessor exit, distinct replacement PID plus
   creation time and known image bytes. A directly started process retains the
 original Process.Start object. An automatically restarted app is observed
-without relaunch. Its limited-query native handle binds exact path, expected
-ordinary-user SID and creation time; the recorder waits at most 20 seconds
+without relaunch. Its query-limited + synchronize native handle binds exact path, expected
+ordinary-user SID and creation time; exit is confirmed by the same held process
+  object becoming signaled within 20 seconds, its unchanged creation and actual
+  exit time, and its exact unsigned native exit code (including 259 as a real
+  nonzero code after termination). No PID reopen or managed exit-code inference.
+  The recorder waits at most 20 seconds
 for the exact state-verified window. Missing window or empty startup title
 alone are readiness conditions; identity mismatch, access error or unexpected
 nonempty title remains a hard failure. The replacement must remain running
@@ -115,7 +119,7 @@ bytes require independent review before export or comparator evaluation.
 Classification remains synthetic; the public comparator does not certify
 execution.
 
-## Source and compiler-only checks
+## Source, compiler and inert-child checks
 
 From the repository root:
 
@@ -128,11 +132,21 @@ on Windows with deliberately invalid approval data, plus 20 data-only
 classifier scenarios in an isolated test executable linked only to the pure
 classifier, and 11 synthetic data checks through the same read-only inventory,
 policy matching and serializer (ordinary nonempty nested tree, exact hashes,
-mismatch, long timestamp roundtrip, bounds). These test executables do not
-link the recorder or process-identity adapter. The latter two test inert
+mismatch, long timestamp roundtrip, bounds). These data test executables do not
+link the recorder or process-identity adapter. A separately compiled native
+identity test links only the exact held-handle helper and a fixed self-child
+which returns 0, 17 or 259; it refuses a running-child exit observation, checks
+actual signaled exit and creation time, compares the direct child's exit code,
+and reports whether the legacy enumerated managed Process path failed. No
+caller-selected program or actual fixture is executed. The latter two test inert
 data intake and compatibility. None executes the recorder or fixture,
 installs a package, exercises Restart Manager, or qualifies a native guest.
 Native EXE, MSI and ZIP observations remain separately required.
+
+Microsoft's documented [WaitForSingleObject](https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-waitforsingleobject),
+[GetProcessTimes](https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getprocesstimes),
+and [GetExitCodeProcess](https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getexitcodeprocess)
+semantics keep termination and actual exit status separate.
 
 Microsoft's documented [MsiGetProductInfoExW](https://learn.microsoft.com/windows/win32/api/msi/nf-msi-msigetproductinfoexw) semantics and Restart Manager API eligibility:
 [RegisterApplicationRestart](https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-registerapplicationrestart).

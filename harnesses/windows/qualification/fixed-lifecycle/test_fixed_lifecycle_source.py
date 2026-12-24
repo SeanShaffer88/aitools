@@ -1,4 +1,4 @@
-"""Source, compile-only recorder and pure data tests. Never execute/load the recorder or fixture."""
+"""Compile-only recorder, pure data and fixed inert-child tests. Never run the installer recorder or fixture."""
 import hashlib
 import json
 import os
@@ -19,6 +19,7 @@ MSI_CASES = HERE / "MsiRegistrationCases.cs"
 DATA_FILE = HERE / "FixtureReceiptData.cs"
 DATA_CASES = HERE / "FixtureReceiptDataCases.cs"
 IDENTITY_FILE = HERE / "FixtureOwnedProcessIdentity.cs"
+IDENTITY_CASES = HERE / "FixtureOwnedProcessIdentityCases.cs"
 PINS = json.loads((ROOT / "fixtures/testing/fixed-lifecycle-recorder/pins.json").read_text(encoding="utf-8"))
 STAGES = ("before", "installed", "upgraded", "uninstalled", "portable-old", "portable-relocated")
 
@@ -134,11 +135,38 @@ class FixedLifecycleSource(unittest.TestCase):
         for label in ("record-serialize","record-write","record-policy","wait-owned-image","index-readback"):
             self.assertIn('"'+label+'"',SOURCE)
         identity=IDENTITY_FILE.read_text(encoding="utf-8")
-        self.assertIn("OpenProcess(0x1000,false,pid)",identity)
+        self.assertIn("OpenProcess(0x00101000,false,pid)",identity)
+        self.assertIn("WaitForSingleObject(process,milliseconds)",identity)
+        self.assertIn("GetExitCodeProcess(held,out code)",identity)
+        self.assertIn("created==Creation&&exited>=created&&exited>0",identity)
+        self.assertIn("owned.Identity.WaitForTermination(20000,Mark)",SOURCE)
+        self.assertNotIn("owned.Handle.ExitCode",SOURCE)
         self.assertIn("ReadTokenUser(token)==expectedSid",identity)
         self.assertIn("Creation=NativeCreation(held)",identity)
         self.assertIn("address<=end-size",identity)
         self.assertNotIn("Process.Start",identity)
+
+    @unittest.skipUnless(os.name == "nt", "Windows held-process native observation")
+    def test_held_owned_child_exit(self):
+        csc=Path(os.environ["WINDIR"])/"Microsoft.NET/Framework64/v4.0.30319/csc.exe"
+        if not csc.is_file():
+            self.skipTest("Framework64 compiler unavailable")
+        # This test executable is its own fixed inert child; it cannot launch
+        # the actual recorder, an installer, a shell or a caller-selected image.
+        with tempfile.TemporaryDirectory() as directory:
+            output=Path(directory)/"OwnedChildOnly.exe"
+            args=[str(csc),"/nologo","/target:exe","/platform:x64","/out:"+str(output),str(IDENTITY_FILE),str(IDENTITY_CASES)]
+            result=subprocess.run(args,capture_output=True,text=True,timeout=60)
+            self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+            result=subprocess.run([str(output)],capture_output=True,text=True,timeout=30)
+            self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+            rows=result.stdout.strip().splitlines()
+            self.assertEqual(rows[:3],["held-exit-code="+str(code)+"; termination-time verified; running wait refused" for code in (0,17,259)])
+            self.assertIn(rows[3],("legacy-observed-wait-succeeded=true","legacy-observed-wait-succeeded=false"))
+            self.assertIn(rows[4],("legacy-observed-exit-code-invalid-operation=true","legacy-observed-exit-code-invalid-operation=false"))
+            print("\n".join(rows),flush=True)
+            self.assertEqual(rows[5:],["Held process identity: 3 synthetic child cases passed"])
+            self.assertEqual(result.stderr,"")
 
     @unittest.skipUnless(os.name == "nt", "Windows compile/run inert data fixtures")
     def test_nonempty_receipt_data_scenarios(self):

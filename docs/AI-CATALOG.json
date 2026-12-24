@@ -1970,6 +1970,9 @@
         "path": "harnesses/windows/qualification/fixed-lifecycle/FixtureOwnedProcessIdentity.cs"
       },
       {
+        "path": "harnesses/windows/qualification/fixed-lifecycle/FixtureOwnedProcessIdentityCases.cs"
+      },
+      {
         "path": "harnesses/windows/qualification/fixed-lifecycle/FixtureReceiptData.cs"
       },
       {

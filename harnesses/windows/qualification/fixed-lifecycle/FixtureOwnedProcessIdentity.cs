@@ -6,7 +6,7 @@ using System.Security.Principal;
 using System.Text;
 using Microsoft.Win32.SafeHandles;
 
-// One exact owned fixture identity. Query-limited handle is kept for the
+// One exact owned fixture identity. Query-limited + synchronize handle is kept for the
 // lifetime of the observed instance; no process modification or generic input.
 internal sealed class FixtureOwnedProcessIdentity : IDisposable
 {
@@ -48,16 +48,31 @@ internal sealed class FixtureOwnedProcessIdentity : IDisposable
     [DllImport("kernel32.dll",SetLastError=true)]
     [return:MarshalAs(UnmanagedType.Bool)]
     private static extern bool GetProcessTimes(Microsoft.Win32.SafeHandles.SafeProcessHandle process,out long created,out long exited,out long kernel,out long user);
+    private const uint WaitSignaled=0,WaitTimeout=258,WaitFailed=0xffffffff;
+    [DllImport("kernel32.dll",SetLastError=true)]
+    private static extern uint WaitForSingleObject(Microsoft.Win32.SafeHandles.SafeProcessHandle process,uint milliseconds);
+    [DllImport("kernel32.dll",SetLastError=true)]
+    [return:MarshalAs(UnmanagedType.Bool)]
+    private static extern bool GetExitCodeProcess(Microsoft.Win32.SafeHandles.SafeProcessHandle process,out uint exitCode);
+    private static bool Signaled(SafeProcessHandle process,uint milliseconds)
+    {
+        uint result=WaitForSingleObject(process,milliseconds);
+        if(result==WaitFailed)throw new Win32Exception(Marshal.GetLastWin32Error());
+        Need(result==WaitSignaled||result==WaitTimeout,"owned-wait-result");
+        return result==WaitSignaled;
+    }
     private static long NativeCreation(Microsoft.Win32.SafeHandles.SafeProcessHandle process){
         long created,exited,kernel,user;
         if(!GetProcessTimes(process,out created,out exited,out kernel,out user))throw new Win32Exception(Marshal.GetLastWin32Error());
-        Need(created>0&&exited==0,"process-time");return created;
+        // Exit time is undefined while the process is running. Wait status,
+        // not the exit-time field or STILL_ACTIVE code, establishes liveness.
+        Need(created>0,"process-time");return created;
     }
 
     internal FixtureOwnedProcessIdentity(int pid,string expectedImage,string expectedSid,Action<string> mark)
     {
         Need(pid>0,"owned-pid");Pid=pid;
-        mark("identity-open-limited");held=OpenProcess(0x1000,false,pid);
+        mark("identity-open-limited");held=OpenProcess(0x00101000,false,pid); // QUERY_LIMITED_INFORMATION | SYNCHRONIZE
         if(held==null||held.IsInvalid){int code=Marshal.GetLastWin32Error();if(held!=null)held.Dispose();throw new Win32Exception(code);}
         try{
             mark("identity-path");var b=new StringBuilder(1024);uint len=1024;
@@ -66,9 +81,34 @@ internal sealed class FixtureOwnedProcessIdentity : IDisposable
             mark("identity-token");IntPtr token;
             if(!OpenProcessToken(held,8,out token))throw new Win32Exception(Marshal.GetLastWin32Error());
             try{Need(ReadTokenUser(token)==expectedSid,"owned-user-sid");}finally{CloseHandle(token);}
-            mark("identity-creation");Creation=NativeCreation(held);
+            mark("identity-creation");Need(!Signaled(held,0),"owned-exited-before-identity");Creation=NativeCreation(held);
+            Need(!Signaled(held,0),"owned-exited-before-identity");
         }catch{held.Dispose();throw;}
     }
-    internal bool IsActive(){return NativeCreation(held)==Creation;}
+    internal bool IsActive()
+    {
+        if(Signaled(held,0))return false;
+        Need(NativeCreation(held)==Creation,"owned-creation-changed");
+        return !Signaled(held,0);
+    }
+    internal sealed class Termination
+    {
+        internal readonly uint ExitCode;
+        internal readonly long ExitTime;
+        internal Termination(uint exitCode,long exitTime){ExitCode=exitCode;ExitTime=exitTime;}
+    }
+    internal Termination WaitForTermination(uint milliseconds,Action<string> mark)
+    {
+        Need(milliseconds<=20000,"owned-wait-bound");
+        mark("owned-exit-wait");Need(Signaled(held,milliseconds),"owned-exit-timeout");
+        mark("owned-exit-time");long created,exited,kernel,user;
+        if(!GetProcessTimes(held,out created,out exited,out kernel,out user))throw new Win32Exception(Marshal.GetLastWin32Error());
+        Need(created==Creation&&exited>=created&&exited>0,"owned-exit-time");
+        mark("owned-exit-code");uint code;
+        if(!GetExitCodeProcess(held,out code))throw new Win32Exception(Marshal.GetLastWin32Error());
+        // Once the exact held process object is signaled, all DWORD codes,
+        // including 259, are actual termination codes and never inferred zero.
+        return new Termination(code,exited);
+    }
     public void Dispose(){held.Dispose();}
 }

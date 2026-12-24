@@ -314,13 +314,14 @@ internal sealed class FixedRecorder
     private bool Active(Owned owned)
     {
         Mark("active-owned-identity");var p=owned.Handle;
-        return !p.HasExited&&Eq(owned.Proof["pid"],p.Id)&&owned.Identity.Pid==p.Id&&
+        return Eq(owned.Proof["pid"],p.Id)&&owned.Identity.Pid==p.Id&&
             Eq(owned.Proof["creation"],owned.Identity.Creation)&&owned.Identity.IsActive();
     }
     private Dictionary<string,object> ExitOwned(Owned owned)
     {
-        Mark("owned-exit-wait");Need(owned.Handle.WaitForExit(20000),"owned-exit-timeout");Mark("owned-exit-code");int code=owned.Handle.ExitCode;
-        var row=Obj("process",owned.Proof,"exit_code",code);Raw("process-exit-"+step+".json",row);
+        var termination=owned.Identity.WaitForTermination(20000,Mark);uint code=termination.ExitCode;
+        var row=Obj("process",owned.Proof,"exit_code",code);
+        Raw("process-exit-"+step+".json",Obj("process",owned.Proof,"exit_code",code,"exit_time",termination.ExitTime));
         owned.Dispose();Need(code==0,"owned-nonzero-exit");Mark("owned-exit-complete");return row;
     }
     private Dictionary<string,object> CloseOwned(Owned owned)
