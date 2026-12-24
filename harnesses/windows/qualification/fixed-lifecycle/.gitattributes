@@ -1,0 +1,6 @@
+# Exact source bytes for the reviewed native recorder compile.
+FixedLifecycleRecorder.cs -text
+FixtureRecorderNative.cs -text
+MsiFixtureRegistration.cs -text
+FixtureReceiptData.cs -text
+FixtureOwnedProcessIdentity.cs -text

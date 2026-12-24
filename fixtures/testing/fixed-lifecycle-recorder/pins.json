@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "classification": "original-synthetic-source-and-static-package-pins",
+  "source_commit": "7d32f158fd9eb73deb30fcb188e2eb35533e3679",
+  "source_tree": "1825ba1421284b65541258d93e64b133a82b82ff",
+  "source_sha256": {
+    "LifecycleFixture.cs": "374d61b6360993f826625152873a91bc7295e99df80d949c67426676636a0f95",
+    "LifecycleFixtureMsi.cs": "ec02dabbfcd68aca89e08a15d7538bc239ebc4ea26f4c65b18e31eccda9dd98e",
+    "LifecycleFixtureMsi.wxs": "cfc9dab11b39d1e67ae66bfd595fe05e440ee4ddefb6f1c94db1052e576462e3",
+    "baseline.toml": "4802116e68c14a09bf91447e4c78bccf413feacb16800a5698a484fa8c5efa34",
+    "candidate.toml": "4e155cbdd7d324a851c1a134130eadef5b76ed835d2c0b4ef4c73093cb618546"
+  },
+  "case_artifacts": {
+    "EXE": {
+      "synthetic-exe-v1-setup.exe": "04bdc5179aedb3b98c37e06f1985405fa63e208a143ae34eb3cc086bf27752de",
+      "synthetic-exe-v2-setup.exe": "540bd850803f8b6700cf54a2ac3337dd116d7126530296b851e8902831eeb88a",
+      "synthetic-exe-portable.zip": "46b342b9d8e8c21053b23236c9be94c1a07894d6c7490095139e593b38838dcc",
+      "exe-v1-payload.exe": "504b1a8e41cf9618f1a574086355533a3b8dbc0205b7acc47e65aa4904f357c9",
+      "exe-v2-payload.exe": "f6dc1a2d1176b6bc0e77c74a294fd455c42cf71a0c7221747f400f8b866169e6"
+    },
+    "MSI": {
+      "synthetic-msi-v1.msi": "40949cb355052523d0af356ae4a19dc75f90e246f50d72332a0e3580db842bec",
+      "synthetic-msi-v2.msi": "e93ceb7fc737f0c837fa5aea230ec6eeba8c10c2d647793cc324359b827a71fd",
+      "synthetic-msi-portable.zip": "3f5b082f732def25c75a1266f888df32635b71147e51d292b5ba821837af65b2",
+      "msi-v1-payload.exe": "604495073387cf94413b7a4af09bacaba9d782556e2169f4ad0b0602e471e7b4",
+      "msi-v2-payload.exe": "47bc2008c916113a3bdda4077ae8aa3e9896b99eff234e1467260355f4bf0627"
+    }
+  },
+  "synthetic_public_key_sha256": "eb54b2ad6d773f56e6d0ed51922961af7009add1b617706031e5b99bead810ea",
+  "native_execution_verified": false
+}

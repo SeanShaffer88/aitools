@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Original fixed synthetic MSI fixture; no custom actions, services or shortcuts. -->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="Qualification Lifecycle Synthetic MSI"
+           Manufacturer="Qualification Synthetic Fixture"
+           Language="1033" Version="$(var.FixtureVersion)"
+           UpgradeCode="{960A32B1-B9C3-4745-9E93-F08694268032}" ProductCode="$(var.FixtureProductCode)"
+           Scope="perUser" InstallerVersion="500" Compressed="yes">
+    <MajorUpgrade Schedule="afterInstallInitialize" DowngradeErrorMessage="A newer synthetic fixture is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="SyntheticPrograms" Name="Programs">
+        <Directory Id="SyntheticInstallFolder" Name="qualification-lifecycle-native-msi">
+          <Component Id="SyntheticFixturePayload" Guid="{F5A5EB87-A4C4-4234-A838-2159349AAA4D}" Bitness="always64">
+            <File Id="SyntheticFixtureExe" Name="LabFixture.exe" Source="$(var.FixturePayload)" />
+            <RegistryValue Root="HKCU" Key="Software\QualificationLifecycleNativeMsi\Installation"
+                           Name="Version" Type="string" Value="$(var.FixtureVersion)" KeyPath="yes" />
+            <RemoveFolder Id="RemoveSyntheticFixtureFolder" Directory="SyntheticInstallFolder" On="uninstall" />
+          </Component>
+        </Directory>
+      </Directory>
+    </StandardDirectory>
+    <Feature Id="SyntheticCore" Title="Synthetic fixture" Level="1">
+      <ComponentRef Id="SyntheticFixturePayload" />
+    </Feature>
+  </Package>
+</Wix>

@@ -1,0 +1,4 @@
+# Preserve exact reviewed native fixture source bytes across checkouts.
+*.cs -text whitespace=cr-at-eol,-blank-at-eof
+*.toml -text whitespace=cr-at-eol,-blank-at-eof
+*.wxs -text whitespace=cr-at-eol,-blank-at-eof

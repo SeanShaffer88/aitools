@@ -1961,6 +1961,54 @@
         "path": "harnesses/windows/qualification/example_lifecycle.py"
       },
       {
+        "path": "harnesses/windows/qualification/fixed-lifecycle/.gitattributes"
+      },
+      {
+        "path": "harnesses/windows/qualification/fixed-lifecycle/FixedLifecycleRecorder.cs"
+      },
+      {
+        "path": "harnesses/windows/qualification/fixed-lifecycle/FixtureOwnedProcessIdentity.cs"
+      },
+      {
+        "path": "harnesses/windows/qualification/fixed-lifecycle/FixtureReceiptData.cs"
+      },
+      {
+        "path": "harnesses/windows/qualification/fixed-lifecycle/FixtureReceiptDataCases.cs"
+      },
+      {
+        "path": "harnesses/windows/qualification/fixed-lifecycle/FixtureRecorderNative.cs"
+      },
+      {
+        "path": "harnesses/windows/qualification/fixed-lifecycle/MsiFixtureRegistration.cs"
+      },
+      {
+        "path": "harnesses/windows/qualification/fixed-lifecycle/MsiRegistrationCases.cs"
+      },
+      {
+        "path": "harnesses/windows/qualification/fixed-lifecycle/README.md"
+      },
+      {
+        "path": "harnesses/windows/qualification/fixed-lifecycle/fixture-source/.gitattributes"
+      },
+      {
+        "path": "harnesses/windows/qualification/fixed-lifecycle/fixture-source/LifecycleFixture.cs"
+      },
+      {
+        "path": "harnesses/windows/qualification/fixed-lifecycle/fixture-source/LifecycleFixtureMsi.cs"
+      },
+      {
+        "path": "harnesses/windows/qualification/fixed-lifecycle/fixture-source/LifecycleFixtureMsi.wxs"
+      },
+      {
+        "path": "harnesses/windows/qualification/fixed-lifecycle/fixture-source/baseline.toml"
+      },
+      {
+        "path": "harnesses/windows/qualification/fixed-lifecycle/fixture-source/candidate.toml"
+      },
+      {
+        "path": "harnesses/windows/qualification/fixed-lifecycle/test_fixed_lifecycle_source.py"
+      },
+      {
         "path": "harnesses/windows/qualification/lifecycle.py"
       },
       {
@@ -2153,6 +2201,9 @@
       },
       {
         "path": "fixtures/testing/failure-brief-run.json"
+      },
+      {
+        "path": "fixtures/testing/fixed-lifecycle-recorder/pins.json"
       },
       {
         "path": "fixtures/testing/installer-lifecycle/synthetic-inputs.json"
