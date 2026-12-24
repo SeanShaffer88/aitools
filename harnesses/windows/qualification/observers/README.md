@@ -1,8 +1,8 @@
-# Optional installer observers for Windows qualification
+# Optional native observers for Windows qualification
 
 These companions belong alongside the existing Windows qualification lab
 (WQLAB), not as another package runner. WQLAB defines/install-upgrade-removal
-acceptance dimensions and captures independent reviewed evidence. These two
+acceptance dimensions and captures independent reviewed evidence. These
 observers provide **one narrow native signal each**, not a product verdict.
 The existing project-specific actual lifecycle runner must still prove old/new
 identity, exit, install location, registration, launch, state hashes and removal.
@@ -18,8 +18,10 @@ real desktop, personal windows or user data. The observers neither install nor
 uninstall a product, nor launch an arbitrary target. Only the fixed controls
 launch their own synthetic fixture; they never terminate somebody else's PID.
 
-No window titles, command lines, file contents, clipboard, keyboard inputs,
-process memory or private host paths are collected. Console classification uses
+No window titles, command lines, file contents, clipboard, general keyboard input,
+process memory or private host paths are collected. The fixed-chord observer
+records only a matching native notification for its own registered test chord;
+it does not observe unrelated input. Console classification uses
 window class and executable basename, which are still metadata. First-render
 samples use actual cropped screen pixels: focus/window identity checks reduce
 race risk but cannot exclude overlays or every compositor surface. Only a clean
@@ -27,7 +29,8 @@ synthetic guest makes that scope acceptable. Retain any raw observations
 privately. Public test examples must contain invented values only, not actual
 installer logs, screenshots, filenames, or environment identifiers.
 
-Each observer requires a newly created, entirely empty ordinary scratch directory
+The installer console/first-render observers require a newly created, entirely
+empty ordinary scratch directory
 (including hidden entries), with no reparse ancestors. Output files use create-new
 semantics, including contact sheets; unrelated pre-existing entries refuse at
 admission. The sole external writer is the authorized test controller creating
@@ -57,6 +60,77 @@ If the environment prevents synthetic hardlink/junction creation the test is
 blocked, not passed. A script policy
 refusal is not a failure of observer logic; use approved source-only compile
 workflows, not policy changes.
+
+## Fixed-chord native receipt observer
+
+`Watch-OwnedHotkey.ps1` isolates a single ownership question: did a native
+`WM_HOTKEY` message for the **one selected fixed test shortcut** reach the
+observer's own message-only window within the bounded interval? It is not a
+product test. Use an approved, disposable, ordinary-user Windows 11 x64
+VirtualBox guest with only synthetic windows/data, no other test observer or
+product instance that might own the shortcut, and independently verified host
+isolation. Do not run on a personal desktop. The explicit switch and in-guest
+admission do not replace those independent checks.
+
+Before starting, establish the Print Screen setting for the experiment through
+ordinary Windows Settings if necessary, then record it separately. The script
+checks the selected precondition read-only (`off`, `on`, or `absent`) and
+refuses unexpected values/types; it never changes the registry, system settings,
+other applications, their hotkeys or the clipboard. If the setting is absent, that
+means only that the value is absent, not that an OS feature is off. Do not
+modify live host settings for this test. Restore any deliberately changed
+synthetic guest settings through the reviewed fixture workflow.
+
+From an approved Windows PowerShell 5.1 guest session (use the reviewed copy;
+do not change script execution policy), example invocations:
+
+```powershell
+.\Watch-OwnedHotkey.ps1 -ConfirmSyntheticGuest -Chord PrintScreen `
+  -ExpectedPrintScreenSetting off -TimeoutSeconds 12
+.\Watch-OwnedHotkey.ps1 -ConfirmSyntheticGuest -Chord CtrlShiftF9 `
+  -ExpectedPrintScreenSetting off -TimeoutSeconds 12
+```
+
+Wait for `READY` on the standard error stream. Press only the selected test
+chord once in the synthetic guest. There is no input synthesis or general
+keyboard-state query. One registration, own HWND, fixed ID 1, selected chord
+with `MOD_NOREPEAT`, timeout 3–30 seconds and maximum 32 inspected own-window
+hotkey messages. The receipt records only a matching allowed tuple, counts
+mismatched messages bearing the test ID without recording their contents, and
+stops on the first match. The `finally` path unregisters and destroys its own
+window; immediate Win32 errors are retained for failed registration/release.
+The JSON object is written to stdout and exit 0 means registration, matching
+receipt and release all succeeded; exit 1 means negative/incomplete evidence or
+cleanup failure, including timeout. An admission or compile failure produces
+an error before registration, not a passing result.
+
+Illustrative protocol result only (invented values, not native evidence):
+
+```json
+{"schema":1,"chord":"PrintScreen","print_screen_setting":"off","duration_seconds":12,"elapsed_ms":850,"registered":true,"register_error":null,"received":true,"received_tuple":"0x002C0000","ignored_own_id_tuple":0,"message_limit_reached":false,"released":true,"release_error":null}
+```
+
+For a negative control, run a fresh matching fixture without pressing the key;
+expect registration success, `received:false`, `received_tuple:null`, successful
+release, exit 1. A separate reviewed fixed-chord holder may intentionally test
+registration collision; do not stop another application's registration. Record
+actual foreground/background state, OS setting, exact fixture revision and
+input method independently before comparison. Windows handles Print Screen as
+a special key: some OS reservations can coexist with app registration, and
+foreground state may affect delivery. Registration success is not delivery;
+no receipt cannot prove whether a key was pressed, nor identify a blocking app.
+Guest scancodes, software messages and even a matching tuple do not prove a
+physical hardware key; an injected message can match. The observer proves only
+its own receipt and cleanup in the observed interval; it does not establish
+product routing, capture success, complete screen or physical keyboard behavior.
+A timeout or failed release must not be represented as a pass.
+
+For source-only review, run `Test-OwnedHotkeySource.ps1` in an approved Windows
+PowerShell 5.1 session. It parses source and compiles declarations, checks the
+narrow native API surface, and tests nine invented pure tuple matches without
+registering a shortcut, calling a window API, or observing input. This exact
+sanitized version still requires independent disposable-guest calibration;
+source review is not native qualification.
 
 ## Provenance and license
 
