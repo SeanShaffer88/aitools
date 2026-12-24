@@ -820,7 +820,7 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 10564,
+      "size_bytes": 10682,
       "summary": "Run the Windows cross-repository validation suite",
       "platforms": [
         "windows"
@@ -838,7 +838,7 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 5860,
+      "size_bytes": 5911,
       "summary": "Run the Linux cross-repository validation suite",
       "platforms": [
         "linux"
@@ -2350,6 +2350,24 @@
       ]
     },
     {
+      "path": "tools/testing/agent-handoff.py",
+      "category": "testing",
+      "kind": "python",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 30714,
+      "summary": "Compose a bounded local agent handoff with selected Git identities, reviewed context and byte-verified saved evidence",
+      "platforms": [
+        "windows",
+        "linux"
+      ],
+      "requires": [
+        "Python>=3.12",
+        "trusted local Git checkout and reviewed Gamegate, SoftGate and OpsForge siblings",
+        "explicit private evidence request"
+      ]
+    },
+    {
       "path": "tools/testing/android-interruption-replay.py",
       "category": "testing",
       "kind": "python",
@@ -3367,7 +3385,7 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 11743,
+      "size_bytes": 11763,
       "summary": "Regenerate the full source and resource catalog",
       "platforms": [
         "linux",

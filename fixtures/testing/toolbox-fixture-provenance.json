@@ -1,6 +1,22 @@
 {
   "schema": 1,
   "sha256_options": {
+    "fixtures/testing/agent-handoff/AGENTS.md": [
+      "5fc3f22454bcffc360c5db7b91bfd7761eb566a2520276cfadac3e167939f480",
+      "31922947e175b56f9386a807fd99ad1f2cc4320a7696606cc0f49a5e919adaa8"
+    ],
+    "fixtures/testing/agent-handoff/after.py": [
+      "8ee55f90fc511318b351660f1ddbeb6eb5be028bc818377bdaa2d706d921d9a9",
+      "b98bb6f0520e0cac5152788dda0e4b4fbeed14b985bff70b473ec658c9ed707f"
+    ],
+    "fixtures/testing/agent-handoff/before.py": [
+      "3d74c19b5c6d899ee48d0cb0d46b9ddb5435fb47b9570eac6ca110991e650fcd",
+      "3d2477df9bc6ef8358d76044b86b5ac150b47b4168e7d513ec791641c62d75b1"
+    ],
+    "fixtures/testing/agent-handoff/gate.txt": [
+      "bd6fea0eb54bdc06cff05762a5bead4cec0e84434dcf34db3221f914ebf8e225",
+      "98a7142239f17b174e0c6668ecfa5ffcaa12739f1c2183c467c411d2870d3f03"
+    ],
     "fixtures/testing/android-interruption/project.godot": [
       "18295a79a2382fd6d0e697904c7812e45e9dfce2039606cd61f14ba24398036b",
       "531ee700e9e6e26f0d8113070670aa42acc2201982aade55e1cb942bee3c439a"

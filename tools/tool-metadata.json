@@ -1766,6 +1766,18 @@
       "reviewed recipe catalog"
     ]
   },
+  "tools/testing/agent-handoff.py": {
+    "summary": "Compose a bounded local agent handoff with selected Git identities, reviewed context and byte-verified saved evidence",
+    "platforms": [
+      "windows",
+      "linux"
+    ],
+    "requires": [
+      "Python>=3.12",
+      "trusted local Git checkout and reviewed Gamegate, SoftGate and OpsForge siblings",
+      "explicit private evidence request"
+    ]
+  },
   "tools/testing/opsforge.py": {
     "summary": "Inspect textual diffs, minimize bounded data reproductions, and maintain a local regression ledger",
     "platforms": [

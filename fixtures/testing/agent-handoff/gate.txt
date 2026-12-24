@@ -1,0 +1,1 @@
+synthetic check: expected score is 2; example evidence only
