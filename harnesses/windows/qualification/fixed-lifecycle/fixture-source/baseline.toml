@@ -1,0 +1,28 @@
+schema_version = 1
+[package]
+id = "qualification-lifecycle-native-exe"
+name = "Qualification Lifecycle Synthetic EXE"
+version = "1.0.0"
+publisher = "Qualification Synthetic Fixture"
+main_executable = "LabFixture.exe"
+[package.license]
+name = "Synthetic fixture only"
+require_acceptance = false
+[install]
+default_scope = "per_user"
+default_dir = '{localappdata}\Programs\{app.id}'
+launch_after_install = false
+architectures = ["x64"]
+retain_on_uninstall = []
+[[components]]
+id = "core"
+name = "Core"
+required = true
+default = true
+[[files]]
+component = "core"
+source = "LabFixture.exe"
+destination = "{app}/LabFixture.exe"
+executable = true
+[security]
+require_payload_signature = true

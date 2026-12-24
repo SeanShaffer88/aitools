@@ -218,3 +218,9 @@ executable package, private project log, guest configuration, screenshot, or
 credential is included. The historical native-smoke result concerns the exact
 script bytes named above, not the current host and not any product. Re-run
 unit tests and the isolated fixture if affected source changes.
+
+## Fixed synthetic lifecycle recorder (source-only)
+
+See [the fixed case source and verification boundary](fixed-lifecycle/README.md).
+The source checks compile only with deliberately invalid approval, and never run installers. Native
+EXE, MSI and ZIP qualification remains a separately reviewed guest operation.

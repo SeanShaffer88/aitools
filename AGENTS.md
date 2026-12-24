@@ -106,6 +106,13 @@ matching scoped reported evidence, 1 incomplete/mismatch, 2 unsafe/malformed
 or I/O. The example is inert data only; no native installer is run. Keep
 native case execution and release decisions in the reviewed product workflow.
 
+The [fixed synthetic recorder source](harnesses/windows/qualification/fixed-lifecycle/README.md) has a compiler-only source check:
+
+`python -B harnesses/windows/qualification/fixed-lifecycle/test_fixed_lifecycle_source.py`
+
+Never invoke the native recorder or fixture on the host; native execution
+requires separately approved guest, account, package and policy evidence.
+
 ## Keep the indexes current
 
 After changing tools or resources, regenerate both indexes:
