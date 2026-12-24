@@ -1935,6 +1935,9 @@
         "path": "harnesses/windows/qualification/observers/Run-ConsoleObserverControl.ps1"
       },
       {
+        "path": "harnesses/windows/qualification/observers/Test-OwnedHotkeySource.ps1"
+      },
+      {
         "path": "harnesses/windows/qualification/observers/Test-Source.ps1"
       },
       {
@@ -1942,6 +1945,9 @@
       },
       {
         "path": "harnesses/windows/qualification/observers/Watch-InstallerConsoles.ps1"
+      },
+      {
+        "path": "harnesses/windows/qualification/observers/Watch-OwnedHotkey.ps1"
       },
       {
         "path": "harnesses/windows/qualification/qualification.py"

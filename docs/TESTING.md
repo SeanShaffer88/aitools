@@ -55,7 +55,7 @@ app test. Window layout and input require their own verification.
 
 Use the [Windows qualification lab](../harnesses/windows/qualification/README.md)
 for exact artifact/receipt intake, a fixed synthetic native smoke, and the
-[optional installer observers](../harnesses/windows/qualification/observers/README.md).
+[optional native observers (installer and fixed-chord receipt)](../harnesses/windows/qualification/observers/README.md).
 The intake does not run a product or approve a release. Actual install/upgrade/
 removal and physical/accessibility tests still need a project-specific fixture.
 The observer scripts require fresh native calibration in a disposable guest;
