@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "allowed_paths": [
+    "src/",
+    "tests/"
+  ],
+  "max_files": 2,
+  "max_hunk_lines": 3,
+  "max_added": 2,
+  "max_deleted": 2,
+  "forbidden": [
+    {
+      "id": "NO_PLACEHOLDER",
+      "literal": "FORBIDDEN_MARKER"
+    }
+  ],
+  "test_map": [
+    {
+      "source": "src/demo.py",
+      "tests": [
+        "tests/test_demo.py"
+      ]
+    }
+  ]
+}

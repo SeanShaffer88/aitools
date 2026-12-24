@@ -446,6 +446,7 @@
       "docs": [
         "TESTING.md",
         "SOFTGATE.md",
+        "OPSFORGE.md",
         "PROFILING.md",
         "PUBLISHING.md",
         "RELEASING.md"
@@ -464,7 +465,7 @@
         "update check",
         "SemVer"
       ],
-      "tool_count": 66
+      "tool_count": 67
     },
     {
       "id": "portableapps",
@@ -588,6 +589,9 @@
       },
       {
         "path": "docs/NTFS-CROSS-VOLUME-FIXTURE.md"
+      },
+      {
+        "path": "docs/OPSFORGE.md"
       },
       {
         "path": "docs/PORTABLEAPPS.md"
@@ -1755,6 +1759,9 @@
         "path": "harnesses/testing/test_local_toolbox.py"
       },
       {
+        "path": "harnesses/testing/test_opsforge.py"
+      },
+      {
         "path": "harnesses/testing/test_prep_cache.py"
       },
       {
@@ -2139,6 +2146,36 @@
       },
       {
         "path": "fixtures/testing/local-toolbox/gate.toml"
+      },
+      {
+        "path": "fixtures/testing/opsforge/audit-policy.json"
+      },
+      {
+        "path": "fixtures/testing/opsforge/changes.diff"
+      },
+      {
+        "path": "fixtures/testing/opsforge/config/scene.tscn"
+      },
+      {
+        "path": "fixtures/testing/opsforge/entry.json"
+      },
+      {
+        "path": "fixtures/testing/opsforge/impact-policy.json"
+      },
+      {
+        "path": "fixtures/testing/opsforge/ledger.json"
+      },
+      {
+        "path": "fixtures/testing/opsforge/seed.json"
+      },
+      {
+        "path": "fixtures/testing/opsforge/src/demo.py"
+      },
+      {
+        "path": "fixtures/testing/opsforge/tests/test_demo.py"
+      },
+      {
+        "path": "fixtures/testing/opsforge/trace.json"
       },
       {
         "path": "fixtures/testing/prep-cache-synthetic.txt"

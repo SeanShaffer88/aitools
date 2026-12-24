@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "seed": 1234,
+  "predicate": {
+    "kind": "seed_at_least",
+    "threshold": 12
+  }
+}

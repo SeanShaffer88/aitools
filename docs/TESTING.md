@@ -11,6 +11,8 @@
 - [Prep Cache](PREP-CACHE.md) reuses a synthetic fixture index, not a test result.
 - [SoftGate](SOFTGATE.md) checks explicit local API/CLI snapshots, source hygiene,
   test-file presence, and artifact manifests without running target code.
+- [OpsForge](OPSFORGE.md) inspects pre-generated diffs, minimizes bounded data
+  fixtures with built-in predicates, and appends/queries a local regression ledger.
 - Domain-specific harnesses live in `harnesses/`; runnable examples are in `tutorials/`.
 
 ## Test this repository

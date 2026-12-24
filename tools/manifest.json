@@ -820,7 +820,7 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 10451,
+      "size_bytes": 10564,
       "summary": "Run the Windows cross-repository validation suite",
       "platforms": [
         "windows"
@@ -838,7 +838,7 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 5814,
+      "size_bytes": 5860,
       "summary": "Run the Linux cross-repository validation suite",
       "platforms": [
         "linux"
@@ -2638,6 +2638,23 @@
       ]
     },
     {
+      "path": "tools/testing/opsforge.py",
+      "category": "testing",
+      "kind": "python",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 32252,
+      "summary": "Inspect textual diffs, minimize bounded data reproductions, and maintain a local regression ledger",
+      "platforms": [
+        "windows",
+        "linux"
+      ],
+      "requires": [
+        "Python>=3.12",
+        "reviewed local Gamegate and SoftGate siblings"
+      ]
+    },
+    {
       "path": "tools/testing/prep-cache.py",
       "category": "testing",
       "kind": "python",
@@ -3350,7 +3367,7 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 11728,
+      "size_bytes": 11743,
       "summary": "Regenerate the full source and resource catalog",
       "platforms": [
         "linux",

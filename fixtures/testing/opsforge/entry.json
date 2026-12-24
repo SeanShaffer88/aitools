@@ -1,0 +1,10 @@
+{
+  "id": "R-002",
+  "key": "sample-regression",
+  "date": "2026-12-23",
+  "status": "fixed",
+  "labels": [
+    "verified",
+    "synthetic"
+  ]
+}

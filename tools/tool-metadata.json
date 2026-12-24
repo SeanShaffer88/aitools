@@ -1766,6 +1766,17 @@
       "reviewed recipe catalog"
     ]
   },
+  "tools/testing/opsforge.py": {
+    "summary": "Inspect textual diffs, minimize bounded data reproductions, and maintain a local regression ledger",
+    "platforms": [
+      "windows",
+      "linux"
+    ],
+    "requires": [
+      "Python>=3.12",
+      "reviewed local Gamegate and SoftGate siblings"
+    ]
+  },
   "tools/testing/softgate.py": {
     "summary": "Verify explicit public surface snapshots, source hygiene and artifact layout/hashes",
     "platforms": [

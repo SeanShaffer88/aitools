@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "events": [
+    {
+      "kind": "noise",
+      "value": 0
+    },
+    {
+      "kind": "start",
+      "value": 1
+    },
+    {
+      "kind": "irrelevant",
+      "value": 2
+    },
+    {
+      "kind": "failure",
+      "value": 3
+    },
+    {
+      "kind": "tail",
+      "value": 4
+    }
+  ],
+  "predicate": {
+    "kind": "subsequence",
+    "field": "kind",
+    "values": [
+      "start",
+      "failure"
+    ]
+  }
+}
