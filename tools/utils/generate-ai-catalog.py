@@ -31,7 +31,7 @@ DOMAINS = [
         "harnesses": ["godot", "android"],
         "fixtures": ["godot", "android"],
         "tutorials": ["godot-android"],
-        "docs": ["ENGINES.md", "KOTLIN-CPP.md", "RELEASING.md", "WORKFLOWS.md", "PROFILING.md", "TESTING.md"],
+        "docs": ["ENGINES.md", "GAMEGATE.md", "KOTLIN-CPP.md", "RELEASING.md", "WORKFLOWS.md", "PROFILING.md", "TESTING.md"],
         "search_terms": ["Godot 4", "Android", "Kotlin", "C++20", "JNI", "GDExtension", "shader", "audio", "physics", "NDK", "APK", "AAB"],
     },
     {
