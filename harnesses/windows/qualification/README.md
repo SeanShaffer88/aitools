@@ -87,6 +87,14 @@ capture unrelated windows or private session contents. If no reviewed observer
 is available, report the dimension not-run or use bounded manual exact
 candidate evidence; an unattended calibration is not product proof.
 
+## Native startup and monitor-fit fixtures
+
+The [pure window binding policy and synthetic examples](WINDOW-BINDING.md)
+exercise same-process splash replacement before binding, strict retained
+window identity afterward, and real-DPI work-area preflight arithmetic. They
+never invoke native APIs or qualify a product; use reviewed native evidence
+for actual window ownership, resizing, layout and keyboard behavior.
+
 ## Scoped lifecycle comparison
 
 For independently reviewed exact installer/portable evidence, use the opt-in

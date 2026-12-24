@@ -43,6 +43,7 @@ python3 harnesses/windows/validate_win_installers.py
 python3 harnesses/windows/check_app_data_fixture.py
 python3 -B harnesses/windows/qualification/test_qualification.py
 python3 -B harnesses/windows/qualification/test_lifecycle.py
+python3 -B harnesses/windows/qualification/test_window_binding.py
 python3 -B harnesses/windows/qualification/fixed-lifecycle/test_fixed_lifecycle_source.py
 for v in tutorials/windows/*/verify.sh; do bash "$v"; done
 
