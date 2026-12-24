@@ -185,6 +185,28 @@ class ReferenceFitTests(unittest.TestCase):
             reference_fit(32768, 32768, expected_dpi=768, actual_dpi=768,
                           work_width=32768, work_height=32768, frame_width=0, frame_height=0)
 
+    def test_untouched_startup_geometry_is_separate_from_reference_fit(self):
+        initial = replace(READY, x=-50)
+        state = StartupBinder(OWNER, 120)
+        for t in (0, 1000):
+            self.assertIsNone(state.observe(sample(t, geometry=initial)))
+        bound = state.observe(sample(2000, geometry=initial))
+        self.assertEqual(bound.startup_geometry, initial)
+        with self.assertRaisesRegex(WindowRefused, "outside admitted work area"):
+            verify_reference(bound, sample(2000, geometry=initial), self.fit())
+        self.assertEqual(verify_reference(bound, sample(3000), self.fit()), READY)
+        self.assertEqual(bound.startup_geometry, initial)
+
+    def test_post_bind_freshness_requires_stateful_controller(self):
+        state, bound = bind()
+        observation = sample(3000)
+        # Stateless check is not an anti-replay mechanism.
+        self.assertEqual(bound.check(observation), READY)
+        self.assertEqual(bound.check(observation), READY)
+        self.assertIs(state.observe(observation), bound)
+        with self.assertRaisesRegex(WindowRefused, "non-increasing"):
+            state.observe(observation)
+
     def test_actual_retained_window_reference(self):
         _, bound = bind()
         self.assertEqual(verify_reference(bound, sample(3000), self.fit()), READY)

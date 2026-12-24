@@ -56,6 +56,11 @@ and position. Both repository CI runners execute the test suite.
    upward. Reject unsupported DPI or an insufficient work area instead of
    forcing a custom resolution or silently reducing the reference viewport.
    Recalculate using the actual measured frame when the final window is bound.
+   Record the untouched `BoundWindow.startup_geometry` and independently check
+   initial client/outer placement against the actual monitor work area **before**
+   any resize. Binding establishes stable identity and measurements, not a pass
+   for startup placement; an off-screen startup is evidence even if a subsequent
+   reference resize fits. Do not overwrite or conflate the two observations.
 4. After `observe` returns a `BoundWindow`, never accept a replacement handle.
    `BoundWindow.check` requires the same retained identity, visible window,
    complete geometry and actual DPI; it does not permit rebinding. Re-prove
@@ -63,8 +68,13 @@ and position. Both repository CI runners execute the test suite.
    operation. Run the same strict check after the operation and pass the
    actual measurement to `verify_reference`, which checks client size within
    at most one physical pixel and actual window placement in the measured
-   work area, including margin. The controller must retain its own monotonic
-   operation/deadline guard (the startup timeout is not a full UI-test budget).
+   work area, including margin. `BoundWindow.check` is stateless: it refuses
+   timestamps before binding, but can accept a repeated timestamp at or after
+   binding. The native controller must acquire a fresh sample for every action,
+   enforce increasing observation time and retain its own operation/deadline
+   guard. Alternatively continue using `StartupBinder.observe` for monotonic
+   observations within its startup limits; those limits are not a full UI-test
+   budget.
 5. Keep acquisition, actual keyboard/focus/layout inspection and product
    lifecycle tests separate. Store native receipts privately and report the
    actual coverage and limitations, not a fabricated pass from the example.

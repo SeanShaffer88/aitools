@@ -138,6 +138,7 @@ class BoundWindow:
             raise WindowRefused("invalid bound startup geometry")
 
     def check(self, sample: WindowSample) -> Geometry:
+        """Stateless retained-identity check; the controller must prove sample freshness."""
         _check_identity(self.process, sample)
         if sample.handle != self.handle or not sample.visible:
             raise WindowRefused("bound window missing, replaced or not visible")
