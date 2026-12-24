@@ -67,11 +67,18 @@ The report remains unchanged on disk. The strictly validated envelope
 and finding rows are bounded to 16 MiB and 10,000 rows (1,024 OpsForge).
 All rows are checked, even those omitted. The view is at most 20 rows
 and 8,192 bytes; it lists the report SHA, reported exit and
-findings_total/shown/omitted, then the first rows in the original order.
-Use each zero-based index in the complete report's findings array to
+findings_total/shown/omitted (counts of **reported rows**, not exhaustive
+findings on exit 2 or an evaluation cap), then the first rows in original
+order. The reported_evaluation_complete flag is inferred from the supplied
+original exit (true for 0/1, false for 2); it does not prove the actual run
+completed or evaluated everything. reported_counts includes only a fixed
+allowlist of generic numeric gate counts; reported_counts_omitted counts
+other keys, which remain available in the raw report. Use each zero-based index in the complete report's findings array to
 retrieve the exact row. It does not rank severity or recompute a gate.
-Messages, optional payloads and symbol/node/rule text are not emitted;
-only bounded, ordinary relative paths may be shown, and location_omitted
+Messages, optional payloads and symbol/node/rule text are deliberately not
+emitted: even a simple identifier or node name may itself be sensitive, and
+the exact report SHA and index already resolve the original file/node row.
+Only bounded, ordinary relative paths may be shown, and location_omitted
 indicates withheld location information. Even selected relative paths
 and codes can identify a private project; review before sharing.
 

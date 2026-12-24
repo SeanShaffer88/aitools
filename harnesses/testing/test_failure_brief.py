@@ -3,6 +3,7 @@
 import hashlib
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -177,6 +178,9 @@ class SavedGateView(unittest.TestCase):
         self.assertEqual((view["shown"], view["omitted"]), (20, 9980))
         self.assertEqual([x["index"] for x in view["findings"]], list(range(20)))
         self.assertEqual(view["reported_gate_exit"], 1)
+        self.assertTrue(view["reported_evaluation_complete"])
+        self.assertEqual(view["reported_counts"], {"findings": 10000})
+        self.assertEqual(view["reported_counts_omitted"], 1)
         self.assertEqual(view["report_sha256"], hashlib.sha256(json.dumps(report).encode()).hexdigest())
         self.assertNotIn(b"LAST", first.stdout)
         print("Saved report view: %s bytes to %s bytes" % (len(json.dumps(report).encode()), len(first.stdout)))
@@ -185,6 +189,7 @@ class SavedGateView(unittest.TestCase):
         report = self.report(path="C:/Users/private-person/file.txt", symbol="private-label")
         view = self.view(self.invoke(report, gate_exit=2))
         self.assertEqual(view["reported_gate_exit"], 2)
+        self.assertFalse(view["reported_evaluation_complete"])
         self.assertEqual(view["findings"], [dict(index=0, code="DEMO", path=None, line=None, location_omitted=True)])
         self.assertIsNone(self.view(self.invoke(self.report(path="private/file.txt")))["findings"][0]["path"])
 
@@ -195,7 +200,7 @@ class SavedGateView(unittest.TestCase):
             (malformed, 1), (dict(ok=True, counts={"findings": 0}, findings=[]), 0),
             (self.report(0), 1), (self.report(1), 0),
             (dict(ok=False, counts={"findings": 2}, findings=self.report()["findings"]), 1),
-            ({**self.report(), "help": "not a gate"}, 1), (b"\\xff", 1),
+            ({**self.report(), "help": "not a gate"}, 1), (b"\xff", 1),
             (b'{"ok":false,"ok":true}', 1), (b'{"counts":{"x":NaN}}', 1),
             (b'{"counts":{"x":' + b'1' * 5000 + b'}}', 1),
             (b"x" * (16 * 1024 * 1024 + 1), 1),
@@ -229,6 +234,46 @@ class SavedGateView(unittest.TestCase):
                 view = self.view(self.invoke(gate.stdout, kind, gate.returncode))
                 self.assertEqual(view["findings_total"], len(json.loads(gate.stdout)["findings"]))
                 self.assertEqual(view["reported_gate_exit"], gate.returncode)
+
+    def test_actual_gate_failures_and_invocation_errors(self):
+        # Modify isolated copies of the repository's inert fixtures. Real
+        # failure output, including line/symbol metadata, must be accepted
+        # without suppressing an original nonzero exit or exposing messages.
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            soft = root / "soft"; ops = root / "ops"; game = root / "game"
+            shutil.copytree(ROOT / "fixtures/testing/softgate", soft)
+            shutil.copytree(ROOT / "fixtures/testing/opsforge", ops)
+            shutil.copytree(ROOT / "fixtures/godot/gamegate", game)
+            with (soft / "src/demo.py").open("a", encoding="utf-8") as stream:
+                stream.write("\n# FORBIDDEN_MARKER\n")
+            policy = json.loads((ops / "audit-policy.json").read_text(encoding="utf-8"))
+            policy["allowed_paths"] = ["blocked/"]
+            (ops / "audit-policy.json").write_text(json.dumps(policy), encoding="utf-8")
+            (game / "sample.txt").write_bytes(b"changed synthetic input")
+            examples = [
+                ("softgate", "tools/testing/softgate.py", "check-hygiene", soft, "--policy", "hygiene-policy.json"),
+                ("opsforge", "tools/testing/opsforge.py", "diff-audit", ops, "--diff", "changes.diff", "--policy", "audit-policy.json"),
+                ("gamegate", "tools/godot/gamegate.py", "verify-build", game, "--manifest", "manifest.json"),
+            ]
+            for kind, script, command, fixture, *flags in examples:
+                for actual_exit, target in ((1, fixture), (2, root / "absent")):
+                    with self.subTest(kind=kind, actual_exit=actual_exit):
+                        gate = subprocess.run([sys.executable, "-I", "-B", script,
+                                               command, "--root", str(target), *flags, "--json"],
+                                              cwd=ROOT, capture_output=True, timeout=20)
+                        self.assertEqual(gate.returncode, actual_exit, gate.stderr)
+                        view = self.view(self.invoke(gate.stdout, kind, gate.returncode))
+                        raw = json.loads(gate.stdout)
+                        self.assertGreater(len(raw["findings"]), 0)
+                        self.assertEqual(view["findings_total"], len(raw["findings"]))
+                        self.assertEqual(view["reported_gate_exit"], actual_exit)
+                        self.assertEqual(view["reported_evaluation_complete"], actual_exit == 1)
+                        for pointer in view["findings"]:
+                            item = raw["findings"][pointer["index"]]
+                            self.assertEqual(pointer["code"], item["code"])
+                            self.assertEqual(pointer["line"], item.get("line"))
+                            self.assertNotIn(item["message"].encode(), json.dumps(pointer).encode())
 
     def test_other_report_shapes(self):
         game = dict(status="error", counts={"findings":1}, findings=[

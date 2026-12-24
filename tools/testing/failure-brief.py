@@ -20,7 +20,19 @@ MAX_GATE_SHOWN = 20
 MAX_GATE_VIEW = 8192
 GATE_KINDS = ("softgate", "gamegate", "opsforge")
 GATE_LIMIT = ("Saved report and caller-supplied exit/revision; not execution proof or gate verdict. "
-              "Findings omitted from this view still count; review the complete private report.")
+              "Findings total counts reported rows only, not exhaustive on exit 2 or an evaluation cap. "
+              "Findings omitted from this view still count; review the original private report.")
+# Fixed generic counter names from the supported gates. Never emit arbitrary
+# keys or fixture-specific seed values; other counters stay in the raw report.
+GATE_COUNTERS = {
+    "gamegate": frozenset("findings files nodes external_refs artifacts verified actors rounds actions living".split()),
+    "softgate": frozenset("findings sources declaration_exports symbols added removed changed updated "
+                         "python_sources literal_only_sources rules mapped_tests tests_present listed "
+                         "required present verified cases complete_cases checked passed".split()),
+    "opsforge": frozenset("findings files hunks added deleted affected_tests reference_files reverse_matches "
+                         "rules original_items evaluations reduced_items accepted_reductions entries "
+                         "appended unchanged matches returned".split()),
+}
 LIMIT = "Redaction is best effort. Review before sharing. Not a gate verdict."
 START = re.compile(r"^\[step (\d+)/(\d+) [-\u2014] [^]\n]{1,80}\] ")
 ERROR = re.compile(
@@ -304,8 +316,12 @@ def gate_view(path, kind, supplied_exit, expected_sha, revision):
         pointer = finding_pointer(row, kind, index)
         if index < MAX_GATE_SHOWN:
             selected.append(pointer)
+    shown_counts = {key: counts[key] for key in sorted(counts) if key in GATE_COUNTERS[kind]}
     view = {"version": 1, "kind": kind, "revision": revision.lower(),
             "report_sha256": digest, "reported_gate_exit": supplied_exit,
+            "reported_evaluation_complete": supplied_exit != 2,
+            "reported_counts": shown_counts,
+            "reported_counts_omitted": len(counts) - len(shown_counts),
             "findings_total": len(findings), "shown": len(selected),
             "omitted": len(findings) - len(selected), "findings": selected,
             "limits": GATE_LIMIT}
