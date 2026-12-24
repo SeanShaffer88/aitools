@@ -2355,7 +2355,7 @@
       "kind": "python",
       "help": true,
       "dry_run": false,
-      "size_bytes": 30714,
+      "size_bytes": 36081,
       "summary": "Compose a bounded local agent handoff with selected Git identities, reviewed context and byte-verified saved evidence",
       "platforms": [
         "windows",
@@ -2521,7 +2521,7 @@
       "kind": "python",
       "help": true,
       "dry_run": false,
-      "size_bytes": 19510,
+      "size_bytes": 19981,
       "summary": "Extract bounded pointers from saved gate reports or a GateRunner failure",
       "platforms": [
         "windows",

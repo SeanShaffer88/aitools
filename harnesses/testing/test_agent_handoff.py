@@ -124,8 +124,8 @@ class HandoffTests(unittest.TestCase):
     def read_json(self, name):
         return json.loads((self.evidence / name).read_bytes())
 
-    def invoke(self, code=0, extra=(), machine=True, evidence=None):
-        cmd = [sys.executable, "-I", "-B", str(CLI), "--root", str(self.root),
+    def invoke(self, code=0, extra=(), machine=True, evidence=None, cli=CLI):
+        cmd = [sys.executable, "-I", "-B", str(cli), "--root", str(self.root),
                "--evidence-root", str(evidence or self.evidence), "--request", "request.json", *extra]
         if machine:
             cmd += ["--json"]
@@ -148,6 +148,152 @@ class HandoffTests(unittest.TestCase):
 
     def hashes(self):
         return {p.relative_to(self.home).as_posix(): sha(p.read_bytes()) for p in self.home.rglob("*") if p.is_file()}
+
+    def known_gate(self, kind="softgate", exit_code=0, instance="run-01-check-1", name="synthetic-check"):
+        # Actual generic gate envelopes from inert reviewed repository fixtures.
+        scripts = {
+            "softgate": ("tools/testing/softgate.py", "check-layout --root fixtures/testing/softgate --policy layout-policy.json"),
+            "gamegate": ("tools/godot/gamegate.py", "check-scenes --root fixtures/godot/gamegate/project"),
+            "opsforge": ("tools/testing/opsforge.py", "impact --root fixtures/testing/opsforge --diff changes.diff --policy impact-policy.json"),
+        }
+        script, flags = scripts[kind]
+        # Subject is the actual selected synthetic policy/fixture, not an
+        # invented package. On invocation error it remains the intended subject.
+        subjects = {"softgate": "fixtures/testing/softgate/layout-policy.json",
+                    "gamegate": "fixtures/godot/gamegate/project/project.godot",
+                    "opsforge": "fixtures/testing/opsforge/impact-policy.json"}
+        subject_path = ROOT / subjects[kind]
+        if exit_code == 2:
+            flags = "invalid-subcommand"
+        if exit_code == 1:
+            self.assertEqual(kind, "softgate")
+            fixture = self.home / "failed-softgate"
+            shutil.copytree(ROOT / "fixtures/testing/softgate", fixture)
+            with (fixture / "src/demo.py").open("a", encoding="utf-8") as stream:
+                stream.write("\n# FORBIDDEN_MARKER\n")
+            # Use a list rather than splitting an absolute path containing spaces.
+            args = ["check-hygiene", "--root", str(fixture), "--policy", "hygiene-policy.json"]
+            subject_path = fixture / "hygiene-policy.json"
+        else:
+            args = flags.split()
+        job = subprocess.run([sys.executable, "-I", "-B", script, *args, "--json"],
+                             cwd=ROOT, capture_output=True, timeout=20)
+        self.assertEqual(job.returncode, exit_code, job.stdout)
+        subject = self.pin(name + "-subject.txt", subject_path.read_bytes())
+        environment = canonical({"platform": sys.platform, "python": list(sys.version_info[:3])})
+        execution = {"owner": "fixture-owner", "instance": instance, "kind": kind,
+                     "definition_sha256": sha((ROOT / script).read_bytes()),
+                     "environment_sha256": sha(environment),
+                     "input_sha256": sha(canonical({"args": args, "subject_sha256": subject["sha256"]})),
+                     "subject_sha256": subject["sha256"], "original_exit": job.returncode,
+                     "stdout": self.pin(name + "-stdout.json", job.stdout),
+                     "stderr": self.pin(name + "-stderr.txt", job.stderr)}
+        receipt = {"schema": 2, "id": name, "head": self.scope["head"], "tree": self.scope["tree"],
+                   "selection_sha256": sha(canonical(self.scope)),
+                   "status": {0: "pass", 1: "fail", 2: "error"}[exit_code],
+                   "artifacts": [subject],
+                   "execution": execution}
+        return {"id": name, "receipt": self.pin_json(name + "-receipt.json", receipt),
+                "execution": execution}
+
+    def save_v2(self, gates):
+        self.request["schema"] = 2
+        self.request["gates"] = gates
+        self.save()
+        return ("--request-sha256", sha((self.evidence / "request.json").read_bytes()))
+
+    def test_v2_known_gate_actual_envelopes(self):
+        gates = [self.known_gate(kind, name=kind + "-check", instance="run-" + kind)
+                 for kind in ("softgate", "gamegate", "opsforge")]
+        extra = self.save_v2(gates)
+        before = self.hashes()
+        value, raw = self.invoke(extra=extra)
+        self.assertEqual(before, self.hashes())
+        self.assertEqual(raw, self.invoke(extra=extra)[1])
+        self.assertEqual(value["schema"], 2)
+        for gate in value["gates"]:
+            self.assertEqual(gate["execution"]["original_exit"], 0)
+            self.assertEqual(gate["execution"]["owner"], "fixture-owner")
+            self.assertEqual(gate["execution"]["report_state"], "validated-envelope")
+            self.assertEqual(gate["execution"]["stdout"]["state"], "bytes-match")
+            self.assertEqual(gate["execution"]["stderr"]["state"], "bytes-match")
+        self.invoke(2)  # Required reviewed request digest absent.
+        self.invoke(2, extra=("--request-sha256", "f"*64))
+
+    def test_v2_requires_reviewed_sibling_no_target_import(self):
+        # Emulate the trusted tool install missing only the v2 validator.
+        # A fake same-named target module must never be imported.
+        tools = self.home / "trusted-tools"
+        testing, godot = tools / "testing", tools / "godot"
+        testing.mkdir(parents=True)
+        godot.mkdir()
+        for name in ("agent-handoff.py", "opsforge.py", "softgate.py"):
+            shutil.copyfile(ROOT / "tools/testing" / name, testing / name)
+        shutil.copyfile(ROOT / "tools/godot/gamegate.py", godot / "gamegate.py")
+        fake = self.root / "failure-brief.py"
+        fake.write_text("raise AssertionError('target must not execute')", encoding="utf-8")
+        cli = testing / "agent-handoff.py"
+        self.invoke(0, cli=cli)  # V1 still works without v2 sibling.
+        extra = self.save_v2([self.known_gate()])
+        value, _ = self.invoke(2, extra=extra, cli=cli)
+        self.assertIn("TOOL_DEPENDENCY", {row["code"] for row in value["findings"]})
+        self.assertNotIn("gates", value)
+        self.assertTrue(fake.exists())
+
+    def test_v2_duplicate_and_distinct_execution_instances(self):
+        first = self.known_gate()
+        second = self.known_gate(name="same-check")
+        self.invoke(2, extra=self.save_v2([first, second]))
+        second = self.known_gate(name="repeat-check", instance="run-02-check-1")
+        self.invoke(0, extra=self.save_v2([first, second]))
+
+    def test_v2_wrong_execution_and_original_exit(self):
+        gate = self.known_gate()
+        receipt = self.read_json("synthetic-check-receipt.json")
+        for key, changed in (("owner","other-owner"), ("definition_sha256","a"*64),
+                             ("environment_sha256","b"*64), ("input_sha256","c"*64),
+                             ("subject_sha256","e"*64), ("original_exit",1)):
+            revised = {**receipt, "execution": {**receipt["execution"], key: changed}}
+            changed_gate = {**gate, "receipt": self.pin_json("synthetic-check-receipt.json", revised)}
+            value, _ = self.invoke(1, extra=self.save_v2([changed_gate]))
+            self.assertIn("GATE_EXECUTION_MISMATCH", {x["code"] for x in value["findings"]})
+        for exit_code in (1, 2):
+            gate = self.known_gate(exit_code=exit_code)
+            value, _ = self.invoke(1, extra=self.save_v2([gate]))
+            self.assertEqual(value["gates"][0]["execution"]["original_exit"], exit_code)
+            self.assertEqual(value["gates"][0]["execution"]["report_state"], "validated-envelope")
+            self.assertIn("GATE_NOT_PASS", {x["code"] for x in value["findings"]})
+            receipt = self.read_json("synthetic-check-receipt.json")
+            receipt["status"] = "pass"
+            forged = {**gate, "receipt": self.pin_json("synthetic-check-receipt.json", receipt)}
+            value, _ = self.invoke(1, extra=self.save_v2([forged]))
+            self.assertIn("GATE_EXIT_MISMATCH", {x["code"] for x in value["findings"]})
+        gate = self.known_gate()
+        receipt = self.read_json("synthetic-check-receipt.json")
+        wrong = {**gate["execution"], "subject_sha256": "e"*64}
+        receipt["execution"] = wrong
+        gate = {**gate, "execution": wrong, "receipt": self.pin_json("synthetic-check-receipt.json", receipt)}
+        value, _ = self.invoke(1, extra=self.save_v2([gate]))
+        self.assertIn("GATE_SUBJECT_MISMATCH", {x["code"] for x in value["findings"]})
+
+    def test_v2_raw_stream_missing_changed_or_view(self):
+        gate = self.known_gate()
+        extra = self.save_v2([gate])
+        (self.evidence / gate["execution"]["stderr"]["path"]).unlink()
+        self.invoke(1, extra=extra)
+        gate = self.known_gate()
+        extra = self.save_v2([gate])
+        (self.evidence / gate["execution"]["stdout"]["path"]).write_bytes(b"changed")
+        self.invoke(1, extra=extra)
+        gate = self.known_gate()
+        receipt = self.read_json("synthetic-check-receipt.json")
+        # Even properly hashed and consistently declared derived view is not a raw report.
+        view = {"report_sha256": "a"*64, "reported_gate_exit": 0, "findings_total": 0}
+        execution = {**gate["execution"], "stdout": self.pin_json("derived-view.json", view)}
+        receipt["execution"] = execution
+        gate = {**gate, "execution": execution, "receipt": self.pin_json("synthetic-check-receipt.json", receipt)}
+        value, _ = self.invoke(1, extra=self.save_v2([gate]))
+        self.assertIn("GATE_REPORT_INVALID", {x["code"] for x in value["findings"]})
 
     def test_actual_staged_packet_repeatable_readonly(self):
         before = self.hashes()

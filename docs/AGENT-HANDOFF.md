@@ -220,3 +220,93 @@ The tests use real Git temporary repositories and the actual CLI, including
 staged/working input, source/hash drift, gate failures, stale status,
 omissions, malformed inputs, bounded paths and OS-specific unsafe file
 types. They do not run any real project or native application.
+
+## Opt-in version 2: reviewed known-gate execution identity
+
+Version 1 request and gate-receipt formats, behavior and output remain
+unchanged. Version 2 adds explicit execution binding for **SoftGate,
+GameGate and OpsForge only**. This is not a universal process-exit or
+manual/native receipt contract. Keep manual checks and unrelated gate
+formats in their existing reviewed workflows. The composer never starts
+a gate or authenticates a caller, tool, host, process, owner, or receipt.
+
+Use the same top-level request fields with schema 2; require an
+independently selected SHA-256 of the exact entire saved request:
+
+    python -I -B tools/testing/agent-handoff.py --root <checkout> --evidence-root <private-folder> --request request.json --request-sha256 <reviewed-request-sha256> --json
+
+Each gates entry has the existing id and receipt descriptor and an
+additional execution object (example placeholders must be replaced with
+actual identities):
+
+    {
+      "id": "layout-check",
+      "receipt": {"path": "receipt.json", "sha256": "<receipt SHA-256>"},
+      "execution": {
+        "owner": "layout-review",
+        "instance": "run-01-step-04",
+        "kind": "softgate",
+        "definition_sha256": "<reviewed exact check definition SHA-256>",
+        "environment_sha256": "<reviewed environment descriptor SHA-256>",
+        "input_sha256": "<reviewed exact input descriptor SHA-256>",
+        "subject_sha256": "<reviewed subject artifact SHA-256>",
+        "original_exit": 0,
+        "stdout": {"path": "raw-stdout.json", "sha256": "<raw stdout SHA-256>"},
+        "stderr": {"path": "raw-stderr.txt", "sha256": "<raw stderr SHA-256>"}
+      }
+    }
+
+Run v2 only from the trusted, exact reviewed aitools tool checkout or a
+co-versioned deployment that pins both Agent Handoff and its sibling
+Failure Brief (plus the existing reviewed GameGate/SoftGate/OpsForge
+dependencies). It imports only the sibling in the reviewed tool directory,
+never a module from the selected untrusted project or evidence folder.
+V2 fails closed if the expected sibling validator is unavailable; V1
+does not require that sibling. Existing installed handoff/helper routes
+do not silently acquire v2 by upstream source publication. Any deployment
+must independently review and pin the exact dependency files and applicable
+contract/receipt; do not point an old installed route at unreviewed sources.
+
+The receipt has schema 2, the same source/id/selection/status/artifacts
+fields and the identical execution object. Its artifacts must include
+an actual matched ordinary file with the reviewed subject SHA. For a
+source-only check choose the reviewed subject file or input manifest,
+not an invented executable. The definition/environment/input hashes
+are caller-reviewed descriptors, not independently recomputed by this
+intake. The declared owner and execution instance are identifiers, not
+an authenticated worker identity. Use a unique instance for the actual
+check execution (a distinct step within a batch, if needed). Duplicate
+execution identity within a packet (HEAD/tree/selection, kind, definition,
+environment/input/subject SHA and instance) is refused even if given a
+different gate ID or owner. Distinct actual runs can share other
+identities with different instances; this is not a global execution ledger.
+
+Save raw original gate stdout and stderr separately, including genuinely
+empty stderr, and actual process exit. For these three gates alone
+use reported pass/fail/error for exit 0/1/2. No skipped or uncertain run
+can fabricate an executed v2 receipt; leave it open or use the legacy
+reported evidence mechanism. The reviewed request must match the whole
+receipt execution object, original exit and stream hashes. The composer
+reads the independently pinned raw files using the existing bounded
+ordinary-file reader and shares Failure Brief's raw envelope/row validator.
+It rejects a derived brief, missing/changed stream, inconsistent status,
+malformed report, or nonzero original exit as a passing packet. The
+packet includes exact byte metadata and reported findings count, not raw
+stdout/stderr or arbitrary nested report data. Failed/incomplete results
+remain findings, malformed invocation/schema remains error. Do not
+infer an original exit from an extractor's own process exit.
+
+The existing 16 MiB per-artifact limit applies to each stream, and
+the global 64 MiB read allowance/output cap still apply. Gate result
+semantics are limited to the recognized envelope, not recalculation of
+the gate. An attacker controlling both caller request and receipt can
+still supply false statements; an independently reviewed request SHA
+does not authenticate real execution. Keep exact local process evidence
+and independent review, preserve full raw traces; never treat v2 packet
+success as native or release qualification. Consult the existing required
+project test matrix. No source or installed tool execution is implied.
+
+Tests reuse actual synthetic gate output (pass/fail/error), corrupt hash,
+missing stream, derived summary, stale owner/definition/environment/input/
+subject/exit, duplicate and distinct instance conditions. No app,
+installer, native VM, network or project gate is executed by the composer.
