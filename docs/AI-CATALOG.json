@@ -1943,6 +1943,12 @@
         "path": "harnesses/windows/qualification/LICENSE"
       },
       {
+        "path": "harnesses/windows/qualification/LIFECYCLE.md"
+      },
+      {
+        "path": "harnesses/windows/qualification/NATIVE-LIFECYCLE-PLAN.md"
+      },
+      {
         "path": "harnesses/windows/qualification/Native-Smoke.ps1"
       },
       {
@@ -1950,6 +1956,12 @@
       },
       {
         "path": "harnesses/windows/qualification/example.py"
+      },
+      {
+        "path": "harnesses/windows/qualification/example_lifecycle.py"
+      },
+      {
+        "path": "harnesses/windows/qualification/lifecycle.py"
       },
       {
         "path": "harnesses/windows/qualification/observers/.gitattributes"
@@ -1980,6 +1992,9 @@
       },
       {
         "path": "harnesses/windows/qualification/qualification.py"
+      },
+      {
+        "path": "harnesses/windows/qualification/test_lifecycle.py"
       },
       {
         "path": "harnesses/windows/qualification/test_qualification.py"
@@ -2132,6 +2147,9 @@
       },
       {
         "path": "fixtures/testing/failure-brief-run.json"
+      },
+      {
+        "path": "fixtures/testing/installer-lifecycle/synthetic-inputs.json"
       },
       {
         "path": "fixtures/testing/junit-pass.xml"

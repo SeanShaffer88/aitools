@@ -41,6 +41,7 @@ python3 harnesses/windows/validate_win_gui.py
 python3 harnesses/windows/validate_win_installers.py
 python3 harnesses/windows/check_app_data_fixture.py
 python3 -B harnesses/windows/qualification/test_qualification.py
+python3 -B harnesses/windows/qualification/test_lifecycle.py
 for v in tutorials/windows/*/verify.sh; do bash "$v"; done
 
 echo "=== [5/10] Godot 4 & Android Kotlin/C++ ==="

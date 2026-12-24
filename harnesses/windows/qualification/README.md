@@ -87,6 +87,14 @@ capture unrelated windows or private session contents. If no reviewed observer
 is available, report the dimension not-run or use bounded manual exact
 candidate evidence; an unattended calibration is not product proof.
 
+## Scoped lifecycle comparison
+
+For independently reviewed exact installer/portable evidence, use the opt-in
+[typed lifecycle intake](LIFECYCLE.md) and its [separate fixed native fixture
+plan](NATIVE-LIFECYCLE-PLAN.md). The existing plan/observation interfaces remain
+available. The lifecycle comparator checks typed scoped file, registry and
+process-chain observations, but never performs the lifecycle itself.
+
 ## Exact plan and observation intake
 
 Requires Python 3.10+; operates only on local fixed/optical directories on

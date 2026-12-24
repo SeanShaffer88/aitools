@@ -59,6 +59,10 @@ app test. Window layout and input require their own verification.
 
 ## Qualify a Windows application with reviewed synthetic evidence
 
+Use the [typed lifecycle intake](../harnesses/windows/qualification/LIFECYCLE.md)
+for reviewed scoped installer/portable state and exact process-chain observations.
+It does not run the fixture or replace product qualification.
+
 Use the [Windows qualification lab](../harnesses/windows/qualification/README.md)
 for exact artifact/receipt intake, a fixed synthetic native smoke, and the
 [optional native observers (installer and fixed-chord receipt)](../harnesses/windows/qualification/observers/README.md).

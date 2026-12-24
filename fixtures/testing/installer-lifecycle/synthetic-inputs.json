@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "baseline_package": "synthetic data only - predecessor package label",
+  "candidate_package": "synthetic data only - candidate package label",
+  "portable_package": "synthetic data only - portable archive label",
+  "baseline_payload": "synthetic data only - predecessor payload label",
+  "candidate_payload": "synthetic data only - candidate payload label",
+  "user_document": "Invented document retained after uninstall.",
+  "user_settings": "synthetic-setting=indigo",
+  "portable_document": "Invented portable document retained across relocation.",
+  "registry_version_before": "synthetic-1",
+  "registry_version_after": "synthetic-2"
+}
