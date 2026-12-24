@@ -5,7 +5,7 @@ using System.Reflection;
 using System.Security.Principal;
 
 // Fixed self-contained inert child only. No installer, recorder or external
-// command linked; the child waits for a single byte then returns a fixed code.
+// command linked; the child waits for its anonymous stdin pipe to close.
 internal static class FixtureOwnedProcessIdentityCases
 {
     private static void Check(bool value,string name){if(!value)throw new Exception(name);}
@@ -35,7 +35,8 @@ internal static class FixtureOwnedProcessIdentityCases
             Check(refused,"reject-running");
             // Exact fixed synthetic child exits itself; this observer does not
             // terminate it or reopen the PID after exit.
-            child.StandardInput.BaseStream.WriteByte(0x78);child.StandardInput.BaseStream.Flush();child.StandardInput.Close();
+            // EOF is the gate, not an encoding-dependent byte; close only after liveness refusal.
+            child.StandardInput.Close();
             var exit=identity.WaitForTermination(10000,_=>{});
             Check(child.WaitForExit(1000),"direct-child-wait");
             Console.WriteLine("expected-exit="+expected+"; held-exit="+exit.ExitCode+"; direct-exit="+unchecked((uint)child.ExitCode));
@@ -60,7 +61,12 @@ internal static class FixtureOwnedProcessIdentityCases
         {
             int code=args[0]=="--child-zero"?0:args[0]=="--child-nonzero"?17:args[0]=="--child-259"?259:-1;
             if(code<0)return 125;
-            using(var input=Console.OpenStandardInput()){return input.ReadByte()==0x78?code:125;}
+            using(var input=Console.OpenStandardInput()){
+                // Discard only bounded stream-initialization bytes (e.g. a writer BOM).
+                // The fixed child exits on EOF; no input byte selects its exit code.
+                for(int count=0;count<=16;count++)if(input.ReadByte()==-1)return code;
+                return 125;
+            }
         }
         if(args.Length!=0)return 125;
         string image=Assembly.GetExecutingAssembly().Location;
