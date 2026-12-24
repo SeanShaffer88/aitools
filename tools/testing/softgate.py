@@ -6,6 +6,7 @@ import argparse
 import ast
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -568,6 +569,219 @@ def check_artifacts(args, report):
             report.counts["verified"] += 1
 
 
+# Geometry is reported by an independently reviewed producer. Never capture
+# screenshots, query live controls, scale coordinates or infer visibility here.
+MAX_LAYOUT_CASES = 16
+MAX_LAYOUT_NODES = 1000
+MAX_LAYOUT_RULES = 128
+LAYOUT_ID = re.compile(r"^[A-Za-z][A-Za-z0-9_-]{0,63}$")
+LAYOUT_EDGE = {"left", "right", "top", "bottom", "center_x", "center_y"}
+LAYOUT_STATES = {"visible", "enabled", "focused"}
+LAYOUT_SPACES = {"physical-px", "css-px", "godot-viewport-px"}
+
+
+def layout_id(value):
+    return isinstance(value, str) and LAYOUT_ID.fullmatch(value) is not None
+
+
+def layout_num(value, lo=-1000000, hi=1000000):
+    return type(value) in (int, float) and lo <= value <= hi and math.isfinite(value)
+
+
+def layout_rect(value):
+    return (isinstance(value, list) and len(value) == 4 and
+            all(layout_num(v) for v in value[:2]) and
+            all(layout_num(v, 0, 1000000) for v in value[2:]))
+
+
+def layout_context(value, path):
+    require(fields(value, "surface renderEngine coordinateSpace dpi scale theme locale viewport")
+            and all(layout_id(value[k]) for k in ("surface", "renderEngine", "theme", "locale"))
+            and isinstance(value["coordinateSpace"], str) and value["coordinateSpace"] in LAYOUT_SPACES
+            and layout_num(value["dpi"], 1, 1000) and layout_num(value["scale"], 0.1, 10)
+            and layout_rect(value["viewport"]) and all(v > 0 for v in value["viewport"][2:]),
+            path, "Invalid declared layout context.")
+
+
+def layout_edge(box, edge):
+    x, y, w, h = box
+    return {"left": x, "right": x + w, "top": y, "bottom": y + h,
+            "center_x": x + w / 2, "center_y": y + h / 2}[edge]
+
+
+def layout_rule(rule, policy):
+    """Validate a rule independently of observation coverage or result."""
+    require(isinstance(rule, dict) and layout_id(rule.get("id")) and isinstance(rule.get("kind"), str),
+            policy, "Invalid layout rule identifier or kind.")
+    kind = rule["kind"]
+    keys = {
+        "contains": "id kind child within tolerance",
+        "min_size": "id kind node width height",
+        "nonoverlap": "id kind first second gap",
+        "order": "id kind first second axis gap",
+        "anchor": "id kind node edge target targetEdge offset tolerance",
+        "state": "id kind node property expected",
+        "hit": "id kind node target",
+    }.get(kind)
+    require(keys is not None and fields(rule, keys), policy, "Unexpected layout rule fields or kind.")
+    targets = {
+        "contains": ("child", "within"), "min_size": ("node",),
+        "nonoverlap": ("first", "second"), "order": ("first", "second"),
+        "anchor": ("node", "target"), "state": ("node",), "hit": ("node", "target"),
+    }[kind]
+    for key in targets:
+        viewport_allowed = (kind, key) in (("contains", "within"), ("anchor", "target"))
+        require(layout_id(rule[key]) or (viewport_allowed and rule[key] == "@viewport"),
+                policy, "Invalid declared layout target.")
+    if len(targets) == 2 and kind != "hit":
+        require(rule[targets[0]] != rule[targets[1]], policy, "Layout rule references itself.")
+    for key in ("tolerance", "gap", "width", "height"):
+        if key in rule:
+            require(layout_num(rule[key], 0, 1000000), policy, "Invalid layout distance or tolerance.")
+    if kind == "min_size":
+        require(rule["width"] > 0 and rule["height"] > 0, policy, "Minimum control dimensions must be positive.")
+    if kind == "order":
+        require(rule["axis"] in ("x", "y"), policy, "Invalid ordering axis.")
+    if kind == "anchor":
+        require(isinstance(rule["edge"], str) and rule["edge"] in LAYOUT_EDGE and
+                isinstance(rule["targetEdge"], str) and rule["targetEdge"] in LAYOUT_EDGE
+                and layout_num(rule["offset"]), policy, "Invalid anchor edge or offset.")
+        horizontal = {"left", "right", "center_x"}
+        require((rule["edge"] in horizontal) == (rule["targetEdge"] in horizontal),
+                policy, "Anchor edges must share an axis.")
+    if kind == "state":
+        require(isinstance(rule["property"], str) and rule["property"] in LAYOUT_STATES
+                and type(rule["expected"]) is bool, policy, "Invalid reported state assertion.")
+    return targets
+
+
+def layout_nodes(snapshot, policy):
+    require(fields(snapshot, "schema caseId context complete nodes")
+            and type(snapshot["schema"]) is int and snapshot["schema"] == 1
+            and layout_id(snapshot["caseId"]) and type(snapshot["complete"]) is bool
+            and isinstance(snapshot["nodes"], list) and len(snapshot["nodes"]) <= MAX_LAYOUT_NODES,
+            policy, "Invalid or excessive reported layout snapshot.")
+    layout_context(snapshot["context"], policy)
+    nodes = {}
+    duplicates = set()
+    for node in snapshot["nodes"]:
+        base = {"id", "rect"}
+        optional = LAYOUT_STATES | {"hitTarget"}
+        require(isinstance(node, dict) and base <= set(node) <= base | optional
+                and layout_id(node["id"]) and layout_rect(node["rect"]),
+                policy, "Invalid reported layout node.")
+        for key in LAYOUT_STATES & node.keys():
+            require(type(node[key]) is bool, policy, "Invalid reported boolean state.")
+        if "hitTarget" in node:
+            require(node["hitTarget"] is None or layout_id(node["hitTarget"]),
+                    policy, "Invalid reported hit target.")
+        if node["id"] in nodes:
+            duplicates.add(node["id"])
+        nodes[node["id"]] = node
+    return nodes, duplicates
+
+
+def layout_matches(rule, nodes, viewport):
+    kind = rule["kind"]
+    def box(name):
+        return viewport if name == "@viewport" else nodes[name]["rect"]
+    if kind == "contains":
+        a, b = box(rule["child"]), box(rule["within"])
+        t = rule["tolerance"]
+        return (a[2] > 0 and a[3] > 0 and b[2] > 0 and b[3] > 0
+                and a[0] >= b[0] - t and a[1] >= b[1] - t
+                and a[0] + a[2] <= b[0] + b[2] + t and a[1] + a[3] <= b[1] + b[3] + t)
+    if kind == "min_size":
+        a = box(rule["node"])
+        return a[2] >= rule["width"] and a[3] >= rule["height"]
+    if kind in ("nonoverlap", "order"):
+        a, b = box(rule["first"]), box(rule["second"])
+        g = rule["gap"]
+        # Zero-area controls do not establish a valid separation/order.
+        if min(a[2], a[3], b[2], b[3]) <= 0:
+            return False
+        if kind == "order":
+            k = 0 if rule["axis"] == "x" else 1
+            return a[k] + a[k + 2] + g <= b[k]
+        return (a[0] + a[2] + g <= b[0] or b[0] + b[2] + g <= a[0]
+                or a[1] + a[3] + g <= b[1] or b[1] + b[3] + g <= a[1])
+    if kind == "anchor":
+        if min(*box(rule["node"])[2:], *box(rule["target"])[2:]) <= 0:
+            return False
+        a = layout_edge(box(rule["node"]), rule["edge"])
+        b = layout_edge(box(rule["target"]), rule["targetEdge"])
+        return abs(a - b - rule["offset"]) <= rule["tolerance"]
+    if kind == "state":
+        return nodes[rule["node"]].get(rule["property"]) is rule["expected"]
+    if kind == "hit":
+        return nodes[rule["node"]].get("hitTarget") == rule["target"]
+    raise AssertionError("Validated layout rule kind")
+
+
+def check_layout(args, report):
+    root, policy, data = read_policy(args, "cases")
+    cases = data["cases"]
+    require(isinstance(cases, list) and 1 <= len(cases) <= MAX_LAYOUT_CASES,
+            policy, "Expected a bounded nonempty layout case list.")
+    seen_cases = set()
+    seen_paths = set()
+    prepared = []
+    # Validate every selected policy case and rule before evaluating any result.
+    for case in cases:
+        require(fields(case, "id snapshot context rules") and layout_id(case["id"])
+                and isinstance(case["rules"], list) and 1 <= len(case["rules"]) <= MAX_LAYOUT_RULES,
+                policy, "Invalid or excessive layout case.")
+        snapshot_path = safe_path(case["snapshot"], policy)
+        require(case["id"] not in seen_cases and snapshot_path.casefold() not in seen_paths,
+                policy, "Duplicate layout case or snapshot path.")
+        seen_cases.add(case["id"])
+        seen_paths.add(snapshot_path.casefold())
+        layout_context(case["context"], policy)
+        seen_rules = set()
+        rules = []
+        for rule in case["rules"]:
+            targets = layout_rule(rule, policy)
+            require(rule["id"] not in seen_rules, policy, "Duplicate layout rule identifier.")
+            seen_rules.add(rule["id"])
+            rules.append((rule, targets))
+        prepared.append((case, snapshot_path, rules))
+    report.counts.update({"cases": len(prepared), "complete_cases": 0,
+                          "rules": sum(len(rules) for _, _, rules in prepared),
+                          "checked": 0, "passed": 0})
+    for case, snapshot_path, rules in sorted(prepared, key=lambda row: row[0]["id"]):
+        snapshot = json_file(root, snapshot_path)
+        # Use reviewed policy path and ids in findings, never observation values,
+        # rectangles, labels, screenshot paths or unexpected actual context.
+        nodes, duplicates = layout_nodes(snapshot, policy)
+        if snapshot["caseId"] != case["id"] or snapshot["context"] != case["context"]:
+            report.add("LAYOUT_CONTEXT", policy, case["id"], "Reported case or context differs from declared context.")
+            continue
+        if not snapshot["complete"]:
+            report.add("LAYOUT_INCOMPLETE", policy, case["id"], "Reported layout scope is incomplete.")
+            continue
+        if duplicates:
+            report.add("LAYOUT_AMBIGUOUS", policy, case["id"], "Reported stable node identifiers are ambiguous.")
+            continue
+        report.counts["complete_cases"] += 1
+        for rule, targets in sorted(rules, key=lambda row: row[0]["id"]):
+            label = case["id"] + "." + rule["id"]
+            if any(rule[key] != "@viewport" and rule[key] not in nodes for key in targets):
+                report.add("LAYOUT_MISSING", policy, label, "A required reported control is absent.")
+                continue
+            # Absent reported facts are not equivalent to a negative
+            # observation. An explicitly reported null hit is a negative hit.
+            needed = rule["property"] if rule["kind"] == "state" else (
+                "hitTarget" if rule["kind"] == "hit" else None)
+            if needed is not None and needed not in nodes[rule["node"]]:
+                report.add("LAYOUT_FACT_MISSING", policy, label, "A required reported state or hit fact is absent.")
+                continue
+            report.counts["checked"] += 1
+            if layout_matches(rule, nodes, case["context"]["viewport"]):
+                report.counts["passed"] += 1
+            else:
+                report.add("LAYOUT_" + rule["kind"].upper(), policy, label,
+                           "Reported layout assertion did not pass; inspect the original fixture evidence.")
+
 def parser_for_cli():
     parser = Parser(prog="SoftGate", description=__doc__, allow_abbrev=False)
     subs = parser.add_subparsers(dest="command", required=True)
@@ -575,6 +789,7 @@ def parser_for_cli():
         ("check-surface", check_surface, "Compare or explicitly update a Python API/CLI surface snapshot"),
         ("check-hygiene", check_hygiene, "Check selected source literals, static calls and test mappings"),
         ("check-artifacts", check_artifacts, "Check manifest, artifact layout and SHA256"),
+        ("check-layout", check_layout, "Check declared geometry and reported states in selected layout snapshots"),
     ):
         sub = subs.add_parser(name, help=summary, allow_abbrev=False)
         sub.add_argument("--root", required=True, help="Explicit local root directory")
@@ -595,7 +810,7 @@ def main(argv=None):
     try:
         if machine and any(x in ("-h", "--help") for x in args):
             if args not in (["-h"], ["--help"]) and not (
-                len(args) == 2 and args[0] in ("check-surface", "check-hygiene", "check-artifacts")
+                len(args) == 2 and args[0] in ("check-surface", "check-hygiene", "check-artifacts", "check-layout")
                 and args[1] in ("-h", "--help")
             ):
                 raise GateError("INVOCATION", "Invalid arguments; see --help.")

@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "caseId": "windows",
+  "context": {
+    "surface": "Installer",
+    "renderEngine": "Win32",
+    "coordinateSpace": "physical-px",
+    "dpi": 144,
+    "scale": 1.5,
+    "theme": "Dark",
+    "locale": "en-US",
+    "viewport": [
+      -1920,
+      0,
+      900,
+      600
+    ]
+  },
+  "complete": true,
+  "nodes": [
+    {
+      "id": "Body",
+      "rect": [
+        -1900,
+        20,
+        860,
+        460
+      ]
+    },
+    {
+      "id": "Footer",
+      "rect": [
+        -1900,
+        500,
+        860,
+        80
+      ]
+    },
+    {
+      "id": "Back",
+      "rect": [
+        -1880,
+        520,
+        110,
+        40
+      ],
+      "visible": true,
+      "enabled": true
+    },
+    {
+      "id": "Next",
+      "rect": [
+        -1170,
+        520,
+        110,
+        40
+      ],
+      "visible": true,
+      "enabled": true,
+      "focused": true,
+      "hitTarget": "Next"
+    },
+    {
+      "id": "Decoration",
+      "rect": [
+        -1900,
+        20,
+        860,
+        460
+      ]
+    }
+  ]
+}

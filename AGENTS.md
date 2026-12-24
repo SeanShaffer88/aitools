@@ -52,6 +52,7 @@ single JSON envelope and exit code. No network requests or prompts.
 | Surface snapshot diff | python -I -B tools/testing/softgate.py check-surface --root fixtures/testing/softgate --policy surface-policy.json --json |
 | Hygiene and test-file mappings | python -I -B tools/testing/softgate.py check-hygiene --root fixtures/testing/softgate --policy hygiene-policy.json --json |
 | Layout, manifest and hashes | python -I -B tools/testing/softgate.py check-artifacts --root fixtures/testing/softgate --policy artifact-policy.json --json |
+| Selected reported layout geometry | python -I -B tools/testing/softgate.py check-layout --root fixtures/testing/softgate --policy layout-policy.json --json |
 
 Read [the policies and limits](docs/SOFTGATE.md) first. Exit 0 pass,
 1 policy failure, 2 input/parse/I/O error. Only add --update-snapshot

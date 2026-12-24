@@ -2729,7 +2729,7 @@
       "kind": "python",
       "help": true,
       "dry_run": false,
-      "size_bytes": 31433,
+      "size_bytes": 42530,
       "summary": "Verify explicit public surface snapshots, source hygiene and artifact layout/hashes",
       "platforms": [
         "windows",

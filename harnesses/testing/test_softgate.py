@@ -78,6 +78,152 @@ class SoftGateTests(unittest.TestCase):
         self.assertEqual(self.check("check-surface", "surface-policy.json")[0]["counts"]["symbols"], 7)
         self.assertEqual(self.check("check-artifacts", "artifact-policy.json")[0]["counts"]["verified"], 1)
 
+    def layout_change(self, name, edit):
+        file = "layout-" + name + ".json"
+        value = self.get_json(file)
+        edit(value)
+        self.put_json(file, value)
+
+    def layout_codes(self, code=1):
+        return self.codes("check-layout", "layout-policy.json", code=code)
+
+    def test_layout_three_contexts_and_read_only(self):
+        before = self.hashes()
+        result, raw = self.check("check-layout", "layout-policy.json")
+        self.assertEqual(result["counts"], {"cases":3, "checked":21, "complete_cases":3,
+                                          "findings":0, "passed":21, "rules":21})
+        self.assertEqual(raw, self.check("check-layout", "layout-policy.json")[1])
+        self.assertEqual(before, self.hashes())
+        # Native negative-origin, CSS fractional coordinates, Godot centered
+        # viewport, and deliberately overlapping unselected decoration pass.
+        self.assertIn(b"SoftGate: pass", self.check("check-layout", "layout-policy.json", machine=False))
+
+    def test_layout_clipping_footer_movement_and_anchor(self):
+        def edit(value):
+            for node in value["nodes"]:
+                if node["id"] == "Footer":
+                    node["rect"][1] = 610
+                elif node["id"] == "Next":
+                    node["rect"][0] += 12
+        self.layout_change("windows", edit)
+        codes = self.layout_codes()
+        self.assertIn("LAYOUT_CONTAINS", codes)
+        self.assertIn("LAYOUT_ANCHOR", codes)
+
+    def test_layout_minimum_pair_gap_order_and_zero_rect(self):
+        def edit(value):
+            for node in value["nodes"]:
+                if node["id"] == "Next":
+                    node["rect"] = [-1820, 520, 2, 1]
+                elif node["id"] == "Body":
+                    node["rect"][3] = 490
+        self.layout_change("windows", edit)
+        codes = self.layout_codes()
+        self.assertIn("LAYOUT_MIN_SIZE", codes)
+        self.assertIn("LAYOUT_NONOVERLAP", codes)
+        self.assertIn("LAYOUT_ORDER", codes)
+        self.layout_change("windows", lambda v: v["nodes"][3].update(rect=[0,0,0,0]))
+        self.assertIn("LAYOUT_MIN_SIZE", self.layout_codes())
+
+    def test_layout_reported_hit_focus_visibility_and_missing_facts(self):
+        def edit(value):
+            node = next(n for n in value["nodes"] if n["id"] == "Next")
+            node["visible"] = False
+            node["enabled"] = False
+            node.pop("focused")
+            node["hitTarget"] = "Back"
+        self.layout_change("windows", edit)
+        result, _ = self.check("check-layout", "layout-policy.json", code=1)
+        self.assertEqual([f["code"] for f in result["findings"]].count("LAYOUT_STATE"), 2)
+        self.assertIn("LAYOUT_FACT_MISSING", {f["code"] for f in result["findings"]})
+        self.assertIn("LAYOUT_HIT", {f["code"] for f in result["findings"]})
+
+    def test_layout_missing_duplicate_incomplete(self):
+        original = self.get_json("layout-windows.json")
+        edits = [
+            (lambda v: v.update(nodes=[n for n in v["nodes"] if n["id"] != "Next"]), "LAYOUT_MISSING"),
+            (lambda v: v["nodes"].append(v["nodes"][0]), "LAYOUT_AMBIGUOUS"),
+            (lambda v: v.update(complete=False), "LAYOUT_INCOMPLETE"),
+        ]
+        for edit, expected in edits:
+            with self.subTest(expected=expected):
+                self.put_json("layout-windows.json", original)
+                self.layout_change("windows", edit)
+                self.assertIn(expected, self.layout_codes())
+
+    def test_layout_context_exact_mismatch_no_private_actual_value_echo(self):
+        original = self.get_json("layout-browser.json")
+        for change in (
+            {"dpi":144}, {"scale":1}, {"theme":"Different"}, {"locale":"fr-FR"},
+            {"coordinateSpace":"physical-px"}, {"viewport":[0,0,431,322]},
+            {"surface":"OtherSurface"}, {"renderEngine":"PrivateMarker42"},
+        ):
+            self.put_json("layout-browser.json", original)
+            self.layout_change("browser", lambda v: v["context"].update(change))
+            result, raw = self.check("check-layout", "layout-policy.json", code=1)
+            self.assertIn("LAYOUT_CONTEXT", {f["code"] for f in result["findings"]})
+            self.assertNotIn(b"PrivateMarker42", raw)
+            self.assertEqual(result["counts"]["checked"], 16)
+
+    def test_layout_bad_case_id_and_ambiguous_policy(self):
+        self.layout_change("godot", lambda v: v.update(caseId="WrongCase"))
+        self.assertIn("LAYOUT_CONTEXT", self.layout_codes())
+        policy=self.get_json("layout-policy.json")
+        policy["cases"].append(policy["cases"][0])
+        self.put_json("layout-policy.json", policy)
+        self.assertIn("SCHEMA", self.layout_codes(2))
+
+    def test_layout_strict_rect_and_boolean_schema(self):
+        original = self.get_json("layout-godot.json")
+        for rect in ([0,0,True,20], [0,0,-1,20], [0,0,1000001,20], [0,0,float("inf"),20],
+                     [0,0,20], "rect"):
+            self.put_json("layout-godot.json", original)
+            self.layout_change("godot", lambda v: v["nodes"][0].update(rect=rect))
+            self.check("check-layout", "layout-policy.json", code=2)
+        self.put_json("layout-godot.json", original)
+        self.layout_change("godot", lambda v: v.update(complete=1))
+        self.assertIn("SCHEMA", self.layout_codes(2))
+
+    def test_layout_unknown_fields_and_rule_limits(self):
+        original = self.get_json("layout-policy.json")
+        edits = (
+            lambda v: v["cases"][0]["rules"][0].update(kind="unknown"),
+            lambda v: v["cases"][0]["rules"].extend({"id":f"Rule{i}","kind":"state",
+                "node":"Next","property":"visible","expected":True} for i in range(129)),
+            lambda v: v["cases"][0]["rules"][0].update(tolerance=True),
+            lambda v: v["cases"][0]["rules"][0].update(extra="not allowed"),
+        )
+        for edit in edits:
+            self.put_json("layout-policy.json", original)
+            self.layout_change("policy", edit)
+            self.check("check-layout", "layout-policy.json", code=2)
+
+    def test_layout_paths_links_and_node_limit(self):
+        original=self.get_json("layout-policy.json")
+        self.layout_change("policy", lambda v: v["cases"][0].update(snapshot="../escape.json"))
+        self.assertIn("POLICY_PATH", self.layout_codes(2))
+        self.put_json("layout-policy.json", original)
+        outside=Path(self.temp.name)/"outside.json"
+        outside.write_text("{}")
+        os.link(outside,self.root/"linked-layout.json")
+        self.layout_change("policy", lambda v: v["cases"][0].update(snapshot="linked-layout.json"))
+        self.assertIn("UNSAFE_INPUT", self.layout_codes(2))
+        self.put_json("layout-policy.json", original)
+        self.layout_change("godot", lambda v: v.update(nodes=[{"id":f"Node{i}","rect":[0,0,10,10]} for i in range(1001)]))
+        self.assertIn("SCHEMA", self.layout_codes(2))
+
+    def test_layout_tol_boundary_and_exact_nonoverlap_gap(self):
+        self.layout_change("browser", lambda v: v["nodes"][1]["rect"].__setitem__(0, 325.75))
+        self.check("check-layout", "layout-policy.json")
+        self.layout_change("browser", lambda v: v["nodes"][1]["rect"].__setitem__(0, 325.751))
+        self.assertIn("LAYOUT_ANCHOR", self.layout_codes())
+        # Edge equality at an 8-unit gap is a pass.
+        self.layout_change("browser", lambda v: v["nodes"][1]["rect"].__setitem__(0, 325.5))
+        self.layout_change("windows", lambda v: v["nodes"][2]["rect"].__setitem__(0, -1288))
+        self.check("check-layout", "layout-policy.json")
+        self.layout_change("windows", lambda v: v["nodes"][2]["rect"].__setitem__(0, -1287.75))
+        self.assertIn("LAYOUT_NONOVERLAP", self.layout_codes())
+
     def test_surface_added_removed_changed(self):
         self.put("src/demo.py", """class Widget:
     def show(self, label, *, compact):
@@ -275,6 +421,8 @@ def parser_example(parser):
         except OSError:
             self.skipTest("Symbolic link privilege unavailable")
         self.assertIn("UNSAFE_ARTIFACT", self.codes("check-artifacts", "artifact-policy.json"))
+        self.layout_change("policy", lambda v: v["cases"][0].update(snapshot="staged/escape/surface.json"))
+        self.assertIn("UNSAFE_INPUT", self.layout_codes(2))
         (self.root / "surface.json").unlink()
         (self.root / "surface.json").symlink_to(outside / "surface.json")
         self.check("check-surface", "surface-policy.json", "--update-snapshot", code=2)
@@ -289,6 +437,8 @@ def parser_example(parser):
         _winapi.CreateJunction(str(outside), str(j))
         try:
             self.assertIn("UNSAFE_ARTIFACT", self.codes("check-artifacts", "artifact-policy.json"))
+            self.layout_change("policy", lambda v: v["cases"][0].update(snapshot="staged/junction/layout.json"))
+            self.assertIn("UNSAFE_INPUT", self.layout_codes(2))
             value = self.get_json("surface-policy.json")
             value["snapshot"] = "staged/junction/surface.json"
             self.put_json("surface-policy.json", value)
@@ -315,6 +465,13 @@ def parser_example(parser):
         self.assertEqual(result.returncode, 0)
         self.assertEqual(result.stderr, b"")
         self.assertIn("help", json.loads(result.stdout))
+        result = subprocess.run([sys.executable, "-I", "-B", str(CLI), "check-layout", "--help", "--json"],
+                                capture_output=True, timeout=10)
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.stderr, b"")
+        self.assertIn("help", json.loads(result.stdout))
+        self.put("layout-policy.json", '{"schema":1,"schema":1}')
+        self.check("check-layout", "layout-policy.json", code=2)
         self.put("hygiene-policy.json", '{"schema":1,"schema":1}')
         self.check("check-hygiene", "hygiene-policy.json", code=2)
         self.check("check-artifacts", "missing.json", code=2)
@@ -332,7 +489,8 @@ def parser_example(parser):
     def test_checked_in_examples_read_only(self):
         for command, policy in (("check-surface", "surface-policy.json"),
                                 ("check-hygiene", "hygiene-policy.json"),
-                                ("check-artifacts", "artifact-policy.json")):
+                                ("check-artifacts", "artifact-policy.json"),
+                                ("check-layout", "layout-policy.json")):
             self.check(command, policy, root=FIXTURE)
 
 

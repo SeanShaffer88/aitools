@@ -1,0 +1,223 @@
+{
+  "schema": 1,
+  "cases": [
+    {
+      "id": "windows",
+      "snapshot": "layout-windows.json",
+      "context": {
+        "surface": "Installer",
+        "renderEngine": "Win32",
+        "coordinateSpace": "physical-px",
+        "dpi": 144,
+        "scale": 1.5,
+        "theme": "Dark",
+        "locale": "en-US",
+        "viewport": [
+          -1920,
+          0,
+          900,
+          600
+        ]
+      },
+      "rules": [
+        {
+          "id": "body-in-client",
+          "kind": "contains",
+          "child": "Body",
+          "within": "@viewport",
+          "tolerance": 0
+        },
+        {
+          "id": "footer-in-client",
+          "kind": "contains",
+          "child": "Footer",
+          "within": "@viewport",
+          "tolerance": 0
+        },
+        {
+          "id": "next-in-footer",
+          "kind": "contains",
+          "child": "Next",
+          "within": "Footer",
+          "tolerance": 0
+        },
+        {
+          "id": "next-min",
+          "kind": "min_size",
+          "node": "Next",
+          "width": 100,
+          "height": 40
+        },
+        {
+          "id": "buttons-gap",
+          "kind": "nonoverlap",
+          "first": "Back",
+          "second": "Next",
+          "gap": 8
+        },
+        {
+          "id": "body-before-footer",
+          "kind": "order",
+          "first": "Body",
+          "second": "Footer",
+          "axis": "y",
+          "gap": 20
+        },
+        {
+          "id": "next-right-anchor",
+          "kind": "anchor",
+          "node": "Next",
+          "edge": "right",
+          "target": "Footer",
+          "targetEdge": "right",
+          "offset": -20,
+          "tolerance": 1
+        },
+        {
+          "id": "next-visible",
+          "kind": "state",
+          "node": "Next",
+          "property": "visible",
+          "expected": true
+        },
+        {
+          "id": "next-enabled",
+          "kind": "state",
+          "node": "Next",
+          "property": "enabled",
+          "expected": true
+        },
+        {
+          "id": "next-focus",
+          "kind": "state",
+          "node": "Next",
+          "property": "focused",
+          "expected": true
+        },
+        {
+          "id": "next-hit",
+          "kind": "hit",
+          "node": "Next",
+          "target": "Next"
+        }
+      ]
+    },
+    {
+      "id": "browser",
+      "snapshot": "layout-browser.json",
+      "context": {
+        "surface": "Wizard",
+        "renderEngine": "Browser",
+        "coordinateSpace": "css-px",
+        "dpi": 96,
+        "scale": 2,
+        "theme": "Light",
+        "locale": "en-US",
+        "viewport": [
+          0,
+          0,
+          430,
+          322
+        ]
+      },
+      "rules": [
+        {
+          "id": "visible",
+          "kind": "state",
+          "node": "Apply",
+          "property": "visible",
+          "expected": true
+        },
+        {
+          "id": "apply-inside",
+          "kind": "contains",
+          "child": "Apply",
+          "within": "@viewport",
+          "tolerance": 0
+        },
+        {
+          "id": "apply-hit",
+          "kind": "hit",
+          "node": "Apply",
+          "target": "Apply"
+        },
+        {
+          "id": "align-right",
+          "kind": "anchor",
+          "node": "Apply",
+          "edge": "right",
+          "target": "Options",
+          "targetEdge": "right",
+          "offset": 0,
+          "tolerance": 0.25
+        },
+        {
+          "id": "not-focused",
+          "kind": "state",
+          "node": "Apply",
+          "property": "focused",
+          "expected": false
+        }
+      ]
+    },
+    {
+      "id": "godot",
+      "snapshot": "layout-godot.json",
+      "context": {
+        "surface": "Hud",
+        "renderEngine": "Godot4",
+        "coordinateSpace": "godot-viewport-px",
+        "dpi": 96,
+        "scale": 1,
+        "theme": "Dark",
+        "locale": "en-US",
+        "viewport": [
+          0,
+          0,
+          1280,
+          720
+        ]
+      },
+      "rules": [
+        {
+          "id": "health-inside",
+          "kind": "contains",
+          "child": "Health",
+          "within": "Hud",
+          "tolerance": 0
+        },
+        {
+          "id": "action-size",
+          "kind": "min_size",
+          "node": "Action",
+          "width": 80,
+          "height": 80
+        },
+        {
+          "id": "status-gap",
+          "kind": "nonoverlap",
+          "first": "Health",
+          "second": "Info",
+          "gap": 16
+        },
+        {
+          "id": "hud-anchor",
+          "kind": "anchor",
+          "node": "Info",
+          "edge": "center_x",
+          "target": "@viewport",
+          "targetEdge": "center_x",
+          "offset": 0,
+          "tolerance": 0
+        },
+        {
+          "id": "action-visible",
+          "kind": "state",
+          "node": "Action",
+          "property": "visible",
+          "expected": true
+        }
+      ]
+    }
+  ]
+}
