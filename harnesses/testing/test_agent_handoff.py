@@ -25,6 +25,30 @@ def canonical(value):
 
 
 class HandoffTests(unittest.TestCase):
+    def test_repository_instruction_budget_and_scoped_routes(self):
+        root = (ROOT / "AGENTS.md").read_bytes()
+        # Normalize line endings for the tracked content budget on Windows too.
+        root = root.replace(b"\r\n", b"\n")
+        self.assertLessEqual(len(root), 4096)
+        self.assertLessEqual(len(root.splitlines()), 80)
+        routes = {
+            "tools/godot/AGENTS.md": ("check-scenes", "sim-combat", "verify-build"),
+            "tools/testing/AGENTS.md": ("check-surface", "check-hygiene", "check-artifacts",
+                                        "check-layout", "impact", "diff-audit", "minimize",
+                                        "ledger query", "agent-handoff.py"),
+            "harnesses/wow/AGENTS.md": ("toc_validator.py --audit",),
+            "harnesses/windows/qualification/AGENTS.md": ("test_lifecycle.py --example",
+                                                         "qualification.py",
+                                                         "test_fixed_lifecycle_source.py"),
+        }
+        for rel, snippets in routes.items():
+            self.assertIn(("](" + rel + ")").encode(), root)
+            note = ROOT / rel
+            body = note.read_text(encoding="utf-8")
+            self.assertIn("Read the [root instructions]", body)
+            for snippet in snippets:
+                self.assertIn(snippet, body)
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)

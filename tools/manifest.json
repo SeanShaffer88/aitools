@@ -2521,8 +2521,8 @@
       "kind": "python",
       "help": true,
       "dry_run": false,
-      "size_bytes": 8866,
-      "summary": "Find a useful diagnostic in a saved GateRunner failure",
+      "size_bytes": 18238,
+      "summary": "Extract bounded pointers from saved gate reports or a GateRunner failure",
       "platforms": [
         "windows",
         "linux"

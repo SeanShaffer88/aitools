@@ -1940,6 +1940,9 @@
         "path": "harnesses/windows/qualification/.gitattributes"
       },
       {
+        "path": "harnesses/windows/qualification/AGENTS.md"
+      },
+      {
         "path": "harnesses/windows/qualification/LICENSE"
       },
       {
@@ -2064,6 +2067,9 @@
       },
       {
         "path": "harnesses/windows/validate_win_kits.py"
+      },
+      {
+        "path": "harnesses/wow/AGENTS.md"
       },
       {
         "path": "harnesses/wow/smoke_test.py"

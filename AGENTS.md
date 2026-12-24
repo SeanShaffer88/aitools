@@ -1,130 +1,44 @@
-# AGENTS.md — required entry point for AI agents
+# AGENTS.md - aitools entry point
 
-**aitools** is a toolbox of runnable scripts, starter templates, harnesses,
-fixtures, tutorials, and vendored code. It is not a reference library. Reference
-articles belong in the separate DevTools library; do not duplicate them here.
+This public repository provides runnable scripts, templates, harnesses, fixtures,
+tutorials and vendored code, not a reference library; do not duplicate separate DevTools references.
 
-## Read in this order
+## Choose only the relevant context
 
-1. `README.md` — scope, quick start, top-level map.
-2. `docs/AI-INDEX.md` — task routing for agents.
-3. `docs/AI-CATALOG.json` — generated domain map and exact resource paths.
-4. `docs/AGENT_GUIDE.md` — tool safety and invocation.
-5. `tools/manifest.json` — authoritative list of runnable tools.
-6. `docs/PREREQUISITES.md` and `docs/RESOURCES.md` when installation or external binaries matter.
+Read [README.md](README.md) for scope and [AI-INDEX](docs/AI-INDEX.md) for
+routing. Search the generated catalog or [tool manifest](tools/manifest.json)
+for only the selected entry; do not load both full generated indexes as
+required reading. Read the specific domain guide and actual script/help.
+Use [AGENT_GUIDE](docs/AGENT_GUIDE.md) and the prerequisites/resources guides
+when relevant. Before editing a named file, read its root/ancestor AGENTS.md
+and exact selected source; refresh only when its scope or identity changes.
 
-## Hard constraints
+For root-start sessions, choose the applicable scoped instructions (exact
+synthetic commands are retained there):
 
-- Windows support targets Windows 11 x64 only; do not add Windows ARM64 targets.
-- Game development support is Godot 4 and Kotlin/C++ only. Do not add Unreal or Unity.
-- Prefer local files. Third-party vendored code must retain its license.
-- Do not put secrets in source, docs, logs, fixtures, or browser-delivered content.
-- This repository is public. Publish generic inputs and sanitized test results. Keep private project handoffs in ProjectHandbook; keep raw logs and personal or machine-specific data out of Git.
-- Do not add reference-library content that overlaps DevTools.
+- [Godot/GameGate](tools/godot/AGENTS.md) - static scene, combat fixture and artifact checks.
+- [Testing/SoftGate, OpsForge, Agent Handoff](tools/testing/AGENTS.md) - selected policy, layout, diff and reviewed evidence.
+- [WoW offline profile audit](harnesses/wow/AGENTS.md) - explicit declared client/Lua contract.
+- [Windows lifecycle recorder and intake](harnesses/windows/qualification/AGENTS.md) - synthetic read-only intake, compile-only source and strict native fixture boundaries.
 
-## Safe tool use
+## Repository safety
 
-- Find tools in `tools/manifest.json`; do not guess names or flags.
-- Read `--help` or `Get-Help` before running a tool.
-- Dry-run mutations first (`--dry-run` / `-WhatIf`) when supported.
-- Check exit codes: `0` success, `1` runtime failure, `2` usage error.
-- Prefer PowerShell on Windows and Bash for cross-platform/CI workflows.
-
-## Gamegate (local, read-only)
-
-Run the actual CLI for static Godot scene checks, a synthetic combat-policy
-fixture, or staged artifact integrity. These checks do not replace Godot
-runtime or release qualification. See [the contract](docs/GAMEGATE.md).
-
-```powershell
-python -B tools/godot/gamegate.py check-scenes --root fixtures/godot/gamegate/project --json
-python -B tools/godot/gamegate.py sim-combat --root fixtures/godot/gamegate --fixture combat.json --json
-python -B tools/godot/gamegate.py verify-build --root fixtures/godot/gamegate --manifest manifest.json --json
-```
-
-Exit 0 = pass, 1 = findings, 2 = invocation/input/I/O error. Inspect the
-single JSON envelope and exit code. No network requests or prompts.
-
-## SoftGate (explicit local policy)
-
-| Check | Actual invocation (from repository root) |
-| --- | --- |
-| Surface snapshot diff | python -I -B tools/testing/softgate.py check-surface --root fixtures/testing/softgate --policy surface-policy.json --json |
-| Hygiene and test-file mappings | python -I -B tools/testing/softgate.py check-hygiene --root fixtures/testing/softgate --policy hygiene-policy.json --json |
-| Layout, manifest and hashes | python -I -B tools/testing/softgate.py check-artifacts --root fixtures/testing/softgate --policy artifact-policy.json --json |
-| Selected reported layout geometry | python -I -B tools/testing/softgate.py check-layout --root fixtures/testing/softgate --policy layout-policy.json --json |
-
-Read [the policies and limits](docs/SOFTGATE.md) first. Exit 0 pass,
-1 policy failure, 2 input/parse/I/O error. Only add --update-snapshot
-to an explicitly reviewed surface update. No native project tests are waived.
-
-## WoW declared-profile audit (offline, read-only)
-
-    python -I -B harnesses/wow/toc_validator.py --audit --root fixtures/wow/audit/addon --toc AuditDemo.toc --profile-root fixtures/wow/audit/profile --profile profile.json --schema schema.json --inventory --json
-
-See [the audit contract and synthetic examples](docs/WOW-ADDONS.md).
-Use separately sourced client/build/interface and Lua evidence (the example
-is not a real client). Exit 0 scoped pass, 1 findings, 2 input/parse/I/O.
-No target Lua or SavedVariables execution; syntax/lint and real client gates
-are separate and never waived.
-
-## OpsForge (explicit local inputs)
-
-| Check | Actual invocation (from repository root) |
-| --- | --- |
-| Change impact | python -I -B tools/testing/opsforge.py impact --root fixtures/testing/opsforge --diff changes.diff --policy impact-policy.json --json |
-| Audit a diff | python -I -B tools/testing/opsforge.py diff-audit --root fixtures/testing/opsforge --diff changes.diff --policy audit-policy.json --json |
-| Minimize synthetic repro | python -I -B tools/testing/opsforge.py minimize --root fixtures/testing/opsforge --fixture trace.json --json |
-| Query ledger | python -I -B tools/testing/opsforge.py ledger query --root fixtures/testing/opsforge --ledger ledger.json --json |
-
-See [the input contracts and append instructions](docs/OPSFORGE.md).
-Supply a pre-generated textual Git diff; do not pass commands. Exit 0 pass,
-1 finding, 2 input/parse/I/O error. Append only to an explicit approved
-local ledger, not the checked-in example. No project gates are waived.
-
-## Agent Handoff (reviewed local packet)
-
-```powershell
-python -I -B tools/testing/agent-handoff.py --root <checkout> --evidence-root <separate-private-folder> --request request.json --json
-python -I -B harnesses/testing/test_agent_handoff.py --example
-```
-
-Read [the request contract](docs/AGENT-HANDOFF.md). Exit 0 means a matching
-selected packet, 1 incomplete/stale evidence, 2 malformed/unsafe/input error.
-Saved gate outcomes remain reported, not independently executed. Never share
-a packet without reviewing its text for private data. No project gate is waived.
-
-## Installer/portable lifecycle intake (read-only)
-
-```powershell
-python -B harnesses/windows/qualification/test_lifecycle.py --example
-python -I -B harnesses/windows/qualification/qualification.py <absolute-local-evidence> --plan-sha256 <sha> --lifecycle-policy lifecycle-policy.json --lifecycle-policy-sha256 <sha> --lifecycle-observations lifecycle-observations.json --lifecycle-observations-sha256 <sha> --json
-```
-
-Read [the contract](harnesses/windows/qualification/LIFECYCLE.md). Exit 0
-matching scoped reported evidence, 1 incomplete/mismatch, 2 unsafe/malformed
-or I/O. The example is inert data only; no native installer is run. Keep
-native case execution and release decisions in the reviewed product workflow.
-
-The [fixed synthetic recorder source](harnesses/windows/qualification/fixed-lifecycle/README.md) has a compiler-only source check:
-
-`python -B harnesses/windows/qualification/fixed-lifecycle/test_fixed_lifecycle_source.py`
-
-Never invoke the native recorder or fixture on the host; native execution
-requires separately approved guest, account, package and policy evidence.
-
-## Keep the indexes current
-
-After changing tools or resources, regenerate both indexes:
-
-```bash
-python3 tools/utils/generate-manifest.py
-python3 tools/utils/generate-ai-catalog.py
-```
-
-Update the relevant domain guide, `templates/README.md` or `vendor/README.md`
-when their coverage changes. Run `bash tools/ci/run-all-checks.sh` before
-publishing.
+- Windows targets Windows 11 x64 only; game tools target Godot 4 and Kotlin/C++ only.
+- Retain licenses on vendored code; use local files and synthetic fixtures.
+- Never commit secrets, private project records, raw logs, personal or host-specific
+  data. Publish only sanitized generic inputs/evidence. Keep private work outside this repo.
+- Find actual paths and flags in the manifest and tool help. Dry-run mutations
+  when supported; require scoped authorization for destructive/packaging or native
+  actions. Keep worktrees isolated; review command, checkout, output and fixture.
+- Use documented exit codes per tool; a plan, summary or skipped/manual check
+  cannot pass a required gate. Preserve full local reports, actual exit and traces.
+  Before publishing, complete the applicable source, native and release checks;
+  do not run the native fixed recorder/fixture on a host.
+- After tool/resource changes, regenerate both indexes with
+  python3 tools/utils/generate-manifest.py and
+  python3 tools/utils/generate-ai-catalog.py.
+  Update the relevant domain guide/template/vendor index and run
+  bash tools/ci/run-all-checks.sh (and the Windows runner where applicable).
 
 <!-- toolbox-contract:begin -->
 ## Toolbox handoff
