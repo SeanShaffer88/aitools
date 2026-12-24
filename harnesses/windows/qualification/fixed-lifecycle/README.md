@@ -141,7 +141,15 @@ and reports whether the legacy enumerated managed Process path failed. No
 caller-selected program or actual fixture is executed. The latter two test inert
 data intake and compatibility. None executes the recorder or fixture,
 installs a package, exercises Restart Manager, or qualifies a native guest.
-Native EXE, MSI and ZIP observations remain separately required.
+Native EXE, MSI and ZIP observations remain separately required. The exact
+R4 recorder was independently observed in an ordinary-account disposable
+offline Windows 11 x64 guest for the fixed MSI and associated ZIP lifecycle:
+six scoped stages passed. EXE was not run for this R4 checkpoint and remains
+unqualified; skipping that fixture does not waive any product or release
+requirement. The static pin inventory is not native execution proof. No
+actual private receipts, account identity, guest data or packages are
+published with source. No product/UAC/rollback or other-format qualification
+is implied.
 
 Microsoft's documented [WaitForSingleObject](https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-waitforsingleobject),
 [GetProcessTimes](https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-getprocesstimes),

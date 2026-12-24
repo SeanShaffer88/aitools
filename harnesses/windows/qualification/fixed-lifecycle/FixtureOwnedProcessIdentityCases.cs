@@ -35,8 +35,10 @@ internal static class FixtureOwnedProcessIdentityCases
             Check(refused,"reject-running");
             // Exact fixed synthetic child exits itself; this observer does not
             // terminate it or reopen the PID after exit.
-            child.StandardInput.Write("x");child.StandardInput.Flush();child.StandardInput.Close();
+            child.StandardInput.BaseStream.WriteByte(0x78);child.StandardInput.BaseStream.Flush();child.StandardInput.Close();
             var exit=identity.WaitForTermination(10000,_=>{});
+            Check(child.WaitForExit(1000),"direct-child-wait");
+            Console.WriteLine("expected-exit="+expected+"; held-exit="+exit.ExitCode+"; direct-exit="+unchecked((uint)child.ExitCode));
             Check(exit.ExitTime>=identity.Creation&&exit.ExitCode==expected,"exact-exit");
             Check(!identity.IsActive(),"child-exited");
             Check(identity.WaitForTermination(0,_=>{}).ExitCode==expected,"held-exit-recheck");
@@ -58,7 +60,7 @@ internal static class FixtureOwnedProcessIdentityCases
         {
             int code=args[0]=="--child-zero"?0:args[0]=="--child-nonzero"?17:args[0]=="--child-259"?259:-1;
             if(code<0)return 125;
-            return Console.Read()=='x'?code:125;
+            using(var input=Console.OpenStandardInput()){return input.ReadByte()==0x78?code:125;}
         }
         if(args.Length!=0)return 125;
         string image=Assembly.GetExecutingAssembly().Location;
