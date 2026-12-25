@@ -31,3 +31,15 @@ python -B harnesses/windows/qualification/test_window_binding.py
 Read [the policy contract](WINDOW-BINDING.md). No native window is observed,
 resized or certified by these fixtures. Use the actual isolated native
 controller and independently verified process/window identity for real tests.
+
+## Fixed split-launch own-child control
+
+See [the synthetic control](split-launch/README.md). From repository root run
+
+```powershell
+python -B harnesses/windows/qualification/split-launch/test_split_launch.py
+```
+
+This fixed, invisible two-dummy control is distinct from the native
+installer fixture. Never substitute an application or arbitrary executable.
+Non-Windows explicitly skips the compiled case; no real restart is proven.

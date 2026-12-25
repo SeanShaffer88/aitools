@@ -2054,6 +2054,27 @@
         "path": "harnesses/windows/qualification/qualification.py"
       },
       {
+        "path": "harnesses/windows/qualification/split-launch/README.md"
+      },
+      {
+        "path": "harnesses/windows/qualification/split-launch/SplitLaunchDummy.cs"
+      },
+      {
+        "path": "harnesses/windows/qualification/split-launch/SplitLaunchEarlyDummy.cs"
+      },
+      {
+        "path": "harnesses/windows/qualification/split-launch/SplitLaunchNativeTest.cs"
+      },
+      {
+        "path": "harnesses/windows/qualification/split-launch/SplitLaunchPureTests.cs"
+      },
+      {
+        "path": "harnesses/windows/qualification/split-launch/SplitLaunchState.cs"
+      },
+      {
+        "path": "harnesses/windows/qualification/split-launch/test_split_launch.py"
+      },
+      {
         "path": "harnesses/windows/qualification/test_lifecycle.py"
       },
       {

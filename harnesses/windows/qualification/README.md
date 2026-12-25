@@ -232,3 +232,11 @@ unit tests and the isolated fixture if affected source changes.
 See [the fixed case source and verification boundary](fixed-lifecycle/README.md).
 The source checks compile only with deliberately invalid approval, and never run installers. Native
 EXE, MSI and ZIP qualification remains a separately reviewed guest operation.
+
+## Fixed split-launch own-child control
+
+The [split-launch synthetic fixture](split-launch/README.md) separates launch,
+process identity, owner identity and exact receipt confirmation, with negative
+controls for early exit, mismatch and receipt collision. It runs only two
+invisible self-built benign children and is not real application-restart or
+native release evidence.
