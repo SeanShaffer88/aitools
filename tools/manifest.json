@@ -820,7 +820,7 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 12460,
+      "size_bytes": 12593,
       "summary": "Run the Windows cross-repository validation suite",
       "platforms": [
         "windows"
@@ -838,7 +838,7 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 6379,
+      "size_bytes": 6445,
       "summary": "Run the Linux cross-repository validation suite",
       "platforms": [
         "linux"
@@ -2383,6 +2383,23 @@
         "python>=3.12",
         "Godot 4.x",
         "trusted Godot fixture"
+      ]
+    },
+    {
+      "path": "tools/testing/archive-integrity-fixture.py",
+      "category": "testing",
+      "kind": "python",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 14515,
+      "summary": "Create fixed tiny ZIP/CBZ fixtures and verify reported outcomes against post-run folder contents",
+      "platforms": [
+        "windows",
+        "linux"
+      ],
+      "requires": [
+        "Python>=3.12",
+        "explicit local synthetic fixture folder (new for create)"
       ]
     },
     {

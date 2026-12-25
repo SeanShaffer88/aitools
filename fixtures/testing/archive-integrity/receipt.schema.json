@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Synthetic archive transactional-folder reported outcomes",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "cases"],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 7,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "status"],
+        "properties": {
+          "id": {
+            "enum": ["crc-deflate", "crc-store", "directory-data", "long-store", "short-store", "valid-deflate", "valid-store"]
+          },
+          "status": {
+            "enum": ["done", "failed", "canceled"]
+          }
+        }
+      }
+    }
+  }
+}

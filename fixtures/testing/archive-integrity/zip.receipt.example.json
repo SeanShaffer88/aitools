@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "cases": [
+    {"id": "crc-deflate", "status": "failed"},
+    {"id": "crc-store", "status": "failed"},
+    {"id": "directory-data", "status": "failed"},
+    {"id": "long-store", "status": "failed"},
+    {"id": "short-store", "status": "failed"},
+    {"id": "valid-deflate", "status": "done"},
+    {"id": "valid-store", "status": "done"}
+  ]
+}
