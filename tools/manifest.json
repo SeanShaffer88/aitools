@@ -820,7 +820,7 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 12198,
+      "size_bytes": 12321,
       "summary": "Run the Windows cross-repository validation suite",
       "platforms": [
         "windows"
@@ -838,7 +838,7 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 6251,
+      "size_bytes": 6307,
       "summary": "Run the Linux cross-repository validation suite",
       "platforms": [
         "linux"
@@ -2865,6 +2865,23 @@
       "requires": [
         "python>=3.11",
         "git"
+      ]
+    },
+    {
+      "path": "tools/testing/toolbox-factory.py",
+      "category": "testing",
+      "kind": "python",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 25528,
+      "summary": "Plan and reconcile an operator-reviewed Toolbox queue without executing it",
+      "platforms": [
+        "windows"
+      ],
+      "requires": [
+        "Python>=3.11",
+        "reviewed Toolbox broker and route pins",
+        "trusted local Git checkout"
       ]
     },
     {

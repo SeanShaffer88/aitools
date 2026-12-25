@@ -276,6 +276,22 @@
       "05eda851959d071703a74ffbff26e40afbe4d511aae645057ebfedbcb685f1bd",
       "ff25e76f29b99bb0b3abb547cf92f3562b5f1b95fa3d61eb3012a823bba7afaf"
     ],
+    "fixtures/testing/toolbox-factory/message.txt": [
+      "18a74e21d52280def1db59c79cce542718d75a9ebb5a401531afeaa6bacd13a9",
+      "5e9349e8baf727642a9d968d3e48546effac281432802372038011a0244926c6"
+    ],
+    "fixtures/testing/toolbox-factory/parse.json": [
+      "5f8b8221901a50ec7623769477087b45fe4c4b16c1ed771c15dfc55fb5306617",
+      "26b3873e09b1464f42f3e58c9139e911c48731d636dfe7ddd330558b43a473f7"
+    ],
+    "fixtures/testing/toolbox-factory/sample.py": [
+      "b6182ddb51770a9841f9681ae5c7c33660578396d91118062483719e62a282ae",
+      "cea4f2e246d44d4ff2dde26a6a7e43961708bc0c2864afed44005985d8750903"
+    ],
+    "fixtures/testing/toolbox-factory/text.json": [
+      "f0f2a25dc75606b3f4f306b8d148473bf67841d85a53b780fa595a671d959f59",
+      "bc737934d3a4734da0d574211cbbcc63c49df98694d4faaa4d97b13178f921a5"
+    ],
     "fixtures/testing/toolbox-plugins/report.xml": [
       "7108efef9f8bbfa053a7d979691291303c8270305e93e29023723e3f931e8500",
       "c581ad757897c0cfebec68643d424d9c4561f344b3bd2f0892531cc227e8b31d"

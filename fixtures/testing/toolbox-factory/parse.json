@@ -1,0 +1,1 @@
+{"schema":1,"allow":["sample.py"],"jobs":[{"id":"syntax","kind":"python-parse","options":{"file":"sample.py"}}]}

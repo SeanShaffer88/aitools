@@ -1,0 +1,1 @@
+{"schema":1,"allow":["message.txt"],"jobs":[{"id":"text","kind":"text-check","options":{"file":"message.txt","kind":"once","text":"ready"}}]}
