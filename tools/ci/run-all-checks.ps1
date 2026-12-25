@@ -46,6 +46,7 @@ if ($LASTEXITCODE -ne 1 -or ($pinRefusal | Out-String) -notmatch 'all four exact
     throw 'Synthetic rank observer must refuse absent fixture pins before input.'
 }
 & $py -B (Join-Path $root 'harnesses\windows\qualification\fixed-lifecycle\test_fixed_lifecycle_source.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+& $py -B (Join-Path $root 'harnesses\windows\qualification\split-launch\test_split_launch.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 Write-Host '=== [4/10] Godot 4, Android JNI & PortableApps ==='
 & $py (Join-Path $root 'harnesses\godot\validate_godot_project.py') (Join-Path $root 'templates\godot\shaders'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

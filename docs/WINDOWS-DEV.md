@@ -120,3 +120,10 @@ without taking desktop focus. It does not isolate files, registry, network,
 clipboard, or child services. It does not prove DPI, focus across desktop
 applications, assistive technology, Explorer integration, visual layout, or
 power-loss behavior. Do not substitute it for those release checks.
+
+## Split launch, owner and receipt control
+
+Use the [fixed synthetic split-launch harness](../harnesses/windows/qualification/split-launch/README.md)
+for a bounded example of binding the actual returned child handle, checking
+its own invisible window and confirming an exact create-new receipt. It does
+not qualify real application restart or replace the native qualification lab.
