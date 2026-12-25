@@ -124,6 +124,7 @@ python3 -B harnesses/testing/test_ctxslice_symbols.py
 python3 -B harnesses/testing/test_ctxslice_ledger.py
 python3 -B harnesses/testing/test_ctxroute.py
 python3 harnesses/testing/test_failure_brief.py
+python3 -I -B harnesses/testing/test_diagnostic_redaction_fixture.py
 python3 harnesses/testing/test_prep_cache.py
 python3 harnesses/testing/test_junit_evidence.py
 python3 -B harnesses/testing/test_softgate.py

@@ -114,6 +114,7 @@ Write-Host '=== [9/10] Original libraries, update checks & AI catalog ==='
 & $py -B (Join-Path $root 'harnesses\testing\test_ctxslice_ledger.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py -B (Join-Path $root 'harnesses\testing\test_ctxroute.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py (Join-Path $root 'harnesses\testing\test_failure_brief.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+& $py -I -B (Join-Path $root 'harnesses\testing\test_diagnostic_redaction_fixture.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py (Join-Path $root 'harnesses\testing\test_prep_cache.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py (Join-Path $root 'harnesses\testing\test_junit_evidence.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py -B (Join-Path $root 'harnesses\testing\test_softgate.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

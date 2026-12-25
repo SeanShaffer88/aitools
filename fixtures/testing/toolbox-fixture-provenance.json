@@ -73,6 +73,14 @@
       "bdba5b63943b9aaa126006bdf0d93dd6d5a051b191655798a4302d0f97be6bd4",
       "78a72007967441aada411abf888af1ad4d1970f8d910a65aa1783779e031fb45"
     ],
+    "fixtures/testing/diagnostic-redaction/README.md": [
+      "a2ca1760c46322ef46c18dce6c399027b1c2f7845eb8abaaa7b5065fdebe7a6e",
+      "814123959dd7645316cf55242545ae9ed09478301d6a6ac144dad0c2dccaee88"
+    ],
+    "fixtures/testing/diagnostic-redaction/cases.json": [
+      "f25b228725cf8d08fcddef880c832c591bd1a87c43679093bf496b696144207c",
+      "f23e8a1903a7002a9c05d35896dd6861bbaf6b213ac05a7c97d3608f05690929"
+    ],
     "fixtures/testing/failure-brief-progress.txt": [
       "2b186c315dceef47b8a5c60a74db034961f3703d68ade7e360cedf162c99f82b",
       "fdcc1d9eb44d367fb487ea1d410fa450704f44b0f0030224306984601b263ac8"

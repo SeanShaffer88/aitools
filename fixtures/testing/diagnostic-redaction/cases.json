@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "cases": [
+    {
+      "id": "benign",
+      "input": "PUBLIC_BEFORE_01 ordinary diagnostic PUBLIC_AFTER_01",
+      "must_keep": [
+        "PUBLIC_BEFORE_01 ordinary diagnostic PUBLIC_AFTER_01"
+      ],
+      "must_not_contain": []
+    },
+    {
+      "id": "unquoted",
+      "input": "PUBLIC_BEFORE_02 password=FAKE_VALUE_02_PREFIX-FAKE_VALUE_02_TAIL PUBLIC_AFTER_02",
+      "must_keep": [
+        "PUBLIC_BEFORE_02",
+        "PUBLIC_AFTER_02"
+      ],
+      "must_not_contain": [
+        "FAKE_VALUE_02_PREFIX",
+        "FAKE_VALUE_02_TAIL"
+      ]
+    },
+    {
+      "id": "double-quoted",
+      "input": "PUBLIC_BEFORE_03 password=\"FAKE_VALUE_03_PREFIX FAKE_VALUE_03_TAIL\" PUBLIC_AFTER_03",
+      "must_keep": [
+        "PUBLIC_BEFORE_03",
+        "PUBLIC_AFTER_03"
+      ],
+      "must_not_contain": [
+        "FAKE_VALUE_03_PREFIX",
+        "FAKE_VALUE_03_TAIL"
+      ]
+    },
+    {
+      "id": "single-quoted",
+      "input": "PUBLIC_BEFORE_04 password='FAKE_VALUE_04_PREFIX FAKE_VALUE_04_TAIL' PUBLIC_AFTER_04",
+      "must_keep": [
+        "PUBLIC_BEFORE_04",
+        "PUBLIC_AFTER_04"
+      ],
+      "must_not_contain": [
+        "FAKE_VALUE_04_PREFIX",
+        "FAKE_VALUE_04_TAIL"
+      ]
+    },
+    {
+      "id": "escaped-double-json",
+      "input": "{\"before\": \"PUBLIC_BEFORE_05\", \"password\": \"FAKE_VALUE_05_PREFIX \\\" FAKE_VALUE_05_TAIL\", \"after\": \"PUBLIC_AFTER_05\"}",
+      "must_keep": [
+        "PUBLIC_BEFORE_05",
+        "PUBLIC_AFTER_05"
+      ],
+      "must_not_contain": [
+        "FAKE_VALUE_05_PREFIX",
+        "FAKE_VALUE_05_TAIL"
+      ]
+    },
+    {
+      "id": "escaped-single",
+      "input": "PUBLIC_BEFORE_06 password='FAKE_VALUE_06_PREFIX \\' FAKE_VALUE_06_TAIL' PUBLIC_AFTER_06",
+      "must_keep": [
+        "PUBLIC_BEFORE_06",
+        "PUBLIC_AFTER_06"
+      ],
+      "must_not_contain": [
+        "FAKE_VALUE_06_PREFIX",
+        "FAKE_VALUE_06_TAIL"
+      ]
+    },
+    {
+      "id": "even-backslashes",
+      "input": "PUBLIC_BEFORE_07 password=\"FAKE_VALUE_07_PREFIX FAKE_VALUE_07_TAIL\\\\\" PUBLIC_AFTER_07",
+      "must_keep": [
+        "PUBLIC_BEFORE_07",
+        "PUBLIC_AFTER_07"
+      ],
+      "must_not_contain": [
+        "FAKE_VALUE_07_PREFIX",
+        "FAKE_VALUE_07_TAIL"
+      ]
+    },
+    {
+      "id": "unclosed-quote",
+      "input": "PUBLIC_BEFORE_08 password=\"FAKE_VALUE_08_PREFIX FAKE_VALUE_08_TAIL",
+      "must_keep": [
+        "PUBLIC_BEFORE_08"
+      ],
+      "must_not_contain": [
+        "FAKE_VALUE_08_PREFIX",
+        "FAKE_VALUE_08_TAIL"
+      ]
+    },
+    {
+      "id": "terminal-backslash",
+      "input": "PUBLIC_BEFORE_09 password='FAKE_VALUE_09_PREFIX FAKE_VALUE_09_TAIL\\",
+      "must_keep": [
+        "PUBLIC_BEFORE_09"
+      ],
+      "must_not_contain": [
+        "FAKE_VALUE_09_PREFIX",
+        "FAKE_VALUE_09_TAIL"
+      ]
+    }
+  ]
+}

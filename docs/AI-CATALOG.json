@@ -1724,6 +1724,9 @@
         "path": "harnesses/save-game/save_validator.py"
       },
       {
+        "path": "harnesses/testing/diagnostic_redaction_fixture.py"
+      },
+      {
         "path": "harnesses/testing/fuzz_json.py"
       },
       {
@@ -1761,6 +1764,9 @@
       },
       {
         "path": "harnesses/testing/test_ctxslice_symbols.py"
+      },
+      {
+        "path": "harnesses/testing/test_diagnostic_redaction_fixture.py"
       },
       {
         "path": "harnesses/testing/test_failure_brief.py"
@@ -2258,6 +2264,12 @@
       },
       {
         "path": "fixtures/testing/desktop-wrapper-smoke/android/settings.gradle"
+      },
+      {
+        "path": "fixtures/testing/diagnostic-redaction/README.md"
+      },
+      {
+        "path": "fixtures/testing/diagnostic-redaction/cases.json"
       },
       {
         "path": "fixtures/testing/failure-brief-progress.txt"
