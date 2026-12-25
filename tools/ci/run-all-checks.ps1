@@ -35,6 +35,7 @@ Write-Host '=== [3/10] Windows 11 x64 kits, GUI & installers ==='
 & $py -B (Join-Path $root 'harnesses\windows\qualification\test_qualification.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py -B (Join-Path $root 'harnesses\windows\qualification\test_lifecycle.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py -B (Join-Path $root 'harnesses\windows\qualification\test_window_binding.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+& $py -B (Join-Path $root 'harnesses\windows\qualification\test_replacement_recovery.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 # Pure checks only: the observer must never click on the CI desktop.
 foreach ($mode in @('-SelfTest','-InteropSelfTest')) {
     & powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File (Join-Path $root 'tools\windows\measure-list-sort-paint.ps1') $mode

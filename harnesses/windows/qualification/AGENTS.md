@@ -43,3 +43,11 @@ python -B harnesses/windows/qualification/split-launch/test_split_launch.py
 This fixed, invisible two-dummy control is distinct from the native
 installer fixture. Never substitute an application or arbitrary executable.
 Non-Windows explicitly skips the compiled case; no real restart is proven.
+
+## Synthetic same-volume replacement recovery
+
+Run `python -B harnesses/windows/qualification/test_replacement_recovery.py`.
+The suite creates its own fresh temporary directory; never substitute live
+paths. See the [qualification guide](README.md#synthetic-same-volume-replacement-recovery).
+The Windows call touches only synthetic fixture members; no application,
+installer, global state, queue or user files are used.
