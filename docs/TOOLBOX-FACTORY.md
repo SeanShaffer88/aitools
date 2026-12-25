@@ -6,6 +6,11 @@ It **does not run a queue**, acquire a machine/resource lease, start a model,
 launch a VM, compile, package or publish. Plans, receipts and approval files
 belong outside the public repository. Use Windows 11, a trusted local Git
 checkout, Python 3.11+ and the reviewed Toolbox contract installation.
+A reviewer must establish the manifest, checkout and executable provenance
+before use. Factory does not make an arbitrary untrusted repository or
+self-declared executable safe. It requires the independently supplied exact
+definition-file SHA before launching even an inspection process; a matching
+hash is byte consistency, not authenticity.
 
 ## Why operator approval stays separate
 
@@ -70,12 +75,17 @@ self-reported hashes. A documented installed Git hardlink is allowed only for
 the reviewed `git.exe` route, whose actual path and content hash are checked.
 Other files must be ordinary non-reparse, single-link files on a fixed local
 drive. The coordinator is not a sandbox or protection against a concurrent
-malicious same-user writer.
+malicious same-user writer. Its Git inspection removes inherited Git environment
+overrides, disables global/system Git config for the child, and refuses configured
+local/worktree includes, filters, hooksPath, fsmonitor and external diff/merge
+commands before status. This is a conservative supported-config boundary, not an
+exhaustive Git execution/security audit; use only a known trusted checkout.
 
 Run from the aitools checkout:
 
 ```powershell
-python -I -B tools/testing/toolbox-factory.py <factory.json>
+python -I -B tools/testing/toolbox-factory.py <factory.json> `
+  --reviewed-definition-sha256 <independently-reviewed-definition-file-SHA>
 ```
 
 This produces `pending-operator-preview`, exact source/owner/route data and
@@ -104,6 +114,7 @@ separately supplies the review file's SHA-256. No automatic review is minted.
 
 ```powershell
 python -I -B tools/testing/toolbox-factory.py <factory.json> `
+  --reviewed-definition-sha256 <independently-reviewed-definition-file-SHA> `
   --preview-review <review.json> --reviewed-preview-sha256 <independently-reviewed-SHA>
 ```
 
@@ -147,8 +158,11 @@ reservation, current source state after the historical run, or release quality.
 The operator separately verifies actual execution and candidate identity.
 `synthetic` evaluation fixtures always report `synthetic-*`, never live pass.
 
-Exit 0 means pending plan/status or a byte-consistent operator-reported pass
-(check the JSON `status`); exit 1 means a held, failed, synthetic or blocked
+Exit 0 means pending plan/status or successful reconciliation of an
+operator-reported queue pass (`status: operator-reported-passed` with
+`queue_status: passed`); it is **not** independent gate success. Operator-reported
+failure/stale/refusal states are likewise explicitly prefixed; no ordinary
+`passed` top-level status is emitted. Exit 1 means a held, failed, synthetic or blocked
 result; exit 2 means invalid/refused evidence. An outer broker exit 3 is
 preserved as `blocked-operator-approval`, not a queue run. `skipped`, `stale`,
 failed and blocked stages cannot satisfy another product or release gate.

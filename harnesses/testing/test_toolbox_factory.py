@@ -150,6 +150,41 @@ class FactoryContract(unittest.TestCase):
         review["original_exit"] = 3
         self.assertEqual(self.inspect(review)["status"], "blocked-operator-approval")
 
+    def test_definition_requires_independent_hash_before_any_invocation(self):
+        manifest = self.root / "manifest.json"
+        raw = F.canonical({"schema": "must-not-be-parsed-without-review"})
+        manifest.write_bytes(raw)
+        calls = []
+        def forbidden(*args):
+            calls.append(args)
+            raise AssertionError("unreviewed definition caused invocation")
+        for pin in (None, "d" * 64):
+            with self.assertRaisesRegex(F.Refused, "independently reviewed definition SHA"):
+                F.Factory(manifest, pin, invoke=forbidden)
+        self.assertEqual(calls, [])
+        with self.assertRaisesRegex(F.Refused, "invalid factory definition"):
+            F.Factory(manifest, F.sha(raw), invoke=forbidden)
+        self.assertEqual(calls, [])
+
+    def test_operator_reconciliation_never_plain_pass(self):
+        review = self.observation(); review["classification"] = "operator-reported"
+        result = self.inspect(review)
+        self.assertEqual(result["status"], "operator-reported-passed")
+        self.assertEqual(result["queue_status"], "passed")
+        self.assertFalse(result["execution_authenticity_verified"])
+        self.assertFalse(result["execution_authorization_verified"])
+        review = self.observation(("failed", "not_run"), "failed", 1); review["classification"] = "operator-reported"
+        result = self.inspect(review)
+        self.assertEqual(result["status"], "operator-reported-failed")
+        self.assertEqual(result["queue_status"], "failed")
+
+    def test_config_external_execution_and_includes_refused(self):
+        F.reviewed_git_config(b"core.repositoryformatversion\0core.filemode\0user.name\0")
+        for key in (b"filter.demo.clean", b"core.hooksPath", b"core.fsmonitor", b"include.path",
+                    b"includeIf.gitdir:example.path", b"diff.external", b"diff.demo.textconv", b"merge.demo.driver"):
+            with self.assertRaisesRegex(F.Refused, "configured Git extension"):
+                F.reviewed_git_config(key + b"\0")
+        with self.assertRaises(F.Refused): F.reviewed_git_config(b"missing-nul")
     def test_no_queue_in_broker_allowlist(self):
         f = object.__new__(F.Factory)
         with self.assertRaises(F.Refused): f.broker("queue", "--execute")

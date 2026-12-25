@@ -102,10 +102,11 @@ def pinned(row, allow_hardlinks=False):
 def call(argv, cwd, timeout=120):
     # Only the fixed broker/Git argv built below calls this adapter.  Do not
     # inherit TOOLBOX_CONFIG (it can select an unreviewed route configuration).
-    env = {k: v for k, v in os.environ.items() if k.upper() not in
-           {"TOOLBOX_CONFIG", "GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_OBJECT_DIRECTORY",
-            "GIT_ALTERNATE_OBJECT_DIRECTORIES", "GIT_CONFIG_COUNT", "GIT_CONFIG_PARAMETERS"}}
+    env = {k: v for k, v in os.environ.items() if k.upper() != "TOOLBOX_CONFIG"
+           and not k.upper().startswith("GIT_")}
     env.update(GIT_OPTIONAL_LOCKS="0", GIT_NO_REPLACE_OBJECTS="1", GIT_NO_LAZY_FETCH="1", GIT_TERMINAL_PROMPT="0")
+    if Path(argv[0]).name.lower() == "git.exe":
+        env.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull)
     with tempfile.TemporaryFile() as out, tempfile.TemporaryFile() as err:
         proc = subprocess.Popen(argv, cwd=cwd, env=env, stdin=subprocess.DEVNULL, stdout=out, stderr=err,
                                 creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
@@ -122,9 +123,11 @@ def call(argv, cwd, timeout=120):
 
 
 class Factory:
-    def __init__(self, manifest, invoke=call):
+    def __init__(self, manifest, reviewed_definition=None, invoke=call):
         self.manifest = local(str(manifest))
         self.raw = bounded(self.manifest)
+        require(valid_sha(reviewed_definition) and sha(self.raw) == reviewed_definition,
+                "independently reviewed definition SHA required before any process")
         self.doc = decode(self.raw)
         exact(self.doc, "schema root revision tree workstream queue state_dir owner_task pins", "factory definition")
         d = self.doc
@@ -188,6 +191,12 @@ class Factory:
         return raw.decode("utf-8").strip()
 
     def source(self):
+        # Before status, inspect effective local/worktree config keys without
+        # expanding includes or invoking any configured hooks or filters.
+        code, raw, err = self.invoke([str(self.routes["git"]), "--no-optional-locks", "--no-replace-objects",
+                                     "-C", str(self.root), "config", "--no-includes", "--list", "--name-only", "-z"], self.root)
+        require(code == 0 and not err, "Git config inspection refused")
+        reviewed_git_config(raw)
         require(Path(self.git("rev-parse", "--show-toplevel")).resolve() == self.root, "not exact checkout root")
         require(self.git("rev-parse", "HEAD") == self.doc["revision"] and
                 self.git("rev-parse", "HEAD^{tree}") == self.doc["tree"], "source identity changed")
@@ -286,6 +295,17 @@ def read_observation(review_path, ref):
     return data
 
 
+def reviewed_git_config(raw):
+    require(not raw or raw.endswith(b"\0"), "unexpected Git config output")
+    keys = raw.decode("utf-8").rstrip("\0").split("\0") if raw else []
+    for key in keys:
+        name = key.casefold()
+        require(name not in {"core.hookspath", "core.fsmonitor", "diff.external"}
+                and not name.startswith(("include.", "includeif.", "filter."))
+                and not (name.startswith("diff.") and name.endswith((".command", ".textconv")))
+                and not (name.startswith("merge.") and name.endswith(".driver")),
+                "configured Git extension requires separate review; Factory refused")
+
 def expiry_valid(value):
     from datetime import datetime, timezone
     require(type(value) is str, "invalid queue expiry")
@@ -373,12 +393,14 @@ def status(plan_path, reviewed_plan, observation=None, reviewed_observation=None
     code = review["original_exit"]
     if type(code) is int and code == 3:
         require(review["receipt_sha256"] is None and not any(state.iterdir()), "aborted broker left unresolved state")
-        return {"status": "blocked-operator-approval", "original_exit": code, "execution_verified": False}
+        return {"status": "blocked-operator-approval", "queue_status": "not-run",
+                "classification": review["classification"], "original_exit": code, "execution_verified": False,
+                "execution_authorization_verified": False, "execution_authenticity_verified": False}
     result = reconcile(plan, code, raw, state)
     expected_receipt = result["queue_receipt"]["sha256"] if result["queue_receipt"] else None
     require(review["receipt_sha256"] == expected_receipt, "independently reviewed queue receipt SHA differs")
-    if review["classification"] == "synthetic":
-        result["status"] = "synthetic-" + result["status"]
+    result["queue_status"] = result["status"]
+    result["status"] = review["classification"] + "-" + result["queue_status"]
     return {**result, "classification": review["classification"], "original_exit": code,
             "execution_review_sha256": review_sha, "factory_plan_sha256": plan["plan_sha256"],
             "owner": review["owner"], "receipt_bytes_verified": result["queue_receipt"] is not None,
@@ -388,6 +410,7 @@ def status(plan_path, reviewed_plan, observation=None, reviewed_observation=None
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("manifest", nargs="?", type=Path)
+    parser.add_argument("--reviewed-definition-sha256")
     parser.add_argument("--preview-review", type=Path)
     parser.add_argument("--reviewed-preview-sha256")
     parser.add_argument("--status", type=Path, metavar="REVIEWED_PLAN")
@@ -397,16 +420,16 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         if args.status:
-            require(not args.manifest and not args.preview_review and not args.reviewed_preview_sha256, "status is read only")
+            require(not args.manifest and not args.preview_review and not args.reviewed_preview_sha256
+                    and not args.reviewed_definition_sha256, "status is read only")
             result = status(args.status, args.reviewed_plan_sha256, args.execution_review, args.reviewed_execution_sha256)
         else:
             require(args.manifest and not args.execution_review and not args.reviewed_execution_sha256
                     and not args.reviewed_plan_sha256, "plan requires a definition; execution is operator-only")
-            result = Factory(args.manifest).prepare(args.preview_review, args.reviewed_preview_sha256)
+            result = Factory(args.manifest, args.reviewed_definition_sha256).prepare(args.preview_review, args.reviewed_preview_sha256)
         print(json.dumps(result, sort_keys=True))
         # Planning success is not gate success; synthetic results never qualify real work.
-        return 0 if result["status"].startswith("pending-operator-") else (0 if result["status"] == "passed" and
-                    result.get("classification") == "operator-reported" else 1)
+        return 0 if result["status"].startswith("pending-operator-") else (0 if result["status"] == "operator-reported-passed" else 1)
     except (OSError, ValueError, KeyError, TypeError, AttributeError, RecursionError) as exc:
         print(json.dumps({"status": "refused", "reason": str(exc) if isinstance(exc, Refused) else "invalid or unavailable input",
                           "execution_verified": False}, sort_keys=True))
