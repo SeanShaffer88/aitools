@@ -2087,6 +2087,9 @@
         "path": "harnesses/windows/qualification/test_qualification.py"
       },
       {
+        "path": "harnesses/windows/qualification/test_replacement_recovery.py"
+      },
+      {
         "path": "harnesses/windows/qualification/test_window_binding.py"
       },
       {

@@ -44,6 +44,7 @@ python3 harnesses/windows/check_app_data_fixture.py
 python3 -B harnesses/windows/qualification/test_qualification.py
 python3 -B harnesses/windows/qualification/test_lifecycle.py
 python3 -B harnesses/windows/qualification/test_window_binding.py
+python3 -B harnesses/windows/qualification/test_replacement_recovery.py
 python3 -B harnesses/windows/qualification/fixed-lifecycle/test_fixed_lifecycle_source.py
 python3 -B harnesses/windows/qualification/split-launch/test_split_launch.py
 for v in tutorials/windows/*/verify.sh; do bash "$v"; done

@@ -240,3 +240,38 @@ process identity, owner identity and exact receipt confirmation, with negative
 controls for early exit, mismatch and receipt collision. It runs only two
 invisible self-built benign children and is not real application-restart or
 native release evidence.
+
+## Synthetic same-volume replacement recovery
+
+From the repository root:
+
+```powershell
+python -B harnesses/windows/qualification/test_replacement_recovery.py
+```
+
+The test creates and cleans up its own temporary directory, accepts no live
+paths, and uses three invented byte strings. Expected identity outcomes:
+
+| Live | Staged | Backup | Outcome |
+|---|---|---|---|
+| old | new | missing or old | Stop; old live unchanged |
+| new | missing | old | Hold; postchecks interrupted; separately review rollback |
+| missing | new | old | Partial-move hold; retain both; no retry |
+| unknown or other combination | any | mismatched or unverified | Hard stop |
+
+The missing-live layout is **synthetically arranged**, modeling the documented
+Windows `ERROR_UNABLE_TO_MOVE_REPLACEMENT_2` (1177) case; no native failure
+is deliberately induced. See [ReplaceFileW return values](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-replacefilew).
+On Windows x64, the real fixed `ReplaceFileW` call replaces a synthetic
+file within that same temporary directory, checks live/new/backup identities,
+then performs a separately selected synthetic rollback, preserving both
+old backup and displaced new bytes. Non-Windows explicitly skips the native
+case and runs the seven synthetic cases. Errors fail the test; no automatic
+retry or real-world recovery action follows from a classification.
+
+This is a regression witness, not a replacement executor, publisher
+authentication, filesystem crash guarantee, production readiness result or
+approval receipt. Real deployments require independently verified target
+identity, current state and provenance, exclusive coordination, explicit
+authorization, preserved backups, postchecks and a reviewed recovery plan.
+An identity mismatch must not be resolved by overwriting unknown files.
