@@ -54,3 +54,14 @@ as needed, preserve omitted counts and never waive required tests.
 See [TOOLBOX-FACTORY](../../docs/TOOLBOX-FACTORY.md) for the reviewed local
 Workstream/queue handoff. The coordinator never executes a queue. Its pure
 synthetic regression suite is `python -I -B harnesses/testing/test_toolbox_factory.py -v`.
+
+
+## Synthetic archive integrity fixture
+
+Read [the fixed matrix and limits](../../docs/ARCHIVE-INTEGRITY-FIXTURE.md).
+Use `python -I -B tools/testing/archive-integrity-fixture.py create --profile zip --root <new-absolute-scratch> --json`
+to create tiny fixed fixtures. Run the separately reviewed target with each
+case, save actual normalized statuses, then use
+`python -I -B tools/testing/archive-integrity-fixture.py check --profile zip --root <same-scratch> --json`.
+This tool does not run a target, accept arbitrary archives or waive any native
+test. Check is read-only; create never reuses an existing root.

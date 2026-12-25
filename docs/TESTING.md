@@ -15,6 +15,9 @@
   fixtures with built-in predicates, and appends/queries a local regression ledger.
 - [Agent Handoff](AGENT-HANDOFF.md) composes a local selected-source onboarding
   packet from reviewed Git identity, rules, ctxslice and saved gate evidence.
+- [Synthetic archive integrity fixture](ARCHIVE-INTEGRITY-FIXTURE.md) prepares
+  tiny fixed ZIP/CBZ inputs and checks reported outcomes against the resulting
+  transactional folder tree; it does not run the extractor.
 - Domain-specific harnesses live in `harnesses/`; runnable examples are in `tutorials/`.
 
 ## Test this repository

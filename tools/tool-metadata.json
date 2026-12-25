@@ -1537,6 +1537,17 @@
       "trusted Godot fixture"
     ]
   },
+  "tools/testing/archive-integrity-fixture.py": {
+    "summary": "Create fixed tiny ZIP/CBZ fixtures and verify reported outcomes against post-run folder contents",
+    "platforms": [
+      "windows",
+      "linux"
+    ],
+    "requires": [
+      "Python>=3.12",
+      "explicit local synthetic fixture folder (new for create)"
+    ]
+  },
   "tools/testing/change-to-check.py": {
     "summary": "Suggest checks from a saved Git change list",
     "platforms": [

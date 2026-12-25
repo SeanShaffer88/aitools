@@ -466,7 +466,7 @@
         "update check",
         "SemVer"
       ],
-      "tool_count": 69
+      "tool_count": 70
     },
     {
       "id": "portableapps",
@@ -542,6 +542,9 @@
       },
       {
         "path": "docs/ANDROID-INTERRUPTION-REPLAY.md"
+      },
+      {
+        "path": "docs/ARCHIVE-INTEGRITY-FIXTURE.md"
       },
       {
         "path": "docs/BUILD-RELEASE-TOOL-REVIEW.md"
@@ -1733,6 +1736,9 @@
         "path": "harnesses/testing/test_android_interruption_replay.py"
       },
       {
+        "path": "harnesses/testing/test_archive_integrity_fixture.py"
+      },
+      {
         "path": "harnesses/testing/test_bench_preflight.py"
       },
       {
@@ -2219,6 +2225,12 @@
       },
       {
         "path": "fixtures/testing/android-interruption/scenario.json"
+      },
+      {
+        "path": "fixtures/testing/archive-integrity/receipt.schema.json"
+      },
+      {
+        "path": "fixtures/testing/archive-integrity/zip.receipt.example.json"
       },
       {
         "path": "fixtures/testing/bench-running-not-responsive.json"

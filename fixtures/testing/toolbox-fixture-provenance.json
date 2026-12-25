@@ -29,6 +29,14 @@
       "74e00eaf8e66c87a3d588597cb874e0f13776a25c2b78d38b1979b333a243740",
       "ffd558067956e43325dc32f1ed7187bbd3fc71f1c754bf8543a6017dcd1e36ea"
     ],
+    "fixtures/testing/archive-integrity/receipt.schema.json": [
+      "67eb7a02348a9881765fde0277def32ff4c7c4b477c8f563593e10e38a5fabf0",
+      "a92749a19e1786c643b85934566cdd480b58aa7bcc17b062eec8878278964833"
+    ],
+    "fixtures/testing/archive-integrity/zip.receipt.example.json": [
+      "bf817772b9f760ccbcba2c0ce9e644ab0c462b9ecd61c0a32b30b904bfc6b07f",
+      "8e9ddd3461fc6c818a1117c2c9ee09418323de6dd6cd3197ec6cb785e62c4f50"
+    ],
     "fixtures/testing/bench-running-not-responsive.json": [
       "0140f05d114f4cf06bda17b7e7e700e902ae06fd8cdc43a4246487e05bccedae",
       "d7804ea01d9fbd02d462bf9c738ad871032621c94546cae62592fc9dc49a4a87"
