@@ -98,6 +98,7 @@ Write-Host '=== [9/10] Original libraries, update checks & AI catalog ==='
 & $py -B (Join-Path $root 'harnesses\testing\test_toolbox_release_evidence.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py -B (Join-Path $root 'harnesses\testing\test_toolbox_ready.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py -B (Join-Path $root 'harnesses\testing\test_toolbox_queue.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+& $py -I -B (Join-Path $root 'harnesses\testing\test_toolbox_factory.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py -B (Join-Path $root 'harnesses\catalog\test_tool_metadata.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py -B (Join-Path $root 'harnesses\testing\test_toolbox_fixture_provenance.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py -B (Join-Path $root 'harnesses\testing\test_toolbox_find.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

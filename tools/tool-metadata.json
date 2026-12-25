@@ -1857,6 +1857,17 @@
       "git"
     ]
   },
+  "tools/testing/toolbox-factory.py": {
+    "summary": "Plan and reconcile an operator-reviewed Toolbox queue without executing it",
+    "platforms": [
+      "windows"
+    ],
+    "requires": [
+      "Python>=3.11",
+      "reviewed Toolbox broker and route pins",
+      "trusted local Git checkout"
+    ]
+  },
   "tools/testing/toolbox-find.py": {
     "summary": "Find Toolbox source tools by name and purpose without running them",
     "platforms": [

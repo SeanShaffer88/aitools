@@ -466,7 +466,7 @@
         "update check",
         "SemVer"
       ],
-      "tool_count": 68
+      "tool_count": 69
     },
     {
       "id": "portableapps",
@@ -671,6 +671,9 @@
       },
       {
         "path": "docs/TOOLBOX-DRAFT-REVIEW.md"
+      },
+      {
+        "path": "docs/TOOLBOX-FACTORY.md"
       },
       {
         "path": "docs/TOOLBOX-FIND.md"
@@ -1799,6 +1802,9 @@
         "path": "harnesses/testing/test_toolbox_draft_review.py"
       },
       {
+        "path": "harnesses/testing/test_toolbox_factory.py"
+      },
+      {
         "path": "harnesses/testing/test_toolbox_find.py"
       },
       {
@@ -2396,6 +2402,18 @@
       },
       {
         "path": "fixtures/testing/toolbox-daily-rehearsal/rehearse.py"
+      },
+      {
+        "path": "fixtures/testing/toolbox-factory/message.txt"
+      },
+      {
+        "path": "fixtures/testing/toolbox-factory/parse.json"
+      },
+      {
+        "path": "fixtures/testing/toolbox-factory/sample.py"
+      },
+      {
+        "path": "fixtures/testing/toolbox-factory/text.json"
       },
       {
         "path": "fixtures/testing/toolbox-fixture-provenance.json"

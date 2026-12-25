@@ -48,3 +48,9 @@ exit and source SHA locally. Use [Failure Brief](../../docs/FAILURE-BRIEF.md)
 with the exact JSON hash and original exit to get at most 20 finding
 pointers. View success is not gate success; inspect the full local report
 as needed, preserve omitted counts and never waive required tests.
+
+## Software Factory (operator handoff)
+
+See [TOOLBOX-FACTORY](../../docs/TOOLBOX-FACTORY.md) for the reviewed local
+Workstream/queue handoff. The coordinator never executes a queue. Its pure
+synthetic regression suite is `python -I -B harnesses/testing/test_toolbox_factory.py -v`.
