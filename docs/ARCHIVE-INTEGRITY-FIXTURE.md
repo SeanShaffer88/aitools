@@ -119,7 +119,12 @@ disposable test tree under the operator's control, with the target stopped
 before checking. It does not establish historical file identity, detect a same-byte
 replacement, compare historical timestamps, ACLs or alternate data streams,
 or provide an execution trace. The check itself performs no writes; OS
-reads can update file access times. It does not guard against a hostile
+reads can update file access times. Windows Python 3.12 reports creation
+time as path-stat ctime but metadata change time as handle-stat ctime;
+the checker compares the common volume/file identity and birthtime, then
+compares full metadata snapshots separately within each API. Missing or
+zero Windows file identity is refused. See [CPython 3.12.10 path stat](https://github.com/python/cpython/blob/v3.12.10/Modules/posixmodule.c#L2139-L2148)
+and [path/handle file identity conversion](https://github.com/python/cpython/blob/v3.12.10/Python/fileutils.c#L1108-L1178). It does not guard against a hostile
 concurrent writer, prove local filesystem type, trace writes elsewhere,
 prove transient staging or power-loss atomicity, validate arbitrary/malicious
 ZIP formats or CRC

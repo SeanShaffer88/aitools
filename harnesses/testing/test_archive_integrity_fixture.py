@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from types import SimpleNamespace
 import zipfile
 import zlib
@@ -273,6 +274,100 @@ class ArchiveFixtureTests(unittest.TestCase):
         except OSError:
             self.skipTest("Directory symlinks are unavailable")
         self.assert_finding(self.run_tool("check", root=linked_root, code=1), "UNSAFE_DIRECTORY")
+
+    @staticmethod
+    def tool_module():
+        spec = importlib.util.spec_from_file_location("archive_fixture_stat", TOOL)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module
+
+    @staticmethod
+    def synthetic_stat(**changes):
+        fields = dict(st_mode=stat.S_IFREG | 0o666, st_dev=42, st_ino=123,
+                      st_size=23, st_nlink=1, st_mtime_ns=100,
+                      st_birthtime_ns=50, st_ctime_ns=50, st_file_attributes=0x20)
+        fields.update(changes)
+        return SimpleNamespace(**fields)
+
+    def test_windows_cross_api_identity_uses_birthtime_not_unlike_ctime(self):
+        module = self.tool_module()
+        path_stat = self.synthetic_stat(st_mode=stat.S_IFREG | 0o777)
+        handle_stat = self.synthetic_stat(st_ctime_ns=80)
+        path_id, path_snapshot = module.regular_snapshot(path_stat, True)
+        handle_id, handle_snapshot = module.regular_snapshot(handle_stat, True)
+        self.assertEqual(path_id, handle_id)
+        self.assertNotEqual(path_snapshot, handle_snapshot)
+        for changed in (dict(st_dev=43), dict(st_ino=124), dict(st_size=24),
+                        dict(st_mtime_ns=101), dict(st_birthtime_ns=51),
+                        dict(st_mode=stat.S_IFREG | 0o444), dict(st_file_attributes=0x21)):
+            with self.subTest(changed=changed):
+                self.assertNotEqual(path_id, module.regular_snapshot(
+                    self.synthetic_stat(**changed), True)[0])
+        # Same-API metadata changes still invalidate the read.
+        self.assertNotEqual(handle_snapshot, module.regular_snapshot(
+            self.synthetic_stat(st_ctime_ns=81), True)[1])
+        self.assertNotEqual(path_snapshot, module.regular_snapshot(
+            self.synthetic_stat(st_mode=stat.S_IFREG | 0o666), True)[1])
+
+    def test_windows_unavailable_identity_and_unsafe_stat_fail_closed(self):
+        module = self.tool_module()
+        for field in ("st_dev", "st_ino", "st_birthtime_ns", "st_file_attributes"):
+            with self.subTest(field=field):
+                info = self.synthetic_stat()
+                delattr(info, field)
+                with self.assertRaises(module.Finding) as raised:
+                    module.regular_snapshot(info, True)
+                self.assertEqual(raised.exception.code, "FILE_IDENTITY_UNAVAILABLE")
+        for changes in (dict(st_dev=0), dict(st_ino=0)):
+            with self.assertRaises(module.Finding) as raised:
+                module.regular_snapshot(self.synthetic_stat(**changes), True)
+            self.assertEqual(raised.exception.code, "FILE_IDENTITY_UNAVAILABLE")
+        for changes in (dict(st_nlink=2), dict(st_mode=stat.S_IFLNK),
+                        dict(st_file_attributes=stat.FILE_ATTRIBUTE_REPARSE_POINT)):
+            with self.assertRaises(module.Finding) as raised:
+                module.regular_snapshot(self.synthetic_stat(**changes), True)
+            self.assertEqual(raised.exception.code, "UNSAFE_FILE")
+
+    def test_posix_cross_api_mode_and_ctime_remain_required(self):
+        module = self.tool_module()
+        before = module.regular_snapshot(self.synthetic_stat(), False)
+        for changes in (dict(st_mode=stat.S_IFREG | 0o777), dict(st_ctime_ns=80)):
+            self.assertNotEqual(before[0], module.regular_snapshot(
+                self.synthetic_stat(**changes), False)[0])
+
+    def test_actual_rewritten_file_and_same_handle_metadata_change(self):
+        module = self.tool_module()
+        path = self.parent / "edited.txt"
+        path.write_bytes(b"first version")
+        path.write_bytes(b"current version")
+        os.utime(path, ns=(1_700_000_000_000_000_000, 1_700_000_002_000_000_000))
+        self.assertEqual(module.regular_bytes(path, 64), b"current version")
+        # Simulate a metadata change only in the second handle snapshot;
+        # the real file, path and read remain exactly the owned fixture.
+        actual_fstat = os.fstat
+        count = 0
+
+        def changed_fstat(fd):
+            nonlocal count
+            value = actual_fstat(fd)
+            count += 1
+            if count != 2:
+                return value
+            fields = {name: getattr(value, name) for name in (
+                "st_mode", "st_dev", "st_ino", "st_size", "st_nlink", "st_mtime_ns", "st_ctime_ns")}
+            for name in ("st_file_attributes", "st_birthtime_ns"):
+                if hasattr(value, name):
+                    fields[name] = getattr(value, name)
+            fields["st_ctime_ns"] += 100
+            return SimpleNamespace(**fields)
+
+        with mock.patch.object(module.os, "fstat", side_effect=changed_fstat):
+            with self.assertRaises(module.Finding) as raised:
+                module.regular_bytes(path, 64)
+        self.assertEqual(raised.exception.code, "FILE_CHANGED")
+        self.assertEqual(count, 2)
+        self.assertEqual(path.read_bytes(), b"current version")
 
     def test_relative_root_refused_without_path_disclosure(self):
         result = self.run_tool("create", root=Path("relative-fixture"), code=2)

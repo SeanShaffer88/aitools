@@ -188,29 +188,49 @@ def names(path):
     return entries
 
 
+def regular_snapshot(info, windows):
+    if linked(info) or not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+        raise Finding("UNSAFE_FILE")
+    if windows:
+        birth = getattr(info, "st_birthtime_ns", None)
+        attributes = getattr(info, "st_file_attributes", None)
+        if (type(getattr(info, "st_dev", None)) is not int or not info.st_dev
+                or type(getattr(info, "st_ino", None)) is not int or not info.st_ino
+                or type(birth) is not int or type(attributes) is not int):
+            raise Finding("FILE_IDENTITY_UNAVAILABLE")
+        # CPython 3.12 path stat substitutes birthtime for ctime; handle
+        # fstat returns ChangeTime. Path stat can also infer execute bits
+        # from the extension. Compare only genuinely comparable fields
+        # across APIs; retain full mode and ctime within each API below.
+        common = (info.st_dev, info.st_ino, info.st_mode & ~0o111,
+                  info.st_size, info.st_nlink, info.st_mtime_ns, birth, attributes)
+    else:
+        common = (info.st_dev, info.st_ino, info.st_mode, info.st_size,
+                  info.st_nlink, info.st_mtime_ns, info.st_ctime_ns)
+    return common, (common, info.st_mode, info.st_ctime_ns)
+
+
 def regular_bytes(path, limit):
     ancestors(path.parent)
+    windows = os.name == "nt"
     before = path.lstat()
-    if (linked(before) or not stat.S_ISREG(before.st_mode)
-            or before.st_nlink != 1):
-        raise Finding("UNSAFE_FILE")
+    before_id, before_snapshot = regular_snapshot(before, windows)
     if before.st_size > limit:
         raise Finding("OVERSIZE_FILE")
     fd = os.open(path, os.O_RDONLY | getattr(os, "O_BINARY", 0)
                  | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0))
     try:
-        opened = os.fstat(fd)
-        def identity(info):
-            return (info.st_dev, info.st_ino, info.st_mode, info.st_size,
-                    info.st_nlink, info.st_mtime_ns, info.st_ctime_ns)
-        if identity(opened) != identity(before):
+        opened_id, opened_snapshot = regular_snapshot(os.fstat(fd), windows)
+        if opened_id != before_id:
             raise Finding("FILE_CHANGED")
         with os.fdopen(fd, "rb", closefd=False) as stream:
             data = stream.read(limit + 1)
-        after = os.fstat(fd)
+        after_id, after_snapshot = regular_snapshot(os.fstat(fd), windows)
+        ancestors(path.parent)
+        final_id, final_snapshot = regular_snapshot(path.lstat(), windows)
         if (len(data) != before.st_size or len(data) > limit
-                or identity(after) != identity(before)
-                or identity(path.lstat()) != identity(before)):
+                or after_id != before_id or after_snapshot != opened_snapshot
+                or final_id != before_id or final_snapshot != before_snapshot):
             raise Finding("FILE_CHANGED")
         return data
     finally:

@@ -2391,7 +2391,7 @@
       "kind": "python",
       "help": true,
       "dry_run": false,
-      "size_bytes": 14515,
+      "size_bytes": 15762,
       "summary": "Create fixed tiny ZIP/CBZ fixtures and verify reported outcomes against post-run folder contents",
       "platforms": [
         "windows",
