@@ -8,6 +8,9 @@
 - `tools/testing/fuzz-json.(ps1|sh)` feeds deterministic JSON boundary cases to a CLI via stdin.
 - [Failure Brief](FAILURE-BRIEF.md) points to the first recognized error in a
   saved GateRunner run without executing the log or marking the gate passed.
+- [Synthetic diagnostic redaction fixture](../fixtures/testing/diagnostic-redaction/README.md)
+  checks fixed literal canaries and public context in consumer-reported synthetic results;
+  it is not a redactor and never runs a target.
 - [Prep Cache](PREP-CACHE.md) reuses a synthetic fixture index, not a test result.
 - [SoftGate](SOFTGATE.md) checks explicit local API/CLI snapshots, source hygiene,
   test-file presence, and artifact manifests without running target code.
