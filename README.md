@@ -36,6 +36,7 @@ At project kickoff or when you resume work, start with the
 | Compare a software surface snapshot, inspect hygiene, or check artifact layout | [SoftGate](docs/SOFTGATE.md) |
 | Check synthetic ZIP/CBZ extraction outcomes | [Archive integrity fixture](docs/ARCHIVE-INTEGRITY-FIXTURE.md) |
 | Compare synthetic descriptor I/O and SQLite catalog costs | [Synthetic library benchmarks](harnesses/profiling/synthetic-library/README.md) |
+| Check metadata parser parity and read/seek accounting on synthetic tags | [Optional synthetic tagged-audio fixtures](harnesses/profiling/synthetic-tagged-audio/README.md) |
 | Compute diff impact, audit scope, reduce a synthetic repro, or query a regression ledger | [OpsForge](docs/OPSFORGE.md) |
 | Test touch ownership and save handling in a Godot fixture | [Android interruption replay](docs/ANDROID-INTERRUPTION-REPLAY.md) |
 
