@@ -43,3 +43,11 @@ generated fixture, and separate generic SQLite FTS/query/update costs.
 Linux only: the tiny smoke checks invariants, not timings. Larger 50k
 workloads and the contained child-signal diagnostic are explicit opt-in,
 never CI; no application, provider, device or cold-cache claim.
+
+## Optional synthetic tagged-audio metadata diagnostics
+
+Use the [synthetic tagged-audio fixtures](../harnesses/profiling/synthetic-tagged-audio/README.md)
+for fixed, temporary silence-only FLAC/MP3 parser adapter comparisons. Requires
+trusted installed FFmpeg/ffprobe; not part of the regular no-media CI gate.
+Tiny structural checks and opt-in larger tag boundaries verify fixture construction,
+not actual parser, application, device or disk performance. No real audio inputs.

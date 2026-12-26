@@ -1724,6 +1724,18 @@
         "path": "harnesses/profiling/synthetic-library/test_synthetic_benchmarks.py"
       },
       {
+        "path": "harnesses/profiling/synthetic-tagged-audio/README.md"
+      },
+      {
+        "path": "harnesses/profiling/synthetic-tagged-audio/compare.py"
+      },
+      {
+        "path": "harnesses/profiling/synthetic-tagged-audio/fixtures.py"
+      },
+      {
+        "path": "harnesses/profiling/synthetic-tagged-audio/test_fixtures.py"
+      },
+      {
         "path": "harnesses/profiling/windows_copy_bench.py"
       },
       {
