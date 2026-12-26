@@ -85,6 +85,12 @@ for v in tutorials/cli-tui/*/verify.sh; do bash "$v"; done
 
 echo "=== [10/10] Profiling, testing, localization, save-game, userstyles & publishing ==="
 python3 harnesses/publishing/test_update_check.py
+if [[ $SKIP_CPP -eq 0 ]]; then
+  python3 -I -B harnesses/profiling/synthetic-library/test_synthetic_benchmarks.py
+else
+  echo "[SKIPPED] synthetic descriptor benchmark smoke (--skip-cpp); catalog smoke still required"
+  python3 -I -B harnesses/profiling/synthetic-library/test_synthetic_benchmarks.py Benchmarks.test_catalog_tiny_bounds_cleanup_and_optimized_refusal
+fi
 python3 harnesses/testing/test_bench_preflight.py
 python3 harnesses/testing/test_change_to_check.py
 python3 harnesses/testing/test_tool_dispatcher.py

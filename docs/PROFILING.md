@@ -34,3 +34,12 @@ Use the [BLAKE3 memory harness](../harnesses/profiling/blake3-memory/README.md)
 to compare single-thread and bounded two-thread hashing on the same synthetic
 bytes. Use parity mode to verify the digest on boundary cases without timing.
 This check does not estimate full copy performance.
+
+## Synthetic descriptor I/O and SQLite catalog microbenchmarks
+
+Use the [synthetic library benchmarks](../harnesses/profiling/synthetic-library/README.md)
+to compare bounded positional reads and read-only mappings over an owned
+generated fixture, and separate generic SQLite FTS/query/update costs.
+Linux only: the tiny smoke checks invariants, not timings. Larger 50k
+workloads and the contained child-signal diagnostic are explicit opt-in,
+never CI; no application, provider, device or cold-cache claim.

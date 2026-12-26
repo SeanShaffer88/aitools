@@ -838,7 +838,7 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 6514,
+      "size_bytes": 6884,
       "summary": "Run the Linux cross-repository validation suite",
       "platforms": [
         "linux"
