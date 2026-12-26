@@ -1712,6 +1712,18 @@
         "path": "harnesses/profiling/blake3-memory/src/main.rs"
       },
       {
+        "path": "harnesses/profiling/synthetic-library/README.md"
+      },
+      {
+        "path": "harnesses/profiling/synthetic-library/synthetic_catalog_bench.py"
+      },
+      {
+        "path": "harnesses/profiling/synthetic-library/synthetic_descriptor_bench.cpp"
+      },
+      {
+        "path": "harnesses/profiling/synthetic-library/test_synthetic_benchmarks.py"
+      },
+      {
         "path": "harnesses/profiling/windows_copy_bench.py"
       },
       {
