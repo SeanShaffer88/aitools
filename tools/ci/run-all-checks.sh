@@ -53,6 +53,7 @@ for v in tutorials/windows/*/verify.sh; do bash "$v"; done
 echo "=== [5/10] Godot 4 & Android Kotlin/C++ ==="
 python3 -B harnesses/godot/test_export_dry_run.py
 python3 -B harnesses/godot/test_gamegate.py
+python3 -B harnesses/testing/test_android_interruption_replay.py --diagnostics-only
 bash tutorials/godot-android/01-godot4-gdscript-and-shaders/verify.sh
 bash tutorials/godot-android/02-android-kotlin-jni-bridge/verify.sh
 GXX_MAJOR=0
