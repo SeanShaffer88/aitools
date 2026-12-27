@@ -1967,6 +1967,24 @@
         "path": "harnesses/windows/freezelab_fixture.py"
       },
       {
+        "path": "harnesses/windows/media-stream-source-encoder-probe/MediaStreamSourceEncoderProbe.csproj"
+      },
+      {
+        "path": "harnesses/windows/media-stream-source-encoder-probe/Program.cs"
+      },
+      {
+        "path": "harnesses/windows/media-stream-source-encoder-probe/README.md"
+      },
+      {
+        "path": "harnesses/windows/media-stream-source-encoder-probe/global.json"
+      },
+      {
+        "path": "harnesses/windows/media-stream-source-encoder-probe/test_verify_output.py"
+      },
+      {
+        "path": "harnesses/windows/media-stream-source-encoder-probe/verify-output.py"
+      },
+      {
         "path": "harnesses/windows/native-control-accessibility/NativeControlAccessibility.cs"
       },
       {
