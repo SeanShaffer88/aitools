@@ -33,6 +33,7 @@ Write-Host '=== [3/10] Windows 11 x64 kits, GUI & installers ==='
 & $py (Join-Path $root 'harnesses\windows\validate_win_installers.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py (Join-Path $root 'harnesses\windows\check_app_data_fixture.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py -B (Join-Path $root 'harnesses\windows\media-stream-source-encoder-probe\test_verify_output.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+& $py -I -B (Join-Path $root 'harnesses\windows\d3d11-bounded-fixture\test_owned_fixture.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py -B (Join-Path $root 'harnesses\windows\qualification\test_qualification.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py -B (Join-Path $root 'harnesses\windows\qualification\test_lifecycle.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py -B (Join-Path $root 'harnesses\windows\qualification\test_window_binding.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

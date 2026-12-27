@@ -22,6 +22,7 @@ For a Toolbox task in ChatGPT, use the
 | Need | Start here | Main resources |
 | --- | --- | --- |
 | Windows 11 x64 languages, desktop GUI, installers, background services | `docs/WINDOWS-DEV.md` | `templates/windows-langs/`, `templates/windows-gui/`, `templates/windows-installers/`, `templates/windows-services/`, `tools/windows/`, `harnesses/windows/` |
+| Bounded offscreen GPU workload fixture (explicit native test only) | [D3D11 synthetic workload](../harnesses/windows/d3d11-bounded-fixture/README.md) | `harnesses/windows/d3d11-bounded-fixture/` |
 | Godot 4 games and Android Kotlin/C++ | `docs/ENGINES.md`, `docs/KOTLIN-CPP.md` | `templates/godot/`, `templates/android-kotlin-cpp/`, `tools/godot/`, `tools/android-ndk/`, `vendor/godot-addons/` |
 | World of Warcraft addons | `docs/WOW-ADDONS.md` | `templates/wow/`, `tools/wow/`, `harnesses/wow/`, `fixtures/wow/`, `vendor/wow/` |
 | Web frontends, APIs and Docker Compose | `docs/WEB-USERSTYLES.md` | `templates/web/`, `tools/web/`, `harnesses/web/`, `templates/ci/` |

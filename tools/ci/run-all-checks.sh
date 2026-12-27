@@ -42,6 +42,7 @@ python3 harnesses/windows/validate_win_gui.py
 python3 harnesses/windows/validate_win_installers.py
 python3 harnesses/windows/check_app_data_fixture.py
 python3 -B harnesses/windows/media-stream-source-encoder-probe/test_verify_output.py
+python3 -I -B harnesses/windows/d3d11-bounded-fixture/test_owned_fixture.py
 python3 -B harnesses/windows/qualification/test_qualification.py
 python3 -B harnesses/windows/qualification/test_lifecycle.py
 python3 -B harnesses/windows/qualification/test_window_binding.py

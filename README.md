@@ -31,6 +31,7 @@ At project kickoff or when you resume work, start with the
 | Find the first diagnostic in a failed GateRunner step | [Failure Brief](docs/FAILURE-BRIEF.md) |
 | Review helper platforms, requirements, write boundaries, and test evidence | [Build/release tool review](docs/BUILD-RELEASE-TOOL-REVIEW.md) |
 | Intake reviewed Windows qualification evidence | [Windows qualification lab](harnesses/windows/qualification/README.md) |
+| Plan a bounded offscreen GPU fixture | [D3D11 synthetic workload](harnesses/windows/d3d11-bounded-fixture/README.md) |
 | Reuse a prepared synthetic fixture index | [Prep Cache](docs/PREP-CACHE.md) |
 | Check textual scenes, synthetic fantasy combat or artifact integrity | [Gamegate](docs/GAMEGATE.md) |
 | Compare a software surface snapshot, inspect hygiene, or check artifact layout | [SoftGate](docs/SOFTGATE.md) |

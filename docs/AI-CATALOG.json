@@ -1955,6 +1955,18 @@
         "path": "harnesses/windows/cli_contract_harness.py"
       },
       {
+        "path": "harnesses/windows/d3d11-bounded-fixture/GpuD3D11Fixture.cpp"
+      },
+      {
+        "path": "harnesses/windows/d3d11-bounded-fixture/README.md"
+      },
+      {
+        "path": "harnesses/windows/d3d11-bounded-fixture/owned_fixture.py"
+      },
+      {
+        "path": "harnesses/windows/d3d11-bounded-fixture/test_owned_fixture.py"
+      },
+      {
         "path": "harnesses/windows/display-inventory/DisplayInventory.cs"
       },
       {
