@@ -89,6 +89,12 @@ See also [CtxDrop CLI and MCP plan proof](CTXDROP-MCP-PLAN-PROOF.md) for exact-b
 
 ## Native Win32 smoke tests on an off-screen desktop
 
+For a separate, explicitly authorized short hardware-GPU fixture, use the
+[bounded offscreen D3D11 workload](../harnesses/windows/d3d11-bounded-fixture/README.md).
+Its default plan never launches the workload; the standalone opt-in check
+verifies fixture completion only, not GPU counters or product behavior.
+
+
 Run the [off-screen Win32 harness](../harnesses/windows/offscreen_win32.py) with
 64-bit Python 3.11 or newer on Windows 11 x64. It creates a private desktop for
 known test children without switching the user's visible desktop or using
