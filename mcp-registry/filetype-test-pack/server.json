@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.SeanShaffer88/filetype-test-pack",
+  "description": "Local preview: plan, generate and byte-verify bounded synthetic file fixtures in dedicated scratch.",
+  "title": "FileTypeTestPack (local preview)",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/SeanShaffer88/aitools",
+    "source": "github",
+    "id": "1485491433",
+    "subfolder": "tools/testing"
+  },
+  "websiteUrl": "https://github.com/SeanShaffer88/aitools/blob/c033721e2358b339d480b70b0c49cffbf92e6c2a/docs/FILETYPE-TEST-PACK-MCP.md"
+}
