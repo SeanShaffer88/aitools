@@ -65,3 +65,7 @@ case, save actual normalized statuses, then use
 `python -I -B tools/testing/archive-integrity-fixture.py check --profile zip --root <same-scratch> --json`.
 This tool does not run a target, accept arbitrary archives or waive any native
 test. Check is read-only; create never reuses an existing root.
+
+## FileTypeTestPack (synthetic fixture corpus)
+
+Read [the core CLI, limits, and independent oracle guide](../../docs/FILETYPE-TEST-PACK.md). Select a new child of a dedicated local scratch root; plan before generation, then verify the exact manifest SHA. Never execute samples. The test harness uses `FILETYPE_TEST_SCRATCH` for a dedicated local scratch root or CI `RUNNER_TEMP`.

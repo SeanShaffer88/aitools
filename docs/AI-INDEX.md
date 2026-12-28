@@ -66,3 +66,5 @@ or removing tools or resources.
 Use the [Local Toolbox CLI](LOCAL-TOOLBOX.md) to find installed paths and preview reviewed local gates.
 
 Use [ctxslice, ctxroute and ctxstats](CTXSLICE.md) for bounded local context, read-only routing, and size estimates.
+
+For reproducible synthetic file inputs, select [FileTypeTestPack](FILETYPE-TEST-PACK.md): planned exact fixture IDs, byte manifests and independent parser receipts. Do not execute samples.
