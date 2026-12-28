@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.SeanShaffer88/toolbox-discovery",
+  "description": "Local, read-only Toolbox catalog discovery: list and describe reviewed tools; no execution.",
+  "title": "Toolbox Discovery (local preview)",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/SeanShaffer88/aitools",
+    "source": "github",
+    "id": "1485491433",
+    "subfolder": "tools/testing"
+  },
+  "websiteUrl": "https://github.com/SeanShaffer88/aitools/blob/18b3d24ae5cff0c48f95cf28250123e3a6ae8824/docs/TOOLBOX-MCP-PILOT.md"
+}

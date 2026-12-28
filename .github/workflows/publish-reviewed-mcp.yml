@@ -1,0 +1,150 @@
+# Manual source-only metadata publication. No package upload or release.
+name: Publish reviewed local MCP listing
+on:
+  workflow_dispatch:
+    inputs:
+      server:
+        description: Exact source-only entry to publish once
+        type: choice
+        required: true
+        options:
+          - toolbox-discovery
+          - filetype-test-pack
+      confirm:
+        description: 'Type publish-reviewed-source-listing-0.1.0 to confirm this listing'
+        type: string
+        required: true
+permissions: {}
+concurrency:
+  group: reviewed-mcp-registry-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'SeanShaffer88/aitools' && github.ref == 'refs/heads/main' && github.actor == 'SeanShaffer88' && github.triggering_actor == 'SeanShaffer88' && inputs.confirm == 'publish-reviewed-source-listing-0.1.0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      SELECTED: ${{ inputs.server }}
+      REGISTRY: https://registry.modelcontextprotocol.io
+      PUBLISHER_TAG: v1.8.47
+      PUBLISHER_SHA: 3c85748eb18d1cc31b12c306e50cecf5a5b61eb8e501e57732cea5f361648917
+      BUNDLE_SHA: 48922045d0e2b11e486c7deeaae220ee323165af38224bdd5f9cc8a2501a8c70
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5 pinned
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - name: Bind one reviewed manifest and publicly merged source commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$SELECTED" in
+            toolbox-discovery)
+              manifest='mcp-registry/toolbox-discovery/server.json'
+              source_commit='18b3d24ae5cff0c48f95cf28250123e3a6ae8824'
+              doc='docs/TOOLBOX-MCP-PILOT.md'
+              script='tools/testing/toolbox-mcp-discovery.py'
+              source_blob='5fbc00cf8814bb6e1ab3a7492b5dc3b7a1d7939d'
+              doc_blob='42f6005de87c267f0b24356644ca8634518e1cbe'
+              manifest_sha='b62b06a71910edb04c3c9567dbaf84bac1a5e8fd78e55448fa06a9f9465ea2e6'
+              ;;
+            filetype-test-pack)
+              manifest='mcp-registry/filetype-test-pack/server.json'
+              source_commit='c033721e2358b339d480b70b0c49cffbf92e6c2a'
+              doc='docs/FILETYPE-TEST-PACK-MCP.md'
+              script='tools/testing/filetype-test-pack-mcp.py'
+              source_blob='ed2314882c11f9409d86cd18c534b98e076b22b6'
+              doc_blob='33303e5b17d2ce437d70accb7e71eca4610233a5'
+              manifest_sha='f6278d0f12f49636be20fd00445b52f76c0539f575e1751e7017000b15e6ea91'
+              ;;
+            *) exit 2 ;;
+          esac
+          [[ "$source_commit" =~ ^[0-9a-f]{40}$ ]]
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git merge-base --is-ancestor "$source_commit" "$GITHUB_SHA"
+          test "$(git rev-parse "$source_commit:$doc")" = "$doc_blob"
+          test "$(git rev-parse "$source_commit:$script")" = "$source_blob"
+          git show "$source_commit:$script" | grep -F '"0.1.0"' >/dev/null
+          test -f "$manifest" && test ! -L "$manifest"
+          git ls-files --error-unmatch -- "$manifest" >/dev/null
+          name="io.github.SeanShaffer88/$SELECTED"
+          install_url="https://github.com/SeanShaffer88/aitools/blob/$source_commit/$doc"
+          # Explicit fields only; no package, remote, custom metadata or arbitrary URL.
+          jq -e --arg n "$name" --arg u "$install_url" '
+            (keys | sort) == (["$schema","description","name","repository","title","version","websiteUrl"] | sort)
+            and ."$schema" == "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json"
+            and .name == $n and .version == "0.1.0" and .websiteUrl == $u
+            and (.description | type == "string" and length > 0 and length <= 100)
+            and (.title | type == "string" and length > 0 and length <= 100)
+            and .repository == {url:"https://github.com/SeanShaffer88/aitools",source:"github",id:"1485491433",subfolder:"tools/testing"}
+          ' "$manifest" >/dev/null
+          printf '%s  %s\n' "$manifest_sha" "$manifest" | sha256sum -c -
+          printf 'MANIFEST=%s\nNAME=%s\nMANIFEST_SHA=%s\n' "$manifest" "$name" "$manifest_sha" >> "$GITHUB_ENV"
+      - name: Install pinned cosign verifier
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # official docs v4.1.2
+        with:
+          cosign-release: v3.0.6
+      - name: Download exact publisher and verify signature before extraction
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -s)" = Linux && test "$(uname -m)" = x86_64
+          scratch=$(mktemp -d "$RUNNER_TEMP/mcp-registry.XXXXXXXX")
+          archive=mcp-publisher_linux_amd64.tar.gz
+          base="https://github.com/modelcontextprotocol/registry/releases/download/$PUBLISHER_TAG"
+          curl --fail --location --silent --show-error --max-time 60 --output "$scratch/$archive" "$base/$archive"
+          curl --fail --location --silent --show-error --max-time 60 --output "$scratch/$archive.sigstore.json" "$base/$archive.sigstore.json"
+          (cd "$scratch"; printf '%s  %s\n%s  %s\n' "$PUBLISHER_SHA" "$archive" "$BUNDLE_SHA" "$archive.sigstore.json" | sha256sum -c -)
+          cosign verify-blob --bundle "$scratch/$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/$PUBLISHER_TAG" \
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com "$scratch/$archive"
+          tar -xzf "$scratch/$archive" -C "$scratch" mcp-publisher
+          test -f "$scratch/mcp-publisher" && test ! -L "$scratch/mcp-publisher"
+          "$scratch/mcp-publisher" validate "$MANIFEST"
+          printf 'MCP_PUBLISHER=%s\nMCP_TEMP=%s\n' "$scratch/mcp-publisher" "$scratch" >> "$GITHUB_ENV"
+      - name: Confirm not listed, authenticate, publish once, verify public readback
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Treat 404 only as absent. An existing entry, any other status, or a
+          # transient request failure stops before touching the registry.
+          for n in "$NAME" "${NAME,,}"; do
+            encoded=$(jq -rn --arg n "$n" '$n | @uri')
+            for v in latest 0.1.0; do
+              code=$(curl --silent --show-error --max-time 30 --output "$MCP_TEMP/preflight.json" --write-out '%{http_code}' "$REGISTRY/v0.1/servers/$encoded/versions/$v")
+              test "$code" = 404
+            done
+          done
+          printf '%s  %s\n' "$MANIFEST_SHA" "$MANIFEST" | sha256sum -c -
+          export XDG_CONFIG_HOME="$MCP_TEMP/config"
+          mkdir "$XDG_CONFIG_HOME"
+          # No action after this point involves an unreviewed script/package.
+          trap '"$MCP_PUBLISHER" logout >/dev/null 2>&1 || true' EXIT
+          "$MCP_PUBLISHER" login github-oidc --registry="$REGISTRY"
+          "$MCP_PUBLISHER" publish "$MANIFEST"
+          encoded=$(jq -rn --arg n "$NAME" '$n | @uri')
+          url="$REGISTRY/v0.1/servers/$encoded/versions/0.1.0"
+          # Read-only retry for visibility delay. NEVER retry publish here.
+          for i in 1 2 3 4 5; do
+            code=$(curl --silent --show-error --max-time 30 --output "$MCP_TEMP/readback.json" --write-out '%{http_code}' "$url")
+            if test "$code" = 200; then
+              jq -e --slurpfile expected "$MANIFEST" '
+                .server.name == $expected[0].name and .server.version == $expected[0].version
+                and .server.description == $expected[0].description and .server.title == $expected[0].title
+                and .server.websiteUrl == $expected[0].websiteUrl and .server.repository == $expected[0].repository
+                and ((.server.packages // []) | length == 0) and ((.server.remotes // []) | length == 0)
+                and ._meta["io.modelcontextprotocol.registry/official"].status == "active"
+                and ._meta["io.modelcontextprotocol.registry/official"].isLatest == true
+              ' "$MCP_TEMP/readback.json" >/dev/null
+              printf 'Verified listing: %s\n' "$url"
+              exit 0
+            fi
+            test "$code" = 404
+            sleep 3
+          done
+          echo 'Publish returned success but public readback not yet verified. Check manually; do not republish.' >&2
+          exit 1
