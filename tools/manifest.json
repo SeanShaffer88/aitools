@@ -2550,6 +2550,22 @@
       ]
     },
     {
+      "path": "tools/testing/filetype-structured-recipes.py",
+      "category": "testing",
+      "kind": "python",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 12237,
+      "summary": "Internal fixed structured fixture recipes and independent standard-library reader observations; not a standalone CLI.",
+      "platforms": [
+        "windows"
+      ],
+      "requires": [
+        "Python 3.12+",
+        "Optional SQLite deserialize support"
+      ]
+    },
+    {
       "path": "tools/testing/filetype-test-pack-mcp.py",
       "category": "testing",
       "kind": "python",
@@ -2572,7 +2588,7 @@
       "kind": "python",
       "help": true,
       "dry_run": false,
-      "size_bytes": 36912,
+      "size_bytes": 37346,
       "summary": "Generate and verify deterministic original synthetic file-type fixtures; no sample execution.",
       "platforms": [
         "windows"

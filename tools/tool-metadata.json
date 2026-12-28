@@ -1641,6 +1641,16 @@
       "GateRunner JSON and matching progress log"
     ]
   },
+  "tools/testing/filetype-structured-recipes.py": {
+    "summary": "Internal fixed structured fixture recipes and independent standard-library reader observations; not a standalone CLI.",
+    "platforms": [
+      "windows"
+    ],
+    "requires": [
+      "Python 3.12+",
+      "Optional SQLite deserialize support"
+    ]
+  },
   "tools/testing/filetype-test-pack.py": {
     "summary": "Generate and verify deterministic original synthetic file-type fixtures; no sample execution.",
     "platforms": [

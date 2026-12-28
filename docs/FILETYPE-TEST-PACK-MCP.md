@@ -43,7 +43,7 @@ No special privileges.
 | filetype_generate | same name/profile/select and approve_plan returned by this process's plan | New bounded pack, manifest_sha256 and opaque pack_id |
 | filetype_verify | pack_id and exact manifest_sha256 returned by generate | byte-verified or refusal/mismatch; semantic_oracles: not-run |
 
-Available profile and ID enums come from the reviewed core catalog. Names
+Available profile and ID enums come from the reviewed core catalog. The current combined catalog exposes `core` (12), `negative` (6), `structured` (14 including four negatives), and `all` (32). Legacy explicit original IDs preserve their original manifest bytes. Names
 are literal short child names, never paths; a name cannot contain separators,
 traversal, device names or arbitrary extensions. An empty explicit selection
 is refused. The generated manifest is the same canonical form as the CLI.
@@ -110,8 +110,8 @@ Supported wire subset:
   action handles are explicit tool arguments; they do not grant global
   filesystem permissions.
 
-Actual headless stdio wire regression on Windows with original synthetic
-fixtures: legacy and modern discovery/calls, CLI/MCP identical plan and
+Actual 10-case headless stdio wire regression on Windows with the combined
+original and structured synthetic fixtures: legacy and modern discovery/calls, CLI/MCP identical plan and
 manifest, no writes before approval; unknown/path/oracle/invalid/stale/
 unissued/replayed plans, caps, hardlink, tamper, replacement during enrollment
 and after enrollment, and restart
@@ -119,8 +119,13 @@ refusal; oversized/unfinished frame, malformed/duplicate JSON, and actual
 root-rename/replacement refusal. It does not test a particular ChatGPT
 host or the modern full SDK beyond this wire subset. The existing locally
 qualified MCP Python SDK 1.26.0 also passed legacy initialization, all five
-tool discovery, two-fixture plan/generate/verify and unowned refusal; no SDK
-installation is necessary to run the adapter.
+tool discovery, structured (14) and all (32) plan/generate/verify with exact
+CLI plan and manifest parity, and unowned refusal. The generated packs
+then passed separate CLI independent semantic validation (32/32 fixtures,
+39/39 individual oracle statuses across the all profile). No SDK
+installation is necessary to run the adapter. The SDK test used legacy
+protocol 2025-11-25; modern behavior is covered by actual manual stdio
+wire tests, not a full modern SDK or ChatGPT host integration.
 
 Run:
 
