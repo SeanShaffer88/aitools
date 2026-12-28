@@ -36,15 +36,18 @@ FORMATS = {"png": ("PNG", "image/png"), "pdf": ("PDF", "application/pdf"),
            "wav": ("WAV PCM", "audio/wav")}
 
 
-def load_archive():
-    p = Path(__file__).with_name("archive-integrity-fixture.py")
-    spec = importlib.util.spec_from_file_location("archive_fixture", p)
+def load_module(filename, module_name):
+    p = Path(__file__).with_name(filename)
+    spec = importlib.util.spec_from_file_location(module_name, p)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
 
 
-ARCHIVE = load_archive()
+ARCHIVE = load_module("archive-integrity-fixture.py", "archive_fixture")
+STRUCTURED = load_module("filetype-structured-recipes.py", "structured_recipes")
+FORMATS.update(STRUCTURED.FORMATS)
+PROFILES = ("core", "negative", "structured", "all")
 
 
 class Refused(Exception):
@@ -151,6 +154,7 @@ CATALOG = {r["id"]: r for r in (
     row("wav-tone", "wav", "wav", {"decode": "pass", "channels": 1, "rate": 8000, "frames": 800, "sample_width": 2, "peak": 10000, "period": [0, 7071, 10000, 7071, 0, -7071, -10000, -7071]}, lambda: wav_bytes(True)),
     row("wav-silence", "wav", "wav", {"decode": "pass", "channels": 1, "rate": 8000, "frames": 800, "sample_width": 2, "peak": 0, "period": [0]*8}, lambda: wav_bytes(False)),
 )}
+CATALOG.update({r["id"]: r for r in STRUCTURED.recipes(row)})
 
 
 def describe(case):
@@ -158,7 +162,7 @@ def describe(case):
 
 
 def selected(profile, ids):
-    if profile not in ("core", "negative", "all"):
+    if profile not in PROFILES:
         raise Refused("PROFILE")
     allowed = [key for key, value in sorted(CATALOG.items()) if profile == "all" or value["profile"] == profile]
     if not ids:
@@ -339,7 +343,7 @@ def write_owned(path, data, parent_id):
                 raise Mismatch("WRITE_READBACK")
 
 
-def make_pack(scratch, name, ids, approved, cancel=lambda: False):
+def make_pack(scratch, name, ids, approved, cancel=lambda: False, *, on_reserved=None):
     parent, parent_id, manifest, _, digest = plan_for(scratch, name, ids)
     if not isinstance(approved, str) or not HEX.fullmatch(approved) or approved != digest:
         raise Refused("PLAN_HASH")
@@ -352,6 +356,10 @@ def make_pack(scratch, name, ids, approved, cancel=lambda: False):
         root.mkdir(exist_ok=False)  # reserve final name atomically; never overwrite/remove
         identity_check(parent, parent_id)
         root_id = directory_identity(root)
+        # Internal adapters may capture the same reservation identity. Never
+        # expose it in the CLI response or deterministic manifest.
+        if on_reserved is not None:
+            on_reserved(root_id)
     groups = sorted({row["profile"] for row in manifest["fixtures"]})
     group_ids = {}
     for group in groups:
@@ -430,6 +438,9 @@ def verify_bytes(scratch, name, expected_sha):
 
 
 def signature(data):
+    structured = STRUCTURED.signature(data)
+    if structured is not None:
+        return structured
     if data.startswith(b"\x89PNG\r\n\x1a\n"):
         return "png"
     if data.startswith(b"%PDF-"):
@@ -447,6 +458,8 @@ def signature(data):
 
 def internal_observation(record, data):
     family, expected = record["family"], record["expected"]
+    if family in STRUCTURED.FORMATS:
+        return STRUCTURED.observation(record, data, comparison)
     if family == "png":
         try:
             from PIL import Image, __version__ as version
@@ -691,7 +704,7 @@ def semantic_verify(scratch, name, manifest_sha, tool_paths, cancel=lambda: Fals
         status = "fail" if "fail" in statuses else "not-run" if "not-run" in statuses or not receipts else "pass"
         results.append({"id": record["id"], "status": status, "oracles": receipts,
                         "expected_signature": record["expected_signature"], "observed_signature": signature(data),
-                        "verified_validity": "valid-verified" if status == "pass" and record["profile"] == "core" else record["validity"]})
+                        "verified_validity": "valid-verified" if status == "pass" and record["validity"] == "valid-structural-only" else record["validity"]})
     verify_bytes(scratch, name, manifest_sha)
     return {"manifest_sha256": manifest_sha, "results": results, "byte_verification": "pass"}
 
@@ -700,14 +713,14 @@ def main(argv=None):
     parser = Parser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     list_parser = sub.add_parser("list", help="Read-only fixed fixture catalog")
-    list_parser.add_argument("--profile", choices=("core", "negative", "all"), default="all")
+    list_parser.add_argument("--profile", choices=PROFILES, default="all")
     detail = sub.add_parser("describe", help="Read-only exact fixture ID")
     detail.add_argument("fixture")
     for command in ("plan", "generate"):
         target = sub.add_parser(command, help="Read-only plan" if command == "plan" else "Create one explicitly approved new scratch child")
         target.add_argument("--scratch-root", required=True)
         target.add_argument("--name", required=True)
-        target.add_argument("--profile", choices=("core", "negative", "all"), default="core")
+        target.add_argument("--profile", choices=PROFILES, default="core")
         target.add_argument("--select", help="Comma-separated exact fixture IDs")
         if command == "generate":
             target.add_argument("--approve-plan", required=True)

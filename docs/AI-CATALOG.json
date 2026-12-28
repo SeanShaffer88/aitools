@@ -467,7 +467,7 @@
         "update check",
         "SemVer"
       ],
-      "tool_count": 71
+      "tool_count": 73
     },
     {
       "id": "portableapps",
@@ -573,6 +573,9 @@
       },
       {
         "path": "docs/FAILURE-BRIEF.md"
+      },
+      {
+        "path": "docs/FILETYPE-TEST-PACK-MCP.md"
       },
       {
         "path": "docs/FILETYPE-TEST-PACK.md"
@@ -1801,6 +1804,9 @@
       },
       {
         "path": "harnesses/testing/test_filetype_test_pack.py"
+      },
+      {
+        "path": "harnesses/testing/test_filetype_test_pack_mcp.py"
       },
       {
         "path": "harnesses/testing/test_junit_evidence.py"
