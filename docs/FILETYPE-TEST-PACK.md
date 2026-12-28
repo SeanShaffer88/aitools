@@ -1,6 +1,6 @@
 # FileTypeTestPack 0.1.0 preview
 
-Generate a small original synthetic fixture corpus and verify the exact bytes and independently checked properties. No source user files are needed. **12 positive and six deliberate negative cases**: PNG, PDF, text, CSV, JSON, ZIP and WAV. This is a developer test tool, not a general converter, viewer, malware detector or proof that an application supports every variant of a format.
+Generate a small original synthetic fixture corpus and verify the exact bytes and independently checked properties. No source user files are needed. **Original core: 12 positive and six deliberate negative cases**: PNG, PDF, text, CSV, JSON, ZIP and WAV. The opt-in structured profile adds ten positive and four deliberate negative cases for TSV, XML, HTML, INI and SQLite. This is a developer test tool, not a general converter, viewer, malware detector or proof that an application supports every variant of a format.
 
 ## Quickstart
 
@@ -14,7 +14,30 @@ python -I -B tools/testing/filetype-test-pack.py generate --scratch-root <scratc
 python -I -B tools/testing/filetype-test-pack.py verify --scratch-root <scratch> --name example --manifest-sha256 <manifest_sha256>
 ```
 
-Use `--select png-red,pdf-vector` for exact IDs from `list`, optionally `--profile core` (default), `negative` or `all`. Output is bounded JSON. `plan` never writes; the hash binds the selected recipes, exact manifest bytes, local scratch directory identity and destination name. Generation reserves a **new** child, writes only fixed catalog paths with exclusive creation, checks bytes, then writes the canonical manifest as the completion marker. A partial directory from cancellation/failure may remain, with no valid completed manifest; explicitly choose another new name. Nothing is automatically deleted or overwritten. `verify` requires the caller's exact manifest digest, validates the whole contract against the shipped catalog, and rejects extra/missing/tampered paths, files, unsafe links or a changed manifest. It does not scan arbitrary file collections.
+Use `--select png-red,pdf-vector` for exact IDs from `list`, optionally `--profile core` (default), `negative`, `structured` or `all`. `structured` includes both positive and negative cases in a separate folder; `all` now selects 32 cases, while explicit original IDs and the core/negative manifests are byte-identical to the initial preview. Output is bounded JSON. `plan` never writes; the hash binds the selected recipes, exact manifest bytes, local scratch directory identity and destination name. Generation reserves a **new** child, writes only fixed catalog paths with exclusive creation, checks bytes, then writes the canonical manifest as the completion marker. A partial directory from cancellation/failure may remain, with no valid completed manifest; explicitly choose another new name. Nothing is automatically deleted or overwritten. `verify` requires the caller's exact manifest digest, validates the whole contract against the shipped catalog, and rejects extra/missing/tampered paths, files, unsafe links or a changed manifest. It does not scan arbitrary file collections.
+
+## Opt-in structured data and documents
+
+```powershell
+python -I -B tools/testing/filetype-test-pack.py list --profile structured
+python -I -B tools/testing/filetype-test-pack.py plan --scratch-root <scratch> --name structured --profile structured
+python -I -B tools/testing/filetype-test-pack.py generate --scratch-root <scratch> --name structured --profile structured --approve-plan <plan_sha256>
+python -I -B tools/testing/filetype-test-pack.py verify --scratch-root <scratch> --name structured --manifest-sha256 <manifest_sha256> --oracle independent
+```
+
+The additive manifest schema retains version 1 and all original record shapes and bytes. The older preview refuses unknown structured IDs; do not try to reinterpret these fixtures as original core cases. New profiles use the existing no-overwrite ownership and exact canonical manifest/recipe verification, including held Windows input paths before parsing. All structured cases use standard-library readers, no external application or browser, and exact fixed inputs. Their MIME is a declared family, and their signature is a bounded leading-byte check (XML declaration, HTML doctype, SQLite header, or UTF-8 text), not a general detector.
+
+| Family | Positive | Negative | Independent properties |
+|---|---:|---:|---|
+| TSV | 2 | 1 | Strict tab-delimited CSV reader, quoted tabs/newlines, leading zeros, BOM, empty fields, malformed quote refusal. |
+| XML | 2 | 1 | ElementTree parses UTF-8 namespaces/entity text and UTF-16LE BOM/declaration, exact elements/attributes, malformed nesting refusal. No DTD or external entity fixture. |
+| HTML | 3 | 0 | HTMLParser reports exact declaration, tags, text, entity decoding and local anchor. Parser-only, not HTML conformance, layout, scripts or browser rendering. No malformed HTML rejection claim (HTML parsers tolerate errors). |
+| INI | 2 | 1 | Strict ConfigParser, literal strings, case-distinct keys, empty value, BOM and duplicate-key refusal under this declared dialect. Key/value pairs are arrays rather than case-colliding JSON object keys. No interpolation. |
+| SQLite | 1 | 1 | Actual in-memory SQLite deserialize, integrity, page size, exact table and typed rows, truncated database corruption refusal. Missing reader is not-run. Other SQLite errors are failures, never successful rejection. |
+
+The SQLite fixture is two 512-byte pages frozen from original in-memory SQL generation on SQLite 3.53.4. The fixed SQL and `regenerate_sqlite_for_provenance()` are in `filetype-structured-recipes.py`; its original output SHA-256 is `c9ff5792fb05dcbf60c91c49e60a5eff3a9ad4913bed3829b39aee57ca77d5b0`. The normal fixture builder reconstructs those bytes from explicit offset/hex runs, so later SQLite writer versions cannot change the fixture. The test verifies reproduction on the declared generator version and deserialization on the actual local reader. No caller SQL, disk database, extension load, view, trigger, network, or arbitrary query. SQLite enumeration and reading are fixed static statements; `trusted_schema=OFF` and `query_only=ON` are set. The truncated case preserves the header; it is not a playable or executable sample.
+
+Markdown rendering, RTF, Office/OOXML, ODF and other structured documents remain pending independently qualified genuine writer/reader pairs. Do not label a text file with an unsupported extension and claim format validity.
 
 ## Actual validity and independent oracle checks
 

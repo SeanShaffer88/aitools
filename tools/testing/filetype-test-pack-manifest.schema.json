@@ -8,7 +8,7 @@
     "schema": {"const": 1},
     "version": {"const": "0.1.0"},
     "total_bytes": {"type":"integer", "minimum":0, "maximum":524288},
-    "fixtures": {"type":"array", "minItems":1, "maxItems":18, "items":{"$ref":"#/$defs/fixture"}}
+    "fixtures": {"type":"array", "minItems":1, "maxItems":32, "items":{"$ref":"#/$defs/fixture"}}
   },
   "$defs": {
     "fixture": {
@@ -16,16 +16,16 @@
       "required":["id","filename","extension","family","format","mime","expected_signature","profile","validity","expected","path","bytes","sha256","content_origin","license","execution","recipe_revision"],
       "properties": {
         "id":{"type":"string","pattern":"^[a-z0-9][a-z0-9-]{0,63}$"},
-        "filename":{"type":"string","pattern":"^[a-z0-9][a-z0-9-]{0,63}\\.(png|pdf|txt|csv|json|zip|wav)$"},
-        "extension":{"enum":[".png",".pdf",".txt",".csv",".json",".zip",".wav"]},
-        "family":{"enum":["png","pdf","text","csv","json","zip","wav"]},
-        "format":{"enum":["PNG","PDF","plain text","CSV","JSON","ZIP","WAV PCM"]},
-        "mime":{"enum":["image/png","application/pdf","text/plain","text/csv","application/json","application/zip","audio/wav"]},
-        "expected_signature":{"enum":["png","pdf","zip","wav","text"]},
-        "profile":{"enum":["core","negative"]},
+        "filename":{"type":"string","pattern":"^[a-z0-9][a-z0-9-]{0,63}\\.(png|pdf|txt|csv|json|zip|wav|tsv|xml|html|ini|sqlite)$"},
+        "extension":{"enum":[".png",".pdf",".txt",".csv",".json",".zip",".wav",".tsv",".xml",".html",".ini",".sqlite"]},
+        "family":{"enum":["png","pdf","text","csv","json","zip","wav","tsv","xml","html","ini","sqlite"]},
+        "format":{"enum":["PNG","PDF","plain text","CSV","JSON","ZIP","WAV PCM","TSV","XML","HTML","INI","SQLite 3"]},
+        "mime":{"enum":["image/png","application/pdf","text/plain","text/csv","application/json","application/zip","audio/wav","text/tab-separated-values","application/xml","text/html","application/vnd.sqlite3"]},
+        "expected_signature":{"enum":["png","pdf","zip","wav","text","xml","html","sqlite"]},
+        "profile":{"enum":["core","negative","structured"]},
         "validity":{"enum":["valid-structural-only","intentional-invalid"]},
         "expected":{"type":"object","required":["decode"],"properties":{"decode":{"enum":["pass","reject"]}}},
-        "path":{"type":"string","pattern":"^(core|negative)/[a-z0-9][a-z0-9-]{0,63}\\.(png|pdf|txt|csv|json|zip|wav)$"},
+        "path":{"type":"string","pattern":"^(core|negative|structured)/[a-z0-9][a-z0-9-]{0,63}\\.(png|pdf|txt|csv|json|zip|wav|tsv|xml|html|ini|sqlite)$"},
         "bytes":{"type":"integer","minimum":0,"maximum":65536},
         "sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"},
         "content_origin":{"const":"original synthetic"},

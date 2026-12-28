@@ -2,6 +2,7 @@
 import importlib.util
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -54,19 +55,86 @@ class Tests(unittest.TestCase):
     def test_catalog_and_schema(self):
         ids = ftt.selected("all", None)
         manifest = ftt.manifest_for(ids)
-        self.assertEqual(len(ids), 18)
+        self.assertEqual(len(ids), 32)
+        self.assertEqual(len(ftt.selected("structured", None)), 14)
         self.assertEqual(len(ftt.selected("core", None)), 12)
         self.assertEqual(len(ftt.selected("negative", None)), 6)
-        self.assertEqual(set(r["family"] for r in manifest["fixtures"]), {"png","pdf","text","csv","json","zip","wav"})
+        self.assertEqual(set(r["family"] for r in manifest["fixtures"]), {"png","pdf","text","csv","json","zip","wav","tsv","xml","html","ini","sqlite"})
         schema = json.loads(SCRIPT.with_name("filetype-test-pack-manifest.schema.json").read_text(encoding="utf-8-sig"))
         fields = set(schema["$defs"]["fixture"]["required"])
         self.assertEqual(set(manifest), set(schema["required"]))
+        self.assertLessEqual(len(manifest["fixtures"]), schema["properties"]["fixtures"]["maxItems"])
+        self.assertEqual(manifest["schema"], schema["properties"]["schema"]["const"])
+        self.assertEqual(manifest["version"], schema["properties"]["version"]["const"])
+        self.assertLessEqual(manifest["total_bytes"], schema["properties"]["total_bytes"]["maximum"])
         for record in manifest["fixtures"]:
             self.assertEqual(set(record), fields)
             self.assertEqual(record["execution"], "never")
             self.assertTrue(ftt.HEX.fullmatch(record["sha256"]))
+            # Check the schema's finite recipe constraints without a new dependency.
+            for key, constraint in schema["$defs"]["fixture"]["properties"].items():
+                value = record[key]
+                if "enum" in constraint:
+                    self.assertIn(value, constraint["enum"], key)
+                if "const" in constraint:
+                    self.assertEqual(value, constraint["const"], key)
+                if "pattern" in constraint:
+                    self.assertTrue(re.fullmatch(constraint["pattern"], value), key)
+                if "minimum" in constraint:
+                    self.assertGreaterEqual(value, constraint["minimum"], key)
+                if "maximum" in constraint:
+                    self.assertLessEqual(value, constraint["maximum"], key)
         for _, digest, _ in ftt.TOOL_PINS.values():
             self.assertTrue(ftt.HEX.fullmatch(digest))
+
+    def test_original_manifest_identity_unchanged(self):
+        core = ftt.selected("core", None)
+        negative = ftt.selected("negative", None)
+        for ids, expected in (
+            (core, "c597f66024a2f20b547b54c9b7f953fea2ba7e219ffb3f8f5e822372f88cc8a8"),
+            (negative, "394ac0ee60a553bc610cd1a08769557ec7e845a9be98493a245ffad838362d66"),
+            (sorted(core + negative), "bed359d2dc55efdef488cc600832e41b8ff9e627fd23a38c2404c41b7c94e9bd"),
+        ):
+            self.assertEqual(ftt.sha(ftt.canonical(ftt.manifest_for(ids))), expected)
+
+    def test_structured_cli_actual_and_negative_semantics(self):
+        code, plan = self.cli("plan", "--scratch-root", self.scratch, "--name", "structured-pack", "--profile", "structured")
+        self.assertEqual(code, 0)
+        code, made = self.cli("generate", "--scratch-root", self.scratch, "--name", "structured-pack", "--profile", "structured", "--approve-plan", plan["plan_sha256"])
+        self.assertEqual((code, made["files"]), (0, 14))
+        code, report = self.cli("verify", "--scratch-root", self.scratch, "--name", "structured-pack", "--manifest-sha256", made["manifest_sha256"], "--oracle", "independent")
+        self.assertIn(code, (0, 3))
+        by_id = {row["id"]: row for row in report["results"]}
+        self.assertEqual(set(by_id), set(ftt.selected("structured", None)))
+        negatives = {"tsv-broken-quote", "xml-unclosed", "ini-duplicate", "sqlite-truncated"}
+        for id_, row in by_id.items():
+            self.assertEqual(row["expected_signature"], row["observed_signature"])
+            if row["status"] == "not-run":
+                self.assertTrue(id_.startswith("sqlite-"))
+                self.assertNotEqual(row["verified_validity"], "valid-verified")
+            else:
+                self.assertEqual(row["status"], "pass", id_)
+                self.assertEqual(row["verified_validity"], "intentional-invalid" if id_ in negatives else "valid-verified")
+        self.assertEqual(by_id["ini-bom-empty"]["oracles"][0]["observed"]["sections"][0][1][:2], [["Case", "ALPHA"], ["case", "BETA"]])
+
+    def test_sqlite_frozen_provenance_and_reader_refusal(self):
+        mod = ftt.STRUCTURED
+        b = mod.sqlite_bytes()
+        self.assertEqual(len(b), 1024)
+        self.assertEqual(ftt.sha(b), mod.SQLITE_SHA256)
+        if mod.sqlite3 is not None and mod.sqlite3.sqlite_version == mod.SQLITE_GENERATOR_VERSION:
+            conn = mod.sqlite3.connect(":memory:")
+            try:
+                if hasattr(conn, "serialize"):
+                    self.assertEqual(mod.regenerate_sqlite_for_provenance(), b)
+            finally:
+                conn.close()
+        negative = ftt.manifest_for(["sqlite-truncated"])["fixtures"][0]
+        with patch.object(mod, "sqlite_observation", return_value=("oracle-error", {})):
+            result = ftt.internal_observation(negative, b[:512])
+            self.assertEqual(result["status"], "fail")
+        with patch.object(mod, "sqlite_observation", return_value=None):
+            self.assertEqual(ftt.internal_observation(negative, b[:512])["status"], "not-run")
 
     def test_two_fresh_runs_same_bytes(self):
         a, m, digest = self.generate("pack-a")
@@ -185,7 +253,7 @@ class Tests(unittest.TestCase):
         for r in ftt.manifest_for(ftt.selected("all",None))["fixtures"]:
             data=ftt.CATALOG[r["id"]]["build"]()
             obs=ftt.internal_observation(r,data)
-            if r["family"]=="pdf" or (r["family"]=="png" and obs["status"]=="not-run"):
+            if r["family"]=="pdf" or (r["family"] in ("png", "sqlite") and obs["status"]=="not-run"):
                 self.assertEqual(obs["status"],"not-run")
             else:self.assertEqual(obs["status"],"pass",r["id"])
 
@@ -193,7 +261,7 @@ class Tests(unittest.TestCase):
         code,plan=self.cli("plan","--scratch-root",self.scratch,"--name","pack","--profile","all")
         self.assertEqual(code,0)
         code,out=self.cli("generate","--scratch-root",self.scratch,"--name","pack","--profile","all","--approve-plan",plan["plan_sha256"])
-        self.assertEqual(code,0);self.assertEqual(out["files"],18)
+        self.assertEqual(code,0);self.assertEqual(out["files"],32)
         args=("verify","--scratch-root",self.scratch,"--name","pack","--manifest-sha256",out["manifest_sha256"])
         code,report=self.cli(*args);self.assertEqual(code,0);self.assertEqual(report["semantic_oracles"],"not-run")
         code,report=self.cli(*args,"--oracle","independent");self.assertEqual(code,3)
