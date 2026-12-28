@@ -97,6 +97,22 @@ class Tests(unittest.TestCase):
         ):
             self.assertEqual(ftt.sha(ftt.canonical(ftt.manifest_for(ids))), expected)
 
+    def test_fixed_cross_platform_manifest_bytes(self):
+        original = sorted(ftt.selected("core", None) + ftt.selected("negative", None))
+        for profile, ids, expected in (
+            ("original-18", original, "bed359d2dc55efdef488cc600832e41b8ff9e627fd23a38c2404c41b7c94e9bd"),
+            ("structured", ftt.selected("structured", None), "e0361d0de2ae6fcfde9e27be82a7cc7ea0db8a01f818fa89207cf841a8d4259d"),
+            ("all", ftt.selected("all", None), "571e9ff1add877569afbe6b85b635349cf5bc3063ad9a3400b0377b50a3bd46a"),
+        ):
+            with self.subTest(profile=profile):
+                path, manifest, result_digest = self.generate(profile, ids)
+                actual = ftt.sha((path/"manifest.json").read_bytes())
+                self.assertEqual(actual, expected)
+                self.assertEqual(result_digest, expected)
+                for record in manifest["fixtures"]:
+                    self.assertEqual(ftt.sha((path/record["path"]).read_bytes()), record["sha256"])
+                print(f"FileTypeTestPack {profile}: {len(manifest['fixtures'])} fixtures; manifest SHA-256 {actual}", flush=True)
+
     def test_structured_cli_actual_and_negative_semantics(self):
         code, plan = self.cli("plan", "--scratch-root", self.scratch, "--name", "structured-pack", "--profile", "structured")
         self.assertEqual(code, 0)
