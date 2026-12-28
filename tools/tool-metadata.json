@@ -1641,6 +1641,16 @@
       "GateRunner JSON and matching progress log"
     ]
   },
+  "tools/testing/filetype-test-pack.py": {
+    "summary": "Generate and verify deterministic original synthetic file-type fixtures; no sample execution.",
+    "platforms": [
+      "windows"
+    ],
+    "requires": [
+      "Python 3.12+",
+      "Optional reviewed independent readers"
+    ]
+  },
   "tools/testing/folder-export-cli-tests.py": {
     "summary": "Check a trusted folder exporter on synthetic files",
     "platforms": [

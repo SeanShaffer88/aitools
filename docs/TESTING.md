@@ -76,3 +76,7 @@ The intake does not run a product or approve a release. Actual install/upgrade/
 removal and physical/accessibility tests still need a project-specific fixture.
 The observer scripts require fresh native calibration in a disposable guest;
 source-only checks are not a no-flash result.
+
+## FileTypeTestPack
+
+Use [FileTypeTestPack](FILETYPE-TEST-PACK.md) for a small deterministic synthetic file corpus with exact expected properties and separate independent oracle receipts. No sample execution or product qualification claim.
