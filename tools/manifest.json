@@ -820,7 +820,7 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 13301,
+      "size_bytes": 13431,
       "summary": "Run the Windows cross-repository validation suite",
       "platforms": [
         "windows"
@@ -838,7 +838,7 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 7188,
+      "size_bytes": 7251,
       "summary": "Run the Linux cross-repository validation suite",
       "platforms": [
         "linux"
@@ -2550,12 +2550,29 @@
       ]
     },
     {
+      "path": "tools/testing/filetype-test-pack-mcp.py",
+      "category": "testing",
+      "kind": "python",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 16383,
+      "summary": "Plan, generate and byte-verify bounded synthetic FileTypeTestPack fixtures over local stdio MCP.",
+      "platforms": [
+        "windows"
+      ],
+      "requires": [
+        "python>=3.12",
+        "local MCP client",
+        "dedicated local scratch root"
+      ]
+    },
+    {
       "path": "tools/testing/filetype-test-pack.py",
       "category": "testing",
       "kind": "python",
       "help": true,
       "dry_run": false,
-      "size_bytes": 36678,
+      "size_bytes": 36912,
       "summary": "Generate and verify deterministic original synthetic file-type fixtures; no sample execution.",
       "platforms": [
         "windows"

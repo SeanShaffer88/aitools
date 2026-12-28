@@ -343,7 +343,7 @@ def write_owned(path, data, parent_id):
                 raise Mismatch("WRITE_READBACK")
 
 
-def make_pack(scratch, name, ids, approved, cancel=lambda: False):
+def make_pack(scratch, name, ids, approved, cancel=lambda: False, *, on_reserved=None):
     parent, parent_id, manifest, _, digest = plan_for(scratch, name, ids)
     if not isinstance(approved, str) or not HEX.fullmatch(approved) or approved != digest:
         raise Refused("PLAN_HASH")
@@ -356,6 +356,10 @@ def make_pack(scratch, name, ids, approved, cancel=lambda: False):
         root.mkdir(exist_ok=False)  # reserve final name atomically; never overwrite/remove
         identity_check(parent, parent_id)
         root_id = directory_identity(root)
+        # Internal adapters may capture the same reservation identity. Never
+        # expose it in the CLI response or deterministic manifest.
+        if on_reserved is not None:
+            on_reserved(root_id)
     groups = sorted({row["profile"] for row in manifest["fixtures"]})
     group_ids = {}
     for group in groups:

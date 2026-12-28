@@ -69,7 +69,7 @@ Exit codes: 0 requested action/check complete; 1 mismatch; 2 invalid/refused/I/O
 
 Newly created fixture content is original synthetic data and dedicated to the public domain under CC0-1.0 to the extent applicable; ZIP fixtures retain the existing archive-integrity fixture MIT license. For CC0 content, the copyright holder waives copyright and related rights to the extent legally possible, with a worldwide royalty-free license where waiver is ineffective. Tool source follows repository MIT license. No third-party fixture content or media is redistributed. Existing external reader software remains under its own license and is not bundled. Future profiles should add genuine file types and independently tested properties; no legacy office, cloud pointer, iWork, video, executable, or full 67-extension coverage claim in this first preview.
 
-Local MCP adapter is a future thin wrapper over the same typed core: list/describe, plan, generate selected IDs into an operator-bound scratch root, verify pack ID/hash. No arbitrary filesystem paths, executable commands or network server. No MCP capability is exposed in this version.
+The optional [local stdio MCP adapter](FILETYPE-TEST-PACK-MCP.md) uses the same typed core for catalog, plan, expressly approved generation, and byte-only verification of a live-process-owned pack. Independent semantic oracles remain separate CLI checks.
 
 ## Source checks
 

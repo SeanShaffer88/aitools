@@ -1930,6 +1930,17 @@
       "python>=3.11"
     ]
   },
+  "tools/testing/filetype-test-pack-mcp.py": {
+    "summary": "Plan, generate and byte-verify bounded synthetic FileTypeTestPack fixtures over local stdio MCP.",
+    "platforms": [
+      "windows"
+    ],
+    "requires": [
+      "python>=3.12",
+      "local MCP client",
+      "dedicated local scratch root"
+    ]
+  },
   "tools/testing/toolbox-mcp-discovery.py": {
     "summary": "List reviewed tools, with an optional pinned Windows Quick check over local stdio",
     "platforms": [
