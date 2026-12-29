@@ -2907,8 +2907,8 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 3356,
-      "summary": "Select checks for saved Git changes",
+      "size_bytes": 10483,
+      "summary": "Select checks and validate declared saved Git change review coverage",
       "platforms": [
         "windows"
       ],

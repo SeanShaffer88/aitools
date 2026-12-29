@@ -1869,7 +1869,7 @@
     ]
   },
   "tools/testing/toolbox-check-plan.py": {
-    "summary": "Select checks for saved Git changes",
+    "summary": "Select checks and validate declared saved Git change review coverage",
     "platforms": [
       "windows"
     ],

@@ -45,6 +45,7 @@ class CheckPlanTests(unittest.TestCase):
                               "--base", self.base, "--recipe", str(self.rules), *args],
                              capture_output=True, text=True, timeout=15)
         self.assertEqual(run.returncode, code, (run.stdout, run.stderr))
+        self.assertTrue(run.stdout, run.stderr)
         return json.loads(run.stdout)
 
     def test_rename_keeps_both_checks_and_release(self):
@@ -82,6 +83,125 @@ class CheckPlanTests(unittest.TestCase):
         refusal = self.call(code=2)
         self.assertEqual(refusal["status"], "refused")
         self.assertFalse(refusal["checks_ran"])
+
+
+    def make_coverage_fixture(self):
+        self.git("mv", "--", "setup.iss", "README.md")
+        (self.repo / "generated.md").write_text("generated fixture\n", encoding="utf-8")
+        (self.repo / "unknown.xyz").write_text("$(touch NEVER_EXECUTE)\n", encoding="utf-8")
+        self.git("add", "--", "generated.md", "unknown.xyz")
+        self.git("commit", "-qm", "coverage fixture")
+        data = self.call("--coverage", code=1)["coverage"]
+        return data
+
+    def write_review(self, coverage, entries):
+        keys = ("schema_version", "base_commit", "head_commit", "recipe_sha256", "change_manifest_sha256")
+        request = {key: coverage[key] for key in keys}
+        request["entries"] = entries
+        path = self.root / "review.json"
+        path.write_text(json.dumps(request), encoding="utf-8")
+        return path
+
+    def test_coverage_rename_add_unknown_and_explicit_reasons(self):
+        data = self.make_coverage_fixture()
+        rows = {x["path"]: x for x in data["entries"]}
+        self.assertEqual(set(rows), {"setup.iss", "README.md", "generated.md", "unknown.xyz"})
+        self.assertEqual(rows["setup.iss"]["rename_peer"], "README.md")
+        self.assertIsNone(rows["setup.iss"]["after"])
+        self.assertIsNone(rows["README.md"]["before"])
+        self.assertEqual(rows["unknown.xyz"]["mapping"], "unmapped")
+        self.assertEqual(rows["unknown.xyz"]["state"], "unknown")
+        self.assertFalse(data["semantic_review_verified"])
+        request = self.write_review(data, [
+            {"path": "setup.iss", "state": "reviewed", "reason": "Old name inspected", "lines": [
+                {"side": "before", "start": 1, "end": 1, "check_id": "installer"}]},
+            {"path": "README.md", "state": "reviewed", "reason": "New name inspected", "lines": [
+                {"side": "after", "start": 1, "end": 1, "check_id": "docs"}]},
+            {"path": "generated.md", "state": "generated", "reason": "Not reviewed", "lines": []},
+            {"path": "unknown.xyz", "state": "excluded", "reason": "Needs separate review", "lines": []},
+        ])
+        result = self.call("--review-evidence", str(request), code=1)
+        rows = {x["path"]: x for x in result["coverage"]["entries"]}
+        self.assertTrue(rows["setup.iss"]["lines"][0]["line_bounds_checked"])
+        self.assertEqual(rows["generated.md"]["state"], "generated")
+        self.assertEqual(rows["unknown.xyz"]["state"], "excluded")
+        self.assertFalse(result["coverage"]["declared_coverage_complete"])
+        self.assertFalse(result["release_requirements_waived"])
+        self.assertIn("release", [x["id"] for x in result["checks"]])
+        self.assertFalse((self.repo / "NEVER_EXECUTE").exists())
+
+    def test_complete_delete_and_add_coverage_still_not_quality_or_gate(self):
+        self.git("rm", "--", "setup.iss")
+        (self.repo / "new.md").write_text("first\nsecond\n", encoding="utf-8")
+        self.git("add", "--", "new.md")
+        self.git("commit", "-qm", "delete and add")
+        coverage = self.call("--coverage", code=1)["coverage"]
+        rows = {x["path"]: x for x in coverage["entries"]}
+        self.assertEqual(rows["setup.iss"]["change"], "D")
+        self.assertEqual(rows["new.md"]["change"], "A")
+        request = self.write_review(coverage, [
+            {"path": "setup.iss", "state": "reviewed", "reason": "Removal inspected", "lines": [
+                {"side": "before", "start": 1, "end": 1, "check_id": "installer"}]},
+            {"path": "new.md", "state": "reviewed", "reason": "Addition inspected", "lines": [
+                {"side": "after", "start": 2, "end": 2, "check_id": "docs"}]},
+        ])
+        result = self.call("--review-evidence", str(request))
+        self.assertTrue(result["coverage"]["declared_coverage_complete"])
+        self.assertFalse(result["coverage"]["semantic_review_verified"])
+        self.assertFalse(result["checks_ran"])
+        self.assertFalse(result["release_requirements_waived"])
+        self.assertIn("release", [x["id"] for x in result["checks"]])
+        # A working-tree edit cannot change saved source evidence.
+        (self.repo / "new.md").write_text("local edit", encoding="utf-8")
+        self.assertEqual(self.call("--review-evidence", str(request))["coverage"], result["coverage"])
+
+    def test_stale_and_malformed_coverage_refused(self):
+        data = self.make_coverage_fixture()
+        row = {"path": "README.md", "state": "reviewed", "reason": "inspected", "lines": [
+            {"side": "after", "start": 2, "end": 2, "check_id": "docs"}]}
+        request = self.write_review(data, [row])
+        self.assertEqual(self.call("--review-evidence", str(request), code=2)["status"], "refused")
+        row["lines"][0].update(start=1, end=1, check_id="installer")
+        self.write_review(data, [row])
+        self.assertEqual(self.call("--review-evidence", str(request), code=2)["status"], "refused")
+        row["lines"][0]["check_id"] = "docs"
+        self.write_review(data, [row, row])
+        self.assertEqual(self.call("--review-evidence", str(request), code=2)["status"], "refused")
+        self.write_review(data, [row])
+        content = json.loads(request.read_text())
+        content["change_manifest_sha256"] = "0" * 64
+        request.write_text(json.dumps(content), encoding="utf-8")
+        self.assertEqual(self.call("--review-evidence", str(request), code=2)["status"], "refused")
+        self.write_review(data, [row])
+        self.git("commit", "--allow-empty", "-qm", "new head")
+        self.assertEqual(self.call("--review-evidence", str(request), code=2)["status"], "refused")
+
+    def test_coverage_refuses_binary_bad_reason_and_stale_recipe(self):
+        (self.repo / "data.md").write_bytes(b"\x00\x01\xff")
+        self.git("add", "--", "data.md")
+        self.git("commit", "-qm", "binary fixture")
+        # If an external diff were launched, this nonexistent program would fail.
+        self.git("config", "diff.external", "must-not-run-fixture-command")
+        coverage = self.call("--coverage", code=1)["coverage"]
+        self.assertEqual(self.call("--coverage", code=1)["coverage"], coverage)
+        row = {"path": "data.md", "state": "reviewed", "reason": "binary inspected", "lines": [
+            {"side": "after", "start": 1, "end": 1, "check_id": "docs"}]}
+        request = self.write_review(coverage, [row])
+        self.assertEqual(self.call("--review-evidence", str(request), code=2)["status"], "refused")
+        row.update(state="skipped", reason="", lines=[])
+        self.write_review(coverage, [row])
+        self.assertEqual(self.call("--review-evidence", str(request), code=2)["status"], "refused")
+        row["reason"] = "Binary requires another reviewer"
+        self.write_review(coverage, [row])
+        result = self.call("--review-evidence", str(request), code=1)
+        self.assertEqual(result["coverage"]["entries"][0]["state"], "skipped")
+        self.rules.write_text(self.rules.read_text() + "\n", encoding="utf-8")
+        self.assertEqual(self.call("--review-evidence", str(request), code=2)["status"], "refused")
+    def test_no_change_coverage_does_not_run_release_gate(self):
+        result = self.call("--coverage")
+        self.assertEqual(result["coverage"]["entries"], [])
+        self.assertFalse(result["checks_ran"])
+        self.assertEqual([x["id"] for x in result["checks"]], ["release"])
 
 
 if __name__ == "__main__":
