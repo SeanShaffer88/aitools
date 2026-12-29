@@ -32,3 +32,9 @@ model prompt and selected tools can be audited.
 
 Use the [synthetic acceptance check](TOOLBOX-LOCAL-AI-ACCEPTANCE.md) to verify
 the full draft and sandbox workflow without using project files.
+
+After a reviewed patch is saved as a commit, use the optional `check-plan
+--coverage` and `--review-evidence` workflow to track the changed paths and
+supplied review claims. See [review coverage](TOOLBOX-CHECK-PLAN.md#record-review-coverage-for-the-same-saved-change).
+This is a separate read-only check; it does not apply a model draft or verify
+semantic review quality.

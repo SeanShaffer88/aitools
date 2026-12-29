@@ -16,6 +16,7 @@ Use [tool selection](TOOL-SELECTION.md) to choose a command and the
 | Separate branches and draft pull request notes | [Git task areas](TOOLBOX-GIT-TASK.md) |
 | Parallel workers and cached read-only checks | [Workers](TOOLBOX-WORKERS.md) and [queue](TOOLBOX-QUEUE.md) |
 | Project check routing | [Check planner](TOOLBOX-CHECK-PLAN.md) |
+| Pinned reported workstream history (source-only helper) | [Status replay](TOOLBOX-STATUS-REPLAY.md); no authority or automatic execution |
 | Local AI draft and isolated candidate checks | [Draft review](TOOLBOX-DRAFT-REVIEW.md) and [candidate checks](TOOLBOX-CANDIDATE-CHECK.md) |
 | Portable package evidence | [PortableProof and sandbox](TOOLBOX-PORTABLE-PROOF.md) |
 | Trusted Windows jobs with time and resource limits | [Windows limits](TOOLBOX-WINDOWS-CAPS.md) |

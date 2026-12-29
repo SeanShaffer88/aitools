@@ -110,6 +110,7 @@ python3 -B harnesses/testing/test_toolbox_patch_check.py
 python3 -B harnesses/testing/test_toolbox_worker_receipt.py
 python3 -B harnesses/testing/test_toolbox_draft_review.py
 python3 -B harnesses/testing/test_toolbox_check_plan.py
+python3 -I -B harnesses/testing/test_toolbox_status_replay.py
 python3 -B harnesses/testing/test_toolbox_portable_proof.py
 python3 -B harnesses/testing/test_toolbox_candidate_check.py
 python3 -B harnesses/testing/test_toolbox_candidate_run.py

@@ -445,6 +445,8 @@
       ],
       "docs": [
         "FILETYPE-TEST-PACK.md",
+        "TOOLBOX-STATUS-REPLAY.md",
+        "TOOLBOX-CHECK-PLAN.md",
         "TESTING.md",
         "SOFTGATE.md",
         "OPSFORGE.md",
@@ -467,7 +469,7 @@
         "update check",
         "SemVer"
       ],
-      "tool_count": 73
+      "tool_count": 74
     },
     {
       "id": "portableapps",
@@ -732,6 +734,9 @@
       },
       {
         "path": "docs/TOOLBOX-SECRETS.md"
+      },
+      {
+        "path": "docs/TOOLBOX-STATUS-REPLAY.md"
       },
       {
         "path": "docs/TOOLBOX-WINDOWS-CAPS.md"
@@ -1908,6 +1913,9 @@
         "path": "harnesses/testing/test_toolbox_secret_env.py"
       },
       {
+        "path": "harnesses/testing/test_toolbox_status_replay.py"
+      },
+      {
         "path": "harnesses/testing/test_toolbox_windows_caps.ps1"
       },
       {
@@ -2538,6 +2546,9 @@
       },
       {
         "path": "fixtures/testing/toolbox-run-controls/release.json"
+      },
+      {
+        "path": "fixtures/testing/toolbox-status-replay/example.json"
       },
       {
         "path": "fixtures/testing/toolbox-workers/example.patch"

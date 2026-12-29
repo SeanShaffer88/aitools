@@ -1869,7 +1869,7 @@
     ]
   },
   "tools/testing/toolbox-check-plan.py": {
-    "summary": "Select checks for saved Git changes",
+    "summary": "Select checks and validate declared saved Git change review coverage",
     "platforms": [
       "windows"
     ],
@@ -2079,6 +2079,16 @@
     "requires": [
       "pwsh>=7.4",
       "Windows x64"
+    ]
+  },
+  "tools/testing/toolbox-status-replay.py": {
+    "summary": "Replay pinned local workstream status and reported decisions without authority",
+    "platforms": [
+      "windows",
+      "linux"
+    ],
+    "requires": [
+      "python>=3.11"
     ]
   },
   "tools/testing/toolbox-worker-receipt.py": {
