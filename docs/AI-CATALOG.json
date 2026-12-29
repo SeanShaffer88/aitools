@@ -1769,6 +1769,15 @@
         "path": "harnesses/testing/golden_diff.py"
       },
       {
+        "path": "harnesses/testing/mcp-sdk-smoke/README.md"
+      },
+      {
+        "path": "harnesses/testing/mcp-sdk-smoke/smoke.py"
+      },
+      {
+        "path": "harnesses/testing/mcp-sdk-smoke/test_smoke.py"
+      },
+      {
         "path": "harnesses/testing/test_agent_handoff.py"
       },
       {
