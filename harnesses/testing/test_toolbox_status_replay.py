@@ -1,5 +1,7 @@
 import importlib.util
 import json
+import os
+import tempfile
 from pathlib import Path
 import unittest
 import hashlib
@@ -128,6 +130,64 @@ class ReplayTests(unittest.TestCase):
                 replay.load(raw)
         with self.assertRaisesRegex(ValueError, "invalid_event_count"):
             self.check(*([self.q]*(replay.MAX_EVENTS+1)))
+
+    def test_local_absolute_ledger_and_lexical_refusals(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            target = root / "ledger.json"
+            target.write_bytes(b"{}")
+            self.assertEqual(replay.read_ledger(target), b"{}")
+            with self.assertRaisesRegex(ValueError, "invalid_local_path"):
+                replay.read_ledger(Path("relative.json"))
+            with self.assertRaisesRegex(ValueError, "invalid_local_path"):
+                replay.read_ledger(root / ".." / "ledger.json")
+            with self.assertRaisesRegex(ValueError, "invalid_file"):
+                replay.read_ledger(root)
+            if os.name == "nt":
+                for path in (r"\\invalid-fixture-host\share\ledger.json",
+                             r"\\?\C:\ledger.json", str(target) + ":alternate",
+                             str(root / "CON.json")):
+                    with self.subTest(path=path), self.assertRaisesRegex(ValueError, "invalid_local_path"):
+                        replay.read_ledger(Path(path))
+
+    def test_link_leaf_and_link_ancestor_refused(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            real = root / "real"
+            real.mkdir()
+            target = real / "ledger.json"
+            target.write_bytes(b"{}")
+            leaf, ancestor = root / "leaf.json", root / "ancestor"
+            try:
+                leaf.symlink_to(target)
+                ancestor.symlink_to(real, target_is_directory=True)
+            except (OSError, NotImplementedError) as exc:
+                self.skipTest(f"symlink creation unavailable: {type(exc).__name__}")
+            with self.assertRaisesRegex(ValueError, "invalid_file"):
+                replay.read_ledger(leaf)
+            with self.assertRaisesRegex(ValueError, "invalid_ancestor"):
+                replay.read_ledger(ancestor / "ledger.json")
+
+    @unittest.skipUnless(os.name == "nt", "Windows junction fixture")
+    def test_windows_junction_ancestor_refused(self):
+        import _winapi
+        if not hasattr(_winapi, "CreateJunction"):
+            self.skipTest("Python runtime has no junction fixture helper")
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            real = root / "real"
+            real.mkdir()
+            (real / "ledger.json").write_bytes(b"{}")
+            junction = root / "junction"
+            try:
+                _winapi.CreateJunction(str(real), str(junction))
+            except OSError as exc:
+                self.skipTest(f"junction creation unavailable: {type(exc).__name__}")
+            try:
+                with self.assertRaisesRegex(ValueError, "invalid_ancestor"):
+                    replay.read_ledger(junction / "ledger.json")
+            finally:
+                junction.rmdir()
 
     def test_cli_exact_synthetic_and_wrong_ledger_pin(self):
         fixture = ROOT / "fixtures/testing/toolbox-status-replay/example.json"

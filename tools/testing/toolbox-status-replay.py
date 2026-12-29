@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import os
 import re
 import stat
 import sys
@@ -152,6 +153,56 @@ def replay(document, expected, reviewed_evidence):
             "authority": "none", "classification": "reviewed-reported-evidence"}
 
 
+def checked_path(path):
+    """Inspect ancestors in root-first order without resolving links."""
+    path = Path(path)
+    require(path.is_absolute() and ".." not in path.parts, "invalid_local_path")
+    if os.name == "nt":
+        require(re.fullmatch(r"[A-Za-z]:", path.drive) is not None
+                and all(":" not in part and not part.endswith((".", " "))
+                        and not re.fullmatch(
+                            r"(?i)(?:con|prn|aux|nul|com[1-9¹²³]|lpt[1-9¹²³])(?:\..*)?", part)
+                        for part in path.parts[1:]), "invalid_local_path")
+        # Fixed drives only: refuse UNC, mapped network and removable roots.
+        import ctypes
+        drive_type = ctypes.windll.kernel32.GetDriveTypeW
+        drive_type.argtypes = [ctypes.c_wchar_p]
+        drive_type.restype = ctypes.c_uint
+        require(drive_type(path.anchor) == 3, "invalid_local_path")
+    for part in reversed(path.parents):
+        info = part.lstat()
+        require(stat.S_ISDIR(info.st_mode) and not reparse(info), "invalid_ancestor")
+    info = path.lstat()
+    require(stat.S_ISREG(info.st_mode) and not reparse(info), "invalid_file")
+    return path, info
+
+
+def reparse(info):
+    return bool(getattr(info, "st_file_attributes", 0)
+                & getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0))
+
+
+def read_ledger(path):
+    path, expected = checked_path(path)
+    require(expected.st_size <= MAX_BYTES, "ledger_limit")
+    flags = os.O_RDONLY | getattr(os, "O_BINARY", 0) | getattr(os, "O_NOFOLLOW", 0)
+    flags |= getattr(os, "O_NONBLOCK", 0)
+    fd = os.open(path, flags)
+    with os.fdopen(fd, "rb") as stream:
+        before = os.fstat(stream.fileno())
+        require(stat.S_ISREG(before.st_mode) and not reparse(before), "invalid_file")
+        require(before.st_size <= MAX_BYTES, "ledger_limit")
+        identity = lambda info: (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns)
+        require(identity(expected) == identity(before), "ledger_changed")
+        raw = stream.read(MAX_BYTES + 1)
+        after = os.fstat(stream.fileno())
+        _, observed = checked_path(path)
+        require(len(raw) <= MAX_BYTES, "ledger_limit")
+        require(len(raw) == before.st_size and identity(before) == identity(after)
+                and identity(after) == identity(observed), "ledger_changed")
+    return raw
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("ledger", type=Path)
@@ -162,13 +213,7 @@ def main():
     p.add_argument("--reviewed-evidence-sha256", action="append", default=[])
     a = p.parse_args()
     try:
-        info = a.ledger.lstat()
-        require(stat.S_ISREG(info.st_mode) and not (
-            getattr(info, "st_file_attributes", 0)
-            & getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0)), "invalid_file")
-        require(info.st_size <= MAX_BYTES, "ledger_limit")
-        with a.ledger.open("rb") as stream:
-            raw = stream.read(MAX_BYTES + 1)
+        raw = read_ledger(a.ledger)
         require(match(SHA, a.reviewed_ledger_sha256)
                 and hashlib.sha256(raw).hexdigest() == a.reviewed_ledger_sha256,
                 "ledger_digest_mismatch")

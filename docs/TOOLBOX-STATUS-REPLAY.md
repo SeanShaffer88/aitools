@@ -21,7 +21,7 @@ not a command list.
 From the aitools root, with Python 3.11 or newer:
 
 ```powershell
-$fixture = 'fixtures/testing/toolbox-status-replay/example.json'
+$fixture = Join-Path (Get-Location).Path 'fixtures/testing/toolbox-status-replay/example.json'
 $digest = (Get-FileHash -Algorithm SHA256 -LiteralPath $fixture).Hash.ToLowerInvariant()
 python -I -B tools/testing/toolbox-status-replay.py $fixture `
   --reviewed-ledger-sha256 $digest --expected-checkout-sha256 ('a'*64) `
@@ -38,7 +38,14 @@ replay contract only.
 ## Prepare real local inputs
 
 Use one trusted, explicitly selected ordinary UTF-8 JSON file outside the
-checkout for each workstream (up to 256 KiB and 512 events). Preserve earlier
+checkout for each workstream (up to 256 KiB and 512 events). Supply an absolute
+lexical path without parent traversal; do not resolve links first. On Windows
+only fixed drive-letter roots are allowed (no UNC, mapped network drive,
+removable drive, device or alternate stream). The helper refuses symlinks or
+reparse points in the path and checks the opened regular file identity, size
+and readback before matching its digest. These checks do not make it race-proof
+or a sandbox against a concurrent malicious writer. On other systems, use a
+trusted local filesystem, not a network mount. Preserve earlier
 histories; do not replace or edit them just to remove a blocker. The header is
 exactly schema "local-status/v1" and events (an array). Each event includes:
 
