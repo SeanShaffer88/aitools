@@ -820,7 +820,7 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 13431,
+      "size_bytes": 13560,
       "summary": "Run the Windows cross-repository validation suite",
       "platforms": [
         "windows"
@@ -838,7 +838,7 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 7251,
+      "size_bytes": 7313,
       "summary": "Run the Linux cross-repository validation suite",
       "platforms": [
         "linux"
@@ -3199,6 +3199,22 @@
       ]
     },
     {
+      "path": "tools/testing/toolbox-status-replay.py",
+      "category": "testing",
+      "kind": "python",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 9780,
+      "summary": "Replay pinned local workstream status and reported decisions without authority",
+      "platforms": [
+        "windows",
+        "linux"
+      ],
+      "requires": [
+        "python>=3.11"
+      ]
+    },
+    {
       "path": "tools/testing/toolbox-stdout-probe.py",
       "category": "testing",
       "kind": "python",
@@ -3468,7 +3484,7 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 11788,
+      "size_bytes": 11841,
       "summary": "Regenerate the full source and resource catalog",
       "platforms": [
         "linux",

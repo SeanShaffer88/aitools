@@ -189,6 +189,33 @@ class ReplayTests(unittest.TestCase):
             finally:
                 junction.rmdir()
 
+    @unittest.skipUnless(os.name == "nt", "Windows drive type mock")
+    def test_mapped_remote_drive_refused_before_path_reads(self):
+        import ctypes
+        from unittest import mock
+        with mock.patch.object(ctypes.windll.kernel32, "GetDriveTypeW", return_value=4) as drive:
+            with mock.patch.object(Path, "lstat", side_effect=AssertionError("must not read remote")):
+                with self.assertRaisesRegex(ValueError, "invalid_local_path"):
+                    replay.read_ledger(Path(r"Z:\fixture\ledger.json"))
+            drive.assert_called_once_with("Z:\\")
+
+    def test_descriptor_size_and_mutation_refused(self):
+        from types import SimpleNamespace
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / "ledger.json"
+            target.write_bytes(b"{}")
+            info = target.stat()
+            def snapshot(**changes):
+                fields = {key: getattr(info, key, 0) for key in
+                          ("st_mode", "st_dev", "st_ino", "st_size", "st_mtime_ns", "st_file_attributes")}
+                return SimpleNamespace(**(fields | changes))
+            with mock.patch.object(replay.os, "fstat", return_value=snapshot(st_size=replay.MAX_BYTES+1)):
+                with self.assertRaisesRegex(ValueError, "ledger_limit"):
+                    replay.read_ledger(target)
+            with mock.patch.object(replay.os, "fstat", side_effect=[snapshot(), snapshot(st_mtime_ns=info.st_mtime_ns+1)]):
+                with self.assertRaisesRegex(ValueError, "ledger_changed"):
+                    replay.read_ledger(target)
     def test_cli_exact_synthetic_and_wrong_ledger_pin(self):
         fixture = ROOT / "fixtures/testing/toolbox-status-replay/example.json"
         digest = hashlib.sha256(fixture.read_bytes()).hexdigest()
