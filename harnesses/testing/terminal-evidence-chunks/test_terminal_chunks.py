@@ -127,12 +127,17 @@ class LocalTests(unittest.TestCase):
         runner=Path(__file__).with_name("Show-SyntheticEvidence.ps1")
         with tempfile.TemporaryDirectory() as work:
             root=safe_root(work)
-            (root/NAME).write_bytes(RAW)
+            # Hosted TEMP can have a valid DOS alias or noncanonical spelling.
+            # Resolve only this already admitted ordinary synthetic folder,
+            # recheck scope, and verify it is still the originally owned root.
+            canonical=safe_root(str(root.resolve(strict=True)))
+            self.assertTrue(root.samefile(canonical))
+            (canonical/NAME).write_bytes(RAW)
             # Process-local policy for this exact checked-in inert fixture only;
             # no persistent policy change or fallback if policy still refuses.
             args=[powershell, "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass",
                   "-File", str(runner),
-                  "-Root", work, "-Name", NAME, "-Sha256", PIN, "-Synthetic"]
+                  "-Root", str(canonical), "-Name", NAME, "-Sha256", PIN, "-Synthetic"]
             good=subprocess.run(args, capture_output=True, timeout=10)
             self.assertEqual(good.returncode, 0, good.stderr)
             self.assertEqual(recover(good.stdout, NAME, PIN), RAW)

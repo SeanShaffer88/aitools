@@ -13,7 +13,9 @@ logs, or any bytes whose entire content is not already approved for transfer.
 Requires Python 3.9+ (standard library only). The optional Windows sender
 uses Windows PowerShell 5.1/7 without Python. Use existing, newly created
 ordinary local folders outside a repository and away from real app data.
-The caller must verify isolation and explicitly allowlist the root, exact
+Use the canonical physical root spelling on Windows, not a DOS short name
+or a path alias. The caller must verify isolation and explicitly allowlist
+the root, exact
 filename and expected SHA-256. Do not grant a generic directory-reading tool
 to an untrusted agent.
 
