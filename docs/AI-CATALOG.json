@@ -1787,6 +1787,18 @@
         "path": "harnesses/testing/mcp-sdk-smoke/test_smoke.py"
       },
       {
+        "path": "harnesses/testing/terminal-evidence-chunks/README.md"
+      },
+      {
+        "path": "harnesses/testing/terminal-evidence-chunks/Show-SyntheticEvidence.ps1"
+      },
+      {
+        "path": "harnesses/testing/terminal-evidence-chunks/terminal_chunks.py"
+      },
+      {
+        "path": "harnesses/testing/terminal-evidence-chunks/test_terminal_chunks.py"
+      },
+      {
         "path": "harnesses/testing/test_agent_handoff.py"
       },
       {

@@ -127,6 +127,7 @@ python3 -B harnesses/testing/test_toolbox_find.py
 python3 -B harnesses/testing/test_toolbox_mcp_discovery.py
 python3 -I -B harnesses/testing/mcp-sdk-smoke/test_smoke.py
 python3 -I -B harnesses/testing/bounded-loopback-peer/test_peer.py
+python3 -I -B harnesses/testing/terminal-evidence-chunks/test_terminal_chunks.py
 python3 -B harnesses/testing/test_toolbox_secret_env.py
 python3 -B harnesses/testing/test_toolbox_metrics.py
 python3 -B harnesses/testing/test_toolbox_plugins.py

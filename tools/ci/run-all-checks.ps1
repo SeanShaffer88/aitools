@@ -110,6 +110,7 @@ Write-Host '=== [9/10] Original libraries, update checks & AI catalog ==='
 & $py -B (Join-Path $root 'harnesses\testing\test_toolbox_mcp_discovery.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py -I -B (Join-Path $root 'harnesses\testing\mcp-sdk-smoke\test_smoke.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py -I -B (Join-Path $root 'harnesses\testing\bounded-loopback-peer\test_peer.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+& $py -I -B (Join-Path $root 'harnesses\testing\terminal-evidence-chunks\test_terminal_chunks.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & (Join-Path $root 'harnesses\testing\test_toolbox_ai_plan.ps1')
 & $py -B (Join-Path $root 'harnesses\testing\test_toolbox_secret_env.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py -B (Join-Path $root 'harnesses\testing\test_toolbox_metrics.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
