@@ -19,7 +19,8 @@ $drive=[IO.DriveInfo]::new($rootPath.Substring(0,3))
 if($drive.DriveType -ne [IO.DriveType]::Fixed){throw 'Fixed local drive required.'}
 $dir=Get-Item -LiteralPath $rootPath -Force
 while($null -ne $dir){
- if(!$dir.PSIsContainer -or ($dir.Attributes -band [IO.FileAttributes]::ReparsePoint)){throw 'Linked evidence directory refused.'}
+ # DirectoryInfo.Parent is a native .NET object without provider PSIsContainer.
+ if($dir -isnot [IO.DirectoryInfo] -or !($dir.Attributes -band [IO.FileAttributes]::Directory) -or ($dir.Attributes -band [IO.FileAttributes]::ReparsePoint)){throw 'Linked evidence directory refused.'}
  $dir=$dir.Parent
 }
 $file=Join-Path $rootPath $Name

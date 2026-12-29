@@ -88,7 +88,9 @@ The suite uses only fresh generated synthetic files; no product, real logs,
 network or guest. It tests round trips, bounds, independent pins, malformed
 chunks, ordering, canonical padding, path escapes, overwrite refusal and
 local identity guards. The Windows-only sender interoperability case invokes
-the reviewed script with synthetic bytes using existing Windows PowerShell.
+the reviewed script with synthetic bytes using existing Windows PowerShell. The
+test sets execution policy only for that exact child process; it does not
+modify persistent policy or retry a policy refusal.
 A missing Windows PowerShell or unavailable symlink capability is a reported
 skip, not a supported-platform proof. Full native/release qualification is
 outside this harness.

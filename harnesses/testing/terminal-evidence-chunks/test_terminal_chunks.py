@@ -128,7 +128,10 @@ class LocalTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as work:
             root=safe_root(work)
             (root/NAME).write_bytes(RAW)
-            args=[powershell, "-NoProfile", "-NonInteractive", "-File", str(runner),
+            # Process-local policy for this exact checked-in inert fixture only;
+            # no persistent policy change or fallback if policy still refuses.
+            args=[powershell, "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass",
+                  "-File", str(runner),
                   "-Root", work, "-Name", NAME, "-Sha256", PIN, "-Synthetic"]
             good=subprocess.run(args, capture_output=True, timeout=10)
             self.assertEqual(good.returncode, 0, good.stderr)
@@ -150,6 +153,16 @@ class LocalTests(unittest.TestCase):
             success=subprocess.run(args+["--synthetic"], capture_output=True, timeout=5)
             self.assertEqual(success.returncode, 0, success.stderr)
             self.assertEqual(recover(success.stdout, NAME, PIN), RAW)
+            receive=root/"receiver"
+            receive.mkdir()
+            (receive/"terminal.txt").write_bytes(success.stdout)
+            restore=[sys.executable, "-I", "-B", str(runner), "recover", "--root", str(receive),
+                     "--transcript", "terminal.txt", "--name", NAME, "--sha256", PIN, "--synthetic"]
+            recovered=subprocess.run(restore, capture_output=True, timeout=5)
+            self.assertEqual(recovered.returncode, 0, recovered.stderr)
+            self.assertEqual((receive/NAME).read_bytes(), RAW)
+            self.assertNotEqual(subprocess.run(restore, capture_output=True, timeout=5).returncode, 0)
+            self.assertEqual((receive/NAME).read_bytes(), RAW)
 
 
 if __name__ == "__main__":
