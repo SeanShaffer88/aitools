@@ -22,6 +22,7 @@
   tiny fixed ZIP/CBZ inputs and checks reported outcomes against the resulting
   transactional folder tree; it does not run the extractor.
 - [Optional MCP SDK smoke check](../harnesses/testing/mcp-sdk-smoke/README.md) checks fixed local server discovery and read-only calls through an existing official Python client SDK; it does not install the SDK.
+- [Bounded synthetic loopback peer](../harnesses/testing/bounded-loopback-peer/README.md) tests actual client wire I/O with an owned local port and fixed fixtures, not a live model/service.
 - Domain-specific harnesses live in `harnesses/`; runnable examples are in `tutorials/`.
 
 ## Test this repository

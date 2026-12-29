@@ -1760,6 +1760,15 @@
         "path": "harnesses/save-game/save_validator.py"
       },
       {
+        "path": "harnesses/testing/bounded-loopback-peer/README.md"
+      },
+      {
+        "path": "harnesses/testing/bounded-loopback-peer/peer.py"
+      },
+      {
+        "path": "harnesses/testing/bounded-loopback-peer/test_peer.py"
+      },
+      {
         "path": "harnesses/testing/diagnostic_redaction_fixture.py"
       },
       {
