@@ -23,6 +23,8 @@ client check on Windows. It negotiated 2025-11-25 over stdio, listed both
 read-only tools, and returned the expected ctxslice description. It did
 not use ChatGPT, HTTP, or any project files.
 
+For a repeatable optional SDK check, see [Local MCP Python SDK smoke check](../harnesses/testing/mcp-sdk-smoke/README.md).
+
 
 ## Test the fixed Windows Quick check
 
