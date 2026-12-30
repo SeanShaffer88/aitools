@@ -51,3 +51,11 @@ for fixed, temporary silence-only FLAC/MP3 parser adapter comparisons. Requires
 trusted installed FFmpeg/ffprobe; not part of the regular no-media CI gate.
 Tiny structural checks and opt-in larger tag boundaries verify fixture construction,
 not actual parser, application, device or disk performance. No real audio inputs.
+
+## Synthetic ZIP workloads and archive timings
+
+Use the [bounded synthetic ZIP workload harness](../harnesses/profiling/archive-workload/README.md)
+for deterministic file corpora, independent candidate ZIP/tree readback and
+serial Python reference timings. Keep actual application timings, compression
+quality, cache conditions, memory and cancellation evidence separate. The tiny
+CI cases check correctness, not speed.
