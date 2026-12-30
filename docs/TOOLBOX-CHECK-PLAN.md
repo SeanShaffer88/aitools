@@ -88,3 +88,10 @@ Review coverage complements [draft review](TOOLBOX-DRAFT-REVIEW.md), never
 replaces code review or required tests. It was inspired by the changed-file
 coverage and structured review approach in [Open Code Review](https://github.com/alibaba/open-code-review),
 without importing its runtime or sending source to a separate provider.
+
+For a release handoff, preserve the exact head commit in the review and
+test records. Apply the actual native checks separately. The optional
+[ordered status replay](TOOLBOX-STATUS-REPLAY.md#optional-ordered-release-observations-v2)
+can retain reviewed milestone observations with an exact current context;
+[release-evidence](TOOLBOX-RELEASE-EVIDENCE.md) checks cited artifact and
+receipt bytes. None of these tools substitutes for execution evidence.

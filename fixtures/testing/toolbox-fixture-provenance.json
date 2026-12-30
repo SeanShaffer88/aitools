@@ -348,6 +348,10 @@
       "c23abebbe47f1a15b364466a137da937505456987aed6a61bad5f4607611794d",
       "f660e3fd5ffdbe6251ad8712d9e34dda3866bc1ff55ae6b7b39fc8032eeb4d61"
     ],
+    "fixtures/testing/toolbox-status-replay/release-milestones.json": [
+      "0183b754a098e6d177284214777aa341f6b9fef871b43f796e4e15d3ce3fae0a",
+      "a69faf49d7956c2ec2069d8913825a57cf0507b1a2a6b1139ca98b8d3ff1dfab"
+    ],
     "fixtures/testing/toolbox-workers/example.patch": [
       "48badaaf863117761e44b0af8a244757c3cdac202873c3170522aeb35a7d99ab",
       "ab7e5a09b20baef5306e3f33d2555ac91321b55ca8a7b5a5e92f2b0527387add"

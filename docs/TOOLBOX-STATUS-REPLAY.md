@@ -105,3 +105,79 @@ event order; no status view is returned. No exit is a project gate or execution
 authority. A matching digest does not establish who created or approved a
 record. The caller must supply verified evidence and independent authorization
 where applicable.
+
+## Optional ordered release observations (v2)
+
+Keep the existing v1 display mode for workstreams. For an exact package
+readiness handoff, v2 requires a separately reviewed order of observations
+and a distinct receipt for each one. It does not run the checks or validate
+the meaning of the receipts. The independent reviewer must use the actual
+project checklist, current source, exact package hashes, test environment,
+and original test output. Bind that scope into the reviewed plan digest.
+Do not reuse a success from an earlier source revision, a hosted build,
+or a different package as proof of a native check.
+
+For example, here is a synthetic handoff for a desktop package. A hosted
+build passing is not a Windows client package receipt. An installer exiting
+successfully, the first window appearing, a demonstrated ready editor,
+and the editor closing normally are separate observations. A splash or
+first render is not necessarily readiness; select a project-specific
+readiness observation and inspect its raw evidence before pinning it.
+The six example observations are not a universal checklist.
+
+```powershell
+$fixture = Join-Path (Get-Location).Path 'fixtures/testing/toolbox-status-replay/release-milestones.json'
+$digest = (Get-FileHash -Algorithm SHA256 -LiteralPath $fixture).Hash.ToLowerInvariant()
+$names = @('hosted-ci','hosted-stage','installer-exit','first-window','editor-ready','clean-close')
+$pins = @(('2'*64),('3'*64),('4'*64),('5'*64),('6'*64),('7'*64))
+$argsForReplay = @()
+for ($i = 0; $i -lt $names.Count; $i++) {
+    $argsForReplay += @('--required-milestone', $names[$i])
+    $argsForReplay += @('--reviewed-milestone', ('1:{0}:{1}' -f $names[$i], $pins[$i]))
+}
+python -I -B tools/testing/toolbox-status-replay.py $fixture `
+  --reviewed-ledger-sha256 $digest --expected-checkout-sha256 ('a'*64) `
+  --expected-source-revision ('b'*40) --expected-plan-sha256 ('c'*64) `
+  --reviewed-evidence-sha256 ('1'*64) @argsForReplay
+```
+
+This checked-in ledger uses invented digests, not real release evidence.
+The example returns a verified reported sequence with no authority. The
+same test suite also runs incomplete hosted-only, never-ready, early-close,
+stale revision, wrong receipt and restart controls.
+
+For real reviewed records, set the header to `"schema": "local-status/v2"`.
+Use the existing context fields, sequence and attempt. A new event of kind
+`observe` has two additional fields: `milestone_id` and `evidence_sha256`.
+It is accepted only while running, at the next required milestone, with
+the independently supplied attempt-specific receipt pin. A final `verify`
+still needs a separate reviewed evidence digest and all required milestones
+on the same current attempt. Restart begins a fresh sequence; cancellation,
+staleness and a different current checkout/revision/plan clear its coverage.
+
+Supply 1–32 unique ordered `--required-milestone ID` arguments, in the
+order set by the reviewed plan. Supply one `--reviewed-milestone ATTEMPT:ID:SHA256`
+argument for every recorded observation (including prior attempts), not
+for future or absent observations. The digest must independently identify
+the correct receipt for that particular attempt, context and milestone.
+Pins and evidence digests cannot be reused between milestones or as the
+generic verification/decision evidence. The tool refuses an unused,
+duplicate, missing, foreign or wrong pin; an observation out of order
+or a verification before the entire sequence is complete also refuses.
+Limits on events and input file size remain unchanged.
+
+The v2 output includes `required_milestones`, `observed_milestones` and
+`milestones_complete`. Exit 0 means the displayed current attempt has
+all required observations in order **and** a reviewed final verification
+digest; exit 1 means stale or not verified, including a well-formed running,
+blocked or cancelled sequence; exit 2 means invalid input, pins, order or
+history. A complete observation sequence without the final verification
+event still exits 1. V1 keeps its previous exit and output semantics.
+
+Use [review coverage](TOOLBOX-CHECK-PLAN.md#record-review-coverage-for-the-same-saved-change)
+for changed-file review on the exact source, then the selected real checks
+and [release-evidence](TOOLBOX-RELEASE-EVIDENCE.md) to match actual staged
+artifact and receipt bytes. Replay only the independently reviewed status
+history. Neither coverage, replay nor digest matching proves execution,
+authenticates an environment, makes an arbitrary application ready, or
+replaces the project's mandatory native and release tests.
