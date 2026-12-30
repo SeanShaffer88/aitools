@@ -45,7 +45,18 @@ internal static class Program {
  static string Sha="",Sid="";
  static int Bytes;
  static uint Session;
- static void Check(bool yes,string reason){if(!yes)throw new InvalidOperationException(reason);}
+ sealed class KnownRefusal : InvalidOperationException {internal string Code{get;}internal KnownRefusal(string code):base("fixed-refusal"){Code=code;}}
+ static string Stage="entry",RoleName="driver";static Scenario? CurrentCase;static Guid? CurrentNonce;
+ static string? LastIdentity;static bool? LastAccountSession;
+ static void Mark(string stage)=>Stage=stage; // all stage/reason values are fixed source literals, never exception messages
+ static string SafeReason(Exception ex)=>ex switch {KnownRefusal e=>e.Code,ProtocolRejection e=>"protocol-"+e.Code,OperationCanceledException=>"canceled-unknown",UnauthorizedAccessException=>"access-refused",IOException=>"io-unknown",System.ComponentModel.Win32Exception=>"native-unknown",_=>"unexpected-exception"};
+ static void Check(bool yes,string reason){if(!yes)throw new KnownRefusal(reason);}
+ static int? BoundedNativeError(int error)=>error>=0&&error<=65535?error:null;
+ static void FailureFile(string role,Scenario c,Guid n,string reason,bool? cleanup=null,int? nativeError=null,string? prior=null){
+  // Diagnostic-only: write fixed known-scope raw evidence once. No exception text, PID, path, raw IPC or environment data.
+  if(role is not ("supervisor" or "guard" or "candidate" or "other-member" or "foreign" or "idle"))return;
+  try{using var f=new FileStream(Path.Combine(Scope(n),role+"-failure.json"),FileMode.CreateNew,FileAccess.Write,FileShare.Read);JsonSerializer.Serialize(f,new{failureSchema=1,scenario=c.ToString(),role,stage=Stage,reason,prior,cleanup,nativeError,lastIdentity=LastIdentity,lastAccountSession=LastAccountSession,qualified=false,syntheticOnly=true});f.Flush(true);}catch{} // keep first receipt; failure observation never changes native control result
+ }
  static string NormalizeSha(string? sha){Check(sha!=null&&sha.Length==64&&sha.All(Uri.IsHexDigit),"sha-format");return sha!.ToLowerInvariant();}
  static string Hash(string path){using var f=new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.Read);return NormalizeSha(Convert.ToHexString(SHA256.HashData(f)));}
  static uint OwnPid=>checked((uint)Environment.ProcessId);
@@ -68,7 +79,10 @@ internal static class Program {
  }
  static long Exact(SafeProcessHandle p,uint pid,long creation=0,long notBefore=0){
   var proof=ProcessIdentity.Read(p,pid,creation,notBefore,Self,Sha,Bytes);
-  Check(proof.State==ProcessIdentity.Status.Verified&&SameAccountSession(p,pid),"exact-peer-refused");
+  LastIdentity=proof.State.ToString();LastAccountSession=null;
+  bool verified=proof.State==ProcessIdentity.Status.Verified;
+  if(verified)LastAccountSession=SameAccountSession(p,pid);
+  Check(verified&&LastAccountSession==true,"exact-peer-refused");
   return proof.CreationTicks;
  }
  static bool ExactOne(SafeFileHandle j,SafeProcessHandle p,uint pid,long creation){
@@ -142,10 +156,10 @@ internal static class Program {
   using var p=EventWaitHandle.OpenExisting(Name(n,"pair"));Check(p.WaitOne(4000),"pair-timeout");
  }
  static int Candidate(Scenario c,Guid n,bool descendant){
-  Scope(n);
+  Mark("candidate-scope");Scope(n);
   if(descendant){using var ready=EventWaitHandle.OpenExisting(Name(n,"desc-ready"));Check(ready.Set(),"desc-ready");Thread.Sleep(20000);return 91;}
   using var ran=EventWaitHandle.OpenExisting(Name(n,"ran"));Check(ran.Set(),"candidate-ran");
-  var child=Launch("descendant",c,n);
+  Mark("candidate-launch-fixed-member");var child=Launch("descendant",c,n);
   using(child.P){_=Exact(child.P,child.Pid,0,DateTime.UtcNow.AddSeconds(-3).Ticks);
    using var d=EventWaitHandle.OpenExisting(Name(n,"desc-ready"));Check(d.WaitOne(3000),"descendant-timeout");
    using var pair=EventWaitHandle.OpenExisting(Name(n,"pair"));Check(pair.Set(),"pair-ready");Thread.Sleep(20000);return 91;}
@@ -157,23 +171,23 @@ internal static class Program {
   return Hash(f.FullName);
  }
  static int Guard(Scenario c,Guid n){
-  Scope(n);using var pipe=new NamedPipeClientStream(".",PipeName(n),PipeDirection.InOut,PipeOptions.Asynchronous);
+  Mark("guard-connect");Scope(n);using var pipe=new NamedPipeClientStream(".",PipeName(n),PipeDirection.InOut,PipeOptions.Asynchronous);
   using(var ct=new CancellationTokenSource(3000))pipe.ConnectAsync(ct.Token).GetAwaiter().GetResult();
   // No arbitrary PID. Only server matching this process's kernel-reported direct parent.
-  uint parent=ParentPid();Check(GetNamedPipeServerProcessId(pipe.SafePipeHandle,out uint server)&&server==parent,"server-parent-mismatch");
+  Mark("guard-parent-identity");uint parent=ParentPid();Check(GetNamedPipeServerProcessId(pipe.SafePipeHandle,out uint server)&&server==parent,"server-parent-mismatch");
   using var supervisor=OpenProcess(QuerySync,false,parent);Check(!supervisor.IsInvalid,"server-query");
   long serverCreated=Exact(supervisor,parent),ownCreated=Process.GetCurrentProcess().StartTime.ToUniversalTime().Ticks;
   Check(serverCreated<=ownCreated,"server-reused");Send(pipe,new(Kind.Hello,c,n));
-  Frame offer=Read(pipe,Kind.Offer,c,n);
+  Mark("guard-read-offer");Frame offer=Read(pipe,Kind.Offer,c,n);
   // Values arrive only through the authenticated one-use peer, never from command-line.
   using var job=new SafeFileHandle(new IntPtr(offer.Job),true);using var candidate=new SafeProcessHandle(new IntPtr(offer.Child),true);
   bool custody=false,clean=false;SafeProcessHandle? desc=null;
   try{
-   long actualCreation=Exact(candidate,offer.Pid); // all PID, live, path, SHA, creation, account and session checks must first pass
+   Mark("guard-custody");long actualCreation=Exact(candidate,offer.Pid); // all PID, live, path, SHA, creation, account and session checks must first pass
    custody=ExactOne(job,candidate,offer.Pid,actualCreation);
    Check(custody&&Live(supervisor)&&GetNamedPipeServerProcessId(pipe.SafePipeHandle,out uint again)&&again==parent,"guard-custody");
    if(c is Scenario.BadOffer or Scenario.MissingAck or Scenario.WrongAck or Scenario.Replay){
-    string observed;
+    Mark("guard-negative-control");string observed;
     if(c==Scenario.BadOffer){
      Check(offer.Creation==checked(actualCreation+1),"bad-offer-not-exact-delta");
      var wrong=ProcessIdentity.Read(candidate,offer.Pid,offer.Creation,0,Self,Sha,Bytes);
@@ -190,26 +204,27 @@ internal static class Program {
     WriteNew(n,"guard.json",new{scenario=c.ToString(),qualified=true,observedRefusal=observed,actualCustody=custody,candidateSignaled=Signal(candidate),active=Active(job),listed=List(job).Length,noStart,syntheticOnly=true});return 79;
    }
    Check(offer.Creation==actualCreation&&ExactOne(job,candidate,offer.Pid,offer.Creation),"positive-offer-not-exact");
-   Send(pipe,new(Kind.Ack,c,n));_=Read(pipe,Kind.Running,c,n);
-   WaitReady(n);desc=ExactSameImagePair(job,candidate,offer.Pid,offer.Creation);Send(pipe,new(Kind.Pair,c,n));
+   Mark("guard-ack");Send(pipe,new(Kind.Ack,c,n));_=Read(pipe,Kind.Running,c,n);
+   Mark("guard-pair");WaitReady(n);desc=ExactSameImagePair(job,candidate,offer.Pid,offer.Creation);Send(pipe,new(Kind.Pair,c,n));
    if(c==Scenario.GuardLoss){Environment.Exit(77);return 77;}
    if(c==Scenario.SupervisorLoss){
-    Check(WaitForSingleObject(supervisor,5000)==WaitObject&&ExitIs(supervisor,78),"supervisor-loss-not-proven");
+    Mark("guard-supervisor-loss");Check(WaitForSingleObject(supervisor,5000)==WaitObject&&ExitIs(supervisor,78),"supervisor-loss-not-proven");
     Check(Live(candidate)&&Live(desc)&&Active(job)==2&&List(job).Length==2,"pair-not-live-after-supervisor-loss");
     clean=Cleanup(job,candidate,desc,true);
     WriteNew(n,"guard.json",new{scenario=c.ToString(),qualified=false,cleanupObserved=clean,scope="cleanup-only-guard-exit-unverified",peerSignaled=true,stopBy="guard",beforeStopLivePair=true,candidateSignaled=Signal(candidate),otherOwnedMemberSignaled=Signal(desc),active=Active(job),listed=List(job).Length,syntheticOnly=true});
     return clean?0:92;
    }
-   _=Read(pipe,Kind.Stop,c,n,6000);clean=Cleanup(job,candidate,desc,false);Check(clean,"guard-poststop");
+   Mark("guard-stop-proof");_=Read(pipe,Kind.Stop,c,n,6000);clean=Cleanup(job,candidate,desc,false);Check(clean,"guard-poststop");
    WriteNew(n,"guard.json",new{scenario=c.ToString(),qualified=clean,peerSignaled=false,stopBy="supervisor",candidateSignaled=Signal(candidate),otherOwnedMemberSignaled=Signal(desc),active=Active(job),listed=List(job).Length,syntheticOnly=true});
    Send(pipe,new(Kind.Done,c,n));return 0;
-  }catch{
+  }catch(Exception ex){
    if(custody)clean=Cleanup(job,candidate,desc,true);
+   FailureFile("guard",c,n,SafeReason(ex),custody?clean:null);
    return 92; // sticky refusal, even when cleanup passes
   }finally{desc?.Dispose();}
  }
  static int ForeignPeerControl(Guid n){
-  Scope(n);using var pipe=Pipe(n);
+  Mark("foreign-expected-peer-control");Scope(n);using var pipe=Pipe(n);
   var intended=Launch("idle",Scenario.ForeignPeer,n);using var intendedHandle=intended.P;long expected=Exact(intendedHandle,intended.Pid);
   var foreign=Launch("foreign",Scenario.ForeignPeer,n);using var foreignHandle=foreign.P;long actual=Exact(foreignHandle,foreign.Pid);
   using(var ct=new CancellationTokenSource(3000))pipe.WaitForConnectionAsync(ct.Token).GetAwaiter().GetResult();
@@ -219,58 +234,59 @@ internal static class Program {
   WriteNew(n,"supervisor.json",new{scenario=Scenario.ForeignPeer.ToString(),qualified=refused&&peersExited,foreignPeerRefused=refused,peerCleanup=peersExited,candidateCreated=false,candidateResumed=false,syntheticOnly=true});return refused&&peersExited?0:92;
  }
  static int Foreign(Guid n){
-  Scope(n);using var pipe=new NamedPipeClientStream(".",PipeName(n),PipeDirection.InOut,PipeOptions.Asynchronous);
+  Mark("foreign-connect");Scope(n);using var pipe=new NamedPipeClientStream(".",PipeName(n),PipeDirection.InOut,PipeOptions.Asynchronous);
   using(var ct=new CancellationTokenSource(3000))pipe.ConnectAsync(ct.Token).GetAwaiter().GetResult();
   Check(GetNamedPipeServerProcessId(pipe.SafePipeHandle,out uint server)&&server==ParentPid(),"foreign-parent");
   try{_=Read(pipe,Kind.Offer,Scenario.ForeignPeer,n);return 92;}catch(ProtocolRejection ex) when(ex.Code==Rejection.PeerEof){return 79;}
  }
  static int Supervisor(Scenario c,Guid n){
-  if(c==Scenario.ForeignPeer)return ForeignPeerControl(n);
+  Mark("supervisor-setup");if(c==Scenario.ForeignPeer)return ForeignPeerControl(n);
   Scope(n);using var pipe=Pipe(n);
   using var ran=new EventWaitHandle(false,EventResetMode.ManualReset,Name(n,"ran"),out bool a);
   using var dr=new EventWaitHandle(false,EventResetMode.ManualReset,Name(n,"desc-ready"),out bool b);
   using var pair=new EventWaitHandle(false,EventResetMode.ManualReset,Name(n,"pair"),out bool d);Check(a&&b&&d,"event-collision");
-  var guard=Launch("guard",c,n);using var guardHandle=guard.P;long guardCreated=Exact(guardHandle,guard.Pid);
+  Mark("supervisor-guard-launch");var guard=Launch("guard",c,n);using var guardHandle=guard.P;long guardCreated=Exact(guardHandle,guard.Pid);
   using(var ct=new CancellationTokenSource(3000))pipe.WaitForConnectionAsync(ct.Token).GetAwaiter().GetResult();
-  Check(GetNamedPipeClientProcessId(pipe.SafePipeHandle,out uint peer)&&peer==guard.Pid&&Exact(guardHandle,peer,guardCreated)>0,"client-identity");_=Read(pipe,Kind.Hello,c,n);
+  Mark("supervisor-peer-identity");Check(GetNamedPipeClientProcessId(pipe.SafePipeHandle,out uint peer)&&peer==guard.Pid&&Exact(guardHandle,peer,guardCreated)>0,"client-identity");_=Read(pipe,Kind.Hello,c,n);
   var gate=new ProtocolGate();var owned=new OwnedCaptureJob();bool resumed=false,stop=false,clean=false,exactBefore=false,peerLost=false,beforeStopLivePair=false,candidateSignaled=false,otherOwnedMemberSignaled=false,ranBeforeAck=false;uint? finalActive=null;int? finalListed=null;
   SafeFileHandle? observedJob=null;SafeProcessHandle? root=null,desc=null;uint pid=0;long created=0;
   bool negative=c is Scenario.BadOffer or Scenario.MissingAck or Scenario.Replay or Scenario.WrongAck;
   string reason="not-run";Rejection ackRejection=Rejection.Unknown;string? guardRefusalSha=null;
   try {
    bool Approve(SafeFileHandle j,SafeProcessHandle p,uint id){
-    observedJob=j;root=p;pid=id;created=Exact(p,id);exactBefore=ExactOne(j,p,id,created)&&!ran.WaitOne(0);
+    try{Mark("supervisor-suspended-proof");observedJob=j;root=p;pid=id;created=Exact(p,id);exactBefore=ExactOne(j,p,id,created)&&!ran.WaitOne(0);
     Check(exactBefore,"before-resume");
     // Only returned guard process handle is a duplication destination. No same-access or inherit.
-    Check(DuplicateHandle(GetCurrentProcess(),j,guardHandle,out IntPtr jd,JobQueryTerminate,false,0),"duplicate-job");
+    Mark("supervisor-duplicate-handles");Check(DuplicateHandle(GetCurrentProcess(),j,guardHandle,out IntPtr jd,JobQueryTerminate,false,0),"duplicate-job");
     Check(DuplicateHandle(GetCurrentProcess(),p,guardHandle,out IntPtr pd,QuerySync,false,0),"duplicate-child");
-    Send(pipe,new(Kind.Offer,c,n,jd.ToInt64(),pd.ToInt64(),id,c==Scenario.BadOffer?created+1:created));
-    try{_=Read(pipe,Kind.Ack,c,n);}catch(ProtocolRejection ex){gate.Refuse();ackRejection=ex.Code;reason=RefusalPolicy.MatchesAck(c,ex.Code)?"expected-ack-refusal":"unexpected-ack-refusal";return false;}catch{gate.Refuse();reason="unknown-ack-io-or-native";return false;}
+    Mark("supervisor-offer");Send(pipe,new(Kind.Offer,c,n,jd.ToInt64(),pd.ToInt64(),id,c==Scenario.BadOffer?created+1:created));
+    Mark("supervisor-read-ack");try{_=Read(pipe,Kind.Ack,c,n);}catch(ProtocolRejection ex){gate.Refuse();ackRejection=ex.Code;reason=RefusalPolicy.MatchesAck(c,ex.Code)?"expected-ack-refusal":"unexpected-ack-refusal";return false;}catch{gate.Refuse();reason="unknown-ack-io-or-native";return false;}
     // An ACK in any negative case is itself unexpected; do not resume.
     if(negative){gate.Refuse();reason="unexpected-affirmative-ack";return false;}
-    bool stillExact=ExactOne(j,p,id,created)&&!ran.WaitOne(0)&&GetNamedPipeClientProcessId(pipe.SafePipeHandle,out uint again)&&again==guard.Pid&&Exact(guardHandle,again,guardCreated)>0;
+    Mark("supervisor-recheck-ack");bool stillExact=ExactOne(j,p,id,created)&&!ran.WaitOne(0)&&GetNamedPipeClientProcessId(pipe.SafePipeHandle,out uint again)&&again==guard.Pid&&Exact(guardHandle,again,guardCreated)>0;
     return gate.Ack(true,true,stillExact,true)&&gate.Resume(stillExact);
+    }catch(Exception ex){gate.Refuse();reason=SafeReason(ex);throw;} // existing OwnedCaptureJob catches callback failure; preserve fixed reason only
    }
-   resumed=owned.Start(Self,Role("candidate",c,n),Sha,Bytes,DateTime.UtcNow.Ticks,Approve);
+   Mark("supervisor-atomic-launch");resumed=owned.Start(Self,Role("candidate",c,n),Sha,Bytes,DateTime.UtcNow.Ticks,Approve);
    if(negative){
-    Check(!resumed&&gate.Failed&&exactBefore&&!ran.WaitOne(0)&&observedJob!=null&&root!=null&&reason=="expected-ack-refusal"&&RefusalPolicy.MatchesAck(c,ackRejection),"negative-admission");
+    Mark("supervisor-negative-proof");Check(!resumed&&gate.Failed&&exactBefore&&!ran.WaitOne(0)&&observedJob!=null&&root!=null&&reason=="expected-ack-refusal"&&RefusalPolicy.MatchesAck(c,ackRejection),"negative-admission");
     stop=owned.Stop();clean=stop&&Cleanup(observedJob!,root!,null,false)&&!ran.WaitOne(0);
     Check(WaitForSingleObject(guardHandle,8000)==WaitObject&&ExitIs(guardHandle,79),"negative-guard-result");guardRefusalSha=VerifyGuardRefusal(n,c);
     reason=clean?"expected-refusal":"negative-cleanup";
    } else {
-    Check(resumed&&gate.Resumed&&observedJob!=null&&root!=null,"resume-refusal");
+    Mark("supervisor-resume-proof");Check(resumed&&gate.Resumed&&observedJob!=null&&root!=null,"resume-refusal");
     // Precheck+ResumeThread cannot be atomic with the other process's survival.
     // Recheck the actual live peer immediately; failure goes to exact owned-job stop.
     Check(Live(guardHandle)&&GetNamedPipeClientProcessId(pipe.SafePipeHandle,out uint postPeer)&&postPeer==guard.Pid&&Exact(guardHandle,postPeer,guardCreated)>0,"post-resume-peer-loss");Send(pipe,new(Kind.Running,c,n));
-    Check(pair.WaitOne(4000),"pair-timeout");desc=ExactSameImagePair(observedJob!,root!,pid,created);_=Read(pipe,Kind.Pair,c,n);
+    Mark("supervisor-pair");Check(pair.WaitOne(4000),"pair-timeout");desc=ExactSameImagePair(observedJob!,root!,pid,created);_=Read(pipe,Kind.Pair,c,n);
     if(c==Scenario.SupervisorLoss){Environment.Exit(78);return 78;}
     if(c==Scenario.GuardLoss){peerLost=WaitForSingleObject(guardHandle,5000)==WaitObject&&ExitIs(guardHandle,77);Check(peerLost,"guard-loss-not-proven");}
-    beforeStopLivePair=Live(root!)&&Live(desc)&&Member(root!,observedJob!)&&Member(desc,observedJob!)&&Active(observedJob!)==2&&List(observedJob!).Length==2;Check(beforeStopLivePair,"pair-not-live-before-stop");
+    Mark("supervisor-stop-proof");beforeStopLivePair=Live(root!)&&Live(desc)&&Member(root!,observedJob!)&&Member(desc,observedJob!)&&Active(observedJob!)==2&&List(observedJob!).Length==2;Check(beforeStopLivePair,"pair-not-live-before-stop");
     stop=TerminateJobObject(observedJob!,StopCode);clean=stop&&Cleanup(observedJob!,root!,desc,false);
     if(c==Scenario.Normal){Send(pipe,new(Kind.Stop,c,n));_=Read(pipe,Kind.Done,c,n,6000);Check(WaitForSingleObject(guardHandle,3000)==WaitObject&&ExitIs(guardHandle,0),"guard-terminal");}
     Check(gate.IsSuccess(clean,Active(observedJob!)==0,List(observedJob!).Length==0,true),"cleanup-or-state");reason="expected-control";
    }
-  }catch{gate.Refuse();reason="sticky-failure";try{_=owned.Stop();if(observedJob!=null&&root!=null)_=Cleanup(observedJob,root,desc,false);}catch{}clean=false;}
+  }catch(Exception ex){gate.Refuse();string prior=reason;reason="sticky-failure";bool? closure=null;try{_=owned.Stop();if(observedJob!=null&&root!=null)closure=Cleanup(observedJob,root,desc,false);}catch{}FailureFile("supervisor",c,n,SafeReason(ex),closure,BoundedNativeError(owned.Error),prior);clean=false;}
   finally{
    try{if(observedJob!=null&&root!=null){candidateSignaled=Signal(root);otherOwnedMemberSignaled=desc!=null&&Signal(desc);finalActive=Active(observedJob);finalListed=List(observedJob).Length;}ranBeforeAck=!resumed&&ran.WaitOne(0);}catch{clean=false;}
    if(owned.Empty())owned.Dispose();desc?.Dispose();
@@ -280,18 +296,18 @@ internal static class Program {
   return passed?0:92;
  }
  static int Driver(){
-  int passed=0,partial=0;var receipts=new List<object>();
+  Mark("driver-case-entry");int passed=0,partial=0;var receipts=new List<object>();
   foreach(Scenario c in Enum.GetValues<Scenario>()){
-   Guid n=Guid.NewGuid();string scope=Path.Combine(Root,n.ToString("N"));Check(!Directory.Exists(scope)&&!File.Exists(scope),"scope-collision");Directory.CreateDirectory(scope);Scope(n);
+   CurrentCase=c;Mark("driver-case-scope");Guid n=Guid.NewGuid();string scope=Path.Combine(Root,n.ToString("N"));Check(!Directory.Exists(scope)&&!File.Exists(scope),"scope-collision");Directory.CreateDirectory(scope);Scope(n);
    var outer=new OwnedCaptureJob();SafeFileHandle? j=null;SafeProcessHandle? s=null;bool launched=false;uint pid=0;
    try{
-    launched=outer.Start(Self,Role("supervisor",c,n),Sha,Bytes,DateTime.UtcNow.Ticks,(job,p,id)=>{j=job;s=p;pid=id;return ExactOne(job,p,id,Exact(p,id));});
+    Mark("driver-outer-launch");launched=outer.Start(Self,Role("supervisor",c,n),Sha,Bytes,DateTime.UtcNow.Ticks,(job,p,id)=>{j=job;s=p;pid=id;return ExactOne(job,p,id,Exact(p,id));});
     Check(launched&&s!=null&&j!=null,"outer-launch");
-    var watch=Stopwatch.StartNew();
+    Mark("driver-outer-watch");var watch=Stopwatch.StartNew();
     while(watch.ElapsedMilliseconds<35000&&!(Signal(s!)&&Active(j!)==0&&List(j!).Length==0))Thread.Sleep(25);
     Check(outer.Empty()&&Signal(s!)&&Active(j!)==0&&List(j!).Length==0,"outer-deadline");
     Check(ExitIs(s!,c==Scenario.SupervisorLoss?78U:0U),"outer-supervisor-exit");
-    string leaf=c==Scenario.SupervisorLoss?"guard.json":"supervisor.json";var f=new FileInfo(Path.Combine(scope,leaf));
+    Mark("driver-receipt");string leaf=c==Scenario.SupervisorLoss?"guard.json":"supervisor.json";var f=new FileInfo(Path.Combine(scope,leaf));
     Check(f.Exists&&f.Length>0&&f.Length<=4096&&(f.Attributes&FileAttributes.ReparsePoint)==0,"fixed-receipt");
     using var doc=JsonDocument.Parse(File.ReadAllBytes(f.FullName));var r=doc.RootElement;
     Check(r.GetProperty("scenario").GetString()==c.ToString()&&r.GetProperty("syntheticOnly").GetBoolean(),"receipt-refused");
@@ -312,10 +328,15 @@ internal static class Program {
     if(negative){guardSha=VerifyGuardRefusal(n,c);Check(guardSha==NormalizeSha(r.GetProperty("guardRefusalSha").GetString()),"guard-refusal-hash");}
     if(c==Scenario.Normal){var gf=new FileInfo(Path.Combine(scope,"guard.json"));Check(gf.Exists&&gf.Length>0&&gf.Length<=4096&&(gf.Attributes&FileAttributes.ReparsePoint)==0,"second-receipt");using var gd=JsonDocument.Parse(File.ReadAllBytes(gf.FullName));var gr=gd.RootElement;Check(gr.GetProperty("scenario").GetString()==c.ToString()&&gr.GetProperty("qualified").GetBoolean()&&gr.GetProperty("candidateSignaled").GetBoolean()&&gr.GetProperty("otherOwnedMemberSignaled").GetBoolean()&&gr.GetProperty("active").GetInt32()==0&&gr.GetProperty("listed").GetInt32()==0&&gr.GetProperty("stopBy").GetString()=="supervisor","second-receipt-proof");guardSha=Hash(gf.FullName);}
     receipts.Add(new{scenario=c.ToString(),receiptSha=Hash(f.FullName),guardSha,outerSignal=true,outerActive=0,outerListed=0,qualified=true});passed++;
-   }catch{
+   }catch(Exception ex){
     // Outer watchdog may stop its own fixed SYNTHETIC test tree only. Never a product/cover.
-    _=outer.Stop();var w=Stopwatch.StartNew();while(!outer.Empty()&&w.ElapsedMilliseconds<5000)Thread.Sleep(20);
-    if(outer.Empty())outer.Dispose();return 2; // no retry or promotion
+    string failureStage=Stage,reason=SafeReason(ex);bool? stopIssued=null,outerClosure=null,outerSignal=null;uint? outerActive=null,supervisorExitAfterEmergencyCleanup=null;int? outerListed=null;
+    try{stopIssued=outer.Stop();var w=Stopwatch.StartNew();while(!outer.Empty()&&w.ElapsedMilliseconds<5000)Thread.Sleep(20);outerClosure=outer.Empty();}catch{}
+    // Supplemental queries cannot prevent the original already-proven cleanup/disposal.
+    try{if(s!=null){outerSignal=Signal(s);if(outerSignal==true&&GetExitCodeProcess(s,out uint code)&&code<=65535)supervisorExitAfterEmergencyCleanup=code;}if(j!=null){outerActive=Active(j);outerListed=List(j).Length;}}catch{} // observation unavailable remains null
+    if(outerClosure==true)try{outer.Dispose();}catch{}
+    Console.WriteLine(JsonSerializer.Serialize(new{failureSchema=1,kind="driver-failure",scenario=c.ToString(),role="driver",stage=failureStage,reason,completedControls=passed,partial,outerLaunched=launched,stopIssued,outerClosure,outerSignal,outerActive,outerListed,supervisorExitAfterEmergencyCleanup,nativeError=BoundedNativeError(outer.Error),lastIdentity=LastIdentity,lastAccountSession=LastAccountSession,qualified=false,syntheticOnly=true}));
+    return 2; // no retry or promotion
    }
    if(outer.Empty())outer.Dispose();else return 2;
   }
@@ -335,18 +356,20 @@ internal static class Program {
   }
  }
  static int Main(string[] args){
-  if(SourceOnly)return 125;
+  if(SourceOnly){Console.WriteLine("{\"failureSchema\":1,\"kind\":\"driver-failure\",\"role\":\"driver\",\"stage\":\"entry\",\"reason\":\"source-only-refusal\",\"caseReceiptScopeKnown\":false,\"qualified\":false,\"syntheticOnly\":true}");return 125;}
   try{
-   Check(Environment.GetEnvironmentVariable("GITHUB_ACTIONS")=="true"&&OperatingSystem.IsWindows()&&IntPtr.Size==8,"reviewed-hosted-only");
-   OwnedCaptureJob.ValidateX64Layout();Ordinary(Root);Check(Path.GetFileName(Self)=="DualCustody.exe"&&(File.GetAttributes(Self)&FileAttributes.ReparsePoint)==0,"fixed-apphost");
+   Mark("entry-host-admission");Check(Environment.GetEnvironmentVariable("GITHUB_ACTIONS")=="true"&&OperatingSystem.IsWindows()&&IntPtr.Size==8,"reviewed-hosted-only");
+   Mark("entry-source-payload");OwnedCaptureJob.ValidateX64Layout();Ordinary(Root);Check(Path.GetFileName(Self)=="DualCustody.exe"&&(File.GetAttributes(Self)&FileAttributes.ReparsePoint)==0,"fixed-apphost");
    using var held=new FileStream(Self,FileMode.Open,FileAccess.Read,FileShare.Read);Bytes=checked((int)held.Length);Sha=Hash(Self);
    Check(Bytes>0&&Bytes<=10*1024*1024&&Sha==NormalizeSha(Environment.GetEnvironmentVariable("DUAL_CUSTODY_REVIEWED_APPHOST_SHA256")),"reviewed-self-pin");
-   PayloadPin();using var identity=WindowsIdentity.GetCurrent();Sid=identity.User?.Value??"";Check(Sid.StartsWith("S-1-",StringComparison.Ordinal)&&ProcessIdToSessionId(OwnPid,out Session),"own-session");
-   if(args.SequenceEqual(new[]{"--fixed-dual-custody-reviewed"})){int pure=ProtocolTests.Run();Console.Error.WriteLine("Pure protocol assertions: "+pure);return Driver();}
+   PayloadPin();Mark("entry-account-session");using var identity=WindowsIdentity.GetCurrent();Sid=identity.User?.Value??"";Check(Sid.StartsWith("S-1-",StringComparison.Ordinal)&&ProcessIdToSessionId(OwnPid,out Session),"own-session");
+   if(args.SequenceEqual(new[]{"--fixed-dual-custody-reviewed"})){Mark("driver-pure-protocol");int pure=ProtocolTests.Run();Console.Error.WriteLine("Pure protocol assertions: "+pure);return Driver();}
    Check(args.Length==3&&int.TryParse(args[1],out int ci)&&Enum.IsDefined(typeof(Scenario),ci)&&Guid.TryParseExact(args[2],"N",out Guid n)&&n.ToString("N")==args[2],"fixed-role-args");
    // Parse after guard so no unbounded arguments or arbitrary paths are accepted.
    var c=(Scenario)int.Parse(args[1]);Guid nonce=Guid.ParseExact(args[2],"N");
+   CurrentCase=c;CurrentNonce=nonce;RoleName=args[0] switch {"supervisor"=>"supervisor","guard"=>"guard","candidate"=>"candidate","descendant"=>"other-member","foreign"=>"foreign","idle"=>"idle",_=>"unknown"};
    return args[0] switch {"supervisor"=>Supervisor(c,nonce),"guard"=>Guard(c,nonce),"candidate"=>Candidate(c,nonce,false),"descendant"=>Candidate(c,nonce,true),"foreign" when c==Scenario.ForeignPeer=>Foreign(nonce),"idle" when c==Scenario.ForeignPeer=>Idle(nonce),_=>125};
-  }catch{Console.Error.WriteLine("fixed synthetic entry refused");return 2;}
+  }catch(Exception ex){string reason=SafeReason(ex);if(CurrentCase.HasValue&&CurrentNonce.HasValue)FailureFile(RoleName,CurrentCase.Value,CurrentNonce.Value,reason);
+   else Console.WriteLine(JsonSerializer.Serialize(new{failureSchema=1,kind="driver-failure",scenario=CurrentCase?.ToString(),role="driver",stage=Stage,reason,caseReceiptScopeKnown=false,lastIdentity=LastIdentity,lastAccountSession=LastAccountSession,qualified=false,syntheticOnly=true}));return 2;}
  }
 }
