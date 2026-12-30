@@ -614,6 +614,104 @@ def query_ledger(args, report):
     report.data["entries"] = matched[:args.limit]
 
 
+MAX_BLOCKS = 256
+BLOCK_HEADER = re.compile(r"## \[([A-Za-z0-9][A-Za-z0-9_.-]{0,63})\] (\S.*)")
+BLOCK_FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
+BLOCK_ATX = re.compile(r"^ {0,3}#{1,2}(?:[ \t]+|$)")
+BLOCK_SETEXT = re.compile(r"^ {0,3}(?:=+|-+)[ \t]*$")
+
+
+def parse_blocks(text, name):
+    """Parse an explicit v1 document: every top-level section has an ID."""
+    lines = text.replace("\r\n", "\n").split("\n")
+    require(len(lines) <= MAX_LINES and "\r" not in text.replace("\r\n", "\n")
+            and "\x00" not in text, name, "Unsupported document bytes or line count.")
+    blocks, seen = {}, set()
+    current, body, fence = None, [], None
+
+    def finish():
+        if current is not None:
+            # Ignore separators between sections, not interior spacing.
+            while body and not body[-1].strip():
+                body.pop()
+            blocks[current] = "\n".join(body)
+
+    for line in lines:
+        match = BLOCK_FENCE.fullmatch(line)
+        if fence is not None:
+            body.append(line)
+            if match and match[1][0] == fence[0] and len(match[1]) >= len(fence) and not match[2].strip():
+                fence = None
+            continue
+        if match:
+            require(current is not None, name, "Content before the first identified block.")
+            fence = match[1]
+            body.append(line)
+            continue
+        header = BLOCK_HEADER.fullmatch(line)
+        if header:
+            finish()
+            current = header[1]
+            require(current.casefold() not in seen, name, "Duplicate block ID.")
+            require(len(seen) < MAX_BLOCKS, name, "Block count limit exceeded.")
+            seen.add(current.casefold())
+            body = [header[2]]
+            continue
+        require(not BLOCK_ATX.match(line) and not BLOCK_SETEXT.fullmatch(line),
+                name, "Unmarked or unsupported top-level heading.")
+        if current is None:
+            require(not line.strip(), name, "Content before the first identified block.")
+        else:
+            body.append(line)
+
+    require(fence is None, name, "Unclosed fenced block.")
+    finish()
+    require(bool(blocks), name, "Document contains no identified blocks.")
+    return blocks
+
+
+def compare_blocks(before, after, name):
+    aliases = {}
+    for ident in (*before, *after):
+        folded = ident.casefold()
+        require(folded not in aliases or aliases[folded] == ident,
+                name, "Block ID differs only in letter case.")
+        aliases[folded] = ident
+    old_common = [ident for ident in before if ident in after]
+    new_common = [ident for ident in after if ident in before]
+    old_rank = {ident: i for i, ident in enumerate(old_common)}
+    changed = [ident for ident in new_common if before[ident] != after[ident]]
+    return {
+        "format_version": 1,
+        "inserted": [ident for ident in after if ident not in before],
+        "deleted": [ident for ident in before if ident not in after],
+        "changed": changed,
+        "unchanged": [ident for ident in new_common if before[ident] == after[ident]],
+        "relative_order_changed": old_common != new_common,
+        "rank_changed": [ident for i, ident in enumerate(new_common) if old_rank[ident] != i],
+    }
+
+
+def block_diff(args, report):
+    root = local_root(args.root)
+    old, new = safe_path(args.before, "."), safe_path(args.after, ".")
+    require(old.endswith(".md") and new.endswith(".md") and old.casefold() != new.casefold(),
+            ".", "Choose two distinct Markdown inputs.")
+    def read_blocks(name, label):
+        try:
+            return parse_blocks(text_file(root, name), label)
+        except GateError as exc:
+            raise GateError(exc.code, exc.message, label, exc.line) from None
+
+    before = read_blocks(old, "before")
+    after = read_blocks(new, "after")
+    changes = compare_blocks(before, after, ".")
+    report.counts.update(before=len(before), after=len(after),
+                         **{key: len(changes[key]) for key in
+                            ("inserted", "deleted", "changed", "unchanged", "rank_changed")})
+    report.data["blocks"] = changes
+
+
 def parser_for_cli():
     parser = Parser(prog="opsforge", description=__doc__, allow_abbrev=False)
     subs = parser.add_subparsers(dest="command", required=True)
@@ -623,6 +721,11 @@ def parser_for_cli():
         sub.add_argument("--policy", required=True)
         sub.add_argument("--diff", required=True)
         sub.set_defaults(handler=handler)
+    sub = subs.add_parser("block-diff", allow_abbrev=False, help="Compare explicitly identified Markdown blocks")
+    sub.add_argument("--root", required=True)
+    sub.add_argument("--before", required=True)
+    sub.add_argument("--after", required=True)
+    sub.set_defaults(handler=block_diff)
     sub = subs.add_parser("minimize", allow_abbrev=False, help="Reduce a local synthetic data fixture")
     sub.add_argument("--root", required=True)
     sub.add_argument("--fixture", required=True)
@@ -654,7 +757,7 @@ def main(argv=None):
         if machine and any(x in ("-h", "--help") for x in args):
             prefix = tuple(args[:-1])
             if args[-1] not in ("-h", "--help") or prefix not in (
-                (), ("impact",), ("minimize",), ("diff-audit",), ("ledger",),
+                (), ("impact",), ("minimize",), ("diff-audit",), ("block-diff",), ("ledger",),
                 ("ledger", "append"), ("ledger", "query")
             ):
                 raise GateError("INVOCATION", "Invalid arguments; see --help.")
