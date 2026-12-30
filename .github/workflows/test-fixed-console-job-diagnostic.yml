@@ -30,8 +30,8 @@ jobs:
           New-Item -ItemType Directory -Path $scratch | Out-Null
           $csc = "$env:WINDIR/Microsoft.NET/Framework64/v4.0.30319/csc.exe"
           if (-not (Test-Path $csc -PathType Leaf)) { throw "In-box x64 C# compiler missing" }
-          $source = "harnesses/windows/qualification/console-job-diagnostic/ConsoleJobDiagnostic.cs"
-          & $csc /nologo /target:exe /platform:x64 /r:System.Web.Extensions.dll "/out:$scratch/ConsoleJobDiagnostic.exe" $source
+          $source = (Resolve-Path -LiteralPath "harnesses/windows/qualification/console-job-diagnostic/ConsoleJobDiagnostic.cs").Path
+          & $csc /nologo /target:exe /platform:x64 /r:System.Web.Extensions.dll "/out:$([IO.Path]::Combine($scratch,'ConsoleJobDiagnostic.exe'))" $source
           "CONSOLE_JOB_SCRATCH=$scratch" >> $env:GITHUB_ENV
           $identity = [ordered]@{source_commit=(git rev-parse HEAD);source_sha256=(Get-FileHash $source -Algorithm SHA256).Hash.ToLowerInvariant();exe_sha256=(Get-FileHash "$scratch/ConsoleJobDiagnostic.exe" -Algorithm SHA256).Hash.ToLowerInvariant();compiler_sha256=(Get-FileHash $csc -Algorithm SHA256).Hash.ToLowerInvariant();compiler_version=(Get-Item $csc).VersionInfo.FileVersion}
           $identity | ConvertTo-Json | Set-Content "$scratch/identity.json"
