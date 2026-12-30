@@ -2102,6 +2102,33 @@
         "path": "harnesses/windows/qualification/console-job-diagnostic/README.md"
       },
       {
+        "path": "harnesses/windows/qualification/dual-custody/.gitattributes"
+      },
+      {
+        "path": "harnesses/windows/qualification/dual-custody/DualCustody.csproj"
+      },
+      {
+        "path": "harnesses/windows/qualification/dual-custody/OwnedCaptureJob.cs"
+      },
+      {
+        "path": "harnesses/windows/qualification/dual-custody/ProcessIdentity.cs"
+      },
+      {
+        "path": "harnesses/windows/qualification/dual-custody/Program.cs"
+      },
+      {
+        "path": "harnesses/windows/qualification/dual-custody/Protocol.cs"
+      },
+      {
+        "path": "harnesses/windows/qualification/dual-custody/README.md"
+      },
+      {
+        "path": "harnesses/windows/qualification/dual-custody/global.json"
+      },
+      {
+        "path": "harnesses/windows/qualification/dual-custody/hosted-workflow.yml.proposed"
+      },
+      {
         "path": "harnesses/windows/qualification/example.py"
       },
       {
