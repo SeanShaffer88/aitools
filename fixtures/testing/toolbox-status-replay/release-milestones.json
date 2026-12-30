@@ -1,0 +1,90 @@
+{
+  "schema": "local-status/v2",
+  "events": [
+    {
+      "checkout_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source_revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "plan_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "seq": 1,
+      "attempt": 1,
+      "kind": "queue"
+    },
+    {
+      "checkout_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source_revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "plan_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "seq": 2,
+      "attempt": 1,
+      "kind": "start"
+    },
+    {
+      "checkout_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source_revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "plan_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "seq": 3,
+      "attempt": 1,
+      "kind": "observe",
+      "milestone_id": "hosted-ci",
+      "evidence_sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+    },
+    {
+      "checkout_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source_revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "plan_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "seq": 4,
+      "attempt": 1,
+      "kind": "observe",
+      "milestone_id": "hosted-stage",
+      "evidence_sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+    },
+    {
+      "checkout_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source_revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "plan_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "seq": 5,
+      "attempt": 1,
+      "kind": "observe",
+      "milestone_id": "installer-exit",
+      "evidence_sha256": "4444444444444444444444444444444444444444444444444444444444444444"
+    },
+    {
+      "checkout_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source_revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "plan_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "seq": 6,
+      "attempt": 1,
+      "kind": "observe",
+      "milestone_id": "first-window",
+      "evidence_sha256": "5555555555555555555555555555555555555555555555555555555555555555"
+    },
+    {
+      "checkout_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source_revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "plan_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "seq": 7,
+      "attempt": 1,
+      "kind": "observe",
+      "milestone_id": "editor-ready",
+      "evidence_sha256": "6666666666666666666666666666666666666666666666666666666666666666"
+    },
+    {
+      "checkout_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source_revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "plan_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "seq": 8,
+      "attempt": 1,
+      "kind": "observe",
+      "milestone_id": "clean-close",
+      "evidence_sha256": "7777777777777777777777777777777777777777777777777777777777777777"
+    },
+    {
+      "checkout_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source_revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "plan_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "seq": 9,
+      "attempt": 1,
+      "kind": "verify",
+      "evidence_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+    }
+  ]
+}

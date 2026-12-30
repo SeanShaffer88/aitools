@@ -2581,6 +2581,9 @@
         "path": "fixtures/testing/toolbox-status-replay/example.json"
       },
       {
+        "path": "fixtures/testing/toolbox-status-replay/release-milestones.json"
+      },
+      {
         "path": "fixtures/testing/toolbox-workers/example.patch"
       },
       {

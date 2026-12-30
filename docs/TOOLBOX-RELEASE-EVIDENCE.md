@@ -40,3 +40,15 @@ manual gates. Use stable local folders; the result is not a publication
 lease. Limits: 128 artifacts, 128 scenarios, 128 evidence files, 2 GiB
 per artifact, 64 MiB per evidence file, and 4 GiB combined. Links and
 nonportable names are refused.
+
+For a release handoff, use the exact current candidate SHA and separate
+required IDs for hosted and native checks. A passing hosted build cannot
+fill an absent native receipt, and a matching report for an old candidate
+cannot count for the current candidate. The test suite includes synthetic
+negative controls for both boundaries.
+
+When the sequence itself matters (installation, first window, actual
+editor readiness, normal close), use the optional ordered observation
+mode of [status replay](TOOLBOX-STATUS-REPLAY.md#optional-ordered-release-observations-v2).
+Inspect actual project-specific receipts first; this helper still only
+compares approved bytes and declared scenario results.

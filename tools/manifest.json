@@ -3204,7 +3204,7 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 9780,
+      "size_bytes": 13209,
       "summary": "Replay pinned local workstream status and reported decisions without authority",
       "platforms": [
         "windows",

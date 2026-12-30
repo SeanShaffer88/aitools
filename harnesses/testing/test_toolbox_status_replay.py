@@ -233,5 +233,160 @@ class ReplayTests(unittest.TestCase):
         self.assertEqual(json.loads(refused.stdout)["error"], "ledger_digest_mismatch")
 
 
+
+MILESTONES = ("hosted-ci", "hosted-stage", "installer-exit", "first-window",
+              "editor-ready", "clean-close")
+MILESTONE_HASHES = tuple(str(i)*64 for i in range(2, 8))
+
+
+def release_events(attempt=1, ctx=A, offset=0):
+    start = [event(offset + 1, "queue" if attempt == 1 else "restart", attempt, ctx),
+             event(offset + 2, "start", attempt, ctx)]
+    observed = [event(offset + i + 3, "observe", attempt, ctx, milestone_id=name,
+                      evidence_sha256=sha) for i, (name, sha) in
+                enumerate(zip(MILESTONES, MILESTONE_HASHES))]
+    return start + observed
+
+
+class ReleaseMilestoneTests(unittest.TestCase):
+    def setUp(self):
+        self.events = release_events()
+
+    @staticmethod
+    def pins(events):
+        return [f"{e['attempt']}:{e['milestone_id']}:{e['evidence_sha256']}"
+                for e in events if e["kind"] == "observe"]
+
+    def check(self, events, expected=A, pins=None, required=MILESTONES):
+        return replay.replay({"schema": "local-status/v2", "events": events}, expected,
+                             {V}, required, self.pins(events) if pins is None else pins)
+
+    def test_exact_six_observations_and_separate_verification(self):
+        partial = self.check(self.events)
+        self.assertTrue(partial["milestones_complete"])
+        self.assertEqual(partial["state"], "running")
+        self.assertIsNone(partial["verification_sha256"])
+        complete = self.check(self.events + [event(9, "verify", evidence_sha256=V)])
+        self.assertEqual(complete["state"], "verified")
+        self.assertEqual(complete["observed_milestones"], list(MILESTONES))
+        self.assertEqual(complete["authority"], "none")
+        self.assertEqual(complete["classification"], "reviewed-reported-evidence")
+
+    def test_earlier_commit_success_is_not_current_candidate(self):
+        verified = self.events + [event(9, "verify", evidence_sha256=V)]
+        successor = {**A, "source_revision": "0"*40}
+        stale = self.check(verified, expected=successor)
+        self.assertEqual(stale["state"], "stale")
+        self.assertFalse(stale["milestones_complete"])
+        self.assertEqual(stale["observed_milestones"], [])
+        self.assertIsNone(stale["verification_sha256"])
+        with self.assertRaisesRegex(ValueError, "foreign_or_stale_context"):
+            self.check(self.events[:2] + [{**self.events[2], **successor}])
+
+    def test_hosted_only_and_never_ready_cannot_verify(self):
+        for n in (4, 5, 6):  # hosted only, installer exit, first window
+            prefix = self.events[:n]
+            with self.subTest(n=n):
+                state = self.check(prefix)
+                self.assertFalse(state["milestones_complete"])
+                self.assertIsNone(state["verification_sha256"])
+                with self.assertRaisesRegex(ValueError, "required_milestones_incomplete"):
+                    self.check(prefix + [event(n+1, "verify", evidence_sha256=V)])
+        never = self.check(self.events[:6] + [event(7, "block")])
+        self.assertEqual(never["state"], "blocked")
+        self.assertEqual(never["observed_milestones"], list(MILESTONES[:4]))
+        self.assertFalse(never["milestones_complete"])
+
+    def test_early_close_and_duplicate_observation_refused(self):
+        prefix = self.events[:6]  # first window
+        early_close = {**self.events[7], "seq": 7}
+        with self.assertRaisesRegex(ValueError, "unexpected_milestone"):
+            self.check(prefix + [early_close])
+        duplicate = {**self.events[5], "seq": 7}
+        with self.assertRaises(ValueError):
+            self.check(prefix + [duplicate], pins=self.pins(prefix))
+
+    def test_observation_pins_are_independent_and_scoped(self):
+        pins = self.pins(self.events)
+        for altered in (pins[:-1], pins[:-1] + ["2:clean-close:" + MILESTONE_HASHES[-1]],
+                        pins[:-1] + ["1:clean-close:" + "0"*64]):
+            with self.subTest(altered=altered), self.assertRaisesRegex(
+                    ValueError, "missing_or_wrong_milestone_pin"):
+                self.check(self.events, pins=altered)
+        with self.assertRaisesRegex(ValueError, "duplicate_milestone_pin"):
+            self.check(self.events, pins=pins+[pins[0]])
+        with self.assertRaisesRegex(ValueError, "duplicate_milestone_evidence"):
+            self.check(self.events, pins=pins[:-1]+["1:clean-close:"+MILESTONE_HASHES[0]])
+        with self.assertRaisesRegex(ValueError, "duplicate_evidence_pin"):
+            self.check(self.events, pins=pins[:-1]+["1:clean-close:"+V])
+        with self.assertRaisesRegex(ValueError, "unused_milestone_pin"):
+            self.check(self.events[:4], pins=pins)
+        swapped = {**self.events[6], "evidence_sha256": MILESTONE_HASHES[3]}
+        with self.assertRaisesRegex(ValueError, "missing_or_wrong_milestone_pin"):
+            self.check(self.events[:6]+[swapped], pins=pins)
+
+    def test_restart_does_not_carry_observations_or_allow_old_evidence(self):
+        tail = self.events[:6] + [event(7, "block"), event(8, "restart", 2, B),
+                                 event(9, "start", 2, B)]
+        result = self.check(tail, expected=B)
+        self.assertEqual(result["observed_milestones"], [])
+        self.assertFalse(result["milestones_complete"])
+        bad = event(10, "observe", 2, B, milestone_id=MILESTONES[0],
+                    evidence_sha256=MILESTONE_HASHES[0])
+        with self.assertRaisesRegex(ValueError, "missing_or_wrong_milestone_pin"):
+            self.check(tail+[bad], expected=B, pins=self.pins(tail))
+        with self.assertRaisesRegex(ValueError, "duplicate_milestone_evidence"):
+            self.check(tail+[bad], expected=B)
+        fresh = [event(10+i,"observe",2,B,milestone_id=name,
+                       evidence_sha256=chr(ord("a")+i)*64)
+                 for i, name in enumerate(MILESTONES)]
+        result = self.check(tail+fresh+[event(16,"verify",2,B,evidence_sha256=V)],
+                            expected=B)
+        self.assertEqual(result["state"], "verified")
+        self.assertEqual(result["attempt"], 2)
+        self.assertTrue(result["milestones_complete"])
+
+    def test_v1_and_v2_modes_are_explicit(self):
+        minimal = self.events[:2]
+        for required in ((), ("same", "same"), ("bad name",), tuple("x"+str(i) for i in range(33))):
+            with self.subTest(required=required), self.assertRaisesRegex(
+                    ValueError, "invalid_milestone_policy"):
+                self.check(minimal, required=required)
+        with self.assertRaisesRegex(ValueError, "invalid_milestone_policy"):
+            replay.replay(doc(*minimal), A, {V}, MILESTONES)
+        with self.assertRaisesRegex(ValueError, "invalid_event_fields"):
+            replay.replay(doc(*self.events[:3]), A, {V})
+
+    def test_cli_release_success_and_incomplete_failure(self):
+        fixture = ROOT / "fixtures/testing/toolbox-status-replay/release-milestones.json"
+        raw = fixture.read_bytes()
+        verified = json.loads(raw)["events"]
+        self.assertEqual(verified, self.events + [event(9, "verify", evidence_sha256=V)])
+        with tempfile.TemporaryDirectory() as folder:
+            current = Path(folder) / "ledger.json"
+            for evs, expected_code in ((verified, 0), (verified[:4], 1),
+                                       (verified[:6]+[event(7, "block")], 1),
+                                       (verified[:6]+[{**verified[7], "seq": 7}], 2)):
+                current.write_bytes(json.dumps({"schema":"local-status/v2","events":evs}).encode("utf-8"))
+                digest = hashlib.sha256(current.read_bytes()).hexdigest()
+                command = [sys.executable,"-I","-B",str(SCRIPT),str(current),
+                           "--reviewed-ledger-sha256",digest,
+                           "--expected-checkout-sha256",A["checkout_sha256"],
+                           "--expected-source-revision",A["source_revision"],
+                           "--expected-plan-sha256",A["plan_sha256"],
+                           "--reviewed-evidence-sha256",V]
+                for name in MILESTONES:
+                    command.extend(("--required-milestone",name))
+                for pin in self.pins(evs):
+                    command.extend(("--reviewed-milestone",pin))
+                with self.subTest(expected_code=expected_code):
+                    actual = subprocess.run(command, capture_output=True, text=True, timeout=15)
+                    self.assertEqual(actual.returncode, expected_code, actual.stdout+actual.stderr)
+                    report = json.loads(actual.stdout)
+                    self.assertEqual(report["authority"], "none")
+                    if expected_code == 1:
+                        self.assertFalse(report["milestones_complete"])
+
+
 if __name__ == "__main__":
     unittest.main()

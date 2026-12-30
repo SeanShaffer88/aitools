@@ -63,6 +63,29 @@ class Join(unittest.TestCase):
         self.assertEqual(doc["status"], "matching_records")
         self.assertFalse(doc["release_readiness_determined"])
 
+    def test_older_report_cannot_be_reused_for_current_candidate(self):
+        self.policy["candidate_sha"] = "b"*40
+        self.write()
+        rc, doc = self.invoke()
+        self.assertEqual(rc, 1)
+        self.assertEqual(doc["reason"], "wrong_revision_or_artifacts")
+        self.assertFalse(doc["release_readiness_determined"])
+
+    def test_hosted_reports_cannot_fill_missing_native_check(self):
+        row = self.report["checks"][0]
+        row["id"] = "hosted-build"
+        self.policy["required_checks"] = ["hosted-build", "native-editor-ready"]
+        self.write()
+        rc, doc = self.invoke()
+        self.assertEqual(rc, 1)
+        self.assertEqual(doc["reason"], "checklist_mismatch")
+        self.report["checks"].append({"id": "native-editor-ready", "status": "not_run"})
+        self.write()
+        rc, doc = self.invoke()
+        self.assertEqual(rc, 1)
+        self.assertEqual(doc["reason"], "required_check_missing_failed_or_stale")
+        self.assertFalse(doc["release_readiness_determined"])
+
     def test_changed_missing_and_replaced_bytes(self):
         self.report_path.write_bytes(self.report_path.read_bytes() + b" ")
         self.assertEqual(self.invoke()[0], 1)
