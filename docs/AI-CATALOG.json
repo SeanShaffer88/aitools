@@ -2024,6 +2024,9 @@
         "path": "harnesses/windows/display-inventory/README.md"
       },
       {
+        "path": "harnesses/windows/display-inventory/test_display_inventory.py"
+      },
+      {
         "path": "harnesses/windows/freezelab.py"
       },
       {
