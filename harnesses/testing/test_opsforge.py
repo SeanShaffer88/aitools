@@ -85,6 +85,49 @@ class OpsForgeTests(unittest.TestCase):
         self.assertIn(b"opsforge: pass", self.invoke("impact","--policy","impact-policy.json","--diff","changes.diff",machine=False))
         self.assertEqual(before, self.hashes())
 
+    def test_block_diff_explicit_identity_read_only(self):
+        self.put("before.md", "## [A] Export\nOLD_CANARY\n\n## [B] Restore\nSame\n\n## [C] Legacy\nDelete\n")
+        self.put("after.md", "## [B] Restore\nSame\n\n## [A] Export\nNEW_CANARY\n\n## [D] Preview\nAdd\n")
+        before = self.hashes()
+        args = ("block-diff", "--before", "before.md", "--after", "after.md")
+        value, raw = self.invoke(*args)
+        self.assertEqual(value["blocks"], {
+            "format_version": 1, "inserted": ["D"], "deleted": ["C"],
+            "changed": ["A"], "unchanged": ["B"], "rank_changed": ["B", "A"],
+            "relative_order_changed": True})
+        self.assertNotIn(b"CANARY", raw)
+        self.assertEqual(raw, self.invoke(*args)[1])
+        self.assertIn(b"opsforge: pass", self.invoke(*args, machine=False))
+        self.assertEqual(before, self.hashes())
+
+    def test_block_diff_no_false_reorder_and_fences(self):
+        self.put("before.md", "## [A] Title\n```md\n## Example\n```\n\n## [B] Keep\nBody\n")
+        self.put("after.md", "## [C] Insert\n\n## [A] Title\n```md\n## Example\n```\n\n## [B] Keep\nBody\n")
+        path = self.root / "after.md"
+        path.write_bytes(path.read_bytes().replace(b"\n", b"\r\n"))
+        value, _ = self.invoke("block-diff", "--before", "before.md", "--after", "after.md")
+        self.assertEqual(value["blocks"]["unchanged"], ["A", "B"])
+        self.assertFalse(value["blocks"]["relative_order_changed"])
+        self.assertEqual(value["blocks"]["rank_changed"], [])
+        self.assertEqual(value["blocks"]["inserted"], ["C"])
+
+    def test_block_diff_invalid_or_ambiguous_inputs(self):
+        self.put("before.md", "## [A] Approved\nText\n")
+        for bad in ("", "Unmarked preamble\n## [A] Title\n",
+                    "## Unmarked\n", "## [A] One\n## [A] Two\n",
+                    "## [A] One\n## [a] Two\n", "## [a] Case change\n",
+                    "## [A] Title\n## Unmarked\n", "## [A] Title\n```\n",
+                    "## [A] Title\nHeading\n---\n", "## [A] Title\n# Missing\n"):
+            with self.subTest(bad=bad):
+                self.put("after.md", bad)
+                before = self.hashes()
+                value, _ = self.invoke("block-diff", "--before", "before.md",
+                                       "--after", "after.md", code=2)
+                self.assertNotIn("blocks", value)
+                self.assertEqual(before, self.hashes())
+        self.invoke("block-diff", "--before", "before.md", "--after", "../outside.md", code=2)
+        self.invoke("block-diff", "--before", "before.md", "--after", "before.md", code=2)
+
     def test_impact_unmapped_missing_refs_tests_and_target(self):
         data = self.data("impact-policy.json")
         data["reference_files"].append("config/missing.json")
