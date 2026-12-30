@@ -1,0 +1,256 @@
+# One independently reviewed direct-stop synthetic run, no product qualification or promotion.
+name: Fixed dual-custody negative direct stop
+on:
+  push:
+    branches: [test/fixed-dual-custody-negative-stop-20261230]
+    paths:
+      - 'harnesses/windows/qualification/dual-custody/**'
+      - '.github/workflows/test-fixed-dual-custody-negative-stop.yml'
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    if: github.repository == 'SeanShaffer88/aitools' && github.ref == 'refs/heads/test/fixed-dual-custody-negative-stop-20261230'
+    runs-on: windows-2025
+    timeout-minutes: 10
+    env:
+      # Separately reviewed execution-source commit and canonical six-file roster.
+      # These are deliberate invalid placeholders; do not use event SHA as review.
+      REVIEWED_SOURCE_COMMIT: c877051d902502ffff5104f5056ba2b880761ad2
+      REVIEWED_ROSTER_SHA256: 2d7d1424f1fbbddfd98ca2b20bd5afef6c6b7717032cf2d0d5fcd258015afc78
+    steps:
+      - name: Refuse unreviewed immutable source pins before checkout
+        shell: pwsh
+        run: |
+          if ($env:REVIEWED_SOURCE_COMMIT -cnotmatch '^[0-9a-f]{40}$' -or $env:REVIEWED_ROSTER_SHA256 -cnotmatch '^[0-9a-f]{64}$') { throw 'Independent source and roster pins required' }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          ref: ${{ env.REVIEWED_SOURCE_COMMIT }}
+      - name: Review gate, offline build, pin exact payload
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $PSNativeCommandUseErrorActionPreference = $true
+          $source = (Resolve-Path -LiteralPath "harnesses/windows/qualification/dual-custody").Path
+          if ((Get-Content "$source/Program.cs" -Raw).Contains("const bool SourceOnly=true;")) { throw "Source-only review hold" }
+          if ((git rev-parse HEAD).Trim() -cne $env:REVIEWED_SOURCE_COMMIT) { throw "Unexpected independently reviewed source revision" }
+          $sourcePaths=@('DualCustody.csproj','OwnedCaptureJob.cs','ProcessIdentity.cs','Program.cs','Protocol.cs','global.json')
+          $rosterText=''
+          foreach($name in $sourcePaths) {
+            $item=Get-Item -LiteralPath (Join-Path $source $name)
+            if ($item.PSIsContainer -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -or $item.Length -le 0) { throw 'Invalid reviewed source file' }
+            $digest=(Get-FileHash -LiteralPath $item.FullName).Hash.ToLowerInvariant()
+            $rosterText += "$name`t$($item.Length)`t$digest`n"
+          }
+          $rosterSha=[Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($rosterText))).ToLowerInvariant()
+          if($rosterSha -cne $env:REVIEWED_ROSTER_SHA256) { throw 'Independent source roster mismatch' }
+          $scratch = Join-Path $env:RUNNER_TEMP "fixed-dual-custody"
+          if (Test-Path -LiteralPath $scratch) { throw "Scratch exists" }
+          New-Item -ItemType Directory -Path $scratch | Out-Null
+          $build = Join-Path $scratch "source"
+          New-Item -ItemType Directory -Path $build | Out-Null
+          foreach ($name in $sourcePaths) {
+            Copy-Item -LiteralPath (Join-Path $source $name) -Destination (Join-Path $build $name)
+          }
+          $empty = Join-Path $scratch "empty"; New-Item -ItemType Directory -Path $empty | Out-Null
+          $env:DOTNET_CLI_HOME = Join-Path $scratch "cli-home"
+          $env:DOTNET_SKIP_FIRST_TIME_EXPERIENCE="1"
+          $env:DOTNET_CLI_TELEMETRY_OPTOUT="1"
+          $env:DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE="true"
+          $env:NUGET_PACKAGES=Join-Path $scratch "packages"
+          Push-Location $build
+          try {
+            if ((dotnet --version).Trim() -cne "10.0.405") { throw "Already-installed pinned SDK unavailable" }
+            dotnet restore DualCustody.csproj --source $empty --disable-parallel
+            dotnet build DualCustody.csproj -c Release --no-restore --disable-build-servers -o "$scratch/out" -p:UseSharedCompilation=false
+          } finally { Pop-Location }
+          $expected=@("DualCustody.exe","DualCustody.dll","DualCustody.deps.json","DualCustody.runtimeconfig.json","DualCustody.pdb")
+          $actual=@(Get-ChildItem -LiteralPath "$scratch/out" -Force)
+          if ($actual.Count -ne $expected.Count -or @($actual|Where-Object { $_.PSIsContainer -or $_.Name -cnotin $expected -or ($_.Attributes -band [IO.FileAttributes]::ReparsePoint) }).Count) { throw "Build payload roster" }
+          $manifest=@($actual|Sort-Object Name|ForEach-Object { [ordered]@{name=$_.Name;size=$_.Length;sha256=(Get-FileHash -LiteralPath $_.FullName).Hash.ToLowerInvariant()} })
+          $manifest|ConvertTo-Json|Set-Content -LiteralPath "$scratch/out/payload-manifest.json" -Encoding utf8NoBOM
+          $identity=[ordered]@{source_commit=(git rev-parse HEAD).Trim();workflow_event_commit=$env:GITHUB_SHA;reviewed_roster_sha256=$rosterSha;sdk="10.0.405";manifest_sha256=(Get-FileHash -LiteralPath "$scratch/out/payload-manifest.json").Hash.ToLowerInvariant();apphost_sha256=(Get-FileHash -LiteralPath "$scratch/out/DualCustody.exe").Hash.ToLowerInvariant();payload=$manifest}
+          $identity|ConvertTo-Json -Depth 5|Set-Content -LiteralPath "$scratch/identity.json" -Encoding utf8NoBOM
+          "DUAL_CUSTODY_SCRATCH=$scratch" >> $env:GITHUB_ENV
+      - name: Execute bounded synthetic-only review
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $PSNativeCommandUseErrorActionPreference = $true
+          @'
+          import hashlib,json,os,pathlib,re,stat,subprocess,sys,uuid
+          root=pathlib.Path(os.environ["DUAL_CUSTODY_SCRATCH"])
+          out=root/"out"
+          identity=json.loads((root/"identity.json").read_text(encoding="utf-8"))
+          cases={"Normal","GuardLoss","SupervisorLoss","WrongAck","MissingAck","Replay","BadOffer","ForeignPeer"}
+          roles={"driver","supervisor","guard","candidate","other-member","foreign","idle"}
+          # Safe fixed codes are read from the independently pinned source only.
+          # The program never emits arbitrary exception messages or path/handle data.
+          source=(root/"source/Program.cs").read_text(encoding="utf-8")
+          stages=set(re.findall(r'Mark\("([a-z0-9-]+)"\)',source))|{"entry"}
+          fixed_literals=set(re.findall(r'"([a-z0-9-]{1,80})"',source))
+          rejection={"Malformed","WrongKind","WrongCase","WrongNonce","WrongFields","PeerEof","ReadTimeout","Unknown"}
+          identity_states={"NotLaunched","Verified","Exited","PidUnavailable","PidMismatch","TimeUnavailable","TimeMismatch","PathUnavailable","PathMismatch","ExitQueryUnavailable","ExitStateMismatch","WaitUnavailable","HashUnavailable","HashMismatch"}
+          reason_codes=fixed_literals|{"protocol-"+x for x in rejection}
+          def norm(s):
+              assert isinstance(s,str) and re.fullmatch(r"[0-9A-Fa-f]{64}",s)
+              return s.lower()
+          def sha_bytes(b): return hashlib.sha256(b).hexdigest()
+          def sha(p):
+              with p.open("rb") as f: return hashlib.file_digest(f,"sha256").hexdigest()
+          def strict_obj(raw):
+              def unique(pairs):
+                  obj={}
+                  for k,v in pairs:
+                      if k in obj: raise ValueError("duplicate-field")
+                      obj[k]=v
+                  return obj
+              obj=json.loads(raw,object_pairs_hook=unique)
+              if not isinstance(obj,dict): raise ValueError("not-object")
+              return obj
+          def verify():
+              assert sha(out/"payload-manifest.json")==norm(identity["manifest_sha256"])
+              for e in identity["payload"]:
+                  p=out/e["name"]
+                  assert p.is_file() and p.stat().st_size==e["size"] and sha(p)==norm(e["sha256"])
+          def is_plain(p):
+              st=p.stat(follow_symlinks=False)
+              return not (getattr(st,"st_file_attributes",0)&stat.FILE_ATTRIBUTE_REPARSE_POINT)
+          boolean_keys={"qualified","syntheticOnly","peerSignaled","beforeStopLivePair","candidateSignaled","otherOwnedMemberSignaled","exactBefore","resumed","stop","peerLost","cleanup","ranBeforeAck","actualCustody","noStart","foreignPeerRefused","peerCleanup","candidateCreated","candidateResumed","cleanupObserved","lastAccountSession","outerLaunched","stopIssued","outerClosure","outerSignal","caseReceiptScopeKnown","negativeDirectStopAttempted","negativeClosureObserved"}
+          count_keys={"active","listed","outerActive","outerListed","nativeError","supervisorExitAfterEmergencyCleanup","negativeDirectStopError","completedControls","partial"}
+          text_sets={"scenario":cases,"role":roles,"stage":stages,"reason":reason_codes,"prior":reason_codes,"lastIdentity":identity_states,"ackRejection":rejection,"observedRefusal":{"sent-wrong-nonce","withheld-ack","replayed-hello","exact-time-mismatch"},"stopBy":{"guard","supervisor"},"scope":{"cleanup-only-guard-exit-unverified"},"kind":{"driver-failure"}}
+          def safe_record(obj):
+              if not isinstance(obj,dict) or obj.get("syntheticOnly") is not True or type(obj.get("qualified")) is not bool: return False
+              for k,v in obj.items():
+                  if k in boolean_keys:
+                      if v is not None and type(v) is not bool: return False
+                  elif k in count_keys:
+                      if v is not None and (type(v) is not int or not 0<=v<=65535): return False
+                  elif k in text_sets:
+                      if v is not None and (not isinstance(v,str) or v not in text_sets[k]): return False
+                  elif k=="guardRefusalSha":
+                      if v is not None: norm(v)
+                  elif k=="failureSchema":
+                      if type(v) is not int or v!=1: return False
+                  else: return False
+              return True
+          safe_failure_leaves={r+"-failure.json" for r in roles-{"driver"}}
+          def preserve_cases():
+              review=root/"case-receipts";review.mkdir(exist_ok=False)
+              found={};retained=[];refused=0
+              dirs=[d for d in out.iterdir() if d.is_dir()]
+              if len(dirs)>8: return found,retained,1
+              for d in dirs:
+                  try:
+                      if uuid.UUID(hex=d.name).hex!=d.name or not is_plain(d): raise ValueError("scope")
+                      leaves=list(d.iterdir())
+                      if len(leaves)>8: raise ValueError("case-bound")
+                  except (OSError,ValueError):
+                      refused+=1;continue
+                  for p in leaves:
+                      try:
+                          if p.name not in {"supervisor.json","guard.json"}|safe_failure_leaves or not p.is_file() or not is_plain(p) or not 0<p.stat().st_size<=4096: raise ValueError("leaf")
+                          raw=p.read_bytes()
+                          if len(raw)>4096 or raw!=p.read_bytes(): raise ValueError("changing-file")
+                          obj=strict_obj(raw)
+                          if not safe_record(obj) or obj.get("scenario") not in cases: raise ValueError("unsafe-receipt")
+                          case=obj["scenario"];key=(case,p.name)
+                          if case in {"WrongAck","MissingAck","Replay","BadOffer"} and p.name=="supervisor.json" and obj.get("qualified") is True:
+                              if not (obj.get("negativeDirectStopAttempted") is True and type(obj.get("negativeDirectStopError")) is int and obj["negativeDirectStopError"]==0 and obj.get("negativeClosureObserved") is True and obj.get("stop") is True and obj.get("resumed") is False and obj.get("ranBeforeAck") is False and obj.get("candidateSignaled") is True and type(obj.get("active")) is int and obj["active"]==0 and type(obj.get("listed")) is int and obj["listed"]==0):
+                                  raise ValueError("negative-direct-stop-receipt")
+                          if key in found: raise ValueError("receipt-duplicate")
+                          if p.name in safe_failure_leaves and (obj.get("failureSchema")!=1 or obj.get("qualified") is not False or p.name!=obj.get("role","")+"-failure.json"): raise ValueError("failure-schema")
+                          digest=sha_bytes(raw);found[key]=(digest,obj["qualified"])
+                          with (review/(case+"-"+p.name)).open("xb") as f:f.write(raw)
+                          retained.append({"scenario":case,"leaf":p.name,"sha256":digest,"bytes":len(raw)})
+                      except (OSError,ValueError,TypeError,AssertionError,KeyError):
+                          refused+=1
+              return found,retained,refused
+          def save_hold(reason,exit_code=None,stdout_size=None,stderr_size=None,driver=None,retained=None,refused=0):
+              result={"qualified":False,"reason":reason,"exitCode":exit_code,"stdoutBytes":stdout_size,"stderrBytes":stderr_size,"driver":driver,"retainedReceipts":retained or [],"refusedReceiptCount":refused,"nativeClientQualified":False,"guiCoverQualified":False,"captureQualified":False}
+              (root/"receipt.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
+              print(json.dumps(result,indent=2));sys.exit("Held synthetic diagnostic; no completed qualification")
+          try: verify()
+          except (OSError,ValueError,AssertionError,KeyError,TypeError):
+              save_hold("preflight-payload-pin-refusal")
+          env=os.environ.copy()
+          env["DUAL_CUSTODY_REVIEWED_MANIFEST_SHA256"]=norm(identity["manifest_sha256"])
+          env["DUAL_CUSTODY_REVIEWED_APPHOST_SHA256"]=norm(identity["apphost_sha256"])
+          run=None;launch_failure=None;stdout_size=None;stderr_size=None;exit_code=None
+          try:
+              run=subprocess.run([str(out/"DualCustody.exe"),"--fixed-dual-custody-reviewed"],cwd=out,env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=330,creationflags=subprocess.DETACHED_PROCESS)
+              stdout_size=len(run.stdout);stderr_size=len(run.stderr);exit_code=run.returncode
+          except subprocess.TimeoutExpired as e:
+              launch_failure="external-timeout";stdout_size=len(e.stdout or b"");stderr_size=len(e.stderr or b"")
+          except OSError:
+              launch_failure="fixed-launch-refused"
+          try: found,retained,refused=preserve_cases()
+          except (OSError,ValueError,TypeError,AssertionError,KeyError):
+              save_hold("receipt-intake-unknown",exit_code,stdout_size,stderr_size)
+          if launch_failure:
+              save_hold(launch_failure,exit_code,stdout_size,stderr_size,retained=retained,refused=refused)
+          try: verify()
+          except (OSError,ValueError,AssertionError,KeyError,TypeError):
+              save_hold("postrun-payload-pin-refusal",exit_code,stdout_size,stderr_size,retained=retained,refused=refused)
+          if stdout_size>65536 or stderr_size>4096:
+              save_hold("stream-bound",exit_code,stdout_size,stderr_size,retained=retained,refused=refused)
+          if not stdout_size:
+              save_hold("empty-result-stream",exit_code,stdout_size,stderr_size,retained=retained,refused=refused)
+          try: result=strict_obj(run.stdout)
+          except (ValueError,UnicodeError):
+              save_hold("invalid-result-object",exit_code,stdout_size,stderr_size,retained=retained,refused=refused)
+          if result.get("kind")=="driver-failure":
+              try: valid_failure=safe_record(result) and result.get("failureSchema")==1 and result.get("qualified") is False and result.get("role")=="driver"
+              except (AssertionError,TypeError,ValueError): valid_failure=False
+              save_hold("fixed-driver-refusal" if valid_failure else "unsafe-driver-receipt",exit_code,stdout_size,stderr_size,result if valid_failure else None,retained,refused)
+          try:
+              if run.returncode!=2 or result.get("passed")!=7 or result.get("partial")!=1 or result.get("expected")!=8 or result.get("overallQualified") is not False or norm(result.get("selfSha"))!=norm(identity["apphost_sha256"]): raise ValueError("fixture-hold")
+              allowed={"qualification","passed","partial","expected","selfSha","receipts","overallQualified","nativeClientQualified","guiCoverQualified","captureQualified"}
+              assert set(result)==allowed and result["qualification"]=="fixed-dual-custody-only"
+              assert all(type(result[k]) is int for k in ("passed","partial","expected"))
+              rows=result["receipts"]
+              if not isinstance(rows,list) or len(rows)!=8 or any(not isinstance(r,dict) for r in rows) or {r["scenario"] for r in rows}!=cases: raise ValueError("case-roster")
+              assert result.get("nativeClientQualified") is False and result.get("guiCoverQualified") is False and result.get("captureQualified") is False
+              assert refused==0
+              normalized=[]
+              for r in rows:
+                  case=r["scenario"]; common={"scenario","receiptSha","outerSignal","outerActive","outerListed","qualified"}
+                  extra={"reason"} if case=="SupervisorLoss" else set() if case=="ForeignPeer" else {"guardSha"}
+                  assert set(r)==common|extra
+                  assert r["outerSignal"] is True and type(r["outerActive"]) is int and r["outerActive"]==0 and type(r["outerListed"]) is int and r["outerListed"]==0 and r["qualified"] is (case!="SupervisorLoss")
+                  main="guard.json" if case=="SupervisorLoss" else "supervisor.json"
+                  digest=norm(r["receiptSha"])
+                  assert found.pop((case,main))==(digest,case!="SupervisorLoss")
+                  row={"scenario":case,"receiptSha":digest,"outerSignal":True,"outerActive":0,"outerListed":0,"qualified":case!="SupervisorLoss"}
+                  if case in {"Normal","WrongAck","MissingAck","Replay","BadOffer"}:
+                      guard_hash=norm(r["guardSha"])
+                      assert found.pop((case,"guard.json"))==(guard_hash,True)
+                      row["guardSha"]=guard_hash
+                  elif case=="GuardLoss":
+                      assert r["guardSha"] is None
+                      row["guardSha"]=None
+                  elif case=="SupervisorLoss":
+                      assert r["reason"]=="guard-exit-unverified"
+                      row["reason"]="guard-exit-unverified"
+                  normalized.append(row)
+              assert not found
+              # Exact known-only summary: no raw aggregate or extra row field is emitted.
+              result={"qualification":"fixed-dual-custody-only","passed":7,"partial":1,"expected":8,"selfSha":norm(result["selfSha"]),"receipts":normalized,"overallQualified":False,"nativeClientQualified":False,"guiCoverQualified":False,"captureQualified":False}
+              (root/"receipt.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
+              print(json.dumps(result,indent=2));sys.exit("Known partial: guard exit not independently verified; no qualification")
+          except (ValueError,AssertionError,KeyError,TypeError):
+              save_hold("result-receipt-mismatch",exit_code,stdout_size,stderr_size,retained=retained,refused=refused)
+          '@ | python -I -S -B -
+      - name: Preserve synthetic receipt only
+        if: always() && env.DUAL_CUSTODY_SCRATCH != ''
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: fixed-dual-custody-receipt
+          path: |
+            ${{ env.DUAL_CUSTODY_SCRATCH }}/identity.json
+            ${{ env.DUAL_CUSTODY_SCRATCH }}/receipt.json
+            ${{ env.DUAL_CUSTODY_SCRATCH }}/case-receipts/
+          if-no-files-found: error
+          retention-days: 30
