@@ -2727,7 +2727,7 @@
       "kind": "python",
       "help": true,
       "dry_run": false,
-      "size_bytes": 32252,
+      "size_bytes": 36700,
       "summary": "Inspect textual diffs, minimize bounded data reproductions, and maintain a local regression ledger",
       "platforms": [
         "windows",
