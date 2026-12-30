@@ -2,7 +2,7 @@
 // Fixed binary protocol. No paths, commands, generic PID input or variable frames.
 using System.Buffers.Binary;
 using System.Security.Cryptography;
-internal enum Kind : int { Hello=1, Offer=2, Ack=3, Running=4, Pair=5, Stop=6, Done=7 }
+internal enum Kind : int { Hello=1, Offer=2, Ack=3, Running=4, Pair=5, Stop=6, Done=7, ObserverOffer=8, ObserverAck=9 }
 internal enum Scenario : int { Normal=1, GuardLoss=2, SupervisorLoss=3, WrongAck=4, MissingAck=5, Replay=6, BadOffer=7, ForeignPeer=8 }
 internal enum Rejection { Malformed, WrongKind, WrongCase, WrongNonce, WrongFields, PeerEof, ReadTimeout, Unknown }
 internal sealed class ProtocolRejection : IOException { internal Rejection Code {get;} internal ProtocolRejection(Rejection code):base(code.ToString()){Code=code;} }
@@ -35,7 +35,10 @@ internal readonly record struct Frame(Kind Kind, Scenario Case, Guid Nonce, long
   if(f.Case!=expectedCase)throw new ProtocolRejection(Rejection.WrongCase);
   if(f.Nonce==Guid.Empty||f.Nonce!=nonce)throw new ProtocolRejection(Rejection.WrongNonce);
   if(f.Kind!=expected)throw new ProtocolRejection(Rejection.WrongKind);
-  if(f.Kind==global::Kind.Offer?(f.Job<=0||f.Child<=0||f.Job==f.Child||f.Pid==0||f.Creation<=0):(f.Job!=0||f.Child!=0||f.Pid!=0||f.Creation!=0))
+  if(f.Kind is global::Kind.ObserverOffer or global::Kind.ObserverAck){
+   if(f.Case!=Scenario.SupervisorLoss)throw new ProtocolRejection(Rejection.WrongCase);
+   if(f.Kind==global::Kind.ObserverOffer?(f.Job!=0||f.Child!=0||f.Pid==0||f.Creation<=0):(f.Job!=0||f.Child!=0||f.Pid!=0||f.Creation!=0))throw new ProtocolRejection(Rejection.WrongFields);
+  }else if(f.Kind==global::Kind.Offer?(f.Job<=0||f.Child<=0||f.Job==f.Child||f.Pid==0||f.Creation<=0):(f.Job!=0||f.Child!=0||f.Pid!=0||f.Creation!=0))
       throw new ProtocolRejection(Rejection.WrongFields);
   return f;
  }
@@ -66,6 +69,19 @@ internal static class ProtocolTests {
   Reject(offer,Rejection.WrongKind,Kind.Ack);Reject(offer with{Job=0},Rejection.WrongFields);Reject(offer with{Child=0},Rejection.WrongFields);Reject(offer with{Child=16},Rejection.WrongFields);
   Reject(offer with{Pid=0},Rejection.WrongFields);Reject(offer with{Creation=0},Rejection.WrongFields);Reject(new Frame(Kind.Ack,Scenario.Normal,n,16),Rejection.WrongFields,Kind.Ack);
   Reject(offer with{Kind=(Kind)99},Rejection.Malformed);
+  var observer=new Frame(Kind.ObserverOffer,Scenario.SupervisorLoss,n,0,0,100,12345);
+  var observerAck=new Frame(Kind.ObserverAck,Scenario.SupervisorLoss,n);
+  Check(Frame.Decode(observer.Encode(),Kind.ObserverOffer,Scenario.SupervisorLoss,n)==observer);
+  Check(Frame.Decode(observerAck.Encode(),Kind.ObserverAck,Scenario.SupervisorLoss,n)==observerAck);
+  Reject(observer with{Case=Scenario.Normal},Rejection.WrongCase,Kind.ObserverOffer,Scenario.Normal);
+  Reject(observer with{Nonce=Guid.Empty},Rejection.WrongNonce,Kind.ObserverOffer,Scenario.SupervisorLoss);
+  Reject(observer with{Job=16},Rejection.WrongFields,Kind.ObserverOffer,Scenario.SupervisorLoss);
+  Reject(observer with{Child=20},Rejection.WrongFields,Kind.ObserverOffer,Scenario.SupervisorLoss);
+  Reject(observer with{Pid=0},Rejection.WrongFields,Kind.ObserverOffer,Scenario.SupervisorLoss);
+  Reject(observer with{Creation=0},Rejection.WrongFields,Kind.ObserverOffer,Scenario.SupervisorLoss);
+  Reject(observer,Rejection.WrongKind,Kind.ObserverAck,Scenario.SupervisorLoss);
+  Reject(observerAck with{Pid=100},Rejection.WrongFields,Kind.ObserverAck,Scenario.SupervisorLoss);
+  Reject(observerAck with{Case=Scenario.Normal},Rejection.WrongCase,Kind.ObserverAck,Scenario.Normal);
   var b=offer.Encode();b[63]=1;try{_=Frame.Decode(b,Kind.Offer,Scenario.Normal,n);Check(false);}catch(ProtocolRejection ex){Check(ex.Code==Rejection.Malformed);}
   foreach(Scenario c in Enum.GetValues<Scenario>())foreach(Rejection rejected in Enum.GetValues<Rejection>()){
    bool expected=(c==Scenario.WrongAck&&rejected==Rejection.WrongNonce)||(c==Scenario.Replay&&rejected==Rejection.WrongKind)||(c==Scenario.MissingAck&&rejected==Rejection.ReadTimeout)||(c==Scenario.BadOffer&&rejected==Rejection.PeerEof);
