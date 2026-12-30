@@ -44,3 +44,6 @@ jobs:
       - name: Run Windows x64 cross-repo suite and CI gates
         shell: pwsh
         run: pwsh -NoProfile -File tools/ci/run-all-checks.ps1
+      - name: Run bounded private registry fixture in disposable runner
+        shell: pwsh
+        run: python -I -B harnesses/windows/private-registry-hive/private_hive.py --parent . --run-synthetic

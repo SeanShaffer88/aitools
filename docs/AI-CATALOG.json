@@ -2072,6 +2072,12 @@
         "path": "harnesses/windows/offscreen_win32_fixture.py"
       },
       {
+        "path": "harnesses/windows/private-registry-hive/README.md"
+      },
+      {
+        "path": "harnesses/windows/private-registry-hive/private_hive.py"
+      },
+      {
         "path": "harnesses/windows/qualification/.gitattributes"
       },
       {

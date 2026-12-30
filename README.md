@@ -30,6 +30,7 @@ At project kickoff or when you resume work, start with the
 | Run the steps in a reviewed `gate.toml` | [GateRunner 0.1.3 on PyPI](https://pypi.org/project/gaterunner/0.1.3/) |
 | Find the first diagnostic in a failed GateRunner step | [Failure Brief](docs/FAILURE-BRIEF.md) |
 | Review helper platforms, requirements, write boundaries, and test evidence | [Build/release tool review](docs/BUILD-RELEASE-TOOL-REVIEW.md) |
+| Test registry APIs with synthetic private-file keys | [Private registry-file fixture](harnesses/windows/private-registry-hive/README.md) |
 | Intake reviewed Windows qualification evidence | [Windows qualification lab](harnesses/windows/qualification/README.md) |
 | Plan a bounded offscreen GPU fixture | [D3D11 synthetic workload](harnesses/windows/d3d11-bounded-fixture/README.md) |
 | Generate and verify original synthetic file-type fixtures | [FileTypeTestPack](docs/FILETYPE-TEST-PACK.md) |
