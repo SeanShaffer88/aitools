@@ -1,0 +1,152 @@
+# One explicitly reviewed fixed non-media diagnostic; no product qualification or promotion.
+name: Fixed dual-custody non-media diagnostic
+on:
+  push:
+    branches: [test/fixed-dual-custody-reviewed-20261230]
+    paths:
+      - 'harnesses/windows/qualification/dual-custody/**'
+      - '.github/workflows/test-fixed-dual-custody.yml'
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    if: github.repository == 'SeanShaffer88/aitools' && github.ref == 'refs/heads/test/fixed-dual-custody-reviewed-20261230'
+    runs-on: windows-2025
+    timeout-minutes: 10
+    env:
+      # Separately reviewed execution-source commit and canonical six-file roster.
+      # These are deliberate invalid placeholders; do not use event SHA as review.
+      REVIEWED_SOURCE_COMMIT: b5cd029f03405dfebf54c0206ec2fc2c4e69b1fe
+      REVIEWED_ROSTER_SHA256: 24b609f35b5390fc6371f6a61be9d7124c0a3d4f0602c239fc02920958a18384
+    steps:
+      - name: Refuse unreviewed immutable source pins before checkout
+        shell: pwsh
+        run: |
+          if ($env:REVIEWED_SOURCE_COMMIT -cnotmatch '^[0-9a-f]{40}$' -or $env:REVIEWED_ROSTER_SHA256 -cnotmatch '^[0-9a-f]{64}$') { throw 'Independent source and roster pins required' }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          ref: ${{ env.REVIEWED_SOURCE_COMMIT }}
+      - name: Review gate, offline build, pin exact payload
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $PSNativeCommandUseErrorActionPreference = $true
+          $source = (Resolve-Path -LiteralPath "harnesses/windows/qualification/dual-custody").Path
+          if ((Get-Content "$source/Program.cs" -Raw).Contains("const bool SourceOnly=true;")) { throw "Source-only review hold" }
+          if ((git rev-parse HEAD).Trim() -cne $env:REVIEWED_SOURCE_COMMIT) { throw "Unexpected independently reviewed source revision" }
+          $sourcePaths=@('DualCustody.csproj','OwnedCaptureJob.cs','ProcessIdentity.cs','Program.cs','Protocol.cs','global.json')
+          $rosterText=''
+          foreach($name in $sourcePaths) {
+            $item=Get-Item -LiteralPath (Join-Path $source $name)
+            if ($item.PSIsContainer -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -or $item.Length -le 0) { throw 'Invalid reviewed source file' }
+            $digest=(Get-FileHash -LiteralPath $item.FullName).Hash.ToLowerInvariant()
+            $rosterText += "$name`t$($item.Length)`t$digest`n"
+          }
+          $rosterSha=[Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($rosterText))).ToLowerInvariant()
+          if($rosterSha -cne $env:REVIEWED_ROSTER_SHA256) { throw 'Independent source roster mismatch' }
+          $scratch = Join-Path $env:RUNNER_TEMP "fixed-dual-custody"
+          if (Test-Path -LiteralPath $scratch) { throw "Scratch exists" }
+          New-Item -ItemType Directory -Path $scratch | Out-Null
+          $build = Join-Path $scratch "source"
+          New-Item -ItemType Directory -Path $build | Out-Null
+          foreach ($name in $sourcePaths) {
+            Copy-Item -LiteralPath (Join-Path $source $name) -Destination (Join-Path $build $name)
+          }
+          $empty = Join-Path $scratch "empty"; New-Item -ItemType Directory -Path $empty | Out-Null
+          $env:DOTNET_CLI_HOME = Join-Path $scratch "cli-home"
+          $env:DOTNET_SKIP_FIRST_TIME_EXPERIENCE="1"
+          $env:DOTNET_CLI_TELEMETRY_OPTOUT="1"
+          $env:DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE="true"
+          $env:NUGET_PACKAGES=Join-Path $scratch "packages"
+          Push-Location $build
+          try {
+            if ((dotnet --version).Trim() -cne "10.0.405") { throw "Already-installed pinned SDK unavailable" }
+            dotnet restore DualCustody.csproj --source $empty --disable-parallel
+            dotnet build DualCustody.csproj -c Release --no-restore --disable-build-servers -o "$scratch/out" -p:UseSharedCompilation=false
+          } finally { Pop-Location }
+          $expected=@("DualCustody.exe","DualCustody.dll","DualCustody.deps.json","DualCustody.runtimeconfig.json","DualCustody.pdb")
+          $actual=@(Get-ChildItem -LiteralPath "$scratch/out" -Force)
+          if ($actual.Count -ne $expected.Count -or @($actual|Where-Object { $_.PSIsContainer -or $_.Name -cnotin $expected -or ($_.Attributes -band [IO.FileAttributes]::ReparsePoint) }).Count) { throw "Build payload roster" }
+          $manifest=@($actual|Sort-Object Name|ForEach-Object { [ordered]@{name=$_.Name;size=$_.Length;sha256=(Get-FileHash -LiteralPath $_.FullName).Hash.ToLowerInvariant()} })
+          $manifest|ConvertTo-Json|Set-Content -LiteralPath "$scratch/out/payload-manifest.json" -Encoding utf8NoBOM
+          $identity=[ordered]@{source_commit=(git rev-parse HEAD).Trim();workflow_event_commit=$env:GITHUB_SHA;reviewed_roster_sha256=$rosterSha;sdk="10.0.405";manifest_sha256=(Get-FileHash -LiteralPath "$scratch/out/payload-manifest.json").Hash.ToLowerInvariant();apphost_sha256=(Get-FileHash -LiteralPath "$scratch/out/DualCustody.exe").Hash.ToLowerInvariant();payload=$manifest}
+          $identity|ConvertTo-Json -Depth 5|Set-Content -LiteralPath "$scratch/identity.json" -Encoding utf8NoBOM
+          "DUAL_CUSTODY_SCRATCH=$scratch" >> $env:GITHUB_ENV
+      - name: Execute bounded synthetic-only review
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $PSNativeCommandUseErrorActionPreference = $true
+          @'
+          import hashlib,json,os,pathlib,re,subprocess,sys
+          root=pathlib.Path(os.environ["DUAL_CUSTODY_SCRATCH"])
+          out=root/"out"
+          identity=json.loads((root/"identity.json").read_text(encoding="utf-8"))
+          def normalize(s):
+              assert isinstance(s,str) and re.fullmatch(r"[0-9A-Fa-f]{64}",s)
+              return s.lower()
+          def sha(p):
+              with p.open("rb") as f: return hashlib.file_digest(f,"sha256").hexdigest()
+          def verify():
+              assert sha(out/"payload-manifest.json")==normalize(identity["manifest_sha256"])
+              for e in identity["payload"]:
+                  p=out/e["name"]
+                  assert p.is_file() and p.stat().st_size==e["size"] and sha(p)==normalize(e["sha256"])
+          verify()
+          env=os.environ.copy()
+          env["DUAL_CUSTODY_REVIEWED_MANIFEST_SHA256"]=normalize(identity["manifest_sha256"])
+          env["DUAL_CUSTODY_REVIEWED_APPHOST_SHA256"]=normalize(identity["apphost_sha256"])
+          try:
+              run=subprocess.run([str(out/"DualCustody.exe"),"--fixed-dual-custody-reviewed"],cwd=out,env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=330,creationflags=subprocess.DETACHED_PROCESS)
+              verify()
+              if len(run.stdout)>65536 or len(run.stderr)>4096: raise ValueError("stream-bound")
+              result=json.loads(run.stdout)
+              if run.returncode!=2 or result.get("passed")!=7 or result.get("partial")!=1 or result.get("expected")!=8 or result.get("overallQualified") is not False or normalize(result.get("selfSha"))!=normalize(identity["apphost_sha256"]): raise ValueError("fixture-hold")
+              expected_cases={"Normal","GuardLoss","SupervisorLoss","WrongAck","MissingAck","Replay","BadOffer","ForeignPeer"}
+              rows=result.get("receipts",[])
+              assert len(rows)==8 and {r["scenario"] for r in rows}==expected_cases
+              assert all(r.get("outerSignal") is True and r.get("outerActive")==0 and r.get("outerListed")==0 and r.get("qualified") is (r["scenario"]!="SupervisorLoss") for r in rows)
+              assert result.get("nativeClientQualified") is False and result.get("guiCoverQualified") is False and result.get("captureQualified") is False
+              review=root/"case-receipts"
+              review.mkdir(exist_ok=False)
+              found={}
+              for d in out.iterdir():
+                  if not d.is_dir(): continue
+                  import uuid
+                  assert uuid.UUID(hex=d.name).hex==d.name and not d.is_symlink()
+                  for p in d.iterdir():
+                      assert p.name in {"supervisor.json","guard.json"} and p.is_file() and not p.is_symlink() and 0<p.stat().st_size<=4096
+                      value=json.loads(p.read_bytes())
+                      case=value["scenario"]
+                      assert case in expected_cases and value["qualified"] is (case!="SupervisorLoss") and value["syntheticOnly"] is True
+                      key=(case,p.name)
+                      assert key not in found
+                      digest=sha(p)
+                      found[key]=digest
+                      (review/(case+"-"+p.name)).write_bytes(p.read_bytes())
+              for r in rows:
+                  case=r["scenario"]
+                  main="guard.json" if case=="SupervisorLoss" else "supervisor.json"
+                  assert found.pop((case,main))==normalize(r["receiptSha"])
+                  if case in {"Normal","WrongAck","MissingAck","Replay","BadOffer"}: assert found.pop((case,"guard.json"))==normalize(r["guardSha"])
+              assert not found
+              (root/"receipt.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
+              print(json.dumps(result,indent=2))
+              sys.exit("Known partial: guard exit not independently verified; no qualification")
+          except (subprocess.TimeoutExpired,ValueError,AssertionError):
+              (root/"receipt.json").write_text('{"qualified":false,"reason":"bounded-run-held-no-closure-claim"}\n',encoding="utf-8")
+              sys.exit("Held. No native client, cover or capture claim.")
+          '@ | python -I -S -B -
+      - name: Preserve synthetic receipt only
+        if: always() && env.DUAL_CUSTODY_SCRATCH != ''
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: fixed-dual-custody-receipt
+          path: |
+            ${{ env.DUAL_CUSTODY_SCRATCH }}/identity.json
+            ${{ env.DUAL_CUSTODY_SCRATCH }}/receipt.json
+            ${{ env.DUAL_CUSTODY_SCRATCH }}/case-receipts/
+          if-no-files-found: error
+          retention-days: 30
