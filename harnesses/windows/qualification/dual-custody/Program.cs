@@ -248,7 +248,7 @@ internal static class Program {
   Mark("supervisor-guard-launch");var guard=Launch("guard",c,n);using var guardHandle=guard.P;long guardCreated=Exact(guardHandle,guard.Pid);
   using(var ct=new CancellationTokenSource(3000))pipe.WaitForConnectionAsync(ct.Token).GetAwaiter().GetResult();
   Mark("supervisor-peer-identity");Check(GetNamedPipeClientProcessId(pipe.SafePipeHandle,out uint peer)&&peer==guard.Pid&&Exact(guardHandle,peer,guardCreated)>0,"client-identity");_=Read(pipe,Kind.Hello,c,n);
-  var gate=new ProtocolGate();var owned=new OwnedCaptureJob();bool resumed=false,stop=false,clean=false,exactBefore=false,peerLost=false,beforeStopLivePair=false,candidateSignaled=false,otherOwnedMemberSignaled=false,ranBeforeAck=false;uint? finalActive=null;int? finalListed=null;
+  var gate=new ProtocolGate();var owned=new OwnedCaptureJob();bool resumed=false,stop=false,clean=false,exactBefore=false,peerLost=false,beforeStopLivePair=false,candidateSignaled=false,otherOwnedMemberSignaled=false,ranBeforeAck=false;uint? finalActive=null;int? finalListed=null;bool negativeDirectStopAttempted=false;int? negativeDirectStopError=null;bool? negativeClosureObserved=null;
   SafeFileHandle? observedJob=null;SafeProcessHandle? root=null,desc=null;uint pid=0;long created=0;
   bool negative=c is Scenario.BadOffer or Scenario.MissingAck or Scenario.Replay or Scenario.WrongAck;
   string reason="not-run";Rejection ackRejection=Rejection.Unknown;string? guardRefusalSha=null;
@@ -270,7 +270,14 @@ internal static class Program {
    Mark("supervisor-atomic-launch");resumed=owned.Start(Self,Role("candidate",c,n),Sha,Bytes,DateTime.UtcNow.Ticks,Approve);
    if(negative){
     Mark("supervisor-negative-proof");Check(!resumed&&gate.Failed&&exactBefore&&!ran.WaitOne(0)&&observedJob!=null&&root!=null&&reason=="expected-ack-refusal"&&RefusalPolicy.MatchesAck(c,ackRejection),"negative-admission");
-    stop=owned.Stop();clean=stop&&Cleanup(observedJob!,root!,null,false)&&!ran.WaitOne(0);
+    // Exact negative admission already refused before any resume. Rebind the original retained assigned handles and no-start evidence immediately before direct stop.
+    Mark("supervisor-negative-direct-stop");Check(owned.Assigned&&!owned.Started&&owned.Pid==pid&&ReferenceEquals(owned.Child,root)&&ExactOne(observedJob!,root!,pid,created)&&!ran.WaitOne(0),"negative-exact-stop-binding");
+    negativeDirectStopAttempted=true;
+    stop=TerminateJobObject(observedJob!,StopCode);int directError=stop?0:Marshal.GetLastWin32Error(); // capture immediately; no redundant child termination in this qualified path
+    negativeDirectStopError=BoundedNativeError(directError);
+    // Observe actual signal/exit/empty even if direct API failed; this does not turn a false call into a pass.
+    negativeClosureObserved=Cleanup(observedJob!,root!,null,false)&&!ran.WaitOne(0);
+    clean=stop&&negativeClosureObserved==true;
     Check(WaitForSingleObject(guardHandle,8000)==WaitObject&&ExitIs(guardHandle,79),"negative-guard-result");guardRefusalSha=VerifyGuardRefusal(n,c);
     reason=clean?"expected-refusal":"negative-cleanup";
    } else {
@@ -292,7 +299,7 @@ internal static class Program {
    if(owned.Empty())owned.Dispose();desc?.Dispose();
   }
   bool passed=clean&&candidateSignaled&&finalActive==0&&finalListed==0&&(negative?reason=="expected-refusal"&&!resumed&&!ranBeforeAck:reason=="expected-control"&&resumed&&otherOwnedMemberSignaled&&beforeStopLivePair);
-  WriteNew(n,"supervisor.json",new{scenario=c.ToString(),qualified=passed,exactBefore,resumed,stop,peerLost,cleanup=clean,reason,ackRejection=ackRejection.ToString(),guardRefusalSha,beforeStopLivePair,candidateSignaled,otherOwnedMemberSignaled,ranBeforeAck,active=finalActive,listed=finalListed,syntheticOnly=true});
+  WriteNew(n,"supervisor.json",new{scenario=c.ToString(),qualified=passed,exactBefore,resumed,stop,peerLost,cleanup=clean,reason,ackRejection=ackRejection.ToString(),guardRefusalSha,negativeDirectStopAttempted,negativeDirectStopError,negativeClosureObserved,beforeStopLivePair,candidateSignaled,otherOwnedMemberSignaled,ranBeforeAck,active=finalActive,listed=finalListed,syntheticOnly=true});
   return passed?0:92;
  }
  static int Driver(){
@@ -322,7 +329,7 @@ internal static class Program {
     Check(r.GetProperty("candidateSignaled").GetBoolean()&&r.GetProperty("active").GetInt32()==0&&r.GetProperty("listed").GetInt32()==0,"receipt-cleanup");
     bool negative=c is Scenario.BadOffer or Scenario.MissingAck or Scenario.WrongAck or Scenario.Replay;
     Check(r.GetProperty("exactBefore").GetBoolean()&&r.GetProperty("stop").GetBoolean()&&r.GetProperty("cleanup").GetBoolean()&&r.GetProperty("resumed").GetBoolean()==!negative,"supervisor-receipt");
-    if(negative){Check(!r.GetProperty("ranBeforeAck").GetBoolean()&&r.GetProperty("reason").GetString()=="expected-refusal"&&Enum.TryParse<Rejection>(r.GetProperty("ackRejection").GetString(),out var observed)&&RefusalPolicy.MatchesAck(c,observed),"refusal-receipt");}
+    if(negative){Check(!r.GetProperty("ranBeforeAck").GetBoolean()&&r.GetProperty("reason").GetString()=="expected-refusal"&&r.GetProperty("negativeDirectStopAttempted").GetBoolean()&&r.GetProperty("negativeDirectStopError").GetInt32()==0&&r.GetProperty("negativeClosureObserved").GetBoolean()&&Enum.TryParse<Rejection>(r.GetProperty("ackRejection").GetString(),out var observed)&&RefusalPolicy.MatchesAck(c,observed),"refusal-receipt");}
     else Check(r.GetProperty("otherOwnedMemberSignaled").GetBoolean()&&r.GetProperty("beforeStopLivePair").GetBoolean()&&r.GetProperty("peerLost").GetBoolean()==(c==Scenario.GuardLoss),"positive-receipt");
     string? guardSha=null;
     if(negative){guardSha=VerifyGuardRefusal(n,c);Check(guardSha==NormalizeSha(r.GetProperty("guardRefusalSha").GetString()),"guard-refusal-hash");}
