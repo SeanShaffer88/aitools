@@ -50,6 +50,15 @@ Read [the diagnostic and limits](console-job-diagnostic/README.md).
 Run only the reviewed disposable hosted workflow; do not run on an active
 desktop, substitute arbitrary processes, or infer real capture readiness.
 
+## Fixed dual-custody synthetic diagnostic (disabled)
+
+Read [the fixed review and prior held evidence](dual-custody/README.md).
+Keep SourceOnly enabled in this review copy. No automatic execution or
+routine CI activation; do not substitute a product or arbitrary process.
+An explicitly reviewed isolated hosted fixture requires separately pinned
+source and workflow. Seven completed controls and one partial do not
+qualify Windows 11 desktop, GUI backup covers, real capture or release.
+
 ## Synthetic same-volume replacement recovery
 
 Run `python -B harnesses/windows/qualification/test_replacement_recovery.py`.

@@ -249,6 +249,16 @@ descendant. It verifies native membership, identifies known console
 helpers, and proves exact owned-job teardown. Hosted Server evidence is
 not native Windows 11 client, external supervisor or capture qualification.
 
+## Fixed dual-custody synthetic diagnostic (disabled source)
+
+The [fixed dual-custody diagnostic](dual-custody/README.md) independently
+checks exact retained job/peer custody, one-use refusal and explicit
+stop evidence on a reviewed non-media hosted Windows Server fixture.
+Seven individual controls completed; supervisor-loss remains partial.
+The overall result is held by design; no desktop, product or capture
+qualification follows. Source-only is deliberately disabled, and the
+inert workflow proposal is not an active workflow.
+
 ## Synthetic same-volume replacement recovery
 
 From the repository root:
