@@ -64,7 +64,9 @@ itself a screen-reader pass or proof of the recording source.
 
 Use the [display inventory harness](../harnesses/windows/display-inventory/README.md)
 to check extended monitor geometry and actual effective DPI before a mixed-DPI
-app test. Window layout and input require their own verification.
+app test. Use optional bounded stability samples before a transition test;
+a stable bench result does not measure product transitions. Window layout
+and input require their own verification.
 
 ## Qualify a Windows application with reviewed synthetic evidence
 
