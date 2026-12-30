@@ -1,0 +1,73 @@
+name: Fixed console-job membership diagnostic (synthetic only)
+
+on:
+  push:
+    branches: [test/fixed-console-job-diagnostic-20261230]
+    paths:
+      - 'harnesses/windows/qualification/console-job-diagnostic/**'
+      - '.github/workflows/test-fixed-console-job-diagnostic.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  diagnostic:
+    if: github.repository == 'SeanShaffer88/aitools' && github.ref == 'refs/heads/test/fixed-console-job-diagnostic-20261230'
+    runs-on: windows-2025
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Compile only fixed synthetic diagnostic
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $PSNativeCommandUseErrorActionPreference = $true
+          $scratch = Join-Path $env:RUNNER_TEMP "fixed-console-job-diagnostic"
+          if (Test-Path $scratch) { throw "Scratch exists" }
+          New-Item -ItemType Directory -Path $scratch | Out-Null
+          $csc = "$env:WINDIR/Microsoft.NET/Framework64/v4.0.30319/csc.exe"
+          if (-not (Test-Path $csc -PathType Leaf)) { throw "In-box x64 C# compiler missing" }
+          $source = (Resolve-Path -LiteralPath "harnesses/windows/qualification/console-job-diagnostic/ConsoleJobDiagnostic.cs").Path
+          & $csc /nologo /target:exe /platform:x64 /r:System.Web.Extensions.dll "/out:$([IO.Path]::Combine($scratch,'ConsoleJobDiagnostic.exe'))" $source
+          "CONSOLE_JOB_SCRATCH=$scratch" >> $env:GITHUB_ENV
+          $identity = [ordered]@{source_commit=(git rev-parse HEAD);source_sha256=(Get-FileHash $source -Algorithm SHA256).Hash.ToLowerInvariant();exe_sha256=(Get-FileHash "$scratch/ConsoleJobDiagnostic.exe" -Algorithm SHA256).Hash.ToLowerInvariant();compiler_sha256=(Get-FileHash $csc -Algorithm SHA256).Hash.ToLowerInvariant();compiler_version=(Get-Item $csc).VersionInfo.FileVersion}
+          $identity | ConvertTo-Json | Set-Content "$scratch/identity.json"
+      - name: Execute one bounded synthetic diagnostic
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $PSNativeCommandUseErrorActionPreference = $true
+          @'
+          import hashlib,json,os,pathlib,subprocess,sys
+          root=pathlib.Path(os.environ["CONSOLE_JOB_SCRATCH"])
+          exe=root/"ConsoleJobDiagnostic.exe"
+          expected=json.loads((root/"identity.json").read_text(encoding="utf-8-sig"))
+          with exe.open("rb") as f: actual=hashlib.file_digest(f,"sha256").hexdigest()
+          if actual!=expected["exe_sha256"]: sys.exit("Exact synthetic executable changed")
+          try:
+              run=subprocess.run([str(exe),"--fixed-diagnostic"],cwd=root,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=60,creationflags=subprocess.CREATE_NO_WINDOW)
+          except subprocess.TimeoutExpired:
+              (root/"receipt.json").write_text('{"valid":false,"comparison":"external-timeout-no-closure-proof"}\n',encoding="utf-8")
+              sys.exit("External diagnostic timeout; no closure proof")
+          if len(run.stdout)>65536 or run.stderr:
+              (root/"receipt.json").write_text('{"valid":false,"comparison":"unexpected-stream"}\n',encoding="utf-8")
+              sys.exit("Unexpected diagnostic streams")
+          value=json.loads(run.stdout)
+          (root/"receipt.json").write_text(json.dumps(value,indent=2)+"\n",encoding="utf-8")
+          print(json.dumps(value,indent=2))
+          if run.returncode!=0 or value.get("valid") is not True or value.get("self_sha256")!=actual:
+              sys.exit("Diagnostic held; no capture or native client qualification")
+          '@ | python -I -S -B -
+      - name: Preserve sanitized diagnostic receipt only
+        if: always() && env.CONSOLE_JOB_SCRATCH != ''
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: fixed-console-job-diagnostic-receipt
+          path: |
+            ${{ env.CONSOLE_JOB_SCRATCH }}/identity.json
+            ${{ env.CONSOLE_JOB_SCRATCH }}/receipt.json
+          if-no-files-found: error
+          retention-days: 30

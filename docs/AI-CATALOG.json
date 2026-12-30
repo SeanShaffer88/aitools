@@ -2096,6 +2096,12 @@
         "path": "harnesses/windows/qualification/WINDOW-BINDING.md"
       },
       {
+        "path": "harnesses/windows/qualification/console-job-diagnostic/ConsoleJobDiagnostic.cs"
+      },
+      {
+        "path": "harnesses/windows/qualification/console-job-diagnostic/README.md"
+      },
+      {
         "path": "harnesses/windows/qualification/example.py"
       },
       {

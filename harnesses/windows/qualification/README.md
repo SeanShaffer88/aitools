@@ -241,6 +241,14 @@ controls for early exit, mismatch and receipt collision. It runs only two
 invisible self-built benign children and is not real application-restart or
 native release evidence.
 
+## Fixed console-job membership diagnostic
+
+The [console-job diagnostic](console-job-diagnostic/README.md) compares
+two process creation flags in a fixed, isolated non-media parent and
+descendant. It verifies native membership, identifies known console
+helpers, and proves exact owned-job teardown. Hosted Server evidence is
+not native Windows 11 client, external supervisor or capture qualification.
+
 ## Synthetic same-volume replacement recovery
 
 From the repository root:
