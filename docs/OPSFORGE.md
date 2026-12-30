@@ -251,6 +251,74 @@ existing lock. Query is read-only and does not create a lock. This
 protects cooperating writers, not uncooperative concurrent changes;
 use a private quiescent directory, not an adversarial shared filesystem.
 
+## block-diff
+
+Compare two explicitly identified Markdown requirement lists or design drafts.
+This is an opt-in version 1 format, not a general Markdown parser, semantic
+diff, requirement approval, or revision history. Use synthetic or sanitized
+files. Every top-level block starts with exactly `## [ID] Title` at column
+one. IDs are 1..64 ASCII letters, digits, underscores, dots or hyphens, and
+start with a letter or digit. IDs are case-sensitive; duplicates (including
+case-only duplicates) and case-only changes between files are rejected.
+Use no introductory text or unmarked H1/H2 headings; nested H3+ headings are
+body content. Setext headings and standalone lines of equals/hyphens are
+unsupported. Ordinary matched backtick or tilde fences may contain heading
+examples. Unclosed fences, missing IDs, empty documents, excessive inputs
+and invalid UTF-8 fail closed. No ID is inferred from text or position.
+
+Example `before.md`:
+
+~~~markdown
+## [REQ-A] Export
+Write the file locally.
+
+## [REQ-B] Restore
+Keep the old settings.
+
+## [REQ-C] Legacy
+Use the old menu.
+~~~
+
+Example `after.md`:
+
+~~~markdown
+## [REQ-B] Restore
+Keep the old settings.
+
+## [REQ-A] Export
+Write a CSV file locally.
+
+## [REQ-D] Preview
+Show the output location.
+~~~
+
+Run on two explicitly selected Markdown files in one approved local root:
+
+```bash
+python -I -B tools/testing/opsforge.py block-diff --root /approved/synthetic --before before.md --after after.md --json
+```
+
+Exit 0 means the comparison completed, not that the documents are approved
+or identical. Exit 2 means an invalid or unsafe input. No files are written.
+The report contains IDs and counts only, not headings or body text. For the
+example, `blocks.format_version` is 1, changed REQ-A, unchanged REQ-B,
+inserted REQ-D, deleted REQ-C, `relative_order_changed` true and
+`rank_changed` [REQ-B, REQ-A]. Omit --json for concise human output.
+
+Text comparison preserves titles and interior content after LF/CRLF and
+trailing blank-line normalization. Initial blank lines before the first
+block are ignored. Reordering compares just the relative sequence of common
+IDs, so inserts/deletes alone do not falsely report reordering. Rank changes
+describe changed positions among common IDs, not which block the author
+moved. A changed block may also participate in reordering. The material
+bound is 256 blocks, 50,000 lines and the existing 2 MiB text limit per
+file. Unsupported Markdown syntax can require preparing a separate explicit
+ID-format copy; never modify the approved original to make a check pass.
+Identity depends entirely on the supplied IDs. Split/merge/rename lineage,
+meaning, approval, and hidden or missing requirements outside these two
+selected inputs are not inferred. The caller should retain original drafts
+and review changed requirements using the project approval workflow.
+
 ## Common errors and tests
 
 Errors include TOOL_DEPENDENCY, INVOCATION, POLICY_PATH, SCHEMA,
