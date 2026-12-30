@@ -1706,6 +1706,15 @@
         "path": "harnesses/portableapps/smoke_test.py"
       },
       {
+        "path": "harnesses/profiling/archive-workload/README.md"
+      },
+      {
+        "path": "harnesses/profiling/archive-workload/archive_workload.py"
+      },
+      {
+        "path": "harnesses/profiling/archive-workload/test_archive_workload.py"
+      },
+      {
         "path": "harnesses/profiling/bench_runner.py"
       },
       {
