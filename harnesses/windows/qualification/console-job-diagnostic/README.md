@@ -57,3 +57,32 @@ custody, a second protective cover, fail-safe display privacy, audio
 privacy, or release qualification; those require distinct reviewed
 tests and real client-side evidence. No product code, capture, or
 existing user state is involved.
+
+## Observed hosted control
+
+On the reviewed Windows Server 2025 runner, the actual fixed source run
+[52704102525](https://github.com/SeanShaffer88/aitools/actions/runs/52704102525)
+reported the following:
+
+| Launch flag | Before resume | Active/listed after ready | Exact fixtures | Verified console helpers | Unknown | Final active/listed |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| CREATE_NO_WINDOW | 1 | 4 | 2 | 2 | 0 | 0 |
+| DETACHED_PROCESS | 1 | 2 | 2 | 0 | 0 | 0 |
+
+Both exact parent/descendant termination codes were `0x5151`; retained
+handles signaled and both private jobs were empty. The two extra owned
+members matched the system console-host path and identical on-disk
+hash. Receipt artifact 18221810628, SHA-256
+`776c56e07b32c65c9ec0018f7413e85ec96e9e4c163f7a85d17e42b1841a3e74`,
+contains the actual compiler/source/executable identity and sanitized
+result. This is one controlled Server observation, not a guarantee on
+all Windows builds or a substitute for native client containment.
+
+For your own reviewed disposable Windows Actions runner, use the
+[fixed workflow](../../../../.github/workflows/test-fixed-console-job-diagnostic.yml)
+as a recipe: compile the fixed source into a fresh ordinary temp directory
+with the existing x64 compiler, hash the exact executable, invoke only
+`--fixed-diagnostic` with the bounded external watchdog and verify the
+receipt and return code. The repository's branch-scoped trigger is
+deliberately not a generic automatic native test or reusable arbitrary
+process launcher. Do not run from an ordinary user's desktop.

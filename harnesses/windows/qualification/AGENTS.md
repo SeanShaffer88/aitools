@@ -44,6 +44,12 @@ This fixed, invisible two-dummy control is distinct from the native
 installer fixture. Never substitute an application or arbitrary executable.
 Non-Windows explicitly skips the compiled case; no real restart is proven.
 
+## Fixed console-job membership diagnostic
+
+Read [the diagnostic and limits](console-job-diagnostic/README.md).
+Run only the reviewed disposable hosted workflow; do not run on an active
+desktop, substitute arbitrary processes, or infer real capture readiness.
+
 ## Synthetic same-volume replacement recovery
 
 Run `python -B harnesses/windows/qualification/test_replacement_recovery.py`.
