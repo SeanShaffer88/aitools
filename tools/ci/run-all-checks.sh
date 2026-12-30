@@ -143,6 +143,7 @@ python3 harnesses/testing/test_prep_cache.py
 python3 harnesses/testing/test_junit_evidence.py
 python3 -B harnesses/testing/test_softgate.py
 python3 -I -B harnesses/testing/test_archive_integrity_fixture.py
+python3 -I -B harnesses/profiling/archive-workload/test_archive_workload.py
 python3 -I -B harnesses/testing/test_filetype_test_pack.py
 python3 -I -B harnesses/testing/test_filetype_test_pack_mcp.py
 python3 -B harnesses/testing/test_opsforge.py
