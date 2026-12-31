@@ -35,6 +35,18 @@ it does not establish a real worker or actual approval. The example returns
 verified with an approved decision and authority none. It demonstrates the
 replay contract only.
 
+The focused suite includes a bounded, original single-edge conformance matrix:
+42 lifecycle combinations (six documented states by seven events), 18 decision
+activity combinations (six states by request/approve/reject), and three complete
+or partial two-milestone verification prefixes. Its expected results are declared
+from the contract below, not copied from the implementation transition map.
+Each case first replays a valid state witness; refusal cases require the actual
+transition error, not an unrelated validation failure. This covers e.g. restart
+from verified/cancelled/stale, refusing cancel after verification, and decisions
+before start or while blocked. It is not exhaustive across arbitrary histories,
+concurrent actors, filesystems, or real evidence, and does not prove a release
+or automatically authorize work. The existing separate replay and CLI tests
+remain required.
 ## Prepare real local inputs
 
 Use one trusted, explicitly selected ordinary UTF-8 JSON file outside the
