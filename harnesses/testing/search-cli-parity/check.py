@@ -113,6 +113,14 @@ def normalize(result, mode):
     return []
 
 
+def require_benchmark_reference(label, exit_code, rows):
+    # The generated fixture has exactly 16 directories and 10 rare or 13 common
+    # matches per directory; an empty/failing reference must never time as success.
+    expected_exit, expected_count = {'rare': (0, 160), 'missing': (1, 0), 'common': (0, 208)}[label]
+    if exit_code != expected_exit or len(rows) != expected_count:
+        raise RuntimeError(label + ' reference result does not match the synthetic fixture; no timing conclusion')
+
+
 def evaluate(args, data, fd, hashes):
     base = ['bwrap', '--unshare-user', '--unshare-pid', '--unshare-ipc', '--unshare-uts',
             '--die-with-parent', '--ro-bind', '/usr', '/usr', '--ro-bind', '/bin', '/bin',
@@ -166,6 +174,7 @@ def evaluate(args, data, fd, hashes):
             command = ['--json', '-g', '*.rs', pattern, '.']
             expected = run(['/tool/baseline'] + command)
             expected_rows = json_matches(expected.stdout)
+            require_benchmark_reference(label, expected.returncode, expected_rows)
             timings = {k: [] for k in ('baseline', 'candidate')}
             for i in range(args.runs):
                 order = list(timings) if i % 2 == 0 else list(reversed(timings))
