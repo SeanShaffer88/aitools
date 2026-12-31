@@ -1190,6 +1190,15 @@
       "existing Format 3.8 package tree"
     ]
   },
+  "tools/portableapps/source-delivery.py": {
+    "summary": "Read-only PAF source and extracted-tool byte-inventory checks; no execution or license clearance",
+    "platforms": [
+      "windows"
+    ],
+    "requires": [
+      "Python >= 3.12"
+    ]
+  },
   "tools/profiling/bench-cmd.ps1": {
     "summary": "Time repeated runs of a reviewed local command",
     "platforms": [

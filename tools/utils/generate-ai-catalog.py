@@ -130,7 +130,7 @@ DOMAINS = [
         "harnesses": ["portableapps"],
         "fixtures": ["portableapps"],
         "tutorials": ["portableapps"],
-        "docs": ["PORTABLEAPPS.md"],
+        "docs": ["PORTABLEAPPS.md", "PAF-SOURCE-DELIVERY.md"],
         "search_terms": ["PortableApps", "PAF", "launcher", "portable", "Windows x64"],
     },
     {

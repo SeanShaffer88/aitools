@@ -59,6 +59,7 @@ Write-Host '=== [4/10] Godot 4, Android JNI & PortableApps ==='
 & $py -B (Join-Path $root 'harnesses\godot\test_gamegate.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py -B (Join-Path $root 'harnesses\testing\test_android_interruption_replay.py') --diagnostics-only; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py (Join-Path $root 'harnesses\portableapps\smoke_test.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+& $py -B (Join-Path $root 'harnesses\portableapps\test_source_delivery.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 Write-Host '=== [5/10] Web starters & CI workflows ==='
 & $py (Join-Path $root 'harnesses\web\validate_web_and_ci.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

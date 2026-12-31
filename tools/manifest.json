@@ -820,7 +820,7 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 14252,
+      "size_bytes": 14377,
       "summary": "Run the Windows cross-repository validation suite",
       "platforms": [
         "windows"
@@ -838,7 +838,7 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 7670,
+      "size_bytes": 7728,
       "summary": "Run the Linux cross-repository validation suite",
       "platforms": [
         "linux"
@@ -1838,6 +1838,21 @@
         "bash>=3.2",
         "python3",
         "existing Format 3.8 package tree"
+      ]
+    },
+    {
+      "path": "tools/portableapps/source-delivery.py",
+      "category": "portableapps",
+      "kind": "python",
+      "help": true,
+      "dry_run": false,
+      "size_bytes": 33358,
+      "summary": "Read-only PAF source and extracted-tool byte-inventory checks; no execution or license clearance",
+      "platforms": [
+        "windows"
+      ],
+      "requires": [
+        "Python >= 3.12"
       ]
     },
     {
@@ -3484,7 +3499,7 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 11841,
+      "size_bytes": 11867,
       "summary": "Regenerate the full source and resource catalog",
       "platforms": [
         "linux",
