@@ -24,6 +24,7 @@
 - [Optional MCP SDK smoke check](../harnesses/testing/mcp-sdk-smoke/README.md) checks fixed local server discovery and read-only calls through an existing official Python client SDK; it does not install the SDK.
 - [Bounded synthetic loopback peer](../harnesses/testing/bounded-loopback-peer/README.md) tests actual client wire I/O with an owned local port and fixed fixtures, not a live model/service.
 - [Synthetic terminal evidence chunks](../harnesses/testing/terminal-evidence-chunks/README.md) verifies exact bounded transcript bytes against an independent SHA-256; it does not establish native qualification or operate a guest.
+- [Optional Linux search CLI parity](../harnesses/testing/search-cli-parity/README.md) compares explicitly selected ripgrep-style executables with synthetic files, isolated processes and measured matched outputs; it does not qualify Windows.
 - Domain-specific harnesses live in `harnesses/`; runnable examples are in `tutorials/`.
 
 ## Test this repository

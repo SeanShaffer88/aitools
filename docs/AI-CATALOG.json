@@ -1796,6 +1796,12 @@
         "path": "harnesses/testing/mcp-sdk-smoke/test_smoke.py"
       },
       {
+        "path": "harnesses/testing/search-cli-parity/README.md"
+      },
+      {
+        "path": "harnesses/testing/search-cli-parity/check.py"
+      },
+      {
         "path": "harnesses/testing/terminal-evidence-chunks/README.md"
       },
       {
