@@ -28,6 +28,111 @@ def doc(*events):
     return {"schema": "local-status/v1", "events": list(events)}
 
 
+class FiniteTransitionMatrix(unittest.TestCase):
+    """Bounded documented single-edge conformance, not a general state proof."""
+    # Independent contract rows from docs/TOOLBOX-STATUS-REPLAY.md, not the
+    # implementation TRANSITIONS map. Every state has one actual replay witness.
+    STATES = ("queued", "running", "blocked", "cancelled", "stale", "verified")
+    TAIL = {"queued": (), "running": ("start",), "blocked": ("start", "block"),
+            "cancelled": ("cancel",), "stale": ("stale",), "verified": ("start", "verify")}
+    EDGES = {
+        "queue": (None, None, None, None, None, None),
+        "start": ("running", None, None, None, None, None),
+        "block": (None, "blocked", None, None, None, None),
+        "cancel": ("cancelled", "cancelled", "cancelled", None, None, None),
+        "stale": ("stale", "stale", "stale", None, None, "stale"),
+        "restart": (None, None, "queued", "queued", "queued", "queued"),
+        "verify": (None, "verified", None, None, None, None),
+    }
+
+    def witness(self, state, pending=False):
+        events = [event(1, "queue")]
+        if pending:
+            events.append(event(2, "request", decision_id="first", proposal_sha256=P))
+        for kind in self.TAIL[state]:
+            payload = {"evidence_sha256": V} if kind == "verify" else {}
+            events.append(event(len(events)+1, kind, **payload))
+        return events
+
+    def checked(self, events, expected=A):
+        return replay.replay(doc(*events), expected, {V, E})
+
+    def test_documented_lifecycle_one_step_matrix(self):
+        tested = 0
+        for kind, targets in self.EDGES.items():
+            self.assertEqual(len(targets), len(self.STATES))
+            for state, target in zip(self.STATES, targets, strict=True):
+                with self.subTest(state=state, event=kind, expected=target):
+                    prefix = self.witness(state)
+                    original = self.checked(prefix)
+                    self.assertEqual(original["state"], state)
+                    self.assertEqual(original["authority"], "none")
+                    next_attempt = 2 if kind == "restart" else 1
+                    ctx = B if kind == "restart" else A
+                    payload = {"evidence_sha256": E} if kind == "verify" else {}
+                    candidate = prefix + [event(len(prefix)+1, kind, next_attempt, ctx, **payload)]
+                    if target is None:
+                        # Well-formed sequence/context/evidence; the transition itself must be refused.
+                        reason = "invalid_restart" if kind in {"queue", "restart"} else "invalid_transition"
+                        with self.assertRaisesRegex(ValueError, "^" + reason + "$"):
+                            self.checked(candidate, ctx)
+                    else:
+                        actual = self.checked(candidate, ctx)
+                        self.assertEqual((actual["state"], actual["attempt"], actual["authority"]),
+                                         (target, next_attempt, "none"))
+                        self.assertTrue(actual["context_matches"])
+                        self.assertEqual(actual["verification_sha256"], E if target == "verified" else None)
+                    tested += 1
+        self.assertEqual(tested, 42)
+
+    def test_documented_decision_activity_matrix(self):
+        tested = 0
+        for state in self.STATES:
+            for kind in ("request", "approve", "reject"):
+                with self.subTest(state=state, event=kind):
+                    # A valid old request exists even when cancel/stale has invalidated it.
+                    prefix = self.witness(state, pending=True)
+                    original = self.checked(prefix)
+                    self.assertEqual(original["state"], state)
+                    payload = {"decision_id": "second" if kind == "request" else "first", "proposal_sha256": P}
+                    if kind != "request":
+                        payload["evidence_sha256"] = E
+                    candidate = prefix + [event(len(prefix)+1, kind, **payload)]
+                    if state in ("queued", "running", "blocked"):
+                        actual = self.checked(candidate)
+                        expected_decision = {"request": "pending", "approve": "approved", "reject": "rejected"}[kind]
+                        self.assertEqual(actual["decisions"][payload["decision_id"]]["status"], expected_decision)
+                        self.assertEqual((actual["state"], actual["authority"]), (state, "none"))
+                        self.assertEqual(actual["verification_sha256"], original["verification_sha256"])
+                    else:
+                        with self.assertRaisesRegex(ValueError, "^inactive_decision$"):
+                            self.checked(candidate)
+                    tested += 1
+        self.assertEqual(tested, 18)
+
+    def test_v2_verification_at_each_declared_prefix(self):
+        # Two abstract milestones, all three prefix lengths. No native claims.
+        required = ("first", "second")
+        pins = ("2"*64, "3"*64)
+        observations = [event(i+3, "observe", milestone_id=name, evidence_sha256=pin)
+                        for i,(name,pin) in enumerate(zip(required,pins,strict=True))]
+        for n in range(len(required)+1):
+            with self.subTest(prefix=n):
+                prefix = [event(1,"queue"),event(2,"start")] + observations[:n]
+                reviewed = tuple(f"1:{name}:{pin}" for name,pin in zip(required[:n], pins[:n], strict=True))
+                def checked(events):
+                    return replay.replay({"schema":"local-status/v2","events":events}, A, {V}, required, reviewed)
+                view = checked(prefix)
+                self.assertEqual(view["observed_milestones"],list(required[:n]))
+                self.assertIsNone(view["verification_sha256"])
+                candidate = prefix + [event(len(prefix)+1,"verify",evidence_sha256=V)]
+                if n < len(required):
+                    with self.assertRaisesRegex(ValueError,"^required_milestones_incomplete$"):
+                        checked(candidate)
+                else:
+                    actual = checked(candidate)
+                    self.assertEqual((actual["state"],actual["verification_sha256"],actual["authority"]),("verified",V,"none"))
+
 class ReplayTests(unittest.TestCase):
     def setUp(self):
         self.q = event(1, "queue")
