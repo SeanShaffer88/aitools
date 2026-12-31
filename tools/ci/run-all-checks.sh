@@ -73,6 +73,7 @@ fi
 
 echo "=== [6/10] PortableApps.com PAF 3.8 ==="
 python3 harnesses/portableapps/smoke_test.py
+python3 -B harnesses/portableapps/test_source_delivery.py
 for v in tutorials/portableapps/*/verify.sh; do bash "$v"; done
 
 echo "=== [7/10] Web starters, Docker/Compose & CI workflows ==="

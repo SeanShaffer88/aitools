@@ -490,7 +490,8 @@
         "portableapps"
       ],
       "docs": [
-        "PORTABLEAPPS.md"
+        "PORTABLEAPPS.md",
+        "PAF-SOURCE-DELIVERY.md"
       ],
       "search_terms": [
         "PortableApps",
@@ -499,7 +500,7 @@
         "portable",
         "Windows x64"
       ],
-      "tool_count": 8
+      "tool_count": 9
     },
     {
       "id": "userstyles",
@@ -608,6 +609,9 @@
       },
       {
         "path": "docs/OPSFORGE.md"
+      },
+      {
+        "path": "docs/PAF-SOURCE-DELIVERY.md"
       },
       {
         "path": "docs/PORTABLEAPPS.md"
@@ -1704,6 +1708,9 @@
       },
       {
         "path": "harnesses/portableapps/smoke_test.py"
+      },
+      {
+        "path": "harnesses/portableapps/test_source_delivery.py"
       },
       {
         "path": "harnesses/profiling/archive-workload/README.md"
