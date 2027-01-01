@@ -20,6 +20,7 @@ if ! command -v python3 >/dev/null 2>&1; then
 fi
 python3 tools/ci/check-prerequisites.py --platform linux
 python3 -B harnesses/testing/test_ci_prerequisites.py
+python3 -B harnesses/testing/portable-cli-smoke/test_check.py
 
 echo "=== [1/10] Bash syntax check ==="
 while IFS= read -r f; do
