@@ -1,0 +1,3 @@
+# Runtime child and wrapper are published byte-for-byte; do not normalize them.
+validate-glb.py -text whitespace=blank-at-eol,space-before-tab,cr-at-eol,-blank-at-eof
+validator-child.mjs -text whitespace=blank-at-eol,space-before-tab,cr-at-eol,-blank-at-eof

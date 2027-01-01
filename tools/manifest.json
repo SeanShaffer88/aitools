@@ -605,6 +605,24 @@
       ]
     },
     {
+      "path": "tools/asset-pipeline/glb-validator/validate-glb.py",
+      "category": "asset-pipeline",
+      "kind": "python",
+      "help": false,
+      "dry_run": false,
+      "size_bytes": 18513,
+      "summary": "Validate one trusted local GLB with fixed Khronos runtime and independently supplied SHA-256",
+      "platforms": [
+        "windows"
+      ],
+      "requires": [
+        "Python>=3.12",
+        "exact Node.js 26.15.1 x64 executable",
+        "exact glTF Validator 2.0.0-dev.3.10 package",
+        "authorized trusted local GLB"
+      ]
+    },
+    {
       "path": "tools/asset-pipeline/make-spritesheet.ps1",
       "category": "asset-pipeline",
       "kind": "powershell",
@@ -820,7 +838,7 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 14506,
+      "size_bytes": 14634,
       "summary": "Run the Windows cross-repository validation suite",
       "platforms": [
         "windows"
@@ -838,7 +856,7 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 7790,
+      "size_bytes": 7851,
       "summary": "Run the Linux cross-repository validation suite",
       "platforms": [
         "linux"
@@ -3499,7 +3517,7 @@
       "kind": "python",
       "help": false,
       "dry_run": false,
-      "size_bytes": 11867,
+      "size_bytes": 11898,
       "summary": "Regenerate the full source and resource catalog",
       "platforms": [
         "linux",

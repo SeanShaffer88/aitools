@@ -380,6 +380,18 @@
       "writable output directory"
     ]
   },
+  "tools/asset-pipeline/glb-validator/validate-glb.py": {
+    "summary": "Validate one trusted local GLB with fixed Khronos runtime and independently supplied SHA-256",
+    "platforms": [
+      "windows"
+    ],
+    "requires": [
+      "Python>=3.12",
+      "exact Node.js 26.15.1 x64 executable",
+      "exact glTF Validator 2.0.0-dev.3.10 package",
+      "authorized trusted local GLB"
+    ]
+  },
   "tools/asset-pipeline/make-spritesheet.ps1": {
     "summary": "Combine images into a sprite sheet",
     "platforms": [
