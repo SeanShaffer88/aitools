@@ -28,7 +28,7 @@
 - [Fixed portable CLI smoke checks](../harnesses/testing/portable-cli-smoke/README.md) compare reviewed DuckDB, rumdl, fq, OxiPNG and StyLua executables on generated synthetic inputs only.
 - [Exact consumed-marker roster comparison](../harnesses/testing/consumed-marker/README.md) checks a single declared removal between pinned complete roster observations; it does not observe a filesystem or run a target.
 - [Bounded batch plan checks](../harnesses/testing/consumed-marker/BOUNDED-BATCH.md) compare pinned delta rosters and model entry boundaries and interruption decisions without performing copies.
-- [Literal preference scalar projection](../harnesses/testing/literal-preference-projection/README.md) returns only reviewed scalar states or presence from bounded literal bytes; it does not read files or verify effective runtime preferences.
+- [Literal preference projection](../harnesses/testing/literal-preference-projection/README.md) returns only reviewed scalar states, presence or finite nested JSON list observations from bounded literal bytes; it does not read files or verify effective runtime preferences.
 - [Async single-flight recovery fixture](../harnesses/testing/async-single-flight/README.md) exercises trusted in-process adapters with synthetic overlap, failed work, later recovery and completion-callback failures; it does not prove native scheduling or cancellation.
 - Domain-specific harnesses live in `harnesses/`; runnable examples are in `tutorials/`.
 

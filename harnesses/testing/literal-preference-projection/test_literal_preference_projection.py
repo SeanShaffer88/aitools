@@ -1,7 +1,8 @@
+import hashlib
 import json
 import unittest
 
-from literal_preference_projection import MAX_BYTES, MAX_LINES, MAX_ROW_BYTES, project
+from literal_preference_projection import MAX_BYTES, MAX_LINES, MAX_ROW_BYTES, JsonListRule, project
 
 
 class ProjectionTests(unittest.TestCase):
@@ -73,6 +74,90 @@ class ProjectionTests(unittest.TestCase):
     def test_bom_and_literal_enum(self):
         result = project(b'\xef\xbb\xbfuser_pref("example.mode", "ready");', self.contract)
         self.assertEqual(result["values"]["example.mode"], {"state": "present", "value": "ready"})
+
+
+class NestedListProjectionTests(unittest.TestCase):
+    rule = JsonListRule(("layout", "toolbar"), "known-widget")
+    contract = {"example.state": rule, "example.enabled": "bool"}
+
+    def raw(self, text):
+        return ("user_pref(\"example.state\", " + json.dumps(text) + ");").encode()
+
+    def check_list(self, text, expected):
+        result = project(self.raw(text), self.contract)
+        self.assertEqual(result["status"], "observed")
+        self.assertEqual(result["values"]["example.state"], expected)
+        self.assertNotIn("PRIVATE", json.dumps(result))
+
+    def test_exact_counts_and_absence(self):
+        self.check_list('{"layout":{"toolbar":["known-widget","PRIVATE-other"]}}',
+                        {"state":"present","list_count":2,"target_count":1,
+                         "target_index":0,"target_first":True,"target_last":False})
+        self.check_list('{"layout":{"toolbar":["PRIVATE-other","known-widget"]}}',
+                        {"state":"present","list_count":2,"target_count":1,
+                         "target_index":1,"target_first":False,"target_last":True})
+        self.check_list('{"layout":{"toolbar":[]}}',
+                        {"state":"present","list_count":0,"target_count":0,
+                         "target_index":-1,"target_first":False,"target_last":False})
+        self.assertEqual(project(b'user_pref("example.enabled", false);', self.contract)["values"],
+                         {"example.state":{"state":"absent"},
+                          "example.enabled":{"state":"present","value":False}})
+
+    def test_decoded_alias_and_ordinal(self):
+        self.check_list(r'{"layout":{"toolbar":["Other","other","known-\u0077idget"]}}',
+                        {"state":"present","list_count":3,"target_count":1,
+                         "target_index":2,"target_first":False,"target_last":True})
+
+    def test_digest_is_explicit_opt_in(self):
+        text='{"layout":{"toolbar":["known-widget"]}, "other": "PRIVATE"}'
+        ordinary = project(self.raw(text),self.contract)["values"]["example.state"]
+        self.assertNotIn("sha256",ordinary)
+        rule=JsonListRule(("layout","toolbar"),"known-widget",True)
+        result=project(self.raw(text),{"example.state":rule})["values"]["example.state"]
+        self.assertEqual(result["sha256"],hashlib.sha256(text.encode()).hexdigest())
+        self.assertNotIn("PRIVATE",json.dumps(result))
+
+    def test_strict_json_failures_no_partial(self):
+        cases = (
+            '{"layout":{"toolbar":["x","x"]}}',
+            r'{"layout":{"toolbar":["x","\u0078"]}}',
+            '{"layout":{"toolbar":["known-widget","known-widget"]}}',
+            '{"layout":{"toolbar":[""]}}',
+            r'{"layout":{"toolbar":["\u0001"]}}',
+            '{"layout":{"toolbar":[1]}}',
+            '{"layout":{"toolbar":[],"toolbar":[]}}',
+            r'{"layout":{"toolbar":[],"toolb\u0061r":[]}}',
+            '{"layout":{"toolbar":[]}, "x":{"a":1,"a":2}}',
+            '{"layout":{"toolbar":[]}, "other":NaN}',
+            '{"layout":{"toolbar":[]}, "other":Infinity}',
+            '{"layout":{"toolbar":[]}} trailing',
+            '{"layout":{"toolbar":[],}}',
+            '{"layout":{"toolbar":{}}}',
+            '{"layout":{}}',
+            '{"Layout":{"toolbar":[]}}',
+            r'{"layout":{"toolbar":[]},"unknown":"\ud800"}',
+            r'{"layout":{"toolbar":[]},"\ud800":1}',
+            '{"layout":{"toolbar":[]},"nested":'+'['*33+'null'+']'*33+'}',
+            '{"layout":{"toolbar":["'+'x'*257+'"]}}',
+        )
+        for text in cases:
+            with self.subTest(text=text):
+                raw=b'user_pref("example.enabled", true);\n'+self.raw(text)
+                self.assertEqual(project(raw,self.contract),
+                                 {"status":"held","code":"invalid-selected-json-list"})
+        self.assertEqual(project(b'user_pref("example.state", false);',self.contract),
+                         {"status":"held","code":"invalid-selected-json-list"})
+
+    def test_numbers_syntax_only_and_escaped_braces(self):
+        result=project(self.raw(r'{"layout":{"toolbar":["known-widget"]},"other":1e999999,"braces":"[{\"}"}'),self.contract)
+        self.assertEqual(result["status"],"observed")
+
+    def test_invalid_contract(self):
+        for rule in (JsonListRule((),"x"),JsonListRule(("x",)*9,"x"),
+                     JsonListRule(("unsafe key",),"x"),JsonListRule(("layout",),"unsafe target"),
+                     JsonListRule(("layout",),"x",1),JsonListRule(["layout"],"x")):
+            self.assertEqual(project(b'// synthetic',{"example.state":rule}),
+                             {"status":"held","code":"invalid-contract"})
 
 
 if __name__ == "__main__":
