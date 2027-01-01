@@ -2,6 +2,8 @@
 
 No filesystem, network, evaluation, process inspection or authority checks.
 """
+from dataclasses import dataclass
+import hashlib
 import json
 import re
 
@@ -10,6 +12,10 @@ MAX_LINES = 8192
 MAX_ROW_BYTES = 4096
 MAX_KEYS = 32
 MAX_ENUM_VALUES = 16
+MAX_JSON_DEPTH = 32
+MAX_LIST_ITEMS = 512
+MAX_ITEM_CHARS = 256
+MAX_PATH_COMPONENTS = 8
 _KEY = re.compile(r"[A-Za-z0-9_.-]{1,128}\Z")
 _ENUM = re.compile(r"[A-Za-z0-9_.-]{1,64}\Z")
 # The record consists entirely of a JSON string key and one JSON-like scalar.
@@ -19,6 +25,132 @@ _ROW = re.compile(
     r'[ \t]*user_pref[ \t]*\([ \t]*(' + _STRING + r')[ \t]*,[ \t]*('
     + _STRING + r'|true|false|-?(?:0|[1-9][0-9]{0,10}))[ \t]*\);[ \t]*\Z'
 )
+
+
+@dataclass(frozen=True)
+class JsonListRule:
+    """Reviewed exact object-key path and one known synthetic list ID.
+
+    The optional digest fingerprints the entire decoded JSON string; enable
+    only if that digest is separately approved for disclosure.
+    """
+    path: tuple[str, ...]
+    target: str
+    include_digest: bool = False
+
+
+def _valid_list_rule(rule):
+    return (
+        type(rule) is JsonListRule
+        and type(rule.path) is tuple
+        and 1 <= len(rule.path) <= MAX_PATH_COMPONENTS
+        and all(type(part) is str and _KEY.fullmatch(part) for part in rule.path)
+        and type(rule.target) is str
+        and _ENUM.fullmatch(rule.target) is not None
+        and type(rule.include_digest) is bool
+    )
+
+
+def _unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate")
+        result[key] = value
+    return result
+
+
+def _reject_constant(_):
+    raise ValueError("non-finite literal")
+
+
+# Numbers are only syntax-validated by the JSON parser. We never project
+# numbers from embedded JSON, so do not convert huge integers or infinity.
+_JSON_NUMBER = object()
+
+
+def _number_token(_):
+    return _JSON_NUMBER
+
+
+def _bounded_json_depth(text):
+    depth = 0
+    quoted = False
+    escape = False
+    for ch in text:
+        if quoted:
+            if escape:
+                escape = False
+            elif ch == "\\":
+                escape = True
+            elif ch == '"':
+                quoted = False
+        elif ch == '"':
+            quoted = True
+        elif ch in "[{":
+            depth += 1
+            if depth > MAX_JSON_DEPTH:
+                raise ValueError("depth")
+        elif ch in "]}":
+            depth -= 1
+            if depth < 0:
+                raise ValueError("depth")
+    if quoted or depth != 0:
+        raise ValueError("framing")
+
+
+def _validate_json_strings(node):
+    # Validate all strings, including unknown fields and object keys, so an
+    # unpaired surrogate cannot hide in content outside the selected path.
+    pending = [node]
+    while pending:
+        item = pending.pop()
+        if type(item) is str:
+            item.encode("utf-8", errors="strict")
+        elif type(item) is dict:
+            pending.extend(item.keys())
+            pending.extend(item.values())
+        elif type(item) is list:
+            pending.extend(item)
+
+
+def _project_list(value, rule):
+    if type(value) is not str:
+        raise ValueError("type")
+    raw_json = value.encode("utf-8", errors="strict")
+    if not 1 <= len(raw_json) <= MAX_ROW_BYTES:
+        raise ValueError("size")
+    _bounded_json_depth(value)
+    node = json.loads(
+        value, object_pairs_hook=_unique_object,
+        parse_constant=_reject_constant,
+        parse_int=_number_token, parse_float=_number_token,
+    )
+    _validate_json_strings(node)
+    for part in rule.path:
+        if type(node) is not dict or part not in node:
+            raise ValueError("path")
+        node = node[part]
+    if type(node) is not list or len(node) > MAX_LIST_ITEMS:
+        raise ValueError("list")
+    seen = set()
+    index = -1
+    for i, item in enumerate(node):
+        if (type(item) is not str or not 1 <= len(item) <= MAX_ITEM_CHARS
+                or any(ord(ch) < 32 for ch in item) or item in seen):
+            raise ValueError("item")
+        seen.add(item)
+        if item == rule.target:
+            index = i
+    result = {
+        "state": "present", "list_count": len(node),
+        "target_count": int(index >= 0), "target_index": index,
+        "target_first": index == 0,
+        "target_last": index >= 0 and index == len(node) - 1,
+    }
+    if rule.include_digest:
+        result["sha256"] = hashlib.sha256(raw_json).hexdigest()
+    return result
 
 
 def _hold(code):
@@ -40,6 +172,8 @@ def _valid_contract(contract):
             return False
         if type(rule) is str and rule in ("bool", "presence-string"):
             continue
+        if _valid_list_rule(rule):
+            continue
         if type(rule) is not tuple or not 1 <= len(rule) <= MAX_ENUM_VALUES:
             return False
         if not all(_allowed(value) for value in rule):
@@ -53,7 +187,8 @@ def project(raw, contract):
     """Return only trusted contract keys and finite values, or a fixed hold code.
 
     A contract is reviewed caller-owned data: key -> 'bool', 'presence-string',
-    or a homogeneous tuple of allowed signed 32-bit ints or ASCII enum tokens.
+    a homogeneous tuple of allowed signed 32-bit ints or ASCII enum tokens,
+    or a reviewed JsonListRule for a string containing bounded strict JSON.
     Unknown valid literal records are ignored. All malformed records and all
     duplicate decoded keys refuse the entire observation; no partial output.
     """
@@ -110,6 +245,11 @@ def project(raw, contract):
             if type(value) is not bool:
                 return _hold("invalid-selected-value")
             values[key] = {"state": "present", "value": value}
+        elif type(rule) is JsonListRule:
+            try:
+                values[key] = _project_list(value, rule)
+            except (ValueError, UnicodeError, RecursionError):
+                return _hold("invalid-selected-json-list")
         else:
             if type(value) is not type(rule[0]) or value not in rule:
                 return _hold("invalid-selected-value")
