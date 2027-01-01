@@ -40,6 +40,7 @@ Write-Host '=== [3/10] Windows 11 x64 kits, GUI & installers ==='
 & $py -B (Join-Path $root 'harnesses\windows\qualification\test_qualification.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py -B (Join-Path $root 'harnesses\windows\qualification\test_lifecycle.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py -B (Join-Path $root 'harnesses\windows\qualification\test_window_binding.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+& $py -B (Join-Path $root 'harnesses\windows\qualification\test_stable_adapter_observations.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py -B (Join-Path $root 'harnesses\windows\uia-observation-reducer\test_classify_uia.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py -B (Join-Path $root 'harnesses\windows\uia-observation-reducer\test_file_admission_windows.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py -B (Join-Path $root 'harnesses\windows\qualification\test_replacement_recovery.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
