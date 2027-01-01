@@ -1803,6 +1803,15 @@
         "path": "harnesses/testing/mcp-sdk-smoke/test_smoke.py"
       },
       {
+        "path": "harnesses/testing/portable-cli-smoke/README.md"
+      },
+      {
+        "path": "harnesses/testing/portable-cli-smoke/check.py"
+      },
+      {
+        "path": "harnesses/testing/portable-cli-smoke/test_check.py"
+      },
+      {
         "path": "harnesses/testing/search-cli-parity/README.md"
       },
       {

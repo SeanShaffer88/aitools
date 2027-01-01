@@ -25,6 +25,7 @@
 - [Bounded synthetic loopback peer](../harnesses/testing/bounded-loopback-peer/README.md) tests actual client wire I/O with an owned local port and fixed fixtures, not a live model/service.
 - [Synthetic terminal evidence chunks](../harnesses/testing/terminal-evidence-chunks/README.md) verifies exact bounded transcript bytes against an independent SHA-256; it does not establish native qualification or operate a guest.
 - [Optional Linux search CLI parity](../harnesses/testing/search-cli-parity/README.md) compares explicitly selected ripgrep-style executables with synthetic files, isolated processes and measured matched outputs; it does not qualify Windows.
+- [Fixed portable CLI smoke checks](../harnesses/testing/portable-cli-smoke/README.md) compare reviewed DuckDB, rumdl, fq, OxiPNG and StyLua executables on generated synthetic inputs only.
 - Domain-specific harnesses live in `harnesses/`; runnable examples are in `tutorials/`.
 
 ## Test this repository
