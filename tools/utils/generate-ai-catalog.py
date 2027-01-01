@@ -83,11 +83,11 @@ DOMAINS = [
         "summary": "Batch image, audio, sprite-sheet and video processing, optimization, metadata removal and asset validation.",
         "tools": ["asset-pipeline"],
         "templates": [],
-        "harnesses": [],
+        "harnesses": ["asset-pipeline"],
         "fixtures": [],
         "tutorials": [],
         "docs": ["WORKFLOWS.md", "PREREQUISITES.md", "TROUBLESHOOTING.md"],
-        "search_terms": ["asset", "image", "audio", "video", "spritesheet", "resize", "optimize", "metadata", "FFmpeg", "ImageMagick"],
+        "search_terms": ["asset", "image", "audio", "video", "spritesheet", "resize", "optimize", "metadata", "FFmpeg", "ImageMagick", "glTF", "GLB"],
     },
     {
         "id": "core-language-utilities",

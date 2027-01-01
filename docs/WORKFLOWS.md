@@ -22,6 +22,8 @@ Android ABI targets such as `arm64-v8a` are not Windows targets.
 normalization, video conversion, metadata stripping, and asset checks. Read the
 selected tool's help before any in-place operation.
 
+For one trusted local binary glTF asset on Windows, the optional [GLB wrapper](../tools/asset-pipeline/glb-validator/README.md) checks container validity and Khronos validator results using exact, separately provisioned dependencies. It does not install or replace them, and does not replace native importer or game tests.
+
 ## Web API stack
 
 Copy `templates/web/express-ts-api/` or `fastapi-python/`; use its Dockerfile,

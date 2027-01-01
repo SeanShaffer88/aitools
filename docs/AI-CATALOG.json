@@ -313,7 +313,9 @@
         "asset-pipeline"
       ],
       "templates": [],
-      "harnesses": [],
+      "harnesses": [
+        "asset-pipeline"
+      ],
       "fixtures": [],
       "tutorials": [],
       "docs": [
@@ -331,9 +333,11 @@
         "optimize",
         "metadata",
         "FFmpeg",
-        "ImageMagick"
+        "ImageMagick",
+        "glTF",
+        "GLB"
       ],
-      "tool_count": 13
+      "tool_count": 14
     },
     {
       "id": "core-language-utilities",
@@ -1675,6 +1679,9 @@
     "harnesses": [
       {
         "path": "harnesses/android/validate_android_jni.py"
+      },
+      {
+        "path": "harnesses/asset-pipeline/test_glb_validator.py"
       },
       {
         "path": "harnesses/catalog/test_tool_metadata.py"
