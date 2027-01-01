@@ -22,6 +22,7 @@ python3 tools/ci/check-prerequisites.py --platform linux
 python3 -B harnesses/testing/test_ci_prerequisites.py
 python3 -B harnesses/testing/portable-cli-smoke/test_check.py
 python3 -B harnesses/testing/consumed-marker/test_consumed_marker.py
+python3 -B harnesses/testing/consumed-marker/test_bounded_batch.py
 python3 -B harnesses/testing/literal-preference-projection/test_literal_preference_projection.py
 
 echo "=== [1/10] Bash syntax check ==="

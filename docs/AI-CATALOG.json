@@ -1801,10 +1801,19 @@
         "path": "harnesses/testing/bounded-loopback-peer/test_peer.py"
       },
       {
+        "path": "harnesses/testing/consumed-marker/BOUNDED-BATCH.md"
+      },
+      {
         "path": "harnesses/testing/consumed-marker/README.md"
       },
       {
+        "path": "harnesses/testing/consumed-marker/bounded_batch.py"
+      },
+      {
         "path": "harnesses/testing/consumed-marker/consumed_marker.py"
+      },
+      {
+        "path": "harnesses/testing/consumed-marker/test_bounded_batch.py"
       },
       {
         "path": "harnesses/testing/consumed-marker/test_consumed_marker.py"
