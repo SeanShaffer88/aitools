@@ -2299,6 +2299,24 @@
         "path": "harnesses/windows/speech-readback/SpeechReadback.cs"
       },
       {
+        "path": "harnesses/windows/uia-observation-reducer/README.md"
+      },
+      {
+        "path": "harnesses/windows/uia-observation-reducer/classify_uia.py"
+      },
+      {
+        "path": "harnesses/windows/uia-observation-reducer/example-plan.json"
+      },
+      {
+        "path": "harnesses/windows/uia-observation-reducer/example-snapshot.json"
+      },
+      {
+        "path": "harnesses/windows/uia-observation-reducer/test_classify_uia.py"
+      },
+      {
+        "path": "harnesses/windows/uia-observation-reducer/test_file_admission_windows.py"
+      },
+      {
         "path": "harnesses/windows/validate_win_gui.py"
       },
       {
