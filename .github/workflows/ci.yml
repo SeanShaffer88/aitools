@@ -24,6 +24,9 @@ jobs:
           test -z "$(git status --porcelain)"
       - name: Run Linux cross-repo suite and CI gates
         run: bash tools/ci/run-all-checks.sh
+      - name: Run synthetic async single-flight fixture
+        timeout-minutes: 1
+        run: node --test --test-timeout=10000 harnesses/testing/async-single-flight/test_single_flight_fixture.mjs
 
   validate-windows-x64:
     runs-on: windows-latest
@@ -44,6 +47,10 @@ jobs:
       - name: Run Windows x64 cross-repo suite and CI gates
         shell: pwsh
         run: pwsh -NoProfile -File tools/ci/run-all-checks.ps1
+      - name: Run synthetic async single-flight fixture
+        timeout-minutes: 1
+        shell: pwsh
+        run: node --test --test-timeout=10000 harnesses/testing/async-single-flight/test_single_flight_fixture.mjs
       - name: Run bounded private registry fixture in disposable runner
         shell: pwsh
         run: python -I -B harnesses/windows/private-registry-hive/private_hive.py --parent . --run-synthetic

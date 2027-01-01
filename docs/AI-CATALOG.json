@@ -1783,6 +1783,15 @@
         "path": "harnesses/save-game/save_validator.py"
       },
       {
+        "path": "harnesses/testing/async-single-flight/README.md"
+      },
+      {
+        "path": "harnesses/testing/async-single-flight/single_flight_fixture.mjs"
+      },
+      {
+        "path": "harnesses/testing/async-single-flight/test_single_flight_fixture.mjs"
+      },
+      {
         "path": "harnesses/testing/bounded-loopback-peer/README.md"
       },
       {
