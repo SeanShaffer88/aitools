@@ -1810,6 +1810,15 @@
         "path": "harnesses/testing/golden_diff.py"
       },
       {
+        "path": "harnesses/testing/literal-preference-projection/README.md"
+      },
+      {
+        "path": "harnesses/testing/literal-preference-projection/literal_preference_projection.py"
+      },
+      {
+        "path": "harnesses/testing/literal-preference-projection/test_literal_preference_projection.py"
+      },
+      {
         "path": "harnesses/testing/mcp-sdk-smoke/README.md"
       },
       {
