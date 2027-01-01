@@ -1792,6 +1792,15 @@
         "path": "harnesses/testing/bounded-loopback-peer/test_peer.py"
       },
       {
+        "path": "harnesses/testing/consumed-marker/README.md"
+      },
+      {
+        "path": "harnesses/testing/consumed-marker/consumed_marker.py"
+      },
+      {
+        "path": "harnesses/testing/consumed-marker/test_consumed_marker.py"
+      },
+      {
         "path": "harnesses/testing/diagnostic_redaction_fixture.py"
       },
       {
