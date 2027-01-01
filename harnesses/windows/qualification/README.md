@@ -293,3 +293,14 @@ approval receipt. Real deployments require independently verified target
 identity, current state and provenance, exclusive coordination, explicit
 authorization, preserved backups, postchecks and a reviewed recovery plan.
 An identity mismatch must not be resolved by overwriting unknown files.
+
+## Stable adapter observations (synthetic only)
+
+Use the [pure two-snapshot validator](STABLE-ADAPTER-OBSERVATIONS.md)
+for an independently pinned adapter identity contract. Run
+
+```powershell
+python -B harnesses/windows/qualification/test_stable_adapter_observations.py -v
+```
+
+No enumeration, live device data, traffic, or isolation qualification.

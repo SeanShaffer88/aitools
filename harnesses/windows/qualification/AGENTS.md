@@ -66,3 +66,9 @@ The suite creates its own fresh temporary directory; never substitute live
 paths. See the [qualification guide](README.md#synthetic-same-volume-replacement-recovery).
 The Windows call touches only synthetic fixture members; no application,
 installer, global state, queue or user files are used.
+
+## Stable adapter observation validation
+
+Read [the synthetic contract](STABLE-ADAPTER-OBSERVATIONS.md). Run
+`python -B harnesses/windows/qualification/test_stable_adapter_observations.py -v`
+using invented identities only. No OS observation or VM admission follows.

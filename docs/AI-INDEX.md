@@ -23,6 +23,7 @@ For a Toolbox task in ChatGPT, use the
 | --- | --- | --- |
 | Windows 11 x64 languages, desktop GUI, installers, background services | `docs/WINDOWS-DEV.md` | `templates/windows-langs/`, `templates/windows-gui/`, `templates/windows-installers/`, `templates/windows-services/`, `tools/windows/`, `harnesses/windows/` |
 | Reduce pinned UI Automation observations (no provider invocation or native qualification) | [UIA observation reducer](../harnesses/windows/uia-observation-reducer/README.md) | `harnesses/windows/uia-observation-reducer/` |
+| Compare two bounded adapter observations (synthetic data only) | [Stable adapter observations](../harnesses/windows/qualification/STABLE-ADAPTER-OBSERVATIONS.md) | `harnesses/windows/qualification/stable_adapter_observations.py` |
 | Bounded offscreen GPU workload fixture (explicit native test only) | [D3D11 synthetic workload](../harnesses/windows/d3d11-bounded-fixture/README.md) | `harnesses/windows/d3d11-bounded-fixture/` |
 | Godot 4 games and Android Kotlin/C++ | `docs/ENGINES.md`, `docs/KOTLIN-CPP.md` | `templates/godot/`, `templates/android-kotlin-cpp/`, `tools/godot/`, `tools/android-ndk/`, `vendor/godot-addons/` |
 | World of Warcraft addons | `docs/WOW-ADDONS.md` | `templates/wow/`, `tools/wow/`, `harnesses/wow/`, `fixtures/wow/`, `vendor/wow/` |

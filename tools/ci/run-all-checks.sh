@@ -49,6 +49,7 @@ python3 -I -B harnesses/windows/d3d11-bounded-fixture/test_owned_fixture.py
 python3 -B harnesses/windows/qualification/test_qualification.py
 python3 -B harnesses/windows/qualification/test_lifecycle.py
 python3 -B harnesses/windows/qualification/test_window_binding.py
+python3 -B harnesses/windows/qualification/test_stable_adapter_observations.py
 python3 -B harnesses/windows/uia-observation-reducer/test_classify_uia.py
 python3 -B harnesses/windows/qualification/test_replacement_recovery.py
 python3 -B harnesses/windows/qualification/fixed-lifecycle/test_fixed_lifecycle_source.py

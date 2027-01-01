@@ -2155,6 +2155,9 @@
         "path": "harnesses/windows/qualification/README.md"
       },
       {
+        "path": "harnesses/windows/qualification/STABLE-ADAPTER-OBSERVATIONS.md"
+      },
+      {
         "path": "harnesses/windows/qualification/WINDOW-BINDING.md"
       },
       {
@@ -2305,6 +2308,9 @@
         "path": "harnesses/windows/qualification/split-launch/test_split_launch.py"
       },
       {
+        "path": "harnesses/windows/qualification/stable_adapter_observations.py"
+      },
+      {
         "path": "harnesses/windows/qualification/test_lifecycle.py"
       },
       {
@@ -2312,6 +2318,9 @@
       },
       {
         "path": "harnesses/windows/qualification/test_replacement_recovery.py"
+      },
+      {
+        "path": "harnesses/windows/qualification/test_stable_adapter_observations.py"
       },
       {
         "path": "harnesses/windows/qualification/test_window_binding.py"
