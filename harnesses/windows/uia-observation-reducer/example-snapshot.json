@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "scope": "LiveOwnedUiAutomation",
+  "valid": true,
+  "status": "Pass",
+  "truncated": false,
+  "error": null,
+  "workflow": [],
+  "processId": 42,
+  "startUtc": "2025-01-02T03:04:05.1234567Z",
+  "nodes": [{"name": "Sample action", "automationId": "synthetic-control", "controlType": "Button", "enabled": true, "keyboardFocusable": true, "password": false, "offscreen": false, "hasKeyboardFocus": false, "patterns": ["Invoke"]}]
+}

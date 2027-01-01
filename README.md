@@ -32,6 +32,7 @@ At project kickoff or when you resume work, start with the
 | Review helper platforms, requirements, write boundaries, and test evidence | [Build/release tool review](docs/BUILD-RELEASE-TOOL-REVIEW.md) |
 | Test registry APIs with synthetic private-file keys | [Private registry-file fixture](harnesses/windows/private-registry-hive/README.md) |
 | Intake reviewed Windows qualification evidence | [Windows qualification lab](harnesses/windows/qualification/README.md) |
+| Reduce previously collected UI Automation observations offline | [UIA observation reducer](harnesses/windows/uia-observation-reducer/README.md) |
 | Plan a bounded offscreen GPU fixture | [D3D11 synthetic workload](harnesses/windows/d3d11-bounded-fixture/README.md) |
 | Generate and verify original synthetic file-type fixtures | [FileTypeTestPack](docs/FILETYPE-TEST-PACK.md) |
 | Check a local MCP server with the official Python client SDK | [MCP SDK smoke check](harnesses/testing/mcp-sdk-smoke/README.md) |

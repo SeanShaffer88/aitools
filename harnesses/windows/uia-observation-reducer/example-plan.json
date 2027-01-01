@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "locale": "en-US",
+  "cases": {
+    "sample-dialog": {
+      "manual": ["keyboard", "focus-order"],
+      "required": [{"id": "sample-button", "name": "Sample action", "role": "Button", "enabled": true, "keyboardFocusable": true}]
+    }
+  }
+}

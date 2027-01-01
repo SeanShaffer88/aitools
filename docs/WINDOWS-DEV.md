@@ -13,6 +13,7 @@ build targets are supported.
 - **Tools:** `tools/windows/`; find exact commands in `tools/manifest.json`.
 - **Cross-volume file tests:** [NTFS fixture helper](NTFS-CROSS-VOLUME-FIXTURE.md).
 - **Harnesses:** `harnesses/windows/validate_win_kits.py`, `validate_win_gui.py`, `validate_win_installers.py`.
+- **Offline UI Automation observation reduction:** [UIA observation reducer](../harnesses/windows/uia-observation-reducer/README.md) compares pinned, already collected observations with a reviewed plan; it does not invoke a provider or establish native qualification.
 - **Synthetic MP4 encoder negotiation:** [MediaStreamSource encoder probe](../harnesses/windows/media-stream-source-encoder-probe/README.md) compares requested hardware/software modes using deterministic BGRA8 buffers, with independent decoding. It does not capture a desktop or qualify a real recorder.
 
 Scaffold a GUI app with `tools/windows/new-win-gui.ps1 -Framework <winui3|avalonia|tauri|wpf> -Dir <path>`.
