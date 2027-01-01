@@ -27,6 +27,7 @@
 - [Optional Linux search CLI parity](../harnesses/testing/search-cli-parity/README.md) compares explicitly selected ripgrep-style executables with synthetic files, isolated processes and measured matched outputs; it does not qualify Windows.
 - [Fixed portable CLI smoke checks](../harnesses/testing/portable-cli-smoke/README.md) compare reviewed DuckDB, rumdl, fq, OxiPNG and StyLua executables on generated synthetic inputs only.
 - [Exact consumed-marker roster comparison](../harnesses/testing/consumed-marker/README.md) checks a single declared removal between pinned complete roster observations; it does not observe a filesystem or run a target.
+- [Literal preference scalar projection](../harnesses/testing/literal-preference-projection/README.md) returns only reviewed scalar states or presence from bounded literal bytes; it does not read files or verify effective runtime preferences.
 - Domain-specific harnesses live in `harnesses/`; runnable examples are in `tutorials/`.
 
 ## Test this repository
