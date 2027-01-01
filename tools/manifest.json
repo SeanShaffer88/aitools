@@ -838,7 +838,7 @@
       "kind": "powershell",
       "help": false,
       "dry_run": false,
-      "size_bytes": 15372,
+      "size_bytes": 15506,
       "summary": "Run the Windows cross-repository validation suite",
       "platforms": [
         "windows"
@@ -856,7 +856,7 @@
       "kind": "bash",
       "help": true,
       "dry_run": false,
-      "size_bytes": 8170,
+      "size_bytes": 8237,
       "summary": "Run the Linux cross-repository validation suite",
       "platforms": [
         "linux"

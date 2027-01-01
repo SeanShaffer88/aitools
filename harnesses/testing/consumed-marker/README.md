@@ -44,3 +44,7 @@ The source evidence digest binds the contract but is not itself inspected.
 Independent source review, real observation/closure and approved isolation
 remain separate. No actual product, credential, path or release asset is in
 this candidate. The synthetic test suite exercises this data contract only.
+
+For an exact planned replacement/addition delta and a synthetic batch schedule, see
+[Bounded batch plan checks](BOUNDED-BATCH.md). It does not verify actual copy or
+marker consumption.
