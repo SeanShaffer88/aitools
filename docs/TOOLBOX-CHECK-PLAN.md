@@ -95,3 +95,66 @@ test records. Apply the actual native checks separately. The optional
 can retain reviewed milestone observations with an exact current context;
 [release-evidence](TOOLBOX-RELEASE-EVIDENCE.md) checks cited artifact and
 receipt bytes. None of these tools substitutes for execution evidence.
+
+## Windows activation setup preflight
+
+Before a Windows test uses PowerShell, Python, .NET or native file metadata,
+perform the following short manual review. It catches setup failures before
+an app, VM or compiler starts. It is not a behavior test or release gate.
+
+The starter recipe selects the early manual check
+`windows-setup-preflight` for the four example paths in `scripts/windows/`
+(activation, launcher, metadata reader and its contract). Adapt the exact
+paths to the reviewed project; do not use the examples as a real project
+inventory. This generic recipe selects the check when one of those paths
+changes. For a dedicated Windows activation job that requires this check
+on every run, set its `always` field to `true`: even an empty or docs-only
+change then retains it. The release check is always retained. An unknown
+changed path still needs review. No plan result means a check ran.
+
+1. **Resolve commands.** Use unique function names; inspect `Get-Command`
+   for the expected type and source, and module-qualify standard commands
+   such as `Microsoft.PowerShell.Utility\Get-FileHash`. Do not change
+   aliases or user profiles to fix resolution.
+2. **Check actual .NET signatures.** Inspect the installed runtime's
+   method metadata for static/instance form, argument types and order.
+   A valid-looking script can call the wrong overload. For example,
+   verify the locally available `FileSystemAclExtensions.CreateDirectory`
+   signature; do not create a directory during this passive review.
+3. **Keep Windows paths as data.** Use fixed source and an argument
+   list, not nested source strings containing paths. Parse the exact
+   prepared source (and fixed embedded entry, if any) without evaluating,
+   importing or loading it. Inspect the actual argument vector, executable
+   and pins. Use synthetic space, trailing-separator, non-ASCII and
+   quote-as-data cases. Syntax alone does not prove Windows behavior.
+4. **Parse UTC once.** Require an unambiguous UTC timestamp at the JSON
+   boundary. If PowerShell already returned a UTC DateTime, subtract it
+   directly from UtcNow; do not stringify and parse it again. For a
+   string contract, parse once. Reject missing, ambiguous, local,
+   future or stale values. Record the actual age and failed predicate
+   immediately before launch; never reconstruct an unlogged failed sample.
+5. **Compare security metadata using the same method.** An earlier
+   allowlist-only receipt is not a historical raw ACL descriptor.
+   Verify the current allowed principals, rights and flags; compare exact
+   raw descriptors only when the observation method and meaning match.
+   Record a fresh baseline separately; do not silently normalize a
+   difference or change an existing ACL to pass.
+6. **Record the failed comparands.** Keep the expected and observed hash
+   (only if computed), native volume/file identity, link count, size,
+   mode, attributes, birth and write time, ACL/control and streams.
+   Compare path and held-handle observations; record each API's ctime
+   separately before/after, and access time separately when reads change
+   it. State which exact predicate refused. A generic identity error is
+   not evidence of a byte mismatch or tampering.
+
+Before any approved launch, recheck exact source/tool/argument pins,
+ordinary disjoint paths, live resource availability and workload
+ownership. Preserve measured rows, raw logs and the phase that stopped;
+do not automatically retry or fall back. Keep private paths and raw
+descriptors in local evidence, not shared fixtures.
+
+The [candidate check](TOOLBOX-CANDIDATE-CHECK.md) and
+[candidate run](TOOLBOX-CANDIDATE-RUN.md) can prepare or verify their
+reviewed Linux sandbox Python checks. They do not test Windows native
+metadata or loader behavior. Use the project's existing qualified
+bounded native process and actual behavior checks afterwards.
