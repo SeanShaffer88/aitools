@@ -90,6 +90,8 @@ Write-Host '=== [8/10] Localization & UserCSS ==='
 Write-Host '=== [9/10] Original libraries, update checks & AI catalog ==='
 & $py (Join-Path $root 'harnesses\publishing\test_update_check.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py (Join-Path $root 'harnesses\writing\test_ste_draft.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+& $py -I -B (Join-Path $root 'harnesses\writing\cited-report-source\tests\test_report_export.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+& $py -I -B -O (Join-Path $root 'harnesses\writing\cited-report-source\tests\test_report_export.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py (Join-Path $root 'harnesses\orig-libs\test_orig_libs.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py (Join-Path $root 'harnesses\catalog\validate_ai_catalog.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 

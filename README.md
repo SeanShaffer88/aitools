@@ -39,6 +39,7 @@ At project kickoff or when you resume work, start with the
 | Test HTTP client framing and deadlines with real synthetic loopback I/O | [Bounded loopback peer](harnesses/testing/bounded-loopback-peer/README.md) |
 | Recover a bounded synthetic receipt from numbered terminal lines | [Terminal evidence chunks](harnesses/testing/terminal-evidence-chunks/README.md) |
 | Check exact synthetic context, receipt identity and stale-digest refusal against a reviewed CLI | [Synthetic CLI handoff contract](harnesses/testing/icm-cli-contract/README.md) |
+| Format reviewed claim/source records as cited Markdown and LaTeX source (no PDF) | [Cited report source export](harnesses/writing/cited-report-source/README.md) |
 | Reuse a prepared synthetic fixture index | [Prep Cache](docs/PREP-CACHE.md) |
 | Check textual scenes, synthetic fantasy combat or artifact integrity | [Gamegate](docs/GAMEGATE.md) |
 | Compare a software surface snapshot, inspect hygiene, or check artifact layout | [SoftGate](docs/SOFTGATE.md) |

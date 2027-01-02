@@ -159,6 +159,8 @@ python3 -B harnesses/testing/test_opsforge.py
 python3 -B harnesses/testing/test_agent_handoff.py
 
 python3 harnesses/writing/test_ste_draft.py
+python3 -I -B harnesses/writing/cited-report-source/tests/test_report_export.py
+python3 -I -B -O harnesses/writing/cited-report-source/tests/test_report_export.py
 for v in tutorials/core-utilities/*/verify.sh; do bash "$v"; done
 
 echo "=== [11/11] CI parity and transfer-recovery checks ==="

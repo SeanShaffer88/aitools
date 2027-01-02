@@ -2407,6 +2407,24 @@
         "path": "harnesses/wow/wow_api_mock.lua"
       },
       {
+        "path": "harnesses/writing/cited-report-source/LICENSE"
+      },
+      {
+        "path": "harnesses/writing/cited-report-source/README.md"
+      },
+      {
+        "path": "harnesses/writing/cited-report-source/VERIFICATION.md"
+      },
+      {
+        "path": "harnesses/writing/cited-report-source/examples/synthetic-report.json"
+      },
+      {
+        "path": "harnesses/writing/cited-report-source/report_export.py"
+      },
+      {
+        "path": "harnesses/writing/cited-report-source/tests/test_report_export.py"
+      },
+      {
         "path": "harnesses/writing/test_ste_draft.py"
       }
     ],
