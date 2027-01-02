@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "title": "Synthetic review summary",
+  "author": "María Example",
+  "date": "2027-01-01",
+  "visibility": "public",
+  "reviewer": "Synthetic fixture reviewer",
+  "review_state": "reviewed",
+  "sources": [
+    {
+      "id": "sample",
+      "title": "Illustrative Evidence Record for Build Completion and Artifact Verification",
+      "author": "Example Research & Development",
+      "date": "2027-01-01",
+      "locator": {
+        "kind": "https",
+        "value": "https://example.org/synthetic-record"
+      },
+      "page": "Example section 2",
+      "footnote": "Reserved example domain and fictional evidence only; no URL was fetched.",
+      "visibility": "public",
+      "evidence_status": "synthetic",
+      "evidence_sha256": null
+    }
+  ],
+  "claims": [
+    {
+      "id": "example-claim",
+      "heading": "Illustrative conclusion",
+      "text": "The simulated source was checked. This example is not evidence of an actual build or release.",
+      "source_ids": ["sample"],
+      "footnote": "Formatting does not authenticate evidence.",
+      "visibility": "public",
+      "evidence_status": "synthetic"
+    }
+  ]
+}

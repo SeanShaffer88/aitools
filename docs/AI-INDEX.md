@@ -31,6 +31,7 @@ For a Toolbox task in ChatGPT, use the
 | SQLite persistence | `docs/AI-CATALOG.json` (`embedded-databases`) | `templates/database/`, `tools/database/`, `harnesses/database/`, `tutorials/database/` |
 | Terminal apps and PowerShell modules | `docs/AI-CATALOG.json` (`cli-tui-and-powershell-modules`) | `templates/cli-tui/`, `tools/cli-tui/`, `harnesses/cli-tui/` |
 | Draft English prose with project-approved replacements | [STE drafting](STE-DRAFTING.md) | `tools/writing/ste-draft.py`, `harnesses/writing/` |
+| Format reviewed claims and citations as source-only Markdown/LaTeX | [Cited report source export](../harnesses/writing/cited-report-source/README.md) | `harnesses/writing/cited-report-source/` |
 | Localization | `docs/LOCALIZATION.md` | `tools/localization/`, `templates/localization/`, `fixtures/localization/` |
 | Save files | `docs/SAVE-GAMES.md` | `tools/save-game/`, `templates/save/`, `fixtures/save/` |
 | Tests, benchmarks and releases | `docs/TESTING.md`, `docs/PROFILING.md`, `docs/PUBLISHING.md`, [build/release tool review](BUILD-RELEASE-TOOL-REVIEW.md) | `tools/testing/`, `tools/profiling/`, `tools/publishing/`, `harnesses/` |
