@@ -2,6 +2,19 @@
   "schema_version": 1,
   "checks": [
     {
+      "id": "windows-setup-preflight",
+      "label": "Review Windows activation setup before running the selected test",
+      "kind": "manual",
+      "rank": 5,
+      "always": false,
+      "patterns": [
+        "scripts/windows/activate.ps1",
+        "scripts/windows/launch.py",
+        "scripts/windows/metadata.py",
+        "scripts/windows/metadata-contract.json"
+      ]
+    },
+    {
       "id": "docs",
       "label": "Check documentation links and instructions",
       "kind": "automatic",

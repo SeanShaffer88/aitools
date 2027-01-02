@@ -76,6 +76,90 @@ class CheckPlanTests(unittest.TestCase):
         self.assertEqual([row["id"] for row in data["checks"]], ["release"])
         self.assertFalse(data["checks_ran"])
 
+    def use_windows_starter(self, *, required=False):
+        starter = TOOL.parents[2] / "fixtures/testing/toolbox-check-plan/starter.json"
+        self.rules.write_bytes(starter.read_bytes())
+        if required:
+            recipe = json.loads(self.rules.read_text(encoding="utf-8"))
+            selected = [row for row in recipe["checks"] if row["id"] == "windows-setup-preflight"]
+            self.assertEqual(len(selected), 1)
+            selected[0]["always"] = True
+            self.rules.write_text(json.dumps(recipe), encoding="utf-8")
+
+    def add_windows_activation(self):
+        relative = "scripts/windows/activate.ps1"
+        path = self.repo / relative
+        path.parent.mkdir(parents=True)
+        path.write_text("# synthetic activation fixture; never executed\n", encoding="utf-8")
+        self.git("add", "--", relative)
+        return relative
+
+    def assert_no_gate_ran(self, data):
+        self.assertFalse(data["checks_ran"])
+        self.assertFalse(data["release_requirements_waived"])
+
+    def test_windows_setup_change_selects_manual_check_before_source_and_release(self):
+        self.use_windows_starter()
+        relative = self.add_windows_activation()
+        extras = ["scripts/windows/launch.py", "scripts/windows/metadata.py",
+                  "scripts/windows/metadata-contract.json"]
+        for path in extras:
+            (self.repo / path).write_text("synthetic inert fixture\n", encoding="utf-8")
+        self.git("add", "--", *extras)
+        self.git("commit", "-qm", "synthetic setup change")
+        data = self.call()
+        self.assertEqual([row["id"] for row in data["checks"]],
+                         ["windows-setup-preflight", "source", "release"])
+        check = data["checks"][0]
+        self.assertEqual(check["kind"], "manual")
+        self.assertEqual(check["rank"], 5)
+        self.assertFalse(check["always"])
+        self.assertEqual(check["matched_count"], 4)
+        self.assertEqual(check["matched_paths"], sorted([relative, *extras]))
+        self.assert_no_gate_ran(data)
+
+    def test_windows_setup_unknown_change_still_requests_review(self):
+        self.use_windows_starter()
+        self.add_windows_activation()
+        (self.repo / "unknown.xyz").write_text("synthetic unknown\n", encoding="utf-8")
+        self.git("add", "--", "unknown.xyz")
+        self.git("commit", "-qm", "synthetic unknown setup change")
+        data = self.call(code=1)
+        self.assertEqual(data["status"], "review_required")
+        self.assertEqual(data["unmatched_paths"], ["unknown.xyz"])
+        self.assertEqual([row["id"] for row in data["checks"]],
+                         ["windows-setup-preflight", "source", "release"])
+        self.assert_no_gate_ran(data)
+
+    def test_windows_setup_generic_starter_docs_and_empty_scope(self):
+        self.use_windows_starter()
+        empty = self.call()
+        self.assertEqual(empty["changed_count"], 0)
+        self.assertEqual([row["id"] for row in empty["checks"]], ["release"])
+        self.assert_no_gate_ran(empty)
+        (self.repo / "README.md").write_text("synthetic docs\n", encoding="utf-8")
+        self.git("add", "--", "README.md")
+        self.git("commit", "-qm", "synthetic docs change")
+        docs = self.call()
+        self.assertEqual([row["id"] for row in docs["checks"]], ["docs", "release"])
+        self.assert_no_gate_ran(docs)
+
+    def test_windows_setup_required_recipe_retains_check_for_docs_and_empty(self):
+        self.use_windows_starter(required=True)
+        empty = self.call()
+        self.assertEqual([row["id"] for row in empty["checks"]],
+                         ["windows-setup-preflight", "release"])
+        self.assertTrue(empty["checks"][0]["always"])
+        self.assertEqual(empty["checks"][0]["matched_count"], 0)
+        self.assert_no_gate_ran(empty)
+        (self.repo / "README.md").write_text("synthetic docs\n", encoding="utf-8")
+        self.git("add", "--", "README.md")
+        self.git("commit", "-qm", "synthetic docs change")
+        docs = self.call()
+        self.assertEqual([row["id"] for row in docs["checks"]],
+                         ["windows-setup-preflight", "docs", "release"])
+        self.assert_no_gate_ran(docs)
+
     def test_invalid_recipe_cannot_supply_a_command(self):
         data = json.loads(self.rules.read_text())
         data["checks"][0]["command"] = "unwanted command"
