@@ -1828,6 +1828,21 @@
         "path": "harnesses/testing/golden_diff.py"
       },
       {
+        "path": "harnesses/testing/icm-cli-contract/LICENSE"
+      },
+      {
+        "path": "harnesses/testing/icm-cli-contract/README.md"
+      },
+      {
+        "path": "harnesses/testing/icm-cli-contract/VERIFICATION.md"
+      },
+      {
+        "path": "harnesses/testing/icm-cli-contract/synthetic_cli_contract.py"
+      },
+      {
+        "path": "harnesses/testing/icm-cli-contract/tests/test_contract.py"
+      },
+      {
         "path": "harnesses/testing/literal-preference-projection/README.md"
       },
       {

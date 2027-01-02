@@ -12,6 +12,11 @@ if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py -B (Join-Path $root 'harnesses\testing\test_ci_prerequisites.py')
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py -B (Join-Path $root 'harnesses\testing\portable-cli-smoke\test_check.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+Push-Location (Join-Path $root 'harnesses\testing\icm-cli-contract')
+try {
+    & $py -B -m unittest discover -s tests -v; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    & $py -O -B -m unittest discover -s tests -v; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+} finally { Pop-Location }
 & $py -B (Join-Path $root 'harnesses\testing\consumed-marker\test_consumed_marker.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py -B (Join-Path $root 'harnesses\testing\consumed-marker\test_bounded_batch.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & $py -B (Join-Path $root 'harnesses\testing\literal-preference-projection\test_literal_preference_projection.py'); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
